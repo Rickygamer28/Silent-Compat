@@ -173,7 +173,12 @@
           "level": 1,
           "trait": "silentgear:holy"
         }
-      ]
+      ],
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "minecraft:incorrect_for_iron_tool",
+        "level_hint": "2",
+        "name": "iron"
+      }
     }
   }
 }

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "cataclysm:enderite_ingot",
+      "required": false
+    }
+  ]
+}

@@ -65,9 +65,9 @@
         }
       ],
       "harvest_tier": {
-        "incorrect_blocks_for_tool": "minecraft:incorrect_for_iron_tool",
+        "incorrect_blocks_for_tool": "twilightforest:incorrect_for_ironwood_tool",
         "level_hint": "2",
-        "name": "iron"
+        "name": "ironwood"
       }
     },
     "silentgear:rod": {

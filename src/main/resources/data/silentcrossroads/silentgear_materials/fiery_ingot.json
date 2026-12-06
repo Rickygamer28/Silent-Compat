@@ -85,9 +85,9 @@
         }
       ],
       "harvest_tier": {
-        "incorrect_blocks_for_tool": "minecraft:incorrect_for_diamond_tool",
-        "level_hint": "3",
-        "name": "diamond"
+        "incorrect_blocks_for_tool": "twilightforest:incorrect_for_fiery_tool",
+        "level_hint": "4",
+        "name": "fiery"
       }
     },
     "silentgear:rod": {

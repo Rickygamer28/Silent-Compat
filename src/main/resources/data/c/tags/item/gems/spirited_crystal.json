@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "powah:crystal_spirited",
+      "required": false
+    },
+    {
+      "id": "powah:spirited_crystal",
+      "required": false
+    }
+  ]
+}

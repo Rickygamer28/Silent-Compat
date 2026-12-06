@@ -130,7 +130,7 @@ ARMOR = [{"type": "silentgear:or", "values": [{"type": "silentgear:gear_type", "
 TRAITS = {
     "mana_regen": (attribute_trait("ars_nouveau:ars_nouveau.perk.mana_regen", [1.0, 2.0, 3.0, 4.0, 5.0]),
                    "Mana Regen", "More mana regeneration (Ars Nouveau)"),
-    "mana_boost": (attribute_trait("ars_nouveau:ars_nouveau.perk.flat_max_mana", [10.0, 20.0, 30.0, 40.0, 50.0]),
+    "mana_boost": (attribute_trait("ars_nouveau:ars_nouveau.perk.max_mana", [10.0, 20.0, 30.0, 40.0, 50.0]),
                    "Mana Boost", "More maximum mana (Ars Nouveau)"),
     "spell_damage": (attribute_trait("ars_nouveau:ars_nouveau.perk.spell_damage", [1.0, 2.0, 3.0, 4.0, 5.0]),
                      "Spell Damage", "Spells deal more damage (Ars Nouveau)"),
@@ -174,13 +174,31 @@ TIERS = {
     "minecraft:diamond": ("diamond", "3", "minecraft:incorrect_for_diamond_tool"),
     "minecraft:netherite": ("netherite", "4", "minecraft:incorrect_for_netherite_tool"),
 }
+# Twilight Forest's own tiers (its tags point at the vanilla ones, so they rank the same)
+TIERS.update({
+    "twilightforest:ironwood": ("ironwood", "2", "twilightforest:incorrect_for_ironwood_tool"),
+    "twilightforest:steeleaf": ("steeleaf", "3", "twilightforest:incorrect_for_steeleaf_tool"),
+    "twilightforest:knightmetal": ("knightmetal", "3", "twilightforest:incorrect_for_knightmetal_tool"),
+    "twilightforest:fiery": ("fiery", "4", "twilightforest:incorrect_for_fiery_tool"),
+})
+# Our tier where it differs from SilentCompat's (or SilentCompat had none for the part)
+TIER_OVERRIDE = {
+    "ironwood_ingot": "twilightforest:ironwood",
+    "steeleaf_ingot": "twilightforest:steeleaf",
+    "knightly_ingot": "twilightforest:knightmetal",
+    "fiery_ingot": "twilightforest:fiery",
+}
 TIER_CATEGORY = {0: "basic", 1: "basic", 2: "intermediate", 3: "advanced", 4: "endgame", 5: "endgame"}
 
 report = []
 
 
 def stat_value(v):
-    if isinstance(v, dict):
+    # Old SilentCompat files use {"add": x} or a list of such maps; Silent Gear 4.2 wants
+    # {"operation": ..., "value": ...} (or a list of those)
+    if isinstance(v, list):
+        return [stat_value(x) for x in v]
+    if isinstance(v, dict) and "operation" not in v:
         (op, val), = v.items()
         return {"operation": OP_MAP[op], "value": float(val)}
     return v
@@ -259,8 +277,11 @@ def convert(mid, mod, ingredient, lang, tags):
                 traits.append(t)
         if traits:
             out["traits"] = traits
-        if part == "main" and d.get("harvest_tier") in TIERS:
-            name, hint, tag = TIERS[d["harvest_tier"]]
+        tier = TIER_OVERRIDE.get(mid, d.get("harvest_tier"))
+        # Like Silent Gear, only metal and gem tips and coatings raise a tool's tier
+        tier_part = part == "main" or (part in ("tip", "coating") and ("metal" in cats or "gem" in cats))
+        if tier_part and tier in TIERS:
+            name, hint, tag = TIERS[tier]
             out["harvest_tier"] = {"incorrect_blocks_for_tool": tag, "level_hint": hint, "name": name}
         if part == "main" and mid in BALANCE:
             for key, value in BALANCE[mid].items():

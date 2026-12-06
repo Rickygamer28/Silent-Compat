@@ -30,9 +30,9 @@
       "rarity": 100.0,
       "charging_value": 0.8,
       "harvest_tier": {
-        "incorrect_blocks_for_tool": "minecraft:incorrect_for_netherite_tool",
-        "level_hint": "4",
-        "name": "netherite"
+        "incorrect_blocks_for_tool": "c:incorrect_for_allthemodium_tool",
+        "level_hint": "5",
+        "name": "allthemodium"
       },
       "harvest_speed": 20.0,
       "attack_damage": 11.0,
@@ -91,9 +91,9 @@
         "value": 25.0
       },
       "harvest_tier": {
-        "incorrect_blocks_for_tool": "minecraft:incorrect_for_netherite_tool",
-        "level_hint": "4",
-        "name": "netherite"
+        "incorrect_blocks_for_tool": "c:incorrect_for_allthemodium_tool",
+        "level_hint": "5",
+        "name": "allthemodium"
       }
     }
   }

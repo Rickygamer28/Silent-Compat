@@ -31,15 +31,34 @@ TIERS = {
     "allthemodium": ("allthemodium", "5", "c:incorrect_for_allthemodium_tool"),
     "vibranium": ("vibranium", "6", "c:incorrect_for_vibranium_tool"),
     "unobtainium": ("unobtainium", "7", "c:incorrect_for_unobtainium_tool"),
+    "allthemodium_alloy": ("allthemodium_alloy", "8", "c:incorrect_for_allthemodiumalloy_tool"),
+    # Gobber's own ladder (gobber ore needs netherite, nether gobber needs gobber, end needs nether),
+    # but still below Allthemodium: our tags add Allthemodium's and Draconic Evolution's blocks.
+    "gobber": ("gobber", "4", "silentcrossroads:incorrect_for_gobber_tools"),
+    "gobber_nether": ("gobber_nether", "4", "silentcrossroads:incorrect_for_nether_gobber_tools"),
+    "gobber_end": ("gobber_end", "4", "silentcrossroads:incorrect_for_end_gobber_tools"),
+}
+
+# Silent Gear ranks tiers by how few blocks their "incorrect" tag holds, so these list the
+# higher tiers' blocks instead of copying Gobber's tags (which would let gobber mine ATM ores).
+HIGHER_THAN_GOBBER = [
+    "#c:needs_allthemodium_tool", "#c:needs_vibranium_tool", "#c:needs_unobtainium_tool",
+    "#c:needs_allthemodiumalloy_tool", "#draconicevolution:needs_wyvern_tool",
+    "#draconicevolution:needs_awakened_tool", "#draconicevolution:needs_chaotic_tool",
+]
+TIER_TAGS = {
+    "incorrect_for_gobber_tools": ["#c:incorrect_for_overworld_gobber_tool"] + HIGHER_THAN_GOBBER,
+    "incorrect_for_nether_gobber_tools": ["#c:incorrect_for_nether_gobber_tool"] + HIGHER_THAN_GOBBER,
+    "incorrect_for_end_gobber_tools": ["#c:incorrect_for_end_gobber_tool"] + HIGHER_THAN_GOBBER,
 }
 
 
 def m(name, mod, color, tier, dur, atk, speed, armor, tough, ench, rarity, traits,
-      magic=None, magic_armor=None, cats=("metal",), tip=None, rod=None, casting=True):
+      magic=None, magic_armor=None, cats=("metal",), tip=None, rod=None, casting=True, ingredient=None):
     """A material. armor is the full-set total; it is split over the pieces like Silent Gear does."""
     return dict(name=name, mod=mod, color=color, tier=tier, dur=dur, atk=atk, speed=speed, armor=armor,
                 tough=tough, ench=ench, rarity=rarity, traits=traits, magic=magic, magic_armor=magic_armor,
-                cats=list(cats), tip=tip, rod=rod, casting=casting)
+                cats=list(cats), tip=tip, rod=rod, casting=casting, ingredient=ingredient)
 
 
 ARMOR_ONLY = [{"type": "silentgear:gear_type", "gear_type": "silentgear:armor"}]
@@ -80,14 +99,14 @@ MATERIALS = {
                 [("silentgear:holy", 1), ("silentgear:lucky", 2)], magic=3.0),
     "draconium": m("Draconium", "draconicevolution", 0xFF7A3FB2, "netherite", 2600, 7.0, 14.0, 22, 7.0, 18, 85,
                    [("silentgear:magnetic", 2), ("silentgear:hard", 2)], cats=("metal", "endgame")),
-    "awakened_draconium": m("Awakened Draconium", "draconicevolution", 0xFFF07A1E, "netherite", 4800, 11.0, 20.0, 28,
+    "awakened_draconium": m("Awakened Draconium", "draconicevolution", 0xFFF07A1E, "allthemodium", 4800, 11.0, 20.0, 28,
                             14.0, 24, 100, [("silentgear:magnetic", 3), ("silentgear:renew", 2), ("silentgear:flame_ward", 1)],
                             cats=("metal", "endgame")),
-    "gobber": m("Gobber", "gobber2", 0xFF4D9CE0, "diamond", 1800, 4.0, 9.0, 19, 2.0, 15, 50,
+    "gobber": m("Gobber", "gobber2", 0xFF4D9CE0, "gobber", 1800, 4.0, 9.0, 19, 2.0, 15, 50,
                 [("silentgear:lucky", 1), ("silentgear:flexible", 2)]),
-    "gobber_nether": m("Nether Gobber", "gobber2", 0xFFC2362D, "netherite", 2600, 6.0, 12.0, 22, 5.0, 17, 65,
+    "gobber_nether": m("Nether Gobber", "gobber2", 0xFFC2362D, "gobber_nether", 2600, 6.0, 12.0, 22, 5.0, 17, 65,
                        [("silentgear:flame_ward", 1), ("silentgear:flexible", 3)]),
-    "gobber_end": m("End Gobber", "gobber2", 0xFF9C6CD6, "netherite", 3500, 8.0, 15.0, 24, 7.0, 20, 80,
+    "gobber_end": m("End Gobber", "gobber2", 0xFF9C6CD6, "gobber_end", 3500, 8.0, 15.0, 24, 7.0, 20, 80,
                     [("silentgear:void_ward", 1), ("silentgear:renew", 2)], cats=("metal", "endgame")),
     "ferricore": m("Ferricore", "justdirethings", 0xFF8FA0A8, "iron", 650, 2.5, 7.0, 16, 1.0, 12, 30,
                    [("silentgear:magnetic", 1), ("silentgear:malleable", 2)]),
@@ -111,6 +130,71 @@ MATERIALS = {
                    [("silentgear:sturdy", 3), ("silentgear:void_ward", 1)], cats=("metal", "endgame")),
     "soularium": m("Soularium", "enderio", 0xFF6B4E35, "iron", 700, 3.0, 7.0, 15, 2.0, 14, 45,
                    [("silentcrossroads:withering", 1), ("silentgear:ancient", 1)]),
+
+    # ---- Missed metals found in the pack audit (Group 4)
+    "eclipse_alloy": m("Eclipse Alloy", "justdirethings", 0xFF4B3A78, "netherite", 3000, 8.0, 15.0, 24, 7.0, 20, 85,
+                       [("silentgear:renew", 2), ("silentgear:accelerate", 2), ("silentgear:void_ward", 1)],
+                       cats=("metal", "endgame"), ingredient="c:ingots/eclipsealloy"),
+    "malignant_pewter": m("Malignant Pewter", "malum", 0xFF8C9590, "diamond", 1600, 5.0, 9.0, 21, 4.0, 18, 70,
+                          [("silentcrossroads:weakening", 2), ("silentgear:sturdy", 1)], magic=7.0, magic_armor=14.0),
+    "obsidiansteel": m("Obsidiansteel", "forbidden_arcanus", 0xFF4A3F5C, "diamond", 1700, 4.5, 8.0, 21, 4.0, 14, 60,
+                       [("silentgear:sturdy", 2), ("silentgear:flame_ward", 1)]),
+    "ghost_ingot": m("Ghost Ingot", "iceandfire", 0xFFB8F0E0, "diamond", 1100, 4.0, 10.0, 18, 2.0, 22, 70,
+                     [("silentgear:light", 2), ("silentgear:void_ward", 1)], ingredient="c:ingots/ghost"),
+    "ancient_metal": m("Ancient Metal", "cataclysm", 0xFFC9A66B, "diamond", 1400, 5.0, 9.0, 20, 3.0, 16, 65,
+                       [("silentgear:ancient", 2), ("silentgear:hard", 1)]),
+    "black_steel": m("Black Steel", "cataclysm", 0xFF34343C, "diamond", 1300, 4.5, 8.0, 20, 3.0, 12, 55,
+                     [("silentgear:heavy", 1), ("silentgear:sturdy", 2)]),
+    "cursium": m("Cursium", "cataclysm", 0xFF4FC9B8, "netherite", 3000, 8.0, 13.0, 25, 9.0, 22, 90,
+                 [("silentcrossroads:withering", 1), ("silentgear:cursed", 1), ("silentgear:renew", 1)],
+                 cats=("metal", "endgame")),
+    "enderite": m("Enderite", "cataclysm", 0xFF5B3C8C, "netherite", 3200, 8.0, 15.0, 25, 9.0, 20, 90,
+                  [("silentgear:void_ward", 1), ("silentgear:accelerate", 2)], cats=("metal", "endgame")),
+    # Allthemodium's alloys: the top of the ladder, mine everything
+    "vibranium_allthemodium_alloy": m("Vibranium-Allthemodium Alloy", "allthemodium", 0xFF7BD38E, "allthemodium_alloy",
+                                      6000, 11.0, 20.0, 29, 15.0, 30, 100,
+                                      [("silentgear:malleable", 5), ("silentgear:crushing", 4), ("silentgear:flame_ward", 1),
+                                       ("silentgear:swift_swim", 2, ARMOR_ONLY)], cats=("metal", "endgame")),
+    "unobtainium_allthemodium_alloy": m("Unobtainium-Allthemodium Alloy", "allthemodium", 0xFFE08BB0,
+                                        "allthemodium_alloy", 7000, 12.5, 22.0, 30, 16.0, 32, 100,
+                                        [("silentgear:malleable", 5), ("silentgear:crushing", 5), ("silentgear:void_ward", 1),
+                                         ("silentgear:brilliant", 1, ARMOR_ONLY)], cats=("metal", "endgame")),
+    "unobtainium_vibranium_alloy": m("Unobtainium-Vibranium Alloy", "allthemodium", 0xFF8C7BE0, "allthemodium_alloy",
+                                     8000, 13.0, 24.0, 31, 17.0, 34, 100,
+                                     [("silentgear:malleable", 5), ("silentgear:crushing", 5), ("silentgear:void_ward", 1),
+                                      ("silentgear:cure_wither", 1), ("silentgear:flame_ward", 1)], cats=("metal", "endgame")),
+
+    # ---- Gems and crystals: crafting table, like Silent Gear's own gems
+    "celestigem": m("Celestigem", "justdirethings", 0xFF8FE6F2, "diamond", 1700, 4.5, 12.0, 19, 3.0, 24, 75,
+                    [("silentgear:lustrous", 2), ("silentgear:light", 1)], cats=("gem",), casting=False,
+                    ingredient="c:gems/celestigem"),
+    "time_crystal": m("Time Crystal", "justdirethings", 0xFF6FE0B0, "iron", 700, 2.5, 14.0, 14, 1.0, 26, 70,
+                      [("silentgear:accelerate", 3)], cats=("gem",), casting=False, ingredient="c:gems/time_crystal"),
+    "arcane_crystal": m("Arcane Crystal", "forbidden_arcanus", 0xFFD8B3F5, "iron", 750, 3.0, 9.0, 15, 1.0, 26, 60,
+                        [("silentgear:brilliant", 1), ("silentgear:lustrous", 1)], magic=6.0, magic_armor=12.0,
+                        cats=("gem",), casting=False, ingredient="c:gems/arcane_crystal"),
+    "blazing_crystal": m("Blazing Crystal", "powah", 0xFFFFA43A, "iron", 500, 3.0, 9.0, 14, 0.0, 16, 35,
+                         [("silentgear:fiery", 1), ("silentgear:flame_ward", 1)], cats=("gem",), casting=False,
+                         ingredient="c:gems/blazing_crystal"),
+    "niotic_crystal": m("Niotic Crystal", "powah", 0xFF7FB8F0, "diamond", 1200, 3.5, 10.0, 17, 2.0, 18, 50,
+                        [("silentgear:accelerate", 1), ("silentgear:lustrous", 1)], cats=("gem",), casting=False,
+                        ingredient="c:gems/niotic_crystal"),
+    "spirited_crystal": m("Spirited Crystal", "powah", 0xFF8BEA6B, "diamond", 1800, 4.5, 12.0, 20, 4.0, 20, 65,
+                          [("silentgear:accelerate", 2), ("silentgear:light", 1)], cats=("gem",), casting=False,
+                          ingredient="c:gems/spirited_crystal"),
+    "nitro_crystal": m("Nitro Crystal", "powah", 0xFFE85050, "netherite", 2600, 7.0, 16.0, 23, 6.0, 22, 85,
+                       [("silentgear:accelerate", 3), ("silentgear:magnetic", 1)], cats=("gem", "endgame"), casting=False,
+                       ingredient="c:gems/nitro_crystal"),
+}
+
+# Tags we add for items whose mod doesn't tag them (all optional)
+GEM_TAGS = {
+    "gems/celestigem": ["justdirethings:celestigem"],
+    "gems/time_crystal": ["justdirethings:time_crystal"],
+    "gems/blazing_crystal": ["powah:crystal_blazing", "powah:blazing_crystal"],
+    "gems/niotic_crystal": ["powah:crystal_niotic", "powah:niotic_crystal"],
+    "gems/spirited_crystal": ["powah:crystal_spirited", "powah:spirited_crystal"],
+    "gems/nitro_crystal": ["powah:crystal_nitro"],
 }
 
 # ---------------------------------------------------------------- molten metals
@@ -211,6 +295,47 @@ FLUIDS = {
            ("end_steel", "Molten End Steel", 0xFFE6E3B5, 10, 1500),
            ("soularium", "Molten Soularium", 0xFF6B4E35, 6, 1000),
        ]},
+    # ---- Group 4: metals found in the pack audit
+    "eclipse_alloy": ("justdirethings", "Molten Eclipse Alloy", 0xFF4B3A78, 10, 1500,
+                      {"ingot": "#c:ingots/eclipsealloy", "block": "#c:storage_blocks/eclipsealloy",
+                       "raw": ("#c:raw_materials/eclipsealloy", 180)},
+                      {"storage_blocks/eclipsealloy": "justdirethings:eclipsealloy_block"}),
+    "malignant_pewter": ("malum", "Molten Malignant Pewter", 0xFF8C9590, 6, 1300,
+                         {"ingot": "#c:ingots/malignant_pewter", "nugget": "#c:nuggets/malignant_pewter",
+                          "block": "#c:storage_blocks/malignant_pewter"},
+                         {"ingots/malignant_pewter": "malum:malignant_pewter_ingot",
+                          "nuggets/malignant_pewter": "malum:malignant_pewter_nugget",
+                          "storage_blocks/malignant_pewter": "malum:block_of_malignant_pewter"}),
+    "obsidiansteel": ("forbidden_arcanus", "Molten Obsidiansteel", 0xFF4A3F5C, 8, 1500,
+                      {"ingot": "#c:ingots/obsidiansteel", "block": "#c:storage_blocks/obsidiansteel"}, {}),
+    "ghost": ("iceandfire", "Molten Ghost Metal", 0xFFB8F0E0, 8, 1200,
+              {"ingot": "#c:ingots/ghost"}, {"ingots/ghost": "iceandfire:ghost_ingot"}),
+    "ancient_metal": ("cataclysm", "Molten Ancient Metal", 0xFFC9A66B, 8, 1300,
+                      {"ingot": "#c:ingots/ancient_metal", "nugget": "#c:nuggets/ancient_metal",
+                       "block": "#c:storage_blocks/ancient_metal"},
+                      {"ingots/ancient_metal": "cataclysm:ancient_metal_ingot",
+                       "nuggets/ancient_metal": "cataclysm:ancient_metal_nugget",
+                       "storage_blocks/ancient_metal": "cataclysm:ancient_metal_block"}),
+    "black_steel": ("cataclysm", "Molten Black Steel", 0xFF34343C, 4, 1300,
+                    {"ingot": "#c:ingots/black_steel", "nugget": "#c:nuggets/black_steel",
+                     "block": "#c:storage_blocks/black_steel"},
+                    {"ingots/black_steel": "cataclysm:black_steel_ingot",
+                     "nuggets/black_steel": "cataclysm:black_steel_nugget",
+                     "storage_blocks/black_steel": "cataclysm:black_steel_block"}),
+    "cursium": ("cataclysm", "Molten Cursium", 0xFF4FC9B8, 12, 1800,
+                {"ingot": "#c:ingots/cursium", "block": "#c:storage_blocks/cursium"},
+                {"ingots/cursium": "cataclysm:cursium_ingot", "storage_blocks/cursium": "cataclysm:cursium_block"}),
+    "enderite": ("cataclysm", "Molten Enderite", 0xFF5B3C8C, 12, 1800,
+                 {"ingot": "#c:ingots/enderite", "block": "#c:storage_blocks/enderite"},
+                 {"ingots/enderite": "cataclysm:enderite_ingot", "storage_blocks/enderite": "cataclysm:enderite_block"}),
+    # Allthemodium's alloys melt only with soul lava or high-powered heating coils
+    **{name: ("allthemodium", english, color, 15, 3000,
+              {"ingot": f"#c:ingots/{name}", "block": f"#c:storage_blocks/{name}"}, {})
+       for name, english, color in [
+           ("vibranium_allthemodium_alloy", "Molten Vibranium-Allthemodium Alloy", 0xFF7BD38E),
+           ("unobtainium_allthemodium_alloy", "Molten Unobtainium-Allthemodium Alloy", 0xFFE08BB0),
+           ("unobtainium_vibranium_alloy", "Molten Unobtainium-Vibranium Alloy", 0xFF8C7BE0),
+       ]},
 }
 
 
@@ -290,11 +415,17 @@ def not_empty(tag):
 
 
 def main():
+    for name, values in TIER_TAGS.items():
+        write(f"data/{NS}/tags/block/{name}.json",
+              {"replace": False, "values": [{"id": v, "required": False} for v in values]})
+    for tag, items in GEM_TAGS.items():
+        write(f"data/c/tags/item/{tag}.json",
+              {"replace": False, "values": [{"id": i, "required": False} for i in items]})
     lang = {}
 
     # Materials
     for mid, s in MATERIALS.items():
-        ingot_tag = FLUIDS[mid][5]["ingot"][1:] if mid in FLUIDS else f"c:ingots/{mid}"
+        ingot_tag = s["ingredient"] or (FLUIDS[mid][5]["ingot"][1:] if mid in FLUIDS else f"c:ingots/{mid}")
         write(f"data/{NS}/silentgear_materials/{mid}.json", material_json(mid, s, ingot_tag))
         lang[f"material.{NS}.{mid}"] = s["name"]
 
@@ -377,6 +508,12 @@ CAST_RESULTS = {
     ("draconium", "ingot"): "draconicevolution:draconium_ingot",
     ("draconium", "nugget"): "draconicevolution:draconium_nugget",
     ("draconium", "block"): "draconicevolution:draconium_block",
+    ("eclipse_alloy", "ingot"): "justdirethings:eclipsealloy_ingot",
+    ("obsidiansteel", "ingot"): "forbidden_arcanus:obsidiansteel_ingot",
+    ("obsidiansteel", "block"): "forbidden_arcanus:obsidiansteel_block",
+    **{(n, form): f"allthemodium:{n}_{'ingot' if form == 'ingot' else 'block'}"
+       for n in ("vibranium_allthemodium_alloy", "unobtainium_allthemodium_alloy", "unobtainium_vibranium_alloy")
+       for form in ("ingot", "block")},
     ("awakened_draconium", "ingot"): "draconicevolution:awakened_draconium_ingot",
     ("awakened_draconium", "nugget"): "draconicevolution:awakened_draconium_nugget",
     ("awakened_draconium", "block"): "draconicevolution:awakened_draconium_block",

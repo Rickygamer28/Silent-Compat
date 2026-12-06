@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:incorrect_for_overworld_gobber_tool",
+      "required": false
+    },
+    {
+      "id": "#c:needs_allthemodium_tool",
+      "required": false
+    },
+    {
+      "id": "#c:needs_vibranium_tool",
+      "required": false
+    },
+    {
+      "id": "#c:needs_unobtainium_tool",
+      "required": false
+    },
+    {
+      "id": "#c:needs_allthemodiumalloy_tool",
+      "required": false
+    },
+    {
+      "id": "#draconicevolution:needs_wyvern_tool",
+      "required": false
+    },
+    {
+      "id": "#draconicevolution:needs_awakened_tool",
+      "required": false
+    },
+    {
+      "id": "#draconicevolution:needs_chaotic_tool",
+      "required": false
+    }
+  ]
+}

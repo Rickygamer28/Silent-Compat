@@ -26,10 +26,12 @@
     "silentgear:coating": {
       "durability": [
         {
-          "mul2": 0.2
+          "operation": "MULTIPLY_TOTAL",
+          "value": 0.2
         },
         {
-          "add": 1.0
+          "operation": "ADD",
+          "value": 1.0
         }
       ],
       "armor_durability": {
@@ -75,7 +77,12 @@
           "level": 1,
           "trait": "silentgear:crackler"
         }
-      ]
+      ],
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "minecraft:incorrect_for_diamond_tool",
+        "level_hint": "3",
+        "name": "diamond"
+      }
     }
   }
 }

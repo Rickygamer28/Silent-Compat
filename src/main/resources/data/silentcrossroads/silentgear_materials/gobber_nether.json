@@ -30,9 +30,9 @@
       "rarity": 65.0,
       "charging_value": 0.8,
       "harvest_tier": {
-        "incorrect_blocks_for_tool": "minecraft:incorrect_for_netherite_tool",
+        "incorrect_blocks_for_tool": "silentcrossroads:incorrect_for_nether_gobber_tools",
         "level_hint": "4",
-        "name": "netherite"
+        "name": "gobber_nether"
       },
       "harvest_speed": 12.0,
       "attack_damage": 6.0,
@@ -86,9 +86,9 @@
         "value": 16.0
       },
       "harvest_tier": {
-        "incorrect_blocks_for_tool": "minecraft:incorrect_for_netherite_tool",
+        "incorrect_blocks_for_tool": "silentcrossroads:incorrect_for_nether_gobber_tools",
         "level_hint": "4",
-        "name": "netherite"
+        "name": "gobber_nether"
       }
     }
   }

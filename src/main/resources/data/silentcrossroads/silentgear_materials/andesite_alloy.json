@@ -73,10 +73,12 @@
       },
       "enchantment_value": [
         {
-          "add": -2.0
+          "operation": "ADD",
+          "value": -2.0
         },
         {
-          "mul2": -0.1
+          "operation": "MULTIPLY_TOTAL",
+          "value": -0.1
         }
       ],
       "rarity": 4.0,
@@ -119,7 +121,12 @@
           "level": 1,
           "trait": "silentgear:malleable"
         }
-      ]
+      ],
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "minecraft:incorrect_for_iron_tool",
+        "level_hint": "2",
+        "name": "iron"
+      }
     }
   }
 }

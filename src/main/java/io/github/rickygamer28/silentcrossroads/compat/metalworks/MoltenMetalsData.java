@@ -34,7 +34,18 @@ final class MoltenMetalsData {
             new Spec("pulsating_alloy", 0xFF6FD9A6, 10, 1100),
             new Spec("dark_steel", 0xFF4F4F55, 6, 1300),
             new Spec("end_steel", 0xFFE6E3B5, 10, 1500),
-            new Spec("soularium", 0xFF6B4E35, 6, 1000)
+            new Spec("soularium", 0xFF6B4E35, 6, 1000),
+            new Spec("eclipse_alloy", 0xFF4B3A78, 10, 1500),
+            new Spec("malignant_pewter", 0xFF8C9590, 6, 1300),
+            new Spec("obsidiansteel", 0xFF4A3F5C, 8, 1500),
+            new Spec("ghost", 0xFFB8F0E0, 8, 1200),
+            new Spec("ancient_metal", 0xFFC9A66B, 8, 1300),
+            new Spec("black_steel", 0xFF34343C, 4, 1300),
+            new Spec("cursium", 0xFF4FC9B8, 12, 1800),
+            new Spec("enderite", 0xFF5B3C8C, 12, 1800),
+            new Spec("vibranium_allthemodium_alloy", 0xFF7BD38E, 15, 3000),
+            new Spec("unobtainium_allthemodium_alloy", 0xFFE08BB0, 15, 3000),
+            new Spec("unobtainium_vibranium_alloy", 0xFF8C7BE0, 15, 3000)
     );
 
     private MoltenMetalsData() {}

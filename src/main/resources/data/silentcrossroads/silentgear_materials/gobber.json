@@ -5,7 +5,7 @@
     "can_salvage": true,
     "categories": [
       "metal",
-      "advanced",
+      "endgame",
       "casting"
     ],
     "gear_type_blacklist": [],
@@ -30,9 +30,9 @@
       "rarity": 50.0,
       "charging_value": 0.8,
       "harvest_tier": {
-        "incorrect_blocks_for_tool": "minecraft:incorrect_for_diamond_tool",
-        "level_hint": "3",
-        "name": "diamond"
+        "incorrect_blocks_for_tool": "silentcrossroads:incorrect_for_gobber_tools",
+        "level_hint": "4",
+        "name": "gobber"
       },
       "harvest_speed": 9.0,
       "attack_damage": 4.0,
@@ -86,9 +86,9 @@
         "value": 12.0
       },
       "harvest_tier": {
-        "incorrect_blocks_for_tool": "minecraft:incorrect_for_diamond_tool",
-        "level_hint": "3",
-        "name": "diamond"
+        "incorrect_blocks_for_tool": "silentcrossroads:incorrect_for_gobber_tools",
+        "level_hint": "4",
+        "name": "gobber"
       }
     }
   }

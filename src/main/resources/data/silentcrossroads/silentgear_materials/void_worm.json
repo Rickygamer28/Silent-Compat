@@ -25,10 +25,12 @@
     "silentgear:coating": {
       "durability": [
         {
-          "mul2": 3.2
+          "operation": "MULTIPLY_TOTAL",
+          "value": 3.2
         },
         {
-          "add": 10.0
+          "operation": "ADD",
+          "value": 10.0
         }
       ],
       "repair_efficiency": {
@@ -41,10 +43,12 @@
       },
       "attack_damage": [
         {
-          "mul2": 0.33333334
+          "operation": "MULTIPLY_TOTAL",
+          "value": 0.33333334
         },
         {
-          "add": 3.0
+          "operation": "ADD",
+          "value": 3.0
         }
       ],
       "attack_speed": {
@@ -96,10 +100,12 @@
       },
       "durability": [
         {
-          "mul2": 0.5
+          "operation": "MULTIPLY_TOTAL",
+          "value": 0.5
         },
         {
-          "add": 5.0
+          "operation": "ADD",
+          "value": 5.0
         }
       ],
       "rarity": {

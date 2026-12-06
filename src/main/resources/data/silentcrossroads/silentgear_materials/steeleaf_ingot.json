@@ -88,9 +88,9 @@
         }
       ],
       "harvest_tier": {
-        "incorrect_blocks_for_tool": "minecraft:incorrect_for_iron_tool",
-        "level_hint": "2",
-        "name": "iron"
+        "incorrect_blocks_for_tool": "twilightforest:incorrect_for_steeleaf_tool",
+        "level_hint": "3",
+        "name": "steeleaf"
       }
     }
   }

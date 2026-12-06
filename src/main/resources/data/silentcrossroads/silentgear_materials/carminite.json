@@ -91,7 +91,12 @@
           "level": 1,
           "trait": "silentcrossroads:spell_damage"
         }
-      ]
+      ],
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "minecraft:incorrect_for_iron_tool",
+        "level_hint": "2",
+        "name": "iron"
+      }
     },
     "silentgear:main": {
       "durability": 312.0,
