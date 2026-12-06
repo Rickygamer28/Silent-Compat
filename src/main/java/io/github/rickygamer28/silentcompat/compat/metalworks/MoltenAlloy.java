@@ -6,6 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.silentchaos512.gear.api.material.Material;
+import net.silentchaos512.gear.api.util.DataResource;
 import net.silentchaos512.gear.gear.material.MaterialInstance;
 import net.silentchaos512.gear.setup.SgItems;
 import net.silentchaos512.gear.setup.SgRegistries;
@@ -34,7 +35,9 @@ public final class MoltenAlloy {
     public static FluidStack create(List<MaterialInstance> materials, int amount) {
         List<ResourceLocation> ids = new ArrayList<>();
         for (MaterialInstance material : materials) {
-            ids.add(material.getId());
+            ResourceLocation id = material.getId();
+            if (id == null) throw new IllegalArgumentException("Material without an ID: " + material);
+            ids.add(id);
         }
         FluidStack stack = new FluidStack(MetalworksCompat.MOLTEN_ALLOY.get(), amount);
         stack.set(MetalworksCompat.ALLOY_MATERIALS.get(), List.copyOf(ids));
@@ -54,9 +57,8 @@ public final class MoltenAlloy {
         if (ids.isEmpty()) return null;
         List<MaterialInstance> list = new ArrayList<>();
         for (ResourceLocation id : ids) {
-            Material material = SgRegistries.MATERIAL.get(id);
-            if (material == null) return null;
-            list.add(MaterialInstance.of(material));
+            if (SgRegistries.MATERIAL.get(id) == null) return null;
+            list.add(MaterialInstance.of(DataResource.material(id)));
         }
         return list;
     }
@@ -92,7 +94,7 @@ public final class MoltenAlloy {
             first = false;
             Material material = SgRegistries.MATERIAL.get(id);
             if (material != null) {
-                out.append(MaterialInstance.of(material).getDisplayName(PartTypes.MAIN.get(), ItemStack.EMPTY));
+                out.append(MaterialInstance.of(DataResource.material(id)).getDisplayName(PartTypes.MAIN.get(), ItemStack.EMPTY));
             } else {
                 out.append(id.getPath());
             }

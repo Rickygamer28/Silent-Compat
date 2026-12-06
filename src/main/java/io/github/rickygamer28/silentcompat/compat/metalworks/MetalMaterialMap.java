@@ -11,6 +11,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.silentchaos512.gear.api.material.Material;
+import net.silentchaos512.gear.api.util.DataResource;
 import net.silentchaos512.gear.gear.material.MaterialInstance;
 import net.silentchaos512.gear.setup.SgRegistries;
 import net.silentchaos512.gear.util.Const;
@@ -27,10 +28,14 @@ import java.util.Map;
 public final class MetalMaterialMap {
     private static final TagKey<Item> INGOTS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "ingots"));
 
-    /** A Foundry fluid that can be used in the Gear Forge. */
-    public record Entry(Material material, ItemStack exampleItem, int unitAmount) {
+    /**
+     * A Foundry fluid that can be used in the Gear Forge. Holds the material's ID, not the Material object:
+     * Silent Gear swaps its material objects when it syncs or reloads (in single player the client and
+     * server share them), and a stale object no longer has an ID.
+     */
+    public record Entry(ResourceLocation materialId, ItemStack exampleItem, int unitAmount) {
         public MaterialInstance instance() {
-            return MaterialInstance.of(material, exampleItem);
+            return MaterialInstance.of(DataResource.material(materialId));
         }
     }
 
@@ -60,12 +65,14 @@ public final class MetalMaterialMap {
         Map<Fluid, Entry> map = new HashMap<>();
         int count = 0;
 
-        for (Material material : SgRegistries.MATERIAL) {
+        for (Map.Entry<ResourceLocation, Material> mapEntry : SgRegistries.MATERIAL.entrySet()) {
+            ResourceLocation id = mapEntry.getKey();
+            Material material = mapEntry.getValue();
             try {
                 if (!material.isSimple()) continue;
 
                 // Only materials the Metal Alloyer would accept (metals and metal dusts)
-                if (!Const.METAL_ALLOY_MAKER_INFO.acceptsMaterial(MaterialInstance.of(material))) continue;
+                if (!Const.METAL_ALLOY_MAKER_INFO.acceptsMaterial(MaterialInstance.of(DataResource.material(id)))) continue;
 
                 for (ItemStack stack : material.getIngredient().getItems()) {
                     if (stack.isEmpty()) continue;
@@ -77,12 +84,12 @@ public final class MetalMaterialMap {
                     boolean isIngot = stack.is(INGOTS);
                     // Prefer ingots as the reference item, so one unit = one ingot
                     if (existing == null || (isIngot && !existing.exampleItem().is(INGOTS))) {
-                        map.put(molten.getFluid(), new Entry(material, stack.copyWithCount(1), molten.getAmount()));
+                        map.put(molten.getFluid(), new Entry(id, stack.copyWithCount(1), molten.getAmount()));
                         if (existing == null) count++;
                     }
                 }
             } catch (Exception e) {
-                SilentCompat.LOGGER.debug("Skipping material {} for the Gear Forge", material, e);
+                SilentCompat.LOGGER.debug("Skipping material {} for the Gear Forge", id, e);
             }
         }
 
