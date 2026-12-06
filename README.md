@@ -22,12 +22,13 @@ bottom layer      top layer
 
 ### Using it
 
+The Gear Forge is an alloy mixer. It only ever makes molten alloy; ingots and parts are cast on a casting table.
+
 1. Melt metals in the Foundry as usual.
-2. Open the controller. The left panel lists the Foundry metals that Silent Gear can use. Click **+** to pour one ingot's worth into the basin (Shift-click pours as much as fits). Click **-** in the basin panel to pour one back (Shift-click: all of it). The gauge in the middle shows the mix; hover it to see the percentages.
-3. Click **Mix** or **Forge**. What you get depends on the blueprint slot:
-   - **No blueprint, two or more metals (Mix):** the metals are mixed into **molten alloy** and poured back into the Foundry. 2 iron + 1 copper gives 3 ingots' worth of Molten Iron-Copper Alloy. The mix is stored on the fluid, so different alloys stay separate in the Foundry.
-   - **Blueprint (Forge):** a part, made right in the Gear Forge. The basin can hold one metal, several metals (forged as an alloy, keeping the ratio you poured), or a molten alloy pulled back out of the Foundry. It must hold exactly the ingots the part needs.
-   - **Blueprint, empty basin, alloy items in the left slot (Forge):** a part made from those alloy items (alloy ingot, crude alloy, super alloy, hybrid gem).
+2. Open the controller. The left panel lists the Foundry metals that Silent Gear can use. Click **+** to pour one ingot's worth into the basin (Shift-click: as much as fits, up to 32 ingots). Click **-** in the basin panel to pour one back (Shift-click: all of it). The gauge in the middle shows the mix; hover it to see the percentages.
+3. Click **Mix into molten alloy**. The metals become **molten alloy** and go back into the Foundry, e.g. 2 iron + 1 copper gives 3 ingots of Molten Iron-Copper Alloy. The mix is stored on the fluid, so different alloys stay separate in the Foundry, and the same ratio always joins the same alloy.
+
+The line at the bottom says what happened, or why it didn't.
 
 ### Casting molten alloy
 
@@ -39,7 +40,7 @@ Molten alloy sits in the Foundry like any other metal, so you can tap it onto a 
 
 The line above your inventory always says what's missing.
 
-With **Silent Gear Metalworks** installed, its crafting-table recipes for parts made from alloy items are turned off, so alloy parts go through the Gear Forge.
+With **Silent Gear Metalworks** installed, its crafting-table recipes for parts made from alloy items are turned off, so alloy parts are cast from molten alloy.
 
 ## Building the mod
 

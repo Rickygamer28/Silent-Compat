@@ -146,38 +146,16 @@ def inset(d, x, y, w, h, fill=SLOT):
 def gui():
     img = Image.new("RGBA", (256, 256), CLEAR)
     d = ImageDraw.Draw(img)
-    W, H = 176, 222
+    W, H = 212, 166
     window(d, W, H)
 
     # Foundry list, basin gauge, basin list
-    inset(d, 7, 17, 88, 86)
-    inset(d, 99, 17, 20, 86, fill=(60, 60, 60, 255))
-    inset(d, 123, 17, 46, 86)
+    inset(d, 7, 17, 92, 110)
+    inset(d, 103, 17, 18, 110, fill=(60, 60, 60, 255))
+    inset(d, 125, 17, 80, 110)
 
-    # machine slots: alloy input, blueprint, output (output gets a bigger frame)
-    inset(d, 7, 105, 18, 18)
-    inset(d, 29, 105, 18, 18)
-    inset(d, 75, 101, 26, 26)
-    inset(d, 79, 105, 18, 18)
-
-    # arrow
-    arrow = [(51, 110), (63, 110), (63, 106), (71, 114), (63, 122), (63, 118), (51, 118)]
-    d.polygon(arrow, fill=SLOT)
-
-    # player inventory
-    for row in range(3):
-        for col in range(9):
-            inset(d, 7 + col * 18, 139 + row * 18, 18, 18)
-    for col in range(9):
-        inset(d, 7 + col * 18, 197, 18, 18)
-
-    # gauge tick overlay sprite at (180, 0): 18x84, drawn over the basin fluid
-    for i in range(1, 8):
-        y = i * 84 // 8
-        d.line((180, y, 183, y), fill=(255, 255, 255, 150))
-        d.line((194, y, 197, y), fill=(255, 255, 255, 150))
-    # filled arrow sprite at (180, 90): 21x17
-    d.polygon([(x - 51 + 180, y - 106 + 90) for (x, y) in arrow], fill=(255, 255, 255, 255))
+    # status line well
+    inset(d, 7, 151, 198, 11, fill=(176, 176, 176, 255))
 
     img.save(os.path.join(GUI, "gear_forge.png"))
 

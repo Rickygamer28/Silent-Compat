@@ -13,7 +13,6 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -26,11 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.items.ItemStackHandler;
 import net.silentchaos512.gear.gear.material.MaterialInstance;
-import net.silentchaos512.gear.item.CompoundMaterialItem;
-import net.silentchaos512.gear.item.blueprint.IBlueprint;
-import net.silentchaos512.gear.setup.SgItems;
 import net.silentchaos512.gear.setup.gear.PartTypes;
 
 import javax.annotation.Nullable;
@@ -40,7 +35,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The Gear Forge controller.
+ * The Gear Forge: an alloy mixer for the Productive Metalworks Foundry.
  *
  * <p>Structure (3x3, two layers high), seen from above, with the controller (C) facing outward:
  * <pre>
@@ -51,80 +46,48 @@ import java.util.Map;
  * </pre>
  * At least one top-ring brick must be a Gear Forge Link touching a Productive Metalworks Foundry drain.
  *
- * <p>What the Forge button makes:
- * <ul>
- *     <li>blueprint + metal in the basin: a part (one metal = plain part, several = alloy part)</li>
- *     <li>blueprint + empty basin + alloy items in the alloy slot: a part from those items</li>
- *     <li>no blueprint + two or more metals in the basin: molten alloy, poured back into the Foundry</li>
- * </ul>
+ * <p>Metals are poured from the Foundry into the basin; Mix turns them into molten alloy and pours it
+ * back into the Foundry, where it can be cast into ingots or parts.
  */
 public class GearForgeBlockEntity extends BlockEntity implements MenuProvider {
-    public static final int SLOT_BLUEPRINT = 0;
-    public static final int SLOT_OUTPUT = 1;
-    public static final int SLOT_ALLOY = 2;
-
     public static final int STATUS_NOT_FORMED = 0;
     public static final int STATUS_NO_FOUNDRY = 1;
     public static final int STATUS_READY = 2;
 
     // Button ids stay small: vanilla sends them in a tiny packet field
-    public static final int BUTTON_FORGE = 0;
+    public static final int BUTTON_MIX = 0;
     public static final int BUTTON_DUMP = 1;
     public static final int BUTTON_PULL = 10;
-    public static final int BUTTON_PULL_ALL = 20;
-    public static final int BUTTON_RETURN = 30;
-    public static final int BUTTON_RETURN_ALL = 40;
+    public static final int BUTTON_PULL_ALL = 30;
+    public static final int BUTTON_RETURN = 50;
+    public static final int BUTTON_RETURN_ALL = 60;
 
-    /** Most ingots' worth of metal the basin holds when no blueprint is inserted. */
-    public static final int MAX_UNITS = 16;
+    /** Most ingots' worth of metal the basin holds. */
+    public static final int MAX_UNITS = 32;
     /** Same limit as Silent Gear's Metal Alloyer. */
     public static final int MAX_METALS = 6;
-    public static final int MAX_VIEW = 7;
+    /** Rows shown in the Foundry list. */
+    public static final int MAX_VIEW = 9;
 
-    private static final TagKey<net.minecraft.world.level.block.Block> FOUNDRY_DRAINS = TagKey.create(Registries.BLOCK,
+    private static final TagKey<Block> FOUNDRY_DRAINS = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath(MetalworksCompat.METALWORKS_ID, "foundry_drains"));
-
-    private final ItemStackHandler items = new ItemStackHandler(3) {
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return switch (slot) {
-                case SLOT_BLUEPRINT -> stack.getItem() instanceof IBlueprint;
-                case SLOT_ALLOY -> stack.getItem() instanceof CompoundMaterialItem;
-                default -> false;
-            };
-        }
-
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            if (slot == SLOT_BLUEPRINT && level != null && !level.isClientSide) {
-                updateRequiredUnits();
-            }
-        }
-    };
 
     /** Molten metal waiting in the basin, in the order it was added. */
     private final List<MetalStack> basin = new ArrayList<>();
-    /** Usable metals currently in the connected Foundry, synced to the client for the screen. */
+    /** Metals currently in the connected Foundry that can be mixed, synced to the client for the screen. */
     private final List<MetalStack> foundryView = new ArrayList<>();
 
     private final List<BlockPos> links = new ArrayList<>();
     private int status = STATUS_NOT_FORMED;
-    private int requiredUnits = 0;
     private Component message = Component.empty();
     private boolean messageIsError = false;
-    private long messageTime = -1000;
     private int ticks = 0;
 
     public GearForgeBlockEntity(BlockPos pos, BlockState state) {
         super(MetalworksCompat.GEAR_FORGE_BLOCK_ENTITY.get(), pos, state);
     }
 
-    // ------------------------------------------------------------------ accessors used by the menu/screen
-
-    public ItemStackHandler getItems() {
-        return items;
-    }
+    // ------------------------------------------------------------------ accessors used by the screen
 
     public List<MetalStack> getBasin() {
         return basin;
@@ -138,10 +101,7 @@ public class GearForgeBlockEntity extends BlockEntity implements MenuProvider {
         return status;
     }
 
-    public int getRequiredUnits() {
-        return requiredUnits;
-    }
-
+    /** Last result of a button press (empty if none). Cleared when the basin changes. */
     public Component getMessage() {
         return message;
     }
@@ -150,19 +110,10 @@ public class GearForgeBlockEntity extends BlockEntity implements MenuProvider {
         return messageIsError;
     }
 
-    public long getMessageTime() {
-        return messageTime;
-    }
-
     public int getBasinUnitCount() {
         int total = 0;
         for (MetalStack stack : basin) total += stack.ingots();
         return total;
-    }
-
-    /** How many different Silent Gear metals are in the basin. */
-    public int getBasinMetalCount() {
-        return basin.size();
     }
 
     // ------------------------------------------------------------------ ticking
@@ -259,8 +210,7 @@ public class GearForgeBlockEntity extends BlockEntity implements MenuProvider {
 
         if (handler != null) {
             for (int tank = 0; tank < handler.getTanks() && newView.size() < MAX_VIEW; tank++) {
-                FluidStack fluid = handler.getFluidInTank(tank);
-                MetalStack metal = toMetal(fluid);
+                MetalStack metal = toMetal(handler.getFluidInTank(tank));
                 if (metal != null && metal.ingots() >= 1) {
                     newView.add(metal);
                 }
@@ -278,14 +228,10 @@ public class GearForgeBlockEntity extends BlockEntity implements MenuProvider {
         return changed;
     }
 
-    /** Wraps a fluid with its Silent Gear metal, or null if it isn't one. */
+    /** Wraps a fluid with its Silent Gear metal, or null if it isn't a plain metal Silent Gear can alloy. */
     @Nullable
     private MetalStack toMetal(FluidStack fluid) {
-        if (level == null || fluid.isEmpty()) return null;
-        if (MoltenAlloy.is(fluid)) {
-            if (MoltenAlloy.materialIds(fluid).isEmpty()) return null;
-            return new MetalStack(fluid.copy(), MoltenAlloy.INGOT, fluid.getHoverName());
-        }
+        if (level == null || fluid.isEmpty() || MoltenAlloy.is(fluid)) return null;
         MetalMaterialMap.Entry entry = MetalMaterialMap.get(level, fluid);
         if (entry == null) return null;
         return new MetalStack(fluid.copy(), entry.unitAmount(), materialName(entry, fluid));
@@ -301,33 +247,28 @@ public class GearForgeBlockEntity extends BlockEntity implements MenuProvider {
         return fluid.getHoverName();
     }
 
-    private void updateRequiredUnits() {
-        if (level == null) return;
-        BlueprintParts.PartInfo info = BlueprintParts.find(level, items.getStackInSlot(SLOT_BLUEPRINT));
-        int newRequired = info != null ? info.materialCount() : 0;
-        if (newRequired != requiredUnits) {
-            requiredUnits = newRequired;
-            sync();
-        }
-    }
-
     // ------------------------------------------------------------------ button actions (server side)
 
     public void handleButton(int id, Player player) {
         if (level == null || level.isClientSide) return;
 
-        if (id == BUTTON_FORGE) {
-            forge();
-        } else if (id == BUTTON_DUMP) {
-            returnAll();
-        } else if (id >= BUTTON_RETURN_ALL) {
-            returnUnits(id - BUTTON_RETURN_ALL, Integer.MAX_VALUE);
-        } else if (id >= BUTTON_RETURN) {
-            returnUnits(id - BUTTON_RETURN, 1);
-        } else if (id >= BUTTON_PULL_ALL) {
-            pullUnits(id - BUTTON_PULL_ALL, Integer.MAX_VALUE);
-        } else if (id >= BUTTON_PULL) {
-            pullUnits(id - BUTTON_PULL, 1);
+        try {
+            if (id == BUTTON_MIX) {
+                mix();
+            } else if (id == BUTTON_DUMP) {
+                returnAll();
+            } else if (id >= BUTTON_RETURN_ALL) {
+                returnUnits(id - BUTTON_RETURN_ALL, Integer.MAX_VALUE);
+            } else if (id >= BUTTON_RETURN) {
+                returnUnits(id - BUTTON_RETURN, 1);
+            } else if (id >= BUTTON_PULL_ALL) {
+                pullUnits(id - BUTTON_PULL_ALL, Integer.MAX_VALUE);
+            } else if (id >= BUTTON_PULL) {
+                pullUnits(id - BUTTON_PULL, 1);
+            }
+        } catch (Exception e) {
+            SilentCompat.LOGGER.error("Gear Forge at {}: button {} failed", worldPosition, id, e);
+            error("crashed", e.getClass().getSimpleName());
         }
         sync();
     }
@@ -341,21 +282,14 @@ public class GearForgeBlockEntity extends BlockEntity implements MenuProvider {
         }
 
         MetalStack wanted = foundryView.get(index);
-        int limit = requiredUnits > 0 ? requiredUnits : MAX_UNITS;
-        int space = limit - getBasinUnitCount();
+        int space = MAX_UNITS - getBasinUnitCount();
         if (space <= 0) {
-            error("basin_full", limit);
+            error("basin_full", MAX_UNITS);
             return;
         }
         int basinIndex = indexInBasin(wanted.fluid);
         if (basinIndex < 0 && basin.size() >= MAX_METALS) {
             error("too_many_metals", MAX_METALS);
-            return;
-        }
-
-        // An alloy can't be mixed again: it goes in the basin alone, to be forged into a part
-        if (basinIndex < 0 && !basin.isEmpty() && (MoltenAlloy.is(wanted.fluid) || basinHasAlloy())) {
-            error("alloy_alone");
             return;
         }
 
@@ -373,7 +307,7 @@ public class GearForgeBlockEntity extends BlockEntity implements MenuProvider {
         if (basinIndex >= 0) {
             basin.get(basinIndex).fluid.grow(drained.getAmount());
         } else {
-            basin.add(new MetalStack(drained.copy(), wanted.unit, wanted.name));
+            basin.add(new MetalStack(wanted.fluid.copyWithAmount(drained.getAmount()), wanted.unit, wanted.name));
         }
         clearMessage();
         setChanged();
@@ -388,8 +322,8 @@ public class GearForgeBlockEntity extends BlockEntity implements MenuProvider {
             return;
         }
         MetalStack metal = basin.get(index);
-        long amountLong = Math.min((long) metal.unit * ingots, metal.fluid.getAmount());
-        int filled = foundry.fill(metal.fluid.copyWithAmount((int) amountLong), IFluidHandler.FluidAction.EXECUTE);
+        long amount = Math.min((long) metal.unit * ingots, metal.fluid.getAmount());
+        int filled = foundry.fill(metal.fluid.copyWithAmount((int) amount), IFluidHandler.FluidAction.EXECUTE);
         if (filled <= 0) {
             error("foundry_full");
             return;
@@ -423,107 +357,18 @@ public class GearForgeBlockEntity extends BlockEntity implements MenuProvider {
         refreshFoundryView();
     }
 
-    private void forge() {
-        assert level != null;
+    /** Mix two or more basin metals into molten alloy and pour it back into the Foundry. */
+    private void mix() {
         if (status == STATUS_NOT_FORMED) {
             error("not_formed");
             return;
         }
-
-        ItemStack blueprint = items.getStackInSlot(SLOT_BLUEPRINT);
-        if (blueprint.isEmpty()) {
-            mixAlloy();
-            return;
-        }
-
-        BlueprintParts.PartInfo info = BlueprintParts.find(level, blueprint);
-        if (info == null) {
-            error("bad_blueprint");
-            return;
-        }
-        if (!items.getStackInSlot(SLOT_OUTPUT).isEmpty()) {
-            error("output_full");
-            return;
-        }
-
-        MaterialInstance material;
-        ItemStack alloyInput = items.getStackInSlot(SLOT_ALLOY);
-        boolean useAlloyItems = basin.isEmpty() && !alloyInput.isEmpty();
-
-        if (useAlloyItems) {
-            // Item mode: forge the part from ready-made alloy items
-            if (alloyInput.getCount() < info.materialCount()) {
-                error("wrong_amount_items", info.materialCount(), alloyInput.getCount());
-                return;
-            }
-            material = MaterialInstance.from(alloyInput.copyWithCount(1));
-            if (material == null) {
-                error("bad_alloy");
-                return;
-            }
-        } else {
-            // Molten mode: forge the part from the metals in the basin
-            if (basin.isEmpty()) {
-                error("empty_basin");
-                return;
-            }
-            int have = getBasinUnitCount();
-            if (have != info.materialCount()) {
-                error("wrong_amount", info.materialCount(), have);
-                return;
-            }
-            material = basinMaterial();
-            if (material == null) {
-                error("bad_alloy");
-                return;
-            }
-        }
-
-        var partType = info.partItem().getPartType();
-        if (!material.allowedInPart(partType) || !material.isCraftingAllowed(partType, info.partItem().getGearType())) {
-            error("not_allowed", material.getDisplayName(partType, ItemStack.EMPTY));
-            return;
-        }
-
-        ItemStack result = info.partItem().create(material, info.materialCount());
-        result.setCount(info.resultCount());
-
-        items.setStackInSlot(SLOT_OUTPUT, result);
-        if (useAlloyItems) {
-            ItemStack remaining = alloyInput.copy();
-            remaining.shrink(info.materialCount());
-            items.setStackInSlot(SLOT_ALLOY, remaining);
-        } else {
-            basin.clear();
-        }
-
-        // Blueprints are kept, single-use templates are used up (same as the crafting table)
-        if (!blueprint.hasCraftingRemainingItem()) {
-            ItemStack copy = blueprint.copy();
-            copy.shrink(1);
-            items.setStackInSlot(SLOT_BLUEPRINT, copy);
-        }
-        success("forged", result.getHoverName());
-        setChanged();
-    }
-
-    /** No blueprint: mix two or more basin metals into molten alloy and pour it back into the Foundry. */
-    private void mixAlloy() {
         if (basin.isEmpty()) {
-            error("nothing_to_forge");
-            return;
-        }
-        if (basinHasAlloy()) {
-            error("already_alloy");
+            error("nothing_to_mix");
             return;
         }
         if (basin.size() < 2) {
             error("need_two_metals");
-            return;
-        }
-        List<MaterialInstance> list = alloyMaterialList();
-        if (list == null || MoltenAlloy.material(MoltenAlloy.create(list, MoltenAlloy.INGOT)) == null) {
-            error("bad_alloy");
             return;
         }
         IFluidHandler foundry = findFoundry();
@@ -532,46 +377,33 @@ public class GearForgeBlockEntity extends BlockEntity implements MenuProvider {
             return;
         }
 
+        List<MaterialInstance> list = alloyMaterialList();
+        if (list == null) {
+            SilentCompat.LOGGER.warn("Gear Forge at {}: basin metals {} are not all Silent Gear metals", worldPosition, basin.stream().map(m -> m.fluid.getFluid()).toList());
+            error("bad_alloy");
+            return;
+        }
+
         int ingots = getBasinUnitCount();
         FluidStack alloy = MoltenAlloy.create(list, ingots * MoltenAlloy.INGOT);
-        if (foundry.fill(alloy.copy(), IFluidHandler.FluidAction.SIMULATE) < alloy.getAmount()) {
+        if (MoltenAlloy.material(alloy) == null) {
+            SilentCompat.LOGGER.warn("Gear Forge at {}: Silent Gear won't alloy {}", worldPosition, MoltenAlloy.materialIds(alloy));
+            error("bad_alloy");
+            return;
+        }
+
+        int fits = foundry.fill(alloy.copy(), IFluidHandler.FluidAction.SIMULATE);
+        if (fits < alloy.getAmount()) {
             error("foundry_full");
             return;
         }
-        foundry.fill(alloy.copy(), IFluidHandler.FluidAction.EXECUTE);
+        int filled = foundry.fill(alloy.copy(), IFluidHandler.FluidAction.EXECUTE);
+        SilentCompat.LOGGER.debug("Gear Forge at {}: mixed {} mB of {}", worldPosition, filled, MoltenAlloy.materialIds(alloy));
 
         basin.clear();
         success("mixed", ingots, alloy.getHoverName());
         setChanged();
         refreshFoundryView();
-    }
-
-    private boolean basinHasAlloy() {
-        for (MetalStack metal : basin) {
-            if (MoltenAlloy.is(metal.fluid)) return true;
-        }
-        return false;
-    }
-
-    /** The material the basin's metals make: the metal itself, or an alloy of all of them. */
-    @Nullable
-    private MaterialInstance basinMaterial() {
-        if (basin.size() == 1 && MoltenAlloy.is(basin.getFirst().fluid)) {
-            return MoltenAlloy.material(basin.getFirst().fluid);
-        }
-        if (basinHasAlloy()) return null;
-        if (basin.size() == 1) {
-            MetalMaterialMap.Entry entry = MetalMaterialMap.get(level, basin.getFirst().fluid);
-            return entry != null ? entry.instance() : null;
-        }
-        List<MaterialInstance> list = alloyMaterialList();
-        if (list == null) return null;
-        try {
-            return MaterialInstance.from(SgItems.ALLOY_INGOT.get().create(list, 1));
-        } catch (Exception e) {
-            SilentCompat.LOGGER.warn("Gear Forge could not make an alloy from {}", list, e);
-            return null;
-        }
     }
 
     /**
@@ -582,7 +414,6 @@ public class GearForgeBlockEntity extends BlockEntity implements MenuProvider {
     private List<MaterialInstance> alloyMaterialList() {
         Map<MetalMaterialMap.Entry, Integer> counts = new LinkedHashMap<>();
         for (MetalStack metal : basin) {
-            if (MoltenAlloy.is(metal.fluid)) return null;
             MetalMaterialMap.Entry entry = MetalMaterialMap.get(level, metal.fluid);
             if (entry == null) return null;
             counts.merge(entry, metal.ingots(), Integer::sum);
@@ -622,22 +453,17 @@ public class GearForgeBlockEntity extends BlockEntity implements MenuProvider {
     private void setMessage(String key, boolean isError, Object... args) {
         message = Component.translatable("message.silentcompat.gear_forge." + key, args);
         messageIsError = isError;
-        messageTime = level != null ? level.getGameTime() : 0;
     }
 
     private void clearMessage() {
         message = Component.empty();
-        messageTime = -1000;
     }
 
-    /** Block broken: drop items, pour the basin back into the Foundry if it is still there. */
+    /** Block broken: pour the basin back into the Foundry if it is still there. */
     public void onBroken() {
         if (level == null || level.isClientSide) return;
         if (!basin.isEmpty()) {
             returnAll();
-        }
-        for (int i = 0; i < items.getSlots(); i++) {
-            Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5, items.getStackInSlot(i));
         }
     }
 
@@ -666,34 +492,26 @@ public class GearForgeBlockEntity extends BlockEntity implements MenuProvider {
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.put("Items", items.serializeNBT(registries));
         writeSynced(tag, registries);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        if (tag.contains("Items")) {
-            items.deserializeNBT(registries, tag.getCompound("Items"));
-        }
         MetalStack.loadList(tag.getList("Basin", Tag.TAG_COMPOUND), basin, registries);
         MetalStack.loadList(tag.getList("Foundry", Tag.TAG_COMPOUND), foundryView, registries);
         status = tag.getInt("Status");
-        requiredUnits = tag.getInt("Required");
         Component msg = MetalStack.readComponent(tag, "Message", registries);
         message = msg != null ? msg : Component.empty();
         messageIsError = tag.getBoolean("MessageError");
-        messageTime = tag.contains("MessageTime") ? tag.getLong("MessageTime") : -1000;
     }
 
     private void writeSynced(CompoundTag tag, HolderLookup.Provider registries) {
         tag.put("Basin", MetalStack.saveList(basin, registries));
         tag.put("Foundry", MetalStack.saveList(foundryView, registries));
         tag.putInt("Status", status);
-        tag.putInt("Required", requiredUnits);
         MetalStack.writeComponent(tag, "Message", message, registries);
         tag.putBoolean("MessageError", messageIsError);
-        tag.putLong("MessageTime", messageTime);
     }
 
     @Override
