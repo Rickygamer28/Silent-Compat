@@ -108,6 +108,7 @@ public final class MetalworksCompat {
         FLUID_TYPES.register(modBus);
         FLUIDS.register(modBus);
         COMPONENTS.register(modBus);
+        MoltenMetals.register(modBus);
 
         // Lets Metalworks casting tables cast molten alloy into parts and alloy ingots
         modBus.addListener(EventPriority.LOWEST, AlloyCasting::onCastingRecipe);

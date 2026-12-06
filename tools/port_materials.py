@@ -61,8 +61,8 @@ BATCH = {
     "magebloom_fiber": ("ars_nouveau", "ars_nouveau:magebloom_fiber"),
     "source_gem": ("ars_nouveau", "#c:gems/source"),
     # L_Ender's Cataclysm
-    "ignitium": ("cataclysm", "cataclysm:ignitium_ingot"),
-    "witherite": ("cataclysm", "cataclysm:witherite_ingot"),
+    "ignitium": ("cataclysm", "#c:ingots/ignitium"),
+    "witherite": ("cataclysm", "#c:ingots/witherite"),
     "monsterous_horn": ("cataclysm", "cataclysm:monstrous_horn"),
     # Create
     "andesite_alloy": ("create", "create:andesite_alloy"),
@@ -159,6 +159,10 @@ BALANCE = {
     "spiked_scute": {"armor": 15.0},            # was 17
 }
 
+# Metals that melt in the Foundry (see tools/gen_molten.py). With Silent Gear Metalworks installed, the
+# "casting" category makes their parts cast-only, like Silent Gear's own metals; without it, it does nothing.
+CASTING = {"fiery_ingot", "ironwood_ingot", "knightly_ingot", "steeleaf_ingot", "ignitium", "witherite"}
+
 PART_MAP = {"adornment": "setting"}
 STAT_MAP = {"melee_damage": "attack_damage", "ranged_speed": "draw_speed"}
 OP_MAP = {"add": "ADD", "mul1": "MULTIPLY_BASE", "mul2": "MULTIPLY_TOTAL", "avg": "AVERAGE", "max": "MAX"}
@@ -228,6 +232,8 @@ def convert(mid, mod, ingredient, lang, tags):
     tier_cat = TIER_CATEGORY.get(int(avail.get("tier", 1)))
     if tier_cat and tier_cat not in cats:
         cats.append(tier_cat)
+    if mid in CASTING:
+        cats.append("casting")
 
     if ingredient.startswith("#"):
         ing = {"tag": ingredient[1:]}

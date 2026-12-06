@@ -113,5 +113,11 @@
   "trait.silentcrossroads.weakening": "Weakening",
   "trait.silentcrossroads.weakening.desc": "Hits inflict Weakness",
   "trait.silentcrossroads.withering": "Withering",
-  "trait.silentcrossroads.withering.desc": "Hits inflict Wither"
+  "trait.silentcrossroads.withering.desc": "Hits inflict Wither",
+  "fluid_type.silentcrossroads.molten_fiery": "Molten Fiery Metal",
+  "fluid_type.silentcrossroads.molten_ironwood": "Molten Ironwood",
+  "fluid_type.silentcrossroads.molten_knightmetal": "Molten Knightmetal",
+  "fluid_type.silentcrossroads.molten_steeleaf": "Molten Steeleaf",
+  "fluid_type.silentcrossroads.molten_ignitium": "Molten Ignitium",
+  "fluid_type.silentcrossroads.molten_witherite": "Molten Witherite"
 }

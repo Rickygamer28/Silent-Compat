@@ -15,6 +15,19 @@ Silent Crossroads adds Silent Gear materials for items from other mods. Each one
 | Create | Andesite Alloy |
 | Vanilla | Chains, Ender Pearl, Nether Star, Echo Shard, Heart of the Sea, Nautilus Shell and more |
 
+### In the Foundry (with Productive Metalworks)
+
+Fiery, Ironwood, Knightmetal, Steeleaf, Ignitium and Witherite get molten versions. Their ingots, blocks and raw forms melt in the Foundry and cast back into ingots (ingot cast) and blocks (casting basin). With Silent Gear Metalworks installed, their parts are cast like Silent Gear's own metals, and they can be mixed into alloys in the Gear Forge. Gem and mob-drop materials stay on the crafting table.
+
+| Metal | Melts at | Raw form |
+|---|---|---|
+| Steeleaf | 700 | |
+| Ironwood | 900 | Raw Ironwood (2 ingots) |
+| Knightmetal | 1100 | Armor Shard Cluster (1 ingot) |
+| Fiery | 1300 | |
+| Witherite | 1400 | |
+| Ignitium | 1500 | |
+
 New traits: Mana Regen, Mana Boost, Spell Damage (Ars Nouveau), Swiftness, Knockback, Swift Sneak, Thorny, Withering, Weakening.
 
 Most of these materials are ported from [SilentCompat](https://github.com/dragoni7/Silent-Compat) by dragoni7 (MIT), converted to Silent Gear 1.21 and rebalanced. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

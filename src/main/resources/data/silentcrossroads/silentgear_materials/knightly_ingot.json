@@ -5,7 +5,8 @@
     "can_salvage": true,
     "categories": [
       "metal",
-      "intermediate"
+      "intermediate",
+      "casting"
     ],
     "gear_type_blacklist": [],
     "ingredient": {

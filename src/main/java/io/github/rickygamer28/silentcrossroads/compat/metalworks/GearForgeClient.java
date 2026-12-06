@@ -89,6 +89,26 @@ public final class GearForgeClient {
                 return alloyColor(stack);
             }
         }, MetalworksCompat.MOLTEN_ALLOY_TYPE.get());
+
+        for (MoltenMetals.Metal metal : MoltenMetals.ALL) {
+            final int color = metal.color();
+            event.registerFluidType(new IClientFluidTypeExtensions() {
+                @Override
+                public ResourceLocation getStillTexture() {
+                    return STILL;
+                }
+
+                @Override
+                public ResourceLocation getFlowingTexture() {
+                    return FLOWING;
+                }
+
+                @Override
+                public int getTintColor() {
+                    return color;
+                }
+            }, metal.type().get());
+        }
     }
 
     /** The colour Silent Gear gives an alloy ingot of this mix. */

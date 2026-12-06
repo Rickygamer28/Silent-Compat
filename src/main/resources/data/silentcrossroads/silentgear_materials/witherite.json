@@ -5,11 +5,12 @@
     "can_salvage": true,
     "categories": [
       "metal",
-      "endgame"
+      "endgame",
+      "casting"
     ],
     "gear_type_blacklist": [],
     "ingredient": {
-      "tag": "silentcrossroads:materials/witherite"
+      "tag": "c:ingots/witherite"
     },
     "part_substitutes": {}
   },

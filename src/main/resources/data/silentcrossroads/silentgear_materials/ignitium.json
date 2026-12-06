@@ -5,11 +5,12 @@
     "can_salvage": true,
     "categories": [
       "metal",
-      "endgame"
+      "endgame",
+      "casting"
     ],
     "gear_type_blacklist": [],
     "ingredient": {
-      "tag": "silentcrossroads:materials/ignitium"
+      "tag": "c:ingots/ignitium"
     },
     "part_substitutes": {}
   },
