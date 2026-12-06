@@ -1,7 +1,16 @@
 package io.github.rickygamer28.silentcompat.compat.metalworks;
 
 import io.github.rickygamer28.silentcompat.SilentCompat;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.material.Fluid;
+import net.neoforged.neoforge.fluids.BaseFlowingFluid;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import com.mojang.serialization.Codec;
+import java.util.List;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
@@ -35,6 +44,24 @@ public final class MetalworksCompat {
     private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, SilentCompat.MOD_ID);
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, SilentCompat.MOD_ID);
     private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, SilentCompat.MOD_ID);
+    private static final DeferredRegister<FluidType> FLUID_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, SilentCompat.MOD_ID);
+    private static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, SilentCompat.MOD_ID);
+    private static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister.createDataComponents(SilentCompat.MOD_ID);
+
+    /** The Silent Gear materials a molten alloy is made of, in their reduced ratio (iron, iron, copper = 2:1). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<ResourceLocation>>> ALLOY_MATERIALS = COMPONENTS.registerComponentType("alloy_materials",
+            builder -> builder.persistent(Codec.list(ResourceLocation.CODEC))
+                    .networkSynchronized(ResourceLocation.STREAM_CODEC.apply(ByteBufCodecs.list())));
+
+    public static final DeferredHolder<FluidType, MoltenAlloyFluidType> MOLTEN_ALLOY_TYPE = FLUID_TYPES.register("molten_alloy", MoltenAlloyFluidType::new);
+    public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> MOLTEN_ALLOY = FLUIDS.register("molten_alloy",
+            () -> new BaseFlowingFluid.Source(moltenAlloyProperties()));
+    public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> MOLTEN_ALLOY_FLOWING = FLUIDS.register("flowing_molten_alloy",
+            () -> new BaseFlowingFluid.Flowing(moltenAlloyProperties()));
+
+    private static BaseFlowingFluid.Properties moltenAlloyProperties() {
+        return new BaseFlowingFluid.Properties(MOLTEN_ALLOY_TYPE, MOLTEN_ALLOY, MOLTEN_ALLOY_FLOWING);
+    }
 
     private static final Supplier<BlockBehaviour.Properties> BRICK_PROPS = () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY)
@@ -71,11 +98,18 @@ public final class MetalworksCompat {
     private MetalworksCompat() {}
 
     public static void init(IEventBus modBus) {
+        SilentCompat.metalworksLoaded = true;
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         MENUS.register(modBus);
         TABS.register(modBus);
+        FLUID_TYPES.register(modBus);
+        FLUIDS.register(modBus);
+        COMPONENTS.register(modBus);
+
+        // Lets Metalworks casting tables cast molten alloy into parts and alloy ingots
+        modBus.addListener(AlloyCasting::onCastingRecipe);
 
         // Rebuild the fluid -> Silent Gear material table whenever recipes/tags reload
         NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> MetalMaterialMap.invalidate());

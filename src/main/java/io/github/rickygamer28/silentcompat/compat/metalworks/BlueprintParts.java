@@ -50,4 +50,19 @@ public final class BlueprintParts {
         }
         return null;
     }
+
+    /** How many materials Silent Gear's crafting recipe for this part uses. 0 if there is none. */
+    public static int materialCountFor(Level level, CompoundPartItem part) {
+        for (RecipeHolder<CraftingRecipe> holder : level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
+            if (!(holder.value() instanceof ShapelessCompoundPartRecipe recipe)) continue;
+            if (recipe.getResultItem(level.registryAccess()).getItem() != part) continue;
+
+            int materials = 0;
+            for (Ingredient ingredient : recipe.getIngredients()) {
+                if (!(ingredient.getCustomIngredient() instanceof BlueprintIngredient)) materials++;
+            }
+            if (materials > 0) return materials;
+        }
+        return 0;
+    }
 }

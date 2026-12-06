@@ -14,6 +14,9 @@ public class SilentCompat {
     public static final String MOD_ID = "silentcompat";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
+    /** True once the Productive Metalworks content (Gear Forge, molten alloy) is registered. */
+    public static volatile boolean metalworksLoaded = false;
+
     public SilentCompat(IEventBus modBus, ModContainer container) {
         // Everything that touches Productive Metalworks lives in the compat package and is only
         // class-loaded when the mod is present, so Silent Compat still runs without it.

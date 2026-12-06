@@ -48,3 +48,6 @@ type = "optional"
 versionRange = "*"
 ordering = "AFTER"
 side = "BOTH"
+
+[[mixins]]
+config = "silentcompat.mixins.json"

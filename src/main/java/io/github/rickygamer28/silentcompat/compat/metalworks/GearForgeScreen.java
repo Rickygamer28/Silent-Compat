@@ -105,6 +105,8 @@ public class GearForgeScreen extends AbstractContainerScreen<GearForgeMenu> {
             // Always clickable once built: the forge explains in the status line if something is missing
             forgeButton.active = forge.getStatus() != GearForgeBlockEntity.STATUS_NOT_FORMED;
             forgeButton.setTooltip(Tooltip.create(forgeHint(forge)));
+            boolean hasBlueprint = menu.getSlot(GearForgeBlockEntity.SLOT_BLUEPRINT).hasItem();
+            forgeButton.setMessage(Component.translatable(hasBlueprint ? "gui.silentcompat.gear_forge.forge" : "gui.silentcompat.gear_forge.mix"));
         }
         if (emptyButton != null) {
             emptyButton.active = ready && !forge.getBasin().isEmpty();
@@ -115,8 +117,8 @@ public class GearForgeScreen extends AbstractContainerScreen<GearForgeMenu> {
     private Component forgeHint(GearForgeBlockEntity forge) {
         boolean hasBlueprint = menu.getSlot(GearForgeBlockEntity.SLOT_BLUEPRINT).hasItem();
         if (!hasBlueprint) {
-            return Component.translatable(forge.getBasinMetalCount() >= 2
-                    ? "gui.silentcompat.gear_forge.hint.alloy_ingots"
+            return Component.translatable(canMix(forge)
+                    ? "gui.silentcompat.gear_forge.hint.mix"
                     : "gui.silentcompat.gear_forge.hint.need_blueprint");
         }
         return Component.translatable("gui.silentcompat.gear_forge.hint.part");
@@ -150,12 +152,21 @@ public class GearForgeScreen extends AbstractContainerScreen<GearForgeMenu> {
     private boolean canProbablyForge(GearForgeBlockEntity forge) {
         if (forge.getStatus() == GearForgeBlockEntity.STATUS_NOT_FORMED) return false;
         boolean hasBlueprint = menu.getSlot(GearForgeBlockEntity.SLOT_BLUEPRINT).hasItem();
-        if (!hasBlueprint) return forge.getBasinMetalCount() >= 2;
+        if (!hasBlueprint) return canMix(forge);
         if (forge.getRequiredUnits() <= 0) return false;
         if (forge.getBasin().isEmpty()) {
             return menu.getSlot(GearForgeBlockEntity.SLOT_ALLOY).getItem().getCount() >= forge.getRequiredUnits();
         }
         return forge.getBasinUnitCount() == forge.getRequiredUnits();
+    }
+
+    /** Two or more plain metals in the basin: Mix will make molten alloy. */
+    private static boolean canMix(GearForgeBlockEntity forge) {
+        if (forge.getBasinMetalCount() < 2) return false;
+        for (MetalStack metal : forge.getBasin()) {
+            if (MoltenAlloy.is(metal.fluid)) return false;
+        }
+        return true;
     }
 
     private void drawRows(GuiGraphics g, List<MetalStack> metals, int panelX, int panelW) {
@@ -248,7 +259,7 @@ public class GearForgeScreen extends AbstractContainerScreen<GearForgeMenu> {
                 int pct = total > 0 ? Math.round(100f * metal.ingots() / total) : 0;
                 lines.add(Component.literal(pct + "% ").append(metal.name).withStyle(ChatFormatting.GRAY));
             }
-            if (forge.getBasin().size() >= 2) {
+            if (canMix(forge)) {
                 lines.add(Component.translatable("gui.silentcompat.gear_forge.basin.alloy").withStyle(ChatFormatting.GOLD));
             }
             g.renderComponentTooltip(font, lines, mouseX, mouseY);
@@ -262,6 +273,9 @@ public class GearForgeScreen extends AbstractContainerScreen<GearForgeMenu> {
                 MetalStack metal = metals.get(i);
                 List<Component> lines = new ArrayList<>();
                 lines.add(metal.name);
+                if (MoltenAlloy.is(metal.fluid)) {
+                    lines.add(Component.translatable("gui.silentcompat.gear_forge.ratio", MoltenAlloy.ratio(metal.fluid)).withStyle(ChatFormatting.GOLD));
+                }
                 lines.add(Component.translatable("gui.silentcompat.gear_forge.amount", metal.ingots(), metal.fluid.getAmount())
                         .withStyle(ChatFormatting.GRAY));
                 lines.add(Component.translatable(hintKey).withStyle(ChatFormatting.DARK_GRAY));
@@ -319,9 +333,12 @@ public class GearForgeScreen extends AbstractContainerScreen<GearForgeMenu> {
                 status = Component.translatable("gui.silentcompat.gear_forge.status.ingots", forge.getBasinUnitCount(), forge.getRequiredUnits());
                 color = canProbablyForge(forge) ? GREEN : TEXT;
             }
-        } else if (forge.getBasinMetalCount() >= 2) {
-            status = Component.translatable("gui.silentcompat.gear_forge.status.alloy_ready", forge.getBasinUnitCount());
+        } else if (canMix(forge)) {
+            status = Component.translatable("gui.silentcompat.gear_forge.status.mix_ready", forge.getBasinUnitCount());
             color = GREEN;
+        } else if (forge.getBasinMetalCount() == 1 && MoltenAlloy.is(forge.getBasin().getFirst().fluid)) {
+            status = Component.translatable("gui.silentcompat.gear_forge.status.alloy_in_basin");
+            color = TEXT;
         } else if (forge.getBasinMetalCount() == 1) {
             status = Component.translatable("gui.silentcompat.gear_forge.status.one_metal");
             color = TEXT;
