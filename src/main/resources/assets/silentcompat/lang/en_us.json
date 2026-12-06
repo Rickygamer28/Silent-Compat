@@ -29,7 +29,7 @@
   "message.silentcompat.gear_forge.bad_alloy": "Silent Gear can't alloy these metals",
   "message.silentcompat.gear_forge.not_allowed": "%s can't be used for this part",
   "fluid_type.silentcompat.molten_alloy": "Molten Alloy",
-  "fluid_type.silentcompat.molten_alloy.named": "Molten %s Alloy",
+  "fluid_type.silentcompat.molten_alloy.named": "Molten %s Alloy (%s)",
   "gui.silentcompat.gear_forge.mix": "Mix into molten alloy",
   "gui.silentcompat.gear_forge.status.mix_ready": "Ready: %s ingots of alloy",
   "message.silentcompat.gear_forge.mixed": "Sent %s ingots of %s to the Foundry",

@@ -17,14 +17,14 @@ public class MoltenAlloyFluidType extends FluidType {
                 .canPushEntity(false));
     }
 
-    /** "Molten Iron-Copper Alloy" */
+    /** "Molten Iron-Copper Alloy (2:1)" */
     @Override
     public Component getDescription(FluidStack stack) {
         if (MoltenAlloy.materialIds(stack).isEmpty()) {
             return super.getDescription(stack);
         }
         try {
-            return Component.translatable("fluid_type.silentcompat.molten_alloy.named", MoltenAlloy.mixName(stack));
+            return Component.translatable("fluid_type.silentcompat.molten_alloy.named", MoltenAlloy.mixName(stack), MoltenAlloy.ratio(stack));
         } catch (Exception e) {
             return super.getDescription(stack);
         }
