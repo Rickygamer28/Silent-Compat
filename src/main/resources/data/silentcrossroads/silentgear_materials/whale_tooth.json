@@ -1,0 +1,61 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "advanced"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/whale_tooth"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FFFCFBED",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.whale_tooth"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:main": {
+      "projectile_speed": 0.2,
+      "projectile_accuracy": 0.5,
+      "ranged_damage": 2.0
+    },
+    "silentgear:tip": {
+      "durability": {
+        "operation": "ADD",
+        "value": 256.0
+      },
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 2.5
+      },
+      "ranged_damage": {
+        "operation": "ADD",
+        "value": 1.0
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 20.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:chipping"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:flexible"
+        }
+      ]
+    }
+  }
+}

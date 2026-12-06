@@ -1,6 +1,6 @@
 {
   "values": {
-    "silentcompat:molten_alloy": {
+    "silentcrossroads:molten_alloy": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",

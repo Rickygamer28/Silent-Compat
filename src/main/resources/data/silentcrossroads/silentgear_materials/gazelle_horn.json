@@ -1,0 +1,69 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "intermediate"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/gazelle_horn"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF1C1A11",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.gazelle_horn"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:main": {
+      "projectile_speed": 1.0,
+      "projectile_accuracy": 0.5,
+      "ranged_damage": 2.0,
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "minecraft:incorrect_for_stone_tool",
+        "level_hint": "1",
+        "name": "stone"
+      }
+    },
+    "silentgear:tip": {
+      "durability": {
+        "operation": "ADD",
+        "value": 156.0
+      },
+      "harvest_speed": {
+        "operation": "ADD",
+        "value": 2.4
+      },
+      "attack_speed/spear": {
+        "operation": "ADD",
+        "value": 0.1
+      },
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 1.5
+      },
+      "ranged_damage": {
+        "operation": "ADD",
+        "value": 2.0
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 20.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:swiftness"
+        }
+      ]
+    }
+  }
+}

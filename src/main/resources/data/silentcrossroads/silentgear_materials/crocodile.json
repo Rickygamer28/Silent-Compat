@@ -1,0 +1,57 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "intermediate"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/crocodile"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF384A1B",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.crocodile"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:main": {
+      "durability": 0.0,
+      "armor_durability": 22.0,
+      "enchantment_value": 9.0,
+      "charging_value": 0.5,
+      "rarity": 20.0,
+      "armor": 16.0,
+      "armor/helmet": 2,
+      "armor/chestplate": 6,
+      "armor/leggings": 4,
+      "armor/boots": 2,
+      "armor_toughness": 4.0,
+      "magic_armor": 4.0,
+      "traits": [
+        {
+          "conditions": [
+            {
+              "type": "silentgear:material_count",
+              "count": 3
+            }
+          ],
+          "level": 1,
+          "trait": "silentgear:turtle"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:flexible"
+        }
+      ]
+    }
+  }
+}

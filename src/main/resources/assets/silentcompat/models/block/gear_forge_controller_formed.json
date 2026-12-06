@@ -1,8 +1,0 @@
-{
-  "parent": "silentcompat:block/overlay_front",
-  "textures": {
-    "base": "productivemetalworks:block/black_fire_bricks",
-    "overlay": "silentcompat:block/gear_forge_bricks_overlay",
-    "front": "silentcompat:block/gear_forge_controller_front_on"
-  }
-}

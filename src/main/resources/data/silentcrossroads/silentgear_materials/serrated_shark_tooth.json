@@ -1,0 +1,70 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "advanced"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/serrated_shark_tooth"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FFFCFBED",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.serrated_shark_tooth"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:main": {
+      "projectile_speed": 1.1,
+      "projectile_accuracy": 1.0,
+      "ranged_damage": 2.0,
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "minecraft:incorrect_for_iron_tool",
+        "level_hint": "2",
+        "name": "iron"
+      }
+    },
+    "silentgear:tip": {
+      "durability": {
+        "operation": "ADD",
+        "value": 56.0
+      },
+      "harvest_speed": {
+        "operation": "ADD",
+        "value": 2.3
+      },
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 2.5
+      },
+      "ranged_damage": {
+        "operation": "ADD",
+        "value": 2.0
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 15.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:chipping"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:sharp"
+        }
+      ]
+    }
+  }
+}

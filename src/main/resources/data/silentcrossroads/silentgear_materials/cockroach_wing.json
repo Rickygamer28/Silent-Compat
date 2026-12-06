@@ -1,0 +1,60 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "cloth",
+      "basic"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/cockroach_wing"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF302119",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.cockroach_wing"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:fletching": {
+      "projectile_speed": 1.1,
+      "projectile_accuracy": 0.8,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:sturdy"
+        }
+      ]
+    },
+    "silentgear:main": {
+      "durability": 0.0,
+      "armor_durability": 10.0,
+      "enchantment_value": 7.0,
+      "rarity": 10.0,
+      "charging_value": 0.7,
+      "armor_durability/elytra": 10.0,
+      "armor": 2.0,
+      "magic_armor": 1.0,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:sturdy"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:light"
+        }
+      ]
+    }
+  }
+}

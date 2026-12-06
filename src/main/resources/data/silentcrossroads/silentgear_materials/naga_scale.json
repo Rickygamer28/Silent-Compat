@@ -1,0 +1,101 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "cloth",
+      "advanced"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/naga_scale"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF2C5A0C",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.naga_scale"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:grip": {
+      "durability": {
+        "operation": "ADD",
+        "value": 44.0
+      },
+      "harvest_speed": {
+        "operation": "ADD",
+        "value": 0.5
+      },
+      "attack_speed": {
+        "operation": "ADD",
+        "value": 0.15
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 40.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:flexible"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:ancient"
+        }
+      ]
+    },
+    "silentgear:lining": {
+      "armor_durability": {
+        "operation": "ADD",
+        "value": 10.0
+      },
+      "armor_toughness": {
+        "operation": "ADD",
+        "value": 0.5
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:flexible"
+        }
+      ]
+    },
+    "silentgear:main": {
+      "durability": 440.0,
+      "armor_durability": 21.0,
+      "enchantment_value": 16.0,
+      "armor": 18.0,
+      "armor_toughness": 2.0,
+      "magic_armor": 6.0,
+      "rarity": 60.0,
+      "charging_value": 1.0,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:flexible"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:flame_ward"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:mana_regen"
+        }
+      ]
+    }
+  }
+}

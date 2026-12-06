@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivemetalworks"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BUB"
+  ],
+  "key": {
+    "B": {
+      "item": "silentcrossroads:gear_forge_bricks"
+    },
+    "U": {
+      "item": "minecraft:bucket"
+    }
+  },
+  "result": {
+    "id": "silentcrossroads:gear_forge_link",
+    "count": 1
+  }
+}

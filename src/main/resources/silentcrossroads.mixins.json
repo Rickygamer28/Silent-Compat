@@ -1,0 +1,16 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "io.github.rickygamer28.silentcrossroads.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "MultiFluidTankMixin",
+    "RecipeHelperMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  },
+  "client": [
+    "FoundryControllerScreenMixin"
+  ]
+}

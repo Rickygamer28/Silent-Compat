@@ -1,0 +1,51 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "advanced"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/mimicream"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF7E7785",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.mimicream"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:coating": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 2.0
+      },
+      "magic_damage": {
+        "operation": "ADD",
+        "value": 3.2
+      },
+      "ranged_damage": {
+        "operation": "ADD",
+        "value": 2.2
+      },
+      "repair_efficiency": {
+        "operation": "MULTIPLY_BASE",
+        "value": -0.15
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:synergistic"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "metal",
+      "intermediate"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/andesite_alloy"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF8B9995",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.andesite_alloy"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:main": {
+      "durability": 160.0,
+      "armor_durability": 13.0,
+      "enchantment_value": 10.0,
+      "harvest_speed": 5.0,
+      "attack_damage": 1.5,
+      "magic_damage": 1.0,
+      "attack_speed": 0.0,
+      "attack_speed/axe": -0.1,
+      "armor": 15.0,
+      "armor/helmet": 2.0,
+      "armor/chestplate": 6.0,
+      "armor/leggings": 5.0,
+      "armor/boots": 2.0,
+      "magic_armor": 6.0,
+      "ranged_damage": 1.0,
+      "draw_speed": 0.1,
+      "projectile_speed": 0.8,
+      "projectile_accuracy": 1.0,
+      "rarity": 5.0,
+      "charging_value": 0.7,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:crude"
+        },
+        {
+          "conditions": [
+            {
+              "type": "silentgear:material_ratio",
+              "ratio": 0.66
+            }
+          ],
+          "level": 1,
+          "trait": "silentgear:magnetic"
+        }
+      ],
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "minecraft:incorrect_for_iron_tool",
+        "level_hint": "2",
+        "name": "iron"
+      }
+    },
+    "silentgear:rod": {
+      "durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": -0.1
+      },
+      "enchantment_value": [
+        {
+          "add": -2.0
+        },
+        {
+          "mul2": -0.1
+        }
+      ],
+      "rarity": 4.0,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:crude"
+        }
+      ]
+    },
+    "silentgear:tip": {
+      "durability": {
+        "operation": "ADD",
+        "value": 30.0
+      },
+      "armor_durability": {
+        "operation": "ADD",
+        "value": 2.0
+      },
+      "harvest_speed": {
+        "operation": "ADD",
+        "value": 1.0
+      },
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 0.5
+      },
+      "draw_speed": {
+        "operation": "ADD",
+        "value": 0.1
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 2.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:malleable"
+        }
+      ]
+    }
+  }
+}

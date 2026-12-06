@@ -1,0 +1,121 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "gem",
+      "organic",
+      "advanced"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "c:gems/carminite"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF9E0303",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.carminite"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:setting": {
+      "traits": [
+        {
+          "conditions": [
+            {
+              "type": "silentgear:material_ratio",
+              "ratio": 0.5
+            }
+          ],
+          "level": 4,
+          "trait": "silentgear:reach"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:mana_regen"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:mana_boost"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:spell_damage"
+        }
+      ]
+    },
+    "silentgear:coating": {
+      "durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.075
+      },
+      "armor_durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.075
+      },
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 2.0
+      },
+      "repair_efficiency": {
+        "operation": "MULTIPLY_BASE",
+        "value": -0.3
+      },
+      "rarity": 50.0,
+      "traits": [
+        {
+          "conditions": [
+            {
+              "type": "silentgear:material_ratio",
+              "ratio": 0.5
+            }
+          ],
+          "level": 4,
+          "trait": "silentgear:gold_digger"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:mana_boost"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:spell_damage"
+        }
+      ]
+    },
+    "silentgear:main": {
+      "durability": 312.0,
+      "armor_durability": 5.0,
+      "enchantment_value": 16.0,
+      "rarity": 50.0,
+      "charging_value": 1.0,
+      "repair_value": 0.25,
+      "harvest_speed": 8.0,
+      "attack_damage": 5.5,
+      "magic_damage": 5.0,
+      "attack_speed": 0.0,
+      "ranged_damage": 1.0,
+      "draw_speed": -0.1,
+      "projectile_speed": 1.1,
+      "projectile_accuracy": 0.9,
+      "armor": 10.0,
+      "armor_toughness": 4.0,
+      "magic_armor": 10.0,
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "minecraft:incorrect_for_iron_tool",
+        "level_hint": "2",
+        "name": "iron"
+      }
+    }
+  }
+}

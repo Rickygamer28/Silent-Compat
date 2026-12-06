@@ -1,0 +1,128 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "endgame"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/void_worm"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF526C80",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.void_worm"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:coating": {
+      "durability": [
+        {
+          "mul2": 3.2
+        },
+        {
+          "add": 10.0
+        }
+      ],
+      "repair_efficiency": {
+        "operation": "ADD",
+        "value": -0.5
+      },
+      "armor_durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 3.2
+      },
+      "attack_damage": [
+        {
+          "mul2": 0.33333334
+        },
+        {
+          "add": 3.0
+        }
+      ],
+      "attack_speed": {
+        "operation": "ADD",
+        "value": -0.2
+      },
+      "magic_damage": {
+        "operation": "ADD",
+        "value": 3.0
+      },
+      "ranged_damage": {
+        "operation": "ADD",
+        "value": 3.0
+      },
+      "armor_toughness": {
+        "operation": "ADD",
+        "value": 8.0
+      },
+      "knockback_resistance": {
+        "operation": "ADD",
+        "value": 8.0
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 80.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:void_ward"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:adamant"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:spell_damage"
+        }
+      ]
+    },
+    "silentgear:rod": {
+      "attack_damage": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.2
+      },
+      "durability": [
+        {
+          "mul2": 0.5
+        },
+        {
+          "add": 5.0
+        }
+      ],
+      "rarity": {
+        "operation": "ADD",
+        "value": 50.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:flexible"
+        },
+        {
+          "conditions": [
+            {
+              "type": "silentgear:material_ratio",
+              "ratio": 0.66
+            }
+          ],
+          "level": 5,
+          "trait": "silentgear:hard"
+        }
+      ]
+    }
+  }
+}

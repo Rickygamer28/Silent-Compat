@@ -1,4 +1,4 @@
-"""Generates Silent Compat's own textures (block overlays and the Gear Forge GUI).
+"""Generates Silent Crossroads's own textures (block overlays and the Gear Forge GUI).
 
 Block textures are overlays drawn on top of Productive Metalworks' black fire bricks
 (referenced by the models, not copied), so the Gear Forge matches the Foundry.
@@ -8,7 +8,7 @@ import math
 import os
 from PIL import Image, ImageDraw
 
-ROOT = os.path.join(os.path.dirname(__file__), "..", "src", "main", "resources", "assets", "silentcompat", "textures")
+ROOT = os.path.join(os.path.dirname(__file__), "..", "src", "main", "resources", "assets", "silentcrossroads", "textures")
 BLOCK = os.path.join(ROOT, "block")
 GUI = os.path.join(ROOT, "gui")
 os.makedirs(BLOCK, exist_ok=True)

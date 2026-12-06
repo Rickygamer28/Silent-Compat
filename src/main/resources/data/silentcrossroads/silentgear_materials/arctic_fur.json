@@ -1,0 +1,108 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "cloth",
+      "intermediate"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/arctic_fur"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FFE8F4FC",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.arctic_fur"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:grip": {
+      "durability": {
+        "operation": "ADD",
+        "value": 20.0
+      },
+      "repair_efficiency": {
+        "operation": "ADD",
+        "value": 5.0
+      },
+      "harvest_speed": {
+        "operation": "ADD",
+        "value": 0.2
+      },
+      "attack_speed": {
+        "operation": "ADD",
+        "value": 0.1
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 10.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:soft"
+        }
+      ]
+    },
+    "silentgear:lining": {
+      "armor_durability": {
+        "operation": "ADD",
+        "value": 4.0
+      },
+      "armor_toughness": {
+        "operation": "ADD",
+        "value": 1.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:bastion"
+        }
+      ]
+    },
+    "silentgear:main": {
+      "armor_durability": 10.0,
+      "enchantment_value": 8.0,
+      "armor": 16.0,
+      "armor/helmet": 2.0,
+      "armor/chestplate": 7.0,
+      "armor/leggings": 5.0,
+      "armor/boots": 2.0,
+      "armor_toughness": 8.0,
+      "magic_armor": 6.0,
+      "rarity": 40.0,
+      "charging_value": 1.0,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:bastion"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:soft"
+        },
+        {
+          "conditions": [
+            {
+              "type": "silentgear:gear_type",
+              "gear_type": "silentgear:boots"
+            }
+          ],
+          "level": 1,
+          "trait": "silentgear:snow_walker"
+        }
+      ]
+    }
+  }
+}

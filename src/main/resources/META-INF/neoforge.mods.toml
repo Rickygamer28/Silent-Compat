@@ -9,10 +9,11 @@ version = "${mod_version}"
 displayName = "${mod_name}"
 authors = "Rickygamer28"
 description = '''
-Silent Gear add-on. With Productive Metalworks installed it adds the Gear Forge,
-a multiblock that pulls molten metals from a Foundry drain and forges them into
-Silent Gear parts, mixing several metals into an alloy.
+Silent Gear add-on: materials for items from other mods (Twilight Forest, Alex's Mobs, Ars Nouveau,
+Cataclysm, Create and vanilla), with new traits. With Productive Metalworks installed it also adds the
+Gear Forge, an alloy mixer for the Foundry.
 '''
+credits = "Many materials ported from SilentCompat by dragoni7 (MIT)"
 
 [[dependencies.${mod_id}]]
 modId = "neoforge"
@@ -50,4 +51,4 @@ ordering = "AFTER"
 side = "BOTH"
 
 [[mixins]]
-config = "silentcompat.mixins.json"
+config = "silentcrossroads.mixins.json"

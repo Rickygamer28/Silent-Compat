@@ -1,0 +1,8 @@
+{
+  "parent": "silentcrossroads:block/overlay_front",
+  "textures": {
+    "base": "productivemetalworks:block/black_fire_bricks",
+    "overlay": "silentcrossroads:block/gear_forge_bricks_overlay",
+    "front": "silentcrossroads:block/gear_forge_controller_front_off"
+  }
+}

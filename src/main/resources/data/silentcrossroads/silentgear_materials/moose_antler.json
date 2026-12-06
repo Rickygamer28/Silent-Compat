@@ -1,0 +1,57 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "basic"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/moose_antler"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FFBD8C75",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.moose_antler"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:main": {
+      "durability": 0.0,
+      "armor_durability": 19.0,
+      "enchantment_value": 10.0,
+      "armor": 12.0,
+      "armor/helmet": 2,
+      "armor/chestplate": 5,
+      "armor/leggings": 3,
+      "armor/boots": 2,
+      "magic_armor": 6.0,
+      "armor_toughness": 2.0,
+      "rarity": 15.0,
+      "charging_value": 0.7,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:crude"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:organic"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:knockback"
+        }
+      ]
+    }
+  }
+}

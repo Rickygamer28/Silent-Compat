@@ -1,0 +1,35 @@
+{
+  "conditions": [
+    {
+      "type": "silentgear:or",
+      "values": [
+        {
+          "type": "silentgear:gear_type",
+          "gear_type": "silentgear:armor"
+        },
+        {
+          "type": "silentgear:gear_type",
+          "gear_type": "silentgear:curio"
+        }
+      ]
+    }
+  ],
+  "description": {
+    "translate": "trait.silentcrossroads.swift_sneak.desc"
+  },
+  "effects": [
+    {
+      "type": "silentgear:enchantment",
+      "enchantments": {
+        "minecraft:swift_sneak": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "max_level": 2,
+  "name": {
+    "translate": "trait.silentcrossroads.swift_sneak"
+  }
+}

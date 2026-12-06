@@ -1,0 +1,94 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "endgame"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/nether_star"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FFCDF0F7",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.nether_star"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:setting": {
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:cursed"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:mighty"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:swiftness"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:mana_regen"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:spell_damage"
+        }
+      ]
+    },
+    "silentgear:tip": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 4.0
+      },
+      "ranged_damage": {
+        "operation": "ADD",
+        "value": 4.0
+      },
+      "repair_efficiency": {
+        "operation": "MULTIPLY_BASE",
+        "value": -0.2
+      },
+      "durability": {
+        "operation": "ADD",
+        "value": -400.0
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 40.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:chipping"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:cursed"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:swiftness"
+        }
+      ]
+    }
+  }
+}

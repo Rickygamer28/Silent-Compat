@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "alexsmobs:dropbear_claw",
+      "required": false
+    }
+  ]
+}

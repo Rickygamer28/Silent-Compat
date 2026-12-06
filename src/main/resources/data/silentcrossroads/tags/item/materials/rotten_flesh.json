@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:rotten_flesh",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.swiftness.desc"
+  },
+  "effects": [
+    {
+      "type": "silentgear:attribute",
+      "attribute_modifiers": {
+        "all/any": [
+          {
+            "attribute": "minecraft:generic.movement_speed",
+            "operation": "add_multiplied_base",
+            "values": [
+              0.02,
+              0.04,
+              0.06,
+              0.08,
+              0.1
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "max_level": 5,
+  "name": {
+    "translate": "trait.silentcrossroads.swiftness"
+  }
+}

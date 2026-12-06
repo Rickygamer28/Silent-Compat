@@ -1,0 +1,70 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "advanced"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/serpent_tooth"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF8C8B7B",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.serpent_tooth"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:main": {
+      "projectile_speed": 1.0,
+      "projectile_accuracy": 1.2,
+      "ranged_damage": 1.6,
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "minecraft:incorrect_for_diamond_tool",
+        "level_hint": "3",
+        "name": "diamond"
+      }
+    },
+    "silentgear:tip": {
+      "durability": {
+        "operation": "ADD",
+        "value": 256.0
+      },
+      "harvest_speed": {
+        "operation": "ADD",
+        "value": 1.2
+      },
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 2.5
+      },
+      "ranged_damage": {
+        "operation": "ADD",
+        "value": 1.5
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 10.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:eroded"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:sharp"
+        }
+      ]
+    }
+  }
+}

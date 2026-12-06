@@ -1,0 +1,96 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "metal",
+      "endgame"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/ignitium"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF723A44",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.ignitium"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:coating": {
+      "durability": [
+        {
+          "mul2": 0.31
+        },
+        {
+          "add": 2.0
+        }
+      ],
+      "armor_durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.21621621622
+      },
+      "harvest_speed": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.125
+      },
+      "attack_damage": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 1.0
+      },
+      "attack_speed": {
+        "operation": "ADD",
+        "value": -0.5
+      },
+      "magic_damage": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 1.0
+      },
+      "armor/helmet": {
+        "operation": "ADD",
+        "value": 1.0
+      },
+      "armor/chestplate": {
+        "operation": "ADD",
+        "value": 2.0
+      },
+      "armor/leggings": {
+        "operation": "ADD",
+        "value": 1.0
+      },
+      "armor/boots": {
+        "operation": "ADD",
+        "value": 1.0
+      },
+      "armor_toughness": {
+        "operation": "ADD",
+        "value": 2.0
+      },
+      "knockback_resistance": {
+        "operation": "ADD",
+        "value": 1.5
+      },
+      "enchantment_value": {
+        "operation": "ADD",
+        "value": 5.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:flame_ward"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:fiery"
+        }
+      ]
+    }
+  }
+}

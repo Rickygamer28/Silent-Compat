@@ -1,10 +1,27 @@
-# Silent Compat
+# Silent Crossroads
 
-A Silent Gear add-on for **Minecraft 1.21.1 / NeoForge**.
+A Silent Gear add-on for **Minecraft 1.21.1 / NeoForge**: where Silent Gear meets other mods.
 
-## Gear Forge (needs Productive Metalworks)
+## Materials from other mods
 
-When [Productive Metalworks](https://www.curseforge.com/minecraft/mc-mods/productive-metalworks) is installed, Silent Compat adds the **Gear Forge**, a small multiblock that connects to a Foundry through a drain and forges Silent Gear parts out of molten metal. Pour in more than one metal and the part comes out as an alloy, the same as one made in the Metal Alloyer.
+Silent Crossroads adds Silent Gear materials for items from other mods. Each one can only be used when its mod is installed; nothing breaks if the mod is missing.
+
+| Mod | Materials |
+|---|---|
+| Twilight Forest | Fiery, Ironwood, Knightmetal, Steeleaf, Carminite, Naga Scale, Arctic Fur, Alpha Yeti Fur |
+| Alex's Mobs | 29 mob drops (furs, scutes, teeth, horns, feathers, wings…) |
+| Ars Nouveau | Source Gem, Magebloom Fiber |
+| L_Ender's Cataclysm | Ignitium, Witherite, Monstrous Horn |
+| Create | Andesite Alloy |
+| Vanilla | Chains, Ender Pearl, Nether Star, Echo Shard, Heart of the Sea, Nautilus Shell and more |
+
+New traits: Mana Regen, Mana Boost, Spell Damage (Ars Nouveau), Swiftness, Knockback, Swift Sneak, Thorny, Withering, Weakening.
+
+Most of these materials are ported from [SilentCompat](https://github.com/dragoni7/Silent-Compat) by dragoni7 (MIT), converted to Silent Gear 1.21 and rebalanced. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Gear Forge (optional, needs Productive Metalworks)
+
+When [Productive Metalworks](https://www.curseforge.com/minecraft/mc-mods/productive-metalworks) is installed, Silent Crossroads adds the **Gear Forge**, a small multiblock that connects to a Foundry through a drain and mixes molten metals into **molten alloy**, which goes back into the Foundry to be cast into Silent Gear parts and alloy ingots.
 
 ### Building it
 
@@ -52,6 +69,6 @@ With **Silent Gear Metalworks** installed, its crafting-table recipes for parts 
 
 ## Building the mod
 
-GitHub Actions builds the jar on every push. Open the **Actions** tab, pick the latest run and download the `silentcompat-jar` artifact.
+GitHub Actions builds the jar on every push. Open the **Actions** tab, pick the latest run and download the `silentcrossroads-jar` artifact.
 
 Locally, with Gradle 8.14 and Java 21: `gradle build`. The jar ends up in `build/libs/`.

@@ -1,0 +1,61 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "intermediate"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/spiked_scute"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF4A3629",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.spiked_scute"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:main": {
+      "durability": 0.0,
+      "armor_durability": 35.0,
+      "enchantment_value": 9.0,
+      "charging_value": 0.5,
+      "rarity": 20.0,
+      "armor": 15.0,
+      "armor/helmet": 3,
+      "armor/chestplate": 5,
+      "armor/leggings": 4,
+      "armor/boots": 3,
+      "armor_toughness": 4.0,
+      "knockback_resistance": {
+        "operation": "ADD",
+        "value": 2.0
+      },
+      "magic_armor": 4.0,
+      "traits": [
+        {
+          "conditions": [
+            {
+              "type": "silentgear:material_count",
+              "count": 3
+            }
+          ],
+          "level": 1,
+          "trait": "silentgear:turtle"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:thorns"
+        }
+      ]
+    }
+  }
+}

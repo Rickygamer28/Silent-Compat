@@ -1,0 +1,60 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "cloth",
+      "intermediate"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/bison_fur"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF1F0D09",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.bison_fur"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:coating": {
+      "durability": [
+        {
+          "mul2": 0.1
+        }
+      ],
+      "armor_durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.1
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:rustic"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:flutter"
+        },
+        {
+          "conditions": [
+            {
+              "type": "silentgear:gear_type",
+              "gear_type": "silentgear:boots"
+            }
+          ],
+          "level": 1,
+          "trait": "silentgear:snow_walker"
+        }
+      ]
+    }
+  }
+}

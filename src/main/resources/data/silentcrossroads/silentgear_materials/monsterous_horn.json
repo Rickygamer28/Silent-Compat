@@ -1,0 +1,33 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "metal",
+      "organic",
+      "advanced"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/monsterous_horn"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF4C484C",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.monsterous_horn"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:coating": {
+      "armor_toughness/helmet": {
+        "operation": "ADD",
+        "value": 1.0
+      }
+    }
+  }
+}

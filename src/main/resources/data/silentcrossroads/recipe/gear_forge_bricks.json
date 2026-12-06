@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivemetalworks"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "FIF",
+    "IFI",
+    "FIF"
+  ],
+  "key": {
+    "F": {
+      "item": "productivemetalworks:fire_brick"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "result": {
+    "id": "silentcrossroads:gear_forge_bricks",
+    "count": 4
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "basic"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/rotten_flesh"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF7A4E31",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.rotten_flesh"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:grip": {
+      "repair_efficiency": {
+        "operation": "MULTIPLY_BASE",
+        "value": -0.15
+      },
+      "durability": {
+        "operation": "ADD",
+        "value": -300.0
+      }
+    },
+    "silentgear:lining": {
+      "magic_armor": {
+        "operation": "ADD",
+        "value": 1.0
+      },
+      "repair_efficiency": {
+        "operation": "MULTIPLY_BASE",
+        "value": -0.15
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:soft"
+        }
+      ]
+    },
+    "silentgear:main": {
+      "durability": 0.0,
+      "armor_durability": 4.0,
+      "repair_value": 0.1,
+      "enchantment_value": 1.0,
+      "rarity": 5.0,
+      "charging_value": 0.4,
+      "armor_durability/elytra": 4.0,
+      "armor": 4.0,
+      "armor/helmet": 1.0,
+      "armor/chestplate": 2.0,
+      "armor/leggings": 2.0,
+      "armor/boots": 1.0,
+      "magic_armor": 2.0
+    }
+  }
+}

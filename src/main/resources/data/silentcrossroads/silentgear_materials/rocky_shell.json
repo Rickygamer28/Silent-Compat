@@ -1,0 +1,78 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "rock",
+      "intermediate"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/rocky_shell"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF8A7D67",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.rocky_shell"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:main": {
+      "armor_durability": 20.0,
+      "enchantment_value": 0.0,
+      "rarity": 10.0,
+      "charging_value": 0.6,
+      "repair_value": 0.0,
+      "armor": 19.0,
+      "armor/helmet": 3.0,
+      "armor/chestplate": 7.0,
+      "armor/leggings": 6.0,
+      "armor/boots": 3.0,
+      "armor_toughness": 2.0,
+      "knockback_resistance": {
+        "operation": "ADD",
+        "value": 2.0
+      },
+      "magic_armor": 4.0,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:crushing"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:crude"
+        }
+      ]
+    },
+    "silentgear:rod": {
+      "harvest_speed": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": -0.1
+      },
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 1.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:chipping"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:crude"
+        }
+      ]
+    }
+  }
+}

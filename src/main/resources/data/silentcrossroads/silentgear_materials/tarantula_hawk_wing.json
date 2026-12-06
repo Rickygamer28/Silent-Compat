@@ -1,0 +1,53 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "cloth",
+      "basic"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/tarantula_hawk_wing"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FFE67220",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.tarantula_hawk_wing"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:fletching": {
+      "projectile_speed": 1.5,
+      "projectile_accuracy": 0.6
+    },
+    "silentgear:main": {
+      "durability": 0.0,
+      "armor_durability": 10.0,
+      "enchantment_value": 3.0,
+      "rarity": 15.0,
+      "charging_value": 0.5,
+      "armor_durability/elytra": 30.0,
+      "armor": 4.0,
+      "magic_armor": 1.0,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:flexible"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:light"
+        }
+      ]
+    }
+  }
+}

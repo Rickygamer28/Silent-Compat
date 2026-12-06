@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "twilightforest:alpha_yeti_fur",
+      "required": false
+    }
+  ]
+}

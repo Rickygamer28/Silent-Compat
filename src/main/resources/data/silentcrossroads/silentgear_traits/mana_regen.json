@@ -1,0 +1,30 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.mana_regen.desc"
+  },
+  "effects": [
+    {
+      "type": "silentgear:attribute",
+      "attribute_modifiers": {
+        "all/any": [
+          {
+            "attribute": "ars_nouveau:ars_nouveau.perk.mana_regen",
+            "operation": "add_value",
+            "values": [
+              1.0,
+              2.0,
+              3.0,
+              4.0,
+              5.0
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "max_level": 5,
+  "name": {
+    "translate": "trait.silentcrossroads.mana_regen"
+  }
+}
