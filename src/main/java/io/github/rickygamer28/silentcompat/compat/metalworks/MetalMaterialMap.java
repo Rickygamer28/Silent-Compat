@@ -1,0 +1,92 @@
+package io.github.rickygamer28.silentcompat.compat.metalworks;
+
+import cy.jdkdigital.productivemetalworks.util.FluidHelper;
+import io.github.rickygamer28.silentcompat.SilentCompat;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.Fluid;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.silentchaos512.gear.api.material.Material;
+import net.silentchaos512.gear.gear.material.MaterialInstance;
+import net.silentchaos512.gear.setup.SgRegistries;
+import net.silentchaos512.gear.util.Const;
+
+import javax.annotation.Nullable;
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Works out which Silent Gear metal each Foundry fluid stands for, using Productive Metalworks'
+ * own melting recipes: if an iron ingot melts into 90 mB of molten iron, then 90 mB of molten iron
+ * is one "unit" of the Silent Gear iron material.
+ */
+public final class MetalMaterialMap {
+    private static final TagKey<Item> INGOTS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "ingots"));
+
+    /** A Foundry fluid that can be used in the Gear Forge. */
+    public record Entry(Material material, ItemStack exampleItem, int unitAmount) {
+        public MaterialInstance instance() {
+            return MaterialInstance.of(material, exampleItem);
+        }
+    }
+
+    @Nullable
+    private static Map<Fluid, Entry> cache;
+
+    private MetalMaterialMap() {}
+
+    public static void invalidate() {
+        cache = null;
+    }
+
+    @Nullable
+    public static Entry get(Level level, FluidStack fluid) {
+        if (fluid.isEmpty()) return null;
+        return getAll(level).get(fluid.getFluid());
+    }
+
+    public static Map<Fluid, Entry> getAll(Level level) {
+        if (cache == null) {
+            cache = build(level);
+        }
+        return cache;
+    }
+
+    private static Map<Fluid, Entry> build(Level level) {
+        Map<Fluid, Entry> map = new HashMap<>();
+        int count = 0;
+
+        for (Material material : SgRegistries.MATERIAL) {
+            try {
+                if (!material.isSimple()) continue;
+
+                // Only materials the Metal Alloyer would accept (metals and metal dusts)
+                if (!Const.METAL_ALLOY_MAKER_INFO.acceptsMaterial(MaterialInstance.of(material))) continue;
+
+                for (ItemStack stack : material.getIngredient().getItems()) {
+                    if (stack.isEmpty()) continue;
+
+                    FluidStack molten = FluidHelper.itemToFluid(level, stack);
+                    if (molten == null || molten.isEmpty() || molten.getAmount() <= 0) continue;
+
+                    Entry existing = map.get(molten.getFluid());
+                    boolean isIngot = stack.is(INGOTS);
+                    // Prefer ingots as the reference item, so one unit = one ingot
+                    if (existing == null || (isIngot && !existing.exampleItem().is(INGOTS))) {
+                        map.put(molten.getFluid(), new Entry(material, stack.copyWithCount(1), molten.getAmount()));
+                        if (existing == null) count++;
+                    }
+                }
+            } catch (Exception e) {
+                SilentCompat.LOGGER.debug("Skipping material {} for the Gear Forge", material, e);
+            }
+        }
+
+        SilentCompat.LOGGER.info("Gear Forge: mapped {} Foundry fluids to Silent Gear metals", count);
+        return map;
+    }
+}

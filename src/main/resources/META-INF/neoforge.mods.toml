@@ -1,0 +1,50 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+issueTrackerURL = "https://github.com/Rickygamer28/Silent-Compat/issues"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "Rickygamer28"
+description = '''
+Silent Gear add-on. With Productive Metalworks installed it adds the Gear Forge,
+a multiblock that pulls molten metals from a Foundry drain and forges them into
+Silent Gear parts, mixing several metals into an alloy.
+'''
+
+[[dependencies.${mod_id}]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "silentgear"
+type = "required"
+versionRange = "[4.1.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "productivemetalworks"
+type = "optional"
+versionRange = "[1.21.1-1.8.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "sgearmetalworks"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"

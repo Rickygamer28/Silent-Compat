@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "silentcompat:gear_forge_bricks",
+      "required": false
+    },
+    {
+      "id": "silentcompat:gear_forge_link",
+      "required": false
+    },
+    {
+      "id": "silentcompat:gear_forge_controller",
+      "required": false
+    }
+  ]
+}
