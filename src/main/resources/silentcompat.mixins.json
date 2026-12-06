@@ -4,7 +4,8 @@
   "package": "io.github.rickygamer28.silentcompat.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "MultiFluidTankMixin"
+    "MultiFluidTankMixin",
+    "RecipeHelperMixin"
   ],
   "injectors": {
     "defaultRequire": 0

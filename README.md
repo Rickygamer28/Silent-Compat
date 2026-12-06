@@ -30,6 +30,14 @@ The Gear Forge is an alloy mixer. It only ever makes molten alloy; ingots and pa
 
 The line at the bottom says what happened, or why it didn't.
 
+### Melting alloy ingots
+
+Silent Gear alloy ingots (from the Metal Alloyer, or cast earlier) melt in the Foundry into molten alloy of the same mix, 90 mB each, as long as every metal in them can melt on its own. They need the hottest of their metals' melting temperatures. The same mix always ends up as the same fluid, whatever made it.
+
+### Grading and starcharging
+
+With Silent Gear Metalworks installed, Silent Gear lets the Material Grader and Starlight Charger work on parts, so grade and charge the cast part. Graded or starcharged ingots get a red tooltip warning: melting them in a Foundry loses the grade and charge.
+
 ### Casting molten alloy
 
 Molten alloy sits in the Foundry like any other metal, so you can tap it onto a casting table:

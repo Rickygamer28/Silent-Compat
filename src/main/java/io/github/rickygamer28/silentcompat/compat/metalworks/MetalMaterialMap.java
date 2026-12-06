@@ -1,6 +1,8 @@
 package io.github.rickygamer28.silentcompat.compat.metalworks;
 
+import cy.jdkdigital.productivemetalworks.common.datamap.FuelMap;
 import cy.jdkdigital.productivemetalworks.util.FluidHelper;
+import cy.jdkdigital.productivemetalworks.util.RecipeHelper;
 import io.github.rickygamer28.silentcompat.SilentCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -41,11 +43,25 @@ public final class MetalMaterialMap {
 
     @Nullable
     private static Map<Fluid, Entry> cache;
+    /** Material ID -> lowest Foundry temperature its metal melts at. */
+    private static Map<ResourceLocation, Integer> meltTemps = new HashMap<>();
 
     private MetalMaterialMap() {}
 
     public static void invalidate() {
         cache = null;
+    }
+
+    /** True if this Silent Gear material is a metal that melts into a Foundry fluid. */
+    public static boolean isMeltableMetal(Level level, ResourceLocation materialId) {
+        getAll(level);
+        return meltTemps.containsKey(materialId);
+    }
+
+    /** The Foundry temperature this metal melts at (only valid if {@link #isMeltableMetal}). */
+    public static int meltTemperature(Level level, ResourceLocation materialId) {
+        getAll(level);
+        return meltTemps.getOrDefault(materialId, 0);
     }
 
     @Nullable
@@ -63,6 +79,7 @@ public final class MetalMaterialMap {
 
     private static Map<Fluid, Entry> build(Level level) {
         Map<Fluid, Entry> map = new HashMap<>();
+        Map<ResourceLocation, Integer> temps = new HashMap<>();
         int count = 0;
 
         for (Map.Entry<ResourceLocation, Material> mapEntry : SgRegistries.MATERIAL.entrySet()) {
@@ -80,6 +97,10 @@ public final class MetalMaterialMap {
                     FluidStack molten = FluidHelper.itemToFluid(level, stack);
                     if (molten == null || molten.isEmpty() || molten.getAmount() <= 0) continue;
 
+                    var melting = RecipeHelper.getItemMeltingRecipe(level, stack, new FuelMap(100000, 1f, 1f));
+                    int temp = melting != null ? melting.value().minTemperature : 0;
+                    temps.merge(id, temp, Math::min);
+
                     Entry existing = map.get(molten.getFluid());
                     boolean isIngot = stack.is(INGOTS);
                     // Prefer ingots as the reference item, so one unit = one ingot
@@ -94,6 +115,7 @@ public final class MetalMaterialMap {
         }
 
         SilentCompat.LOGGER.info("Gear Forge: mapped {} Foundry fluids to Silent Gear metals", count);
+        meltTemps = temps;
         return map;
     }
 }

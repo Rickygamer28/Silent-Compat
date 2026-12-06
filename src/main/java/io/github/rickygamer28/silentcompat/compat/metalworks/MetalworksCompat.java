@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
@@ -109,7 +110,7 @@ public final class MetalworksCompat {
         COMPONENTS.register(modBus);
 
         // Lets Metalworks casting tables cast molten alloy into parts and alloy ingots
-        modBus.addListener(AlloyCasting::onCastingRecipe);
+        modBus.addListener(EventPriority.LOWEST, AlloyCasting::onCastingRecipe);
 
         // Rebuild the fluid -> Silent Gear material table whenever recipes/tags reload
         NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> MetalMaterialMap.invalidate());

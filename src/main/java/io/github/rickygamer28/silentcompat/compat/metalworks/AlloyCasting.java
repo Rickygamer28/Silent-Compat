@@ -35,7 +35,8 @@ public final class AlloyCasting {
     private AlloyCasting() {}
 
     public static void onCastingRecipe(CastingRecipeEvent event) {
-        if (event.hasRecipe() || !event.isTable || !MoltenAlloy.is(event.fluid)) return;
+        // Runs last and decides alone for molten alloy: other casting handlers don't know its mix
+        if (!event.isTable || !MoltenAlloy.is(event.fluid)) return;
         if (MoltenAlloy.materialIds(event.fluid).isEmpty()) return;
 
         ItemStack cast = event.cast;

@@ -37,5 +37,9 @@
   "gui.silentcompat.gear_forge.empty": "Empty",
   "gui.silentcompat.gear_forge.status.no_metal": "No Silent Gear metals in the Foundry",
   "message.silentcompat.gear_forge.nothing_to_mix": "The basin is empty",
-  "message.silentcompat.gear_forge.crashed": "Something went wrong (%s), see the log"
+  "message.silentcompat.gear_forge.crashed": "Something went wrong (%s), see the log",
+  "tooltip.silentcompat.melt_warning.grade": "Its grade is lost if melted in a Foundry",
+  "tooltip.silentcompat.melt_warning.charge": "Its starcharge is lost if melted in a Foundry",
+  "tooltip.silentcompat.melt_warning.both": "Its grade and starcharge are lost if melted in a Foundry",
+  "tooltip.silentcompat.melt_warning.hint": "Grade and charge the cast part instead"
 }

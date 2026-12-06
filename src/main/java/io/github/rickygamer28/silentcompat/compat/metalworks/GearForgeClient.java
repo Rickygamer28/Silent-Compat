@@ -1,6 +1,15 @@
 package io.github.rickygamer28.silentcompat.compat.metalworks;
 
+import cy.jdkdigital.productivemetalworks.util.FluidHelper;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.silentchaos512.gear.api.part.MaterialGrade;
+import net.silentchaos512.gear.setup.gear.MaterialModifiers;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
@@ -25,6 +34,33 @@ public final class GearForgeClient {
     public static void init(IEventBus modBus) {
         modBus.addListener(GearForgeClient::registerScreens);
         modBus.addListener(GearForgeClient::registerClientExtensions);
+        NeoForge.EVENT_BUS.addListener(GearForgeClient::onTooltip);
+    }
+
+    /** Warn that a graded or starcharged material loses that when melted in a Foundry. */
+    private static void onTooltip(ItemTooltipEvent event) {
+        ItemStack stack = event.getItemStack();
+        if (stack.isEmpty()) return;
+        try {
+            boolean graded = MaterialModifiers.GRADE.get().readModifier(stack)
+                    .map(mod -> mod.grade() != MaterialGrade.NONE)
+                    .orElse(false);
+            boolean charged = MaterialModifiers.STARCHARGED.get().checkLevel(stack) > 0;
+            if (!graded && !charged) return;
+
+            Level level = Minecraft.getInstance().level;
+            if (level == null) return;
+            boolean melts = AlloyMelting.isAlloyIngot(stack)
+                    ? !AlloyMelting.moltenFor(level, stack).isEmpty()
+                    : FluidHelper.itemToFluid(level, stack) != null;
+            if (!melts) return;
+
+            String what = graded && charged ? "both" : graded ? "grade" : "charge";
+            event.getToolTip().add(Component.translatable("tooltip.silentcompat.melt_warning." + what).withStyle(ChatFormatting.RED));
+            event.getToolTip().add(Component.translatable("tooltip.silentcompat.melt_warning.hint").withStyle(ChatFormatting.DARK_GRAY));
+        } catch (Exception ignored) {
+            // A tooltip is never worth a crash
+        }
     }
 
     private static void registerScreens(RegisterMenuScreensEvent event) {

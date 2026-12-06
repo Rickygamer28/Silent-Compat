@@ -31,7 +31,7 @@ public final class MoltenAlloy {
         return !fluid.isEmpty() && fluid.getFluid().isSame(MetalworksCompat.MOLTEN_ALLOY.get());
     }
 
-    /** Molten alloy made of these materials (already in reduced ratio). */
+    /** Molten alloy made of these materials. */
     public static FluidStack create(List<MaterialInstance> materials, int amount) {
         List<ResourceLocation> ids = new ArrayList<>();
         for (MaterialInstance material : materials) {
@@ -39,9 +39,41 @@ public final class MoltenAlloy {
             if (id == null) throw new IllegalArgumentException("Material without an ID: " + material);
             ids.add(id);
         }
+        return createFromIds(ids, amount);
+    }
+
+    /** Molten alloy made of these material IDs (any order, any multiple of the ratio). */
+    public static FluidStack createFromIds(List<ResourceLocation> ids, int amount) {
         FluidStack stack = new FluidStack(MetalworksCompat.MOLTEN_ALLOY.get(), amount);
-        stack.set(MetalworksCompat.ALLOY_MATERIALS.get(), List.copyOf(ids));
+        stack.set(MetalworksCompat.ALLOY_MATERIALS.get(), normalize(ids));
         return stack;
+    }
+
+    /**
+     * Same mix -> same list, so alloys made in the Gear Forge, the Metal Alloyer or a melted ingot all
+     * merge in the Foundry: ratio reduced (4:2 -> 2:1), most common metal first, then by ID.
+     */
+    public static List<ResourceLocation> normalize(List<ResourceLocation> ids) {
+        Map<ResourceLocation, Integer> counts = new LinkedHashMap<>();
+        for (ResourceLocation id : ids) counts.merge(id, 1, Integer::sum);
+        int gcd = 0;
+        for (int c : counts.values()) gcd = gcd(gcd, c);
+        if (gcd <= 0) return List.of();
+
+        List<Map.Entry<ResourceLocation, Integer>> entries = new ArrayList<>(counts.entrySet());
+        entries.sort((a, b) -> a.getValue().equals(b.getValue())
+                ? a.getKey().toString().compareTo(b.getKey().toString())
+                : b.getValue() - a.getValue());
+
+        List<ResourceLocation> out = new ArrayList<>();
+        for (Map.Entry<ResourceLocation, Integer> e : entries) {
+            for (int i = 0; i < e.getValue() / gcd; i++) out.add(e.getKey());
+        }
+        return List.copyOf(out);
+    }
+
+    private static int gcd(int a, int b) {
+        return b == 0 ? a : gcd(b, a % b);
     }
 
     public static List<ResourceLocation> materialIds(FluidStack fluid) {
