@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivemetalworks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "powah"
+    }
+  ],
+  "type": "productivemetalworks:item_casting",
+  "cast": {
+    "item": "productivemetalworks:ingot_cast"
+  },
+  "consume_cast": false,
+  "fluid": {
+    "amount": 90,
+    "tag": "c:molten_energized_steel"
+  },
+  "result": {
+    "count": 1,
+    "id": "powah:steel_energized"
+  }
+}

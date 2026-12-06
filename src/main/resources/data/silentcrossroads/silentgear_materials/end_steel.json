@@ -1,0 +1,95 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "metal",
+      "endgame",
+      "casting"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "c:ingots/end_steel"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FFE6E3B5",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.end_steel"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:main": {
+      "durability": 3200.0,
+      "armor_durability": 63.0,
+      "enchantment_value": 16.0,
+      "rarity": 85.0,
+      "charging_value": 0.8,
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "minecraft:incorrect_for_netherite_tool",
+        "level_hint": "4",
+        "name": "netherite"
+      },
+      "harvest_speed": 13.0,
+      "attack_damage": 7.0,
+      "magic_damage": 4.2,
+      "attack_speed": 0.0,
+      "ranged_damage": 3.6,
+      "draw_speed": 0.0,
+      "projectile_speed": 1.0,
+      "projectile_accuracy": 1.0,
+      "armor": 24.0,
+      "armor/helmet": 4.0,
+      "armor/chestplate": 9.0,
+      "armor/leggings": 7.0,
+      "armor/boots": 4.0,
+      "armor_toughness": 8.0,
+      "magic_armor": 10.0,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:sturdy"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:void_ward"
+        }
+      ]
+    },
+    "silentgear:rod": {
+      "durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.2
+      }
+    },
+    "silentgear:tip": {
+      "durability": {
+        "operation": "ADD",
+        "value": 480.0
+      },
+      "harvest_speed": {
+        "operation": "ADD",
+        "value": 1.9
+      },
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 1.8
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 21.0
+      },
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "minecraft:incorrect_for_netherite_tool",
+        "level_hint": "4",
+        "name": "netherite"
+      }
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "metal",
+      "endgame",
+      "casting"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "c:ingots/vibranium"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF2FB9B4",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.vibranium"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:main": {
+      "durability": 5200.0,
+      "armor_durability": 97.0,
+      "enchantment_value": 28.0,
+      "rarity": 95.0,
+      "charging_value": 0.8,
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "c:incorrect_for_vibranium_tool",
+        "level_hint": "6",
+        "name": "vibranium"
+      },
+      "harvest_speed": 18.0,
+      "attack_damage": 10.0,
+      "magic_damage": 6.0,
+      "attack_speed": 0.0,
+      "ranged_damage": 4.5,
+      "draw_speed": 0.0,
+      "projectile_speed": 1.0,
+      "projectile_accuracy": 1.0,
+      "armor": 28.0,
+      "armor/helmet": 5.0,
+      "armor/chestplate": 10.0,
+      "armor/leggings": 8.0,
+      "armor/boots": 5.0,
+      "armor_toughness": 14.0,
+      "magic_armor": 11.0,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 5,
+          "trait": "silentgear:malleable"
+        },
+        {
+          "conditions": [],
+          "level": 4,
+          "trait": "silentgear:crushing"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:flame_ward"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:cure_wither"
+        }
+      ]
+    },
+    "silentgear:rod": {
+      "durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.2
+      }
+    },
+    "silentgear:tip": {
+      "durability": {
+        "operation": "ADD",
+        "value": 780.0
+      },
+      "harvest_speed": {
+        "operation": "ADD",
+        "value": 2.7
+      },
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 2.5
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 24.0
+      },
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "c:incorrect_for_vibranium_tool",
+        "level_hint": "6",
+        "name": "vibranium"
+      }
+    }
+  }
+}

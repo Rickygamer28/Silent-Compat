@@ -1,0 +1,396 @@
+"""Silent Crossroads' own metals: Silent Gear materials, molten fluids and Foundry data.
+
+Run: python3 tools/add_metals.py
+Writes:
+  - data/silentcrossroads/silentgear_materials/<id>.json   (materials authored here, not ported)
+  - data/c/tags/...                                         (common tags for mods that lack them)
+  - data/silentcrossroads/recipe/melting|casting/...        (Productive Metalworks recipes)
+  - data/c/tags/fluid/molten_<id>.json, Foundry unit map, language entries
+  - src/main/java/.../MoltenMetalsData.java                 (the fluid list the mod registers)
+
+Stats are balanced against Silent Gear 1.21's own metals:
+  iron 250 dur / 2 atk / 6 speed / 15 armor, diamond 1561 / 3 / 8 / 20+8,
+  crimson steel 2400 / 6 / 15 / 22+10, tyrian steel 3652 / 8 / 18 / 25+12 (Silent Gear's best).
+"""
+import json
+import os
+
+HERE = os.path.dirname(__file__)
+ROOT = os.path.join(HERE, "..", "src/main/resources")
+JAVA = os.path.join(HERE, "..", "src/main/java/io/github/rickygamer28/silentcrossroads/compat/metalworks/MoltenMetalsData.java")
+NS = "silentcrossroads"
+PMW = "productivemetalworks"
+INGOT, NUGGET, BLOCK = 90, 10, 810
+
+TIERS = {
+    "stone": ("stone", "1", "minecraft:incorrect_for_stone_tool"),
+    "iron": ("iron", "2", "minecraft:incorrect_for_iron_tool"),
+    "diamond": ("diamond", "3", "minecraft:incorrect_for_diamond_tool"),
+    "netherite": ("netherite", "4", "minecraft:incorrect_for_netherite_tool"),
+    # Allthemodium's own mining tiers (its block tags)
+    "allthemodium": ("allthemodium", "5", "c:incorrect_for_allthemodium_tool"),
+    "vibranium": ("vibranium", "6", "c:incorrect_for_vibranium_tool"),
+    "unobtainium": ("unobtainium", "7", "c:incorrect_for_unobtainium_tool"),
+}
+
+
+def m(name, mod, color, tier, dur, atk, speed, armor, tough, ench, rarity, traits,
+      magic=None, magic_armor=None, cats=("metal",), tip=None, rod=None, casting=True):
+    """A material. armor is the full-set total; it is split over the pieces like Silent Gear does."""
+    return dict(name=name, mod=mod, color=color, tier=tier, dur=dur, atk=atk, speed=speed, armor=armor,
+                tough=tough, ench=ench, rarity=rarity, traits=traits, magic=magic, magic_armor=magic_armor,
+                cats=list(cats), tip=tip, rod=rod, casting=casting)
+
+
+ARMOR_ONLY = [{"type": "silentgear:gear_type", "gear_type": "silentgear:armor"}]
+
+# ---------------------------------------------------------------- materials authored here
+# id: material spec. Ingredient is always #c:ingots/<ingot_tag or id>.
+MATERIALS = {
+    # Group 2: Productive Metalworks already melts these; only the Silent Gear material was missing
+    "constantan": m("Constantan", "immersiveengineering", 0xFFE0A070, "iron", 420, 2.5, 6.5, 16, 0.0, 12, 25,
+                    [("silentgear:malleable", 2), ("silentgear:soft", 1)]),
+    "iridium": m("Iridium", "alltheores", 0xFFD5DCE6, "diamond", 1300, 3.0, 9.0, 18, 4.0, 18, 55,
+                 [("silentgear:hard", 2), ("silentgear:lustrous", 1)]),
+    "allthemodium": m("Allthemodium", "allthemodium", 0xFFFFEF0E, "allthemodium", 4200, 9.0, 16.0, 26, 13.0, 25, 90,
+                      [("silentgear:malleable", 4), ("silentgear:crushing", 3), ("silentgear:brilliant", 1, ARMOR_ONLY),
+                       ("silentgear:swift_swim", 2, ARMOR_ONLY)], cats=("metal", "endgame")),
+    "vibranium": m("Vibranium", "allthemodium", 0xFF2FB9B4, "vibranium", 5200, 10.0, 18.0, 28, 14.0, 28, 95,
+                   [("silentgear:malleable", 5), ("silentgear:crushing", 4), ("silentgear:flame_ward", 1),
+                    ("silentgear:cure_wither", 1)], cats=("metal", "endgame")),
+    "unobtainium": m("Unobtainium", "allthemodium", 0xFFC55BD9, "unobtainium", 6500, 12.0, 22.0, 30, 16.0, 32, 100,
+                     [("silentgear:malleable", 5), ("silentgear:crushing", 5), ("silentgear:flame_ward", 1),
+                      ("silentgear:cure_wither", 1), ("silentgear:void_ward", 1)], cats=("metal", "endgame")),
+
+    # Group 3: new molten metals
+    "dragonsteel_fire": m("Fire Dragonsteel", "iceandfire", 0xFFD9542B, "netherite", 3400, 9.0, 13.0, 26, 11.0, 20, 95,
+                          [("silentgear:fiery", 2), ("silentgear:flame_ward", 1), ("silentgear:malleable", 3)],
+                          cats=("metal", "endgame")),
+    "dragonsteel_ice": m("Ice Dragonsteel", "iceandfire", 0xFF8ED6F0, "netherite", 3400, 9.0, 13.0, 26, 11.0, 20, 95,
+                         [("silentgear:chilled", 3), ("silentgear:snow_walker", 1), ("silentgear:malleable", 3)],
+                         cats=("metal", "endgame")),
+    "dragonsteel_lightning": m("Lightning Dragonsteel", "iceandfire", 0xFF9C6BE0, "netherite", 3400, 9.0, 13.0, 26, 11.0,
+                               20, 95, [("silentgear:accelerate", 2), ("silentgear:light", 2), ("silentgear:malleable", 3)],
+                               cats=("metal", "endgame")),
+    "soul_stained_steel": m("Soul Stained Steel", "malum", 0xFF7B4FA8, "diamond", 1000, 4.0, 7.5, 20, 3.0, 16, 60,
+                            [("silentcrossroads:weakening", 1), ("silentgear:cursed", 1)], magic=5.0, magic_armor=10.0),
+    "hallowed_gold": m("Hallowed Gold", "malum", 0xFFF2D17A, "iron", 320, 2.0, 12.0, 12, 0.0, 26, 60,
+                       [("silentgear:holy", 2), ("silentgear:brilliant", 1)], magic=4.0, magic_armor=12.0),
+    "deorum": m("Deorum", "forbidden_arcanus", 0xFFF5B84A, "iron", 600, 3.0, 10.0, 16, 1.0, 22, 65,
+                [("silentgear:holy", 1), ("silentgear:lucky", 2)], magic=3.0),
+    "draconium": m("Draconium", "draconicevolution", 0xFF7A3FB2, "netherite", 2600, 7.0, 14.0, 22, 7.0, 18, 85,
+                   [("silentgear:magnetic", 2), ("silentgear:hard", 2)], cats=("metal", "endgame")),
+    "awakened_draconium": m("Awakened Draconium", "draconicevolution", 0xFFF07A1E, "netherite", 4800, 11.0, 20.0, 28,
+                            14.0, 24, 100, [("silentgear:magnetic", 3), ("silentgear:renew", 2), ("silentgear:flame_ward", 1)],
+                            cats=("metal", "endgame")),
+    "gobber": m("Gobber", "gobber2", 0xFF4D9CE0, "diamond", 1800, 4.0, 9.0, 19, 2.0, 15, 50,
+                [("silentgear:lucky", 1), ("silentgear:flexible", 2)]),
+    "gobber_nether": m("Nether Gobber", "gobber2", 0xFFC2362D, "netherite", 2600, 6.0, 12.0, 22, 5.0, 17, 65,
+                       [("silentgear:flame_ward", 1), ("silentgear:flexible", 3)]),
+    "gobber_end": m("End Gobber", "gobber2", 0xFF9C6CD6, "netherite", 3500, 8.0, 15.0, 24, 7.0, 20, 80,
+                    [("silentgear:void_ward", 1), ("silentgear:renew", 2)], cats=("metal", "endgame")),
+    "ferricore": m("Ferricore", "justdirethings", 0xFF8FA0A8, "iron", 650, 2.5, 7.0, 16, 1.0, 12, 30,
+                   [("silentgear:magnetic", 1), ("silentgear:malleable", 2)]),
+    "blazegold": m("Blazegold", "justdirethings", 0xFFFF9E2C, "iron", 450, 3.0, 11.0, 13, 0.0, 22, 45,
+                   [("silentgear:fiery", 1), ("silentgear:flame_ward", 1)]),
+    "energized_steel": m("Energized Steel", "powah", 0xFFE6C36B, "iron", 750, 3.0, 9.0, 17, 1.0, 14, 40,
+                         [("silentgear:accelerate", 1), ("silentgear:sturdy", 1)]),
+
+    # Ender IO alloys (redstone alloy already is a Silent Gear material)
+    "conductive_alloy": m("Conductive Alloy", "enderio", 0xFFE8A783, "stone", 220, 1.5, 6.0, 11, 0.0, 14, 20,
+                          [("silentgear:soft", 1), ("silentgear:malleable", 1)]),
+    "energetic_alloy": m("Energetic Alloy", "enderio", 0xFFF0A23C, "iron", 600, 3.0, 10.0, 16, 2.0, 20, 45,
+                         [("silentgear:accelerate", 1), ("silentgear:lustrous", 1)]),
+    "vibrant_alloy": m("Vibrant Alloy", "enderio", 0xFFA6E05A, "diamond", 1400, 5.0, 13.0, 19, 4.0, 22, 65,
+                       [("silentgear:accelerate", 2), ("silentgear:light", 1)]),
+    "pulsating_alloy": m("Pulsating Alloy", "enderio", 0xFF6FD9A6, "iron", 500, 2.5, 8.0, 15, 1.0, 18, 40,
+                         [("silentgear:void_ward", 1), ("silentgear:flexible", 1)]),
+    "dark_steel": m("Dark Steel", "enderio", 0xFF4F4F55, "diamond", 1500, 4.0, 8.0, 21, 4.0, 12, 55,
+                    [("silentgear:sturdy", 2), ("silentgear:hard", 2)]),
+    "end_steel": m("End Steel", "enderio", 0xFFE6E3B5, "netherite", 3200, 7.0, 13.0, 24, 8.0, 16, 85,
+                   [("silentgear:sturdy", 3), ("silentgear:void_ward", 1)], cats=("metal", "endgame")),
+    "soularium": m("Soularium", "enderio", 0xFF6B4E35, "iron", 700, 3.0, 7.0, 15, 2.0, 14, 45,
+                   [("silentcrossroads:withering", 1), ("silentgear:ancient", 1)]),
+}
+
+# ---------------------------------------------------------------- molten metals
+# id: (mod, english fluid name, colour, light, melt temperature,
+#      {form: item id or #tag}, common tags to add {tag: item})
+# forms: ingot, nugget, block, raw. Items without a common tag get one added.
+FLUIDS = {
+    # Twilight Forest / Cataclysm (materials ported in tools/port_materials.py)
+    "fiery": ("twilightforest", "Molten Fiery Metal", 0xFFF08A1C, 15, 1300,
+              {"ingot": "#c:ingots/fiery", "block": "#c:storage_blocks/fiery"},
+              {"ingots/fiery": "twilightforest:fiery_ingot", "storage_blocks/fiery": "twilightforest:fiery_block"}),
+    "ironwood": ("twilightforest", "Molten Ironwood", 0xFF8C7A55, 6, 900,
+                 {"ingot": "#c:ingots/ironwood", "block": "#c:storage_blocks/ironwood", "raw": ("#c:raw_materials/ironwood", 180)},
+                 {"ingots/ironwood": "twilightforest:ironwood_ingot", "storage_blocks/ironwood": "twilightforest:ironwood_block"}),
+    "knightmetal": ("twilightforest", "Molten Knightmetal", 0xFFC9D6A3, 8, 1100,
+                    {"ingot": "#c:ingots/knightmetal", "block": "#c:storage_blocks/knightmetal",
+                     "raw": ("#c:raw_materials/knightmetal", 90)},
+                    {"ingots/knightmetal": "twilightforest:knightmetal_ingot",
+                     "storage_blocks/knightmetal": "twilightforest:knightmetal_block"}),
+    "steeleaf": ("twilightforest", "Molten Steeleaf", 0xFF5FA33A, 6, 700,
+                 {"ingot": "#c:ingots/steeleaf", "block": "#c:storage_blocks/steeleaf"},
+                 {"ingots/steeleaf": "twilightforest:steeleaf_ingot", "storage_blocks/steeleaf": "twilightforest:steeleaf_block"}),
+    "ignitium": ("cataclysm", "Molten Ignitium", 0xFFFFB52E, 15, 1500,
+                 {"ingot": "#c:ingots/ignitium", "block": "#c:storage_blocks/ignitium"},
+                 {"ingots/ignitium": "cataclysm:ignitium_ingot", "storage_blocks/ignitium": "cataclysm:ignitium_block"}),
+    "witherite": ("cataclysm", "Molten Witherite", 0xFF4A3A5C, 8, 1400,
+                  {"ingot": "#c:ingots/witherite", "block": "#c:storage_blocks/witherite"},
+                  {"ingots/witherite": "cataclysm:witherite_ingot", "storage_blocks/witherite": "cataclysm:witherite_block"}),
+
+    # Ice and Fire: the hottest metal there is, needs soul lava or high-powered heating coils
+    "dragonsteel_fire": ("iceandfire", "Molten Fire Dragonsteel", 0xFFD9542B, 15, 2000,
+                         {"ingot": "#c:ingots/dragonsteel_fire", "block": "#c:storage_blocks/dragonsteel_fire"},
+                         {"ingots/dragonsteel_fire": "iceandfire:dragonsteel_fire_ingot",
+                          "storage_blocks/dragonsteel_fire": "iceandfire:dragonsteel_fire_block"}),
+    "dragonsteel_ice": ("iceandfire", "Molten Ice Dragonsteel", 0xFF8ED6F0, 10, 2000,
+                        {"ingot": "#c:ingots/dragonsteel_ice", "block": "#c:storage_blocks/dragonsteel_ice"},
+                        {"ingots/dragonsteel_ice": "iceandfire:dragonsteel_ice_ingot",
+                         "storage_blocks/dragonsteel_ice": "iceandfire:dragonsteel_ice_block"}),
+    "dragonsteel_lightning": ("iceandfire", "Molten Lightning Dragonsteel", 0xFF9C6BE0, 12, 2000,
+                              {"ingot": "#c:ingots/dragonsteel_lightning", "block": "#c:storage_blocks/dragonsteel_lightning"},
+                              {"ingots/dragonsteel_lightning": "iceandfire:dragonsteel_lightning_ingot",
+                               "storage_blocks/dragonsteel_lightning": "iceandfire:dragonsteel_lightning_block"}),
+    # Malum
+    "soul_stained_steel": ("malum", "Molten Soul Stained Steel", 0xFF7B4FA8, 8, 1200,
+                           {"ingot": "#c:ingots/soul_stained_steel", "nugget": "#c:nuggets/soul_stained_steel",
+                            "block": "#c:storage_blocks/soul_stained_steel"},
+                           {"ingots/soul_stained_steel": "malum:soul_stained_steel_ingot",
+                            "nuggets/soul_stained_steel": "malum:soul_stained_steel_nugget",
+                            "storage_blocks/soul_stained_steel": "malum:block_of_soul_stained_steel"}),
+    "hallowed_gold": ("malum", "Molten Hallowed Gold", 0xFFF2D17A, 10, 1000,
+                      {"ingot": "#c:ingots/hallowed_gold", "nugget": "#c:nuggets/hallowed_gold",
+                       "block": "#c:storage_blocks/hallowed_gold"},
+                      {"ingots/hallowed_gold": "malum:hallowed_gold_ingot", "nuggets/hallowed_gold": "malum:hallowed_gold_nugget",
+                       "storage_blocks/hallowed_gold": "malum:block_of_hallowed_gold"}),
+    # Forbidden Arcanus (already tagged)
+    "deorum": ("forbidden_arcanus", "Molten Deorum", 0xFFF5B84A, 10, 1100,
+               {"ingot": "#c:ingots/deorum", "nugget": "#c:nuggets/deorum", "block": "#c:storage_blocks/deorum"}, {}),
+    # Draconic Evolution (already tagged)
+    "draconium": ("draconicevolution", "Molten Draconium", 0xFF7A3FB2, 12, 1500,
+                  {"ingot": "#c:ingots/draconium", "nugget": "#c:nuggets/draconium", "block": "#c:storage_blocks/draconium"}, {}),
+    "awakened_draconium": ("draconicevolution", "Molten Awakened Draconium", 0xFFF07A1E, 15, 2500,
+                           {"ingot": "#c:ingots/draconium_awakened", "nugget": "#c:nuggets/draconium_awakened",
+                            "block": "#c:storage_blocks/draconium_awakened"}, {}),
+    # Gobber
+    "gobber": ("gobber2", "Molten Gobber", 0xFF4D9CE0, 8, 1000,
+               {"ingot": "#c:ingots/gobber", "block": "#c:storage_blocks/gobber"},
+               {"storage_blocks/gobber": "gobber2:gobber2_block"}),
+    "gobber_nether": ("gobber2", "Molten Nether Gobber", 0xFFC2362D, 10, 1300,
+                      {"ingot": "#c:ingots/gobber_nether", "block": "#c:storage_blocks/gobber_nether"},
+                      {"storage_blocks/gobber_nether": "gobber2:gobber2_block_nether"}),
+    "gobber_end": ("gobber2", "Molten End Gobber", 0xFF9C6CD6, 12, 1500,
+                   {"ingot": "#c:ingots/gobber_end", "block": "#c:storage_blocks/gobber_end"},
+                   {"storage_blocks/gobber_end": "gobber2:gobber2_block_end"}),
+    # Just Dire Things
+    "ferricore": ("justdirethings", "Molten Ferricore", 0xFF8FA0A8, 6, 1000,
+                  {"ingot": "#c:ingots/ferricore", "block": "#c:storage_blocks/ferricore",
+                   "raw": ("#c:raw_materials/ferricore", 180)},
+                  {"storage_blocks/ferricore": "justdirethings:ferricore_block"}),
+    "blazegold": ("justdirethings", "Molten Blazegold", 0xFFFF9E2C, 12, 1200,
+                  {"ingot": "#c:ingots/blazegold", "block": "#c:storage_blocks/blazegold",
+                   "raw": ("#c:raw_materials/blazegold", 180)},
+                  {"storage_blocks/blazegold": "justdirethings:blazegold_block"}),
+    # Powah
+    "energized_steel": ("powah", "Molten Energized Steel", 0xFFE6C36B, 8, 1100,
+                        {"ingot": "#c:ingots/energized_steel", "block": "#c:storage_blocks/energized_steel"},
+                        {"ingots/energized_steel": "powah:steel_energized",
+                         "storage_blocks/energized_steel": "powah:energized_steel_block"}),
+    # Ender IO (already tagged)
+    **{name: ("enderio", english, color, light, temp,
+              {"ingot": f"#c:ingots/{name}", "nugget": f"#c:nuggets/{name}", "block": f"#c:storage_blocks/{name}"}, {})
+       for name, english, color, light, temp in [
+           ("conductive_alloy", "Molten Conductive Alloy", 0xFFE8A783, 6, 900),
+           ("redstone_alloy", "Molten Redstone Alloy", 0xFFC23B33, 7, 900),
+           ("energetic_alloy", "Molten Energetic Alloy", 0xFFF0A23C, 10, 1100),
+           ("vibrant_alloy", "Molten Vibrant Alloy", 0xFFA6E05A, 12, 1300),
+           ("pulsating_alloy", "Molten Pulsating Alloy", 0xFF6FD9A6, 10, 1100),
+           ("dark_steel", "Molten Dark Steel", 0xFF4F4F55, 6, 1300),
+           ("end_steel", "Molten End Steel", 0xFFE6E3B5, 10, 1500),
+           ("soularium", "Molten Soularium", 0xFF6B4E35, 6, 1000),
+       ]},
+}
+
+
+def write(path, obj):
+    path = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        json.dump(obj, f, indent=2)
+        f.write("\n")
+
+
+def split_armor(total):
+    helmet, chest, legs = round(total * 0.18), round(total * 0.36), round(total * 0.28)
+    return {"armor/helmet": float(helmet), "armor/chestplate": float(chest),
+            "armor/leggings": float(legs), "armor/boots": float(total - helmet - chest - legs)}
+
+
+def tier_obj(tier):
+    name, hint, tag = TIERS[tier]
+    return {"incorrect_blocks_for_tool": tag, "level_hint": hint, "name": name}
+
+
+def material_json(mid, s, ingredient_tag):
+    tier_rank = int(TIERS[s["tier"]][1])
+    cats = list(s["cats"])
+    if not any(c in cats for c in ("basic", "intermediate", "advanced", "endgame")):
+        cats.append(["basic", "basic", "intermediate", "advanced", "endgame"][min(tier_rank, 4)])
+    if s["casting"]:
+        cats.append("casting")  # cast-only with Silent Gear Metalworks; ignored without it
+
+    main = {
+        "durability": float(s["dur"]),
+        "armor_durability": float(round(s["dur"] / 60 + 10)),
+        "enchantment_value": float(s["ench"]),
+        "rarity": float(s["rarity"]),
+        "charging_value": 0.8,
+        "harvest_tier": tier_obj(s["tier"]),
+        "harvest_speed": float(s["speed"]),
+        "attack_damage": float(s["atk"]),
+        "magic_damage": float(s["magic"] if s["magic"] is not None else round(s["atk"] * 0.6, 1)),
+        "attack_speed": 0.0,
+        "ranged_damage": float(round(1.5 + s["atk"] * 0.3, 1)),
+        "draw_speed": 0.0,
+        "projectile_speed": 1.0,
+        "projectile_accuracy": 1.0,
+        "armor": float(s["armor"]),
+        **split_armor(s["armor"]),
+        "armor_toughness": float(s["tough"]),
+        "magic_armor": float(s["magic_armor"] if s["magic_armor"] is not None else round(s["armor"] * 0.4)),
+        "traits": [{"conditions": t[2] if len(t) > 2 else [], "level": t[1], "trait": t[0]} for t in s["traits"]],
+    }
+    tip = s["tip"] or {
+        "durability": {"operation": "ADD", "value": float(round(s["dur"] * 0.15))},
+        "harvest_speed": {"operation": "ADD", "value": float(round(s["speed"] * 0.15, 1))},
+        "attack_damage": {"operation": "ADD", "value": float(round(s["atk"] * 0.25, 1))},
+        "rarity": {"operation": "ADD", "value": float(round(s["rarity"] * 0.25))},
+        "harvest_tier": tier_obj(s["tier"]),
+    }
+    rod = s["rod"] or {"durability": {"operation": "MULTIPLY_TOTAL", "value": 0.2}}
+    return {
+        "type": "silentgear:simple",
+        "parent": "silentgear:empty",
+        "crafting": {"can_salvage": True, "categories": cats, "gear_type_blacklist": [],
+                     "ingredient": {"tag": ingredient_tag}, "part_substitutes": {}},
+        "display": {"color": "#%08X" % s["color"], "main_texture_type": "HIGH_CONTRAST",
+                    "name": {"translate": f"material.{NS}.{mid}"}, "name_prefix": ""},
+        "properties": {"silentgear:main": main, "silentgear:rod": rod, "silentgear:tip": tip},
+    }
+
+
+def loaded(*mods):
+    return [{"type": "neoforge:mod_loaded", "modid": m} for m in mods]
+
+
+def not_empty(tag):
+    return {"type": "neoforge:not", "value": {"type": "neoforge:tag_empty", "tag": tag}}
+
+
+def main():
+    lang = {}
+
+    # Materials
+    for mid, s in MATERIALS.items():
+        ingot_tag = FLUIDS[mid][5]["ingot"][1:] if mid in FLUIDS else f"c:ingots/{mid}"
+        write(f"data/{NS}/silentgear_materials/{mid}.json", material_json(mid, s, ingot_tag))
+        lang[f"material.{NS}.{mid}"] = s["name"]
+
+    # Fluids and Foundry data
+    units = {}
+    java_rows = []
+    for fid, (mod, english, color, light, temp, forms, ctags) in FLUIDS.items():
+        fluid = f"{NS}:molten_{fid}"
+        fluid_tag = f"c:molten_{fid}"
+        write(f"data/c/tags/fluid/molten_{fid}.json", {"replace": False, "values": [{"id": fluid, "required": False}]})
+        for tag, item in ctags.items():
+            write(f"data/c/tags/item/{tag}.json", {"replace": False, "values": [{"id": item, "required": False}]})
+
+        for form, source in forms.items():
+            amount = {"ingot": INGOT, "nugget": NUGGET, "block": BLOCK}.get(form)
+            if form == "raw":
+                source, amount = source
+            tag = source[1:]
+            write(f"data/{NS}/recipe/melting/{fid}_{form}.json", {
+                "neoforge:conditions": loaded(PMW, mod) + [not_empty(tag)],
+                "type": f"{PMW}:item_melting",
+                "ingredient": {"tag": tag},
+                "maximum_temperature": 0,
+                "minimum_temperature": temp,
+                "result": [{"amount": amount, "id": fluid}],
+            })
+
+        # Casting back. Result items come from the tag the recipe melts, resolved at load time is not
+        # possible, so cast into the mod's own item.
+        def first_item(form):
+            tag = forms[form][1:]
+            short = tag.split(":", 1)[1]
+            return ctags.get(short) or CAST_RESULTS.get((fid, form))
+
+        for form, cast, kind, amount in (("ingot", f"{PMW}:ingot_cast", "item_casting", INGOT),
+                                          ("nugget", f"{PMW}:nugget_cast", "item_casting", NUGGET),
+                                          ("block", None, "block_casting", BLOCK)):
+            if form not in forms:
+                continue
+            item = first_item(form)
+            if not item:
+                raise SystemExit(f"no cast result for {fid} {form}")
+            recipe = {"neoforge:conditions": loaded(PMW, mod), "type": f"{PMW}:{kind}",
+                      "cast": {"item": cast} if cast else [], "consume_cast": False,
+                      "fluid": {"amount": amount, "tag": fluid_tag}, "result": {"count": 1, "id": item}}
+            write(f"data/{NS}/recipe/casting/{fid}_{form}.json", recipe)
+
+        units[fluid] = {"neoforge:conditions": loaded(PMW),
+                        "units": [{"amount": NUGGET, "unit": "nugget"}, {"amount": INGOT, "unit": "ingot"},
+                                  {"amount": BLOCK, "unit": "block"}]}
+        lang[f"fluid_type.{NS}.molten_{fid}"] = english
+        java_rows.append(f'            new Spec("{fid}", 0x{color:08X}, {light}, {temp})')
+
+    path = f"data/{PMW}/data_maps/fluid/unit_map.json"
+    existing = json.load(open(os.path.join(ROOT, path)))
+    existing["values"].update(units)
+    write(path, existing)
+
+    lang_path = f"assets/{NS}/lang/en_us.json"
+    d = json.load(open(os.path.join(ROOT, lang_path)))
+    d.update(lang)
+    write(lang_path, d)
+
+    with open(JAVA, "w") as f:
+        f.write("package io.github.rickygamer28.silentcrossroads.compat.metalworks;\n\n"
+                "import java.util.List;\n\n"
+                "/** Generated by tools/add_metals.py - edit the script, not this file. */\n"
+                "final class MoltenMetalsData {\n"
+                "    record Spec(String name, int color, int light, int temperature) {}\n\n"
+                "    static final List<Spec> ALL = List.of(\n" + ",\n".join(java_rows) + "\n    );\n\n"
+                "    private MoltenMetalsData() {}\n}\n")
+    print(f"{len(MATERIALS)} materials, {len(FLUIDS)} molten metals")
+
+
+# Cast results for forms whose items are already tagged by their own mod
+CAST_RESULTS = {
+    ("deorum", "ingot"): "forbidden_arcanus:deorum_ingot",
+    ("deorum", "nugget"): "forbidden_arcanus:deorum_nugget",
+    ("deorum", "block"): "forbidden_arcanus:deorum_block",
+    ("draconium", "ingot"): "draconicevolution:draconium_ingot",
+    ("draconium", "nugget"): "draconicevolution:draconium_nugget",
+    ("draconium", "block"): "draconicevolution:draconium_block",
+    ("awakened_draconium", "ingot"): "draconicevolution:awakened_draconium_ingot",
+    ("awakened_draconium", "nugget"): "draconicevolution:awakened_draconium_nugget",
+    ("awakened_draconium", "block"): "draconicevolution:awakened_draconium_block",
+    ("gobber", "ingot"): "gobber2:gobber2_ingot",
+    ("gobber_nether", "ingot"): "gobber2:gobber2_ingot_nether",
+    ("gobber_end", "ingot"): "gobber2:gobber2_ingot_end",
+    ("ferricore", "ingot"): "justdirethings:ferricore_ingot",
+    ("blazegold", "ingot"): "justdirethings:blazegold_ingot",
+    **{(n, "ingot"): f"enderio:{n}_ingot" for n in ("conductive_alloy", "redstone_alloy", "energetic_alloy", "vibrant_alloy",
+                                                   "pulsating_alloy", "dark_steel", "end_steel", "soularium")},
+    **{(n, "nugget"): f"enderio:{n}_nugget" for n in ("conductive_alloy", "redstone_alloy", "energetic_alloy", "vibrant_alloy",
+                                                     "pulsating_alloy", "dark_steel", "end_steel", "soularium")},
+    **{(n, "block"): f"enderio:{n}_block" for n in ("conductive_alloy", "redstone_alloy", "energetic_alloy", "vibrant_alloy",
+                                                   "pulsating_alloy", "dark_steel", "end_steel", "soularium")},
+}
+
+main()

@@ -15,18 +15,28 @@ Silent Crossroads adds Silent Gear materials for items from other mods. Each one
 | Create | Andesite Alloy |
 | Vanilla | Chains, Ender Pearl, Nether Star, Echo Shard, Heart of the Sea, Nautilus Shell and more |
 
+### More metals
+
+| Mod | Metals |
+|---|---|
+| Allthemodium | Allthemodium, Vibranium, Unobtainium (with Allthemodium's own mining tiers) |
+| All The Ores / Immersive Engineering | Iridium, Constantan |
+| Ice and Fire | Fire, Ice and Lightning Dragonsteel |
+| Malum | Soul Stained Steel, Hallowed Gold |
+| Forbidden Arcanus | Deorum |
+| Draconic Evolution | Draconium, Awakened Draconium |
+| Gobber | Gobber, Nether Gobber, End Gobber |
+| Just Dire Things | Ferricore, Blazegold |
+| Powah | Energized Steel |
+| Ender IO | Conductive, Energetic, Vibrant and Pulsating Alloy, Dark Steel, End Steel, Soularium (Redstone Alloy is already in Silent Gear) |
+
+Their stats sit on a ladder against Silent Gear's own metals: iron-tier metals near iron, diamond-tier near diamond, the endgame ones above tyrian steel, up to Unobtainium at the top. Made with `tools/add_metals.py`.
+
 ### In the Foundry (with Productive Metalworks)
 
-Fiery, Ironwood, Knightmetal, Steeleaf, Ignitium and Witherite get molten versions. Their ingots, blocks and raw forms melt in the Foundry and cast back into ingots (ingot cast) and blocks (casting basin). With Silent Gear Metalworks installed, their parts are cast like Silent Gear's own metals, and they can be mixed into alloys in the Gear Forge. Gem and mob-drop materials stay on the crafting table.
+Every metal above, plus Fiery, Ironwood, Knightmetal, Steeleaf, Ignitium, Witherite and Ender IO's Redstone Alloy, melts in the Foundry and casts back into ingots, nuggets (where the mod has them) and blocks. With Silent Gear Metalworks installed, their parts are cast like Silent Gear's own metals, and all of them can be mixed into alloys in the Gear Forge. Gem and mob-drop materials stay on the crafting table.
 
-| Metal | Melts at | Raw form |
-|---|---|---|
-| Steeleaf | 700 | |
-| Ironwood | 900 | Raw Ironwood (2 ingots) |
-| Knightmetal | 1100 | Armor Shard Cluster (1 ingot) |
-| Fiery | 1300 | |
-| Witherite | 1400 | |
-| Ignitium | 1500 | |
+Most melt with lava (1500). Dragonsteel (2000) and Awakened Draconium (2500) need a hotter Foundry: Allthemodium's soul lava or high-powered heating coils (3000).
 
 New traits: Mana Regen, Mana Boost, Spell Damage (Ars Nouveau), Swiftness, Knockback, Swift Sneak, Thorny, Withering, Weakening.
 

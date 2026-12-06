@@ -1,0 +1,95 @@
+{
+  "type": "silentgear:simple",
+  "parent": "silentgear:empty",
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "metal",
+      "intermediate",
+      "casting"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "c:ingots/ferricore"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF8FA0A8",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.ferricore"
+    },
+    "name_prefix": ""
+  },
+  "properties": {
+    "silentgear:main": {
+      "durability": 650.0,
+      "armor_durability": 21.0,
+      "enchantment_value": 12.0,
+      "rarity": 30.0,
+      "charging_value": 0.8,
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "minecraft:incorrect_for_iron_tool",
+        "level_hint": "2",
+        "name": "iron"
+      },
+      "harvest_speed": 7.0,
+      "attack_damage": 2.5,
+      "magic_damage": 1.5,
+      "attack_speed": 0.0,
+      "ranged_damage": 2.2,
+      "draw_speed": 0.0,
+      "projectile_speed": 1.0,
+      "projectile_accuracy": 1.0,
+      "armor": 16.0,
+      "armor/helmet": 3.0,
+      "armor/chestplate": 6.0,
+      "armor/leggings": 4.0,
+      "armor/boots": 3.0,
+      "armor_toughness": 1.0,
+      "magic_armor": 6.0,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:magnetic"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:malleable"
+        }
+      ]
+    },
+    "silentgear:rod": {
+      "durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.2
+      }
+    },
+    "silentgear:tip": {
+      "durability": {
+        "operation": "ADD",
+        "value": 98.0
+      },
+      "harvest_speed": {
+        "operation": "ADD",
+        "value": 1.1
+      },
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 0.6
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 8.0
+      },
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "minecraft:incorrect_for_iron_tool",
+        "level_hint": "2",
+        "name": "iron"
+      }
+    }
+  }
+}
