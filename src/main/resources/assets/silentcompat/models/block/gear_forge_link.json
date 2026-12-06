@@ -1,7 +1,7 @@
 {
-  "parent": "minecraft:block/cube_column",
+  "parent": "silentcompat:block/overlay_all",
   "textures": {
-    "end": "minecraft:block/polished_blackstone",
-    "side": "minecraft:block/cut_copper"
+    "base": "productivemetalworks:block/black_fire_bricks",
+    "overlay": "silentcompat:block/gear_forge_link_overlay"
   }
 }

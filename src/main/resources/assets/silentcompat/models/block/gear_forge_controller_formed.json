@@ -1,8 +1,8 @@
 {
-  "parent": "minecraft:block/orientable",
+  "parent": "silentcompat:block/overlay_front",
   "textures": {
-    "top": "minecraft:block/polished_blackstone",
-    "side": "minecraft:block/polished_blackstone_bricks",
-    "front": "minecraft:block/blast_furnace_front_on"
+    "base": "productivemetalworks:block/black_fire_bricks",
+    "overlay": "silentcompat:block/gear_forge_bricks_overlay",
+    "front": "silentcompat:block/gear_forge_controller_front_on"
   }
 }
