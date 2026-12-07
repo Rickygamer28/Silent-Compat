@@ -24,20 +24,20 @@
   "parent": "silentgear:empty",
   "properties": {
     "silentgear:main": {
-      "armor": 22.0,
+      "armor": 23.0,
       "armor/boots": 4,
-      "armor/chestplate": 8,
+      "armor/chestplate": 9,
       "armor/helmet": 4,
       "armor/leggings": 6,
-      "armor_durability": 25.0,
+      "armor_durability": 26.0,
       "armor_toughness": 8.0,
       "attack_damage": 6.0,
       "attack_speed/axe": 0.0,
       "charging_value": 1.1,
       "draw_speed": 0.15,
-      "durability": 2036.0,
+      "durability": 2060.0,
       "enchantment_value": 16.0,
-      "harvest_speed": 13.0,
+      "harvest_speed": 13.5,
       "harvest_tier": {
         "incorrect_blocks_for_tool": "twilightforest:incorrect_for_fiery_tool",
         "level_hint": "4",
@@ -79,7 +79,7 @@
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 1,
           "trait": "silentgear:magmatic"
         },
         {

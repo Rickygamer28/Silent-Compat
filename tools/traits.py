@@ -537,7 +537,8 @@ trait("soul_siphon", "Soul Siphon", "Kills add half a soul per level to Mystical
       [hook("soul_jar", value=0.5)], conditions=TOOL)
 trait("mimic", "Mimic", "Repeats the strongest other trait on the gear, up to Mimic's level", [hook("mimic")])
 
-# Silent Gear traits reused where they are exactly the idea
+# Silent Gear traits reused where they are exactly the idea (their max levels, for auto_level)
+SG_MAX_LEVEL = {"silentgear:magmatic": 1, "silentgear:fiery": 2}
 SG = {"magmatic": "silentgear:magmatic", "fiery": "silentgear:fiery"}
 
 # ---------------------------------------------------------------- who gets what: material -> [(trait, level, part)]
@@ -834,7 +835,7 @@ def is_major(tid):
 
 def auto_level(tid, level, part, fixed, band):
     """Stone and iron 1, diamond 2 (1 for major traits), netherite 2, Allthemodium tier and up 3; parts 1."""
-    max_level = TRAITS[tid]["max_level"] if tid in TRAITS else 5
+    max_level = TRAITS[tid]["max_level"] if tid in TRAITS else SG_MAX_LEVEL.get(tid, 1)
     if fixed or band is None:
         return min(level, max_level)
     if part:
