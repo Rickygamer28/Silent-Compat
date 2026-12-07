@@ -1,0 +1,24 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.wardens_resolve.desc"
+  },
+  "effects": [
+    {
+      "cleared_effects": [
+        "minecraft:darkness"
+      ],
+      "type": "silentgear:cancel_effects"
+    },
+    {
+      "attacker_tag": "silentcrossroads:wardens",
+      "dodge_chance_per_level": 0.0,
+      "reduction_per_level": 0.08,
+      "type": "silentcrossroads:damage_reduction"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.wardens_resolve"
+  }
+}

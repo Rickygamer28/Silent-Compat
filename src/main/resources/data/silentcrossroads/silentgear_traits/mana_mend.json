@@ -1,0 +1,19 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.mana_mend.desc"
+  },
+  "effects": [
+    {
+      "cost": 60,
+      "hook": "mana_mend",
+      "interval_seconds": 2,
+      "type": "silentcrossroads:mod_hook",
+      "value_per_level": 1
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.mana_mend"
+  }
+}

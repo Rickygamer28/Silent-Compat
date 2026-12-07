@@ -384,6 +384,32 @@ public final class ModApis {
         }
     }
 
+    // ================================================================== Botania: Mana Mend
+
+    public static final class Botania {
+        /** Botania Revived moved Botania's API package; the official mod keeps vazkii's. */
+        private static final String[] HANDLERS = {"velrondevs.botania.api.mana.ManaItemHandler",
+                "vazkii.botania.api.mana.ManaItemHandler"};
+
+        /** Takes mana from the player's mana tablets, rings and other mana items, as Botania's tools do. */
+        public static boolean requestMana(ItemStack gear, Player player, int mana) {
+            if (!loaded("botania") || mana <= 0) return false;
+            for (String handler : HANDLERS) {
+                try {
+                    Object instance = method(handler, "instance").invoke(null);
+                    return (boolean) method(handler, "requestManaExactForTool", ItemStack.class, Player.class,
+                            int.class, boolean.class).invoke(instance, gear, player, mana, true);
+                } catch (ClassNotFoundException e) {
+                    // try the other package
+                } catch (Throwable t) {
+                    fail("Botania mana", t);
+                    return false;
+                }
+            }
+            return false;
+        }
+    }
+
     // ================================================================== Ars Nouveau: Spellbound
 
     public static final class ArsNouveau {

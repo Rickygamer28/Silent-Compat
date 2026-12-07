@@ -1,0 +1,34 @@
+{
+  "conditions": [
+    {
+      "gear_type": "silentgear:armor",
+      "type": "silentgear:gear_type"
+    }
+  ],
+  "description": {
+    "translate": "trait.silentcrossroads.evasive.desc"
+  },
+  "effects": [
+    {
+      "attribute_modifiers": {
+        "all/any": [
+          {
+            "attribute": "apothic_attributes:dodge_chance",
+            "operation": "add_value",
+            "values": [
+              0.02,
+              0.04,
+              0.06,
+              0.08
+            ]
+          }
+        ]
+      },
+      "type": "silentgear:attribute"
+    }
+  ],
+  "max_level": 4,
+  "name": {
+    "translate": "trait.silentcrossroads.evasive"
+  }
+}

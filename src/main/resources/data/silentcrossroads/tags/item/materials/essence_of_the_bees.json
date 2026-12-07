@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "the_bumblezone:essence_of_the_bees",
+      "required": false
+    }
+  ]
+}

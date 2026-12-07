@@ -1,0 +1,29 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.beenergized.desc"
+  },
+  "effects": [
+    {
+      "potion_effects": {
+        "silentgear:armor": [
+          {
+            "duration": 38,
+            "effect": "the_bumblezone:beenergized",
+            "levels": [
+              1,
+              1,
+              2
+            ],
+            "type": "trait_level"
+          }
+        ]
+      },
+      "type": "silentgear:wielder_effect"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.beenergized"
+  }
+}

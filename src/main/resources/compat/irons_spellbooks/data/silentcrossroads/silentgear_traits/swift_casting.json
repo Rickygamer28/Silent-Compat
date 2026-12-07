@@ -1,0 +1,46 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.swift_casting.desc"
+  },
+  "effects": [
+    {
+      "attribute_modifiers": {
+        "all/any": [
+          {
+            "attribute": "irons_spellbooks:cooldown_reduction",
+            "operation": "add_value",
+            "values": [
+              0.04,
+              0.08,
+              0.12,
+              0.16
+            ]
+          }
+        ]
+      },
+      "type": "silentgear:attribute"
+    },
+    {
+      "attribute_modifiers": {
+        "all/any": [
+          {
+            "attribute": "irons_spellbooks:cast_time_reduction",
+            "operation": "add_value",
+            "values": [
+              0.04,
+              0.08,
+              0.12,
+              0.16
+            ]
+          }
+        ]
+      },
+      "type": "silentgear:attribute"
+    }
+  ],
+  "max_level": 4,
+  "name": {
+    "translate": "trait.silentcrossroads.swift_casting"
+  }
+}

@@ -35,7 +35,11 @@ Silent Crossroads adds Silent Gear materials for items from other mods. Each one
 | Occultism / Eidolon | Iesnium, Pewter, Arcane Gold |
 | ProjectE / ProjectExpansion / Refined Storage | Dark Matter, Red Matter, Ianthium, Quartz Enriched Iron and Copper |
 | Astral Sorcery, Excessive Utilities, Time Vortex, Twilight Forest | Starmetal, Demon Metal, Enchanted Metal, Evil Infused Iron, Zeiton, Zeiton Steel, Artronic Gold, Dwarf Star Alloy, Wrought Iron, Bedrockium, Unstable Ingot |
-| Antarchy / Buddycards | Titanium, Buddysteel, Perfect Buddysteel |
+| Buddycards | Buddysteel, Perfect Buddysteel |
+| The Aether / The Undergarden | Zanite, Gravitite; Cloggrum, Froststeel, Regalium, Utherium, Forgotten Metal |
+| Botania (Revived) | Manasteel, Elementium, Terrasteel, Gaia Spirit Ingot, Mana Diamond, Dragonstone |
+| Embers / Iron's Spells | Dawnstone, Dwarven Mithril; Arcane Ingot, Mithril, Pyrium |
+| Oritech / Industrial Foregoing | Energite, Fluxite, Adamant, Duratium, Prometheum; Pink Slime |
 
 Their stats sit on one ladder built around Silent Gear's own metals (`LADDER` in `tools/add_metals.py`): iron tier 250 to 650 durability, diamond tier 900 to 1800, netherite tier 2000 to 3700 (tyrian steel is 3652), then Allthemodium 4200, Vibranium 5200, Unobtainium 6500 and the Allthemodium alloys up to 8000. Inside a tier, materials keep their order from weakest to strongest. Netherite-tier and higher materials can also coat other gear. Made with `tools/add_metals.py` and `tools/group5.py`.
 
@@ -45,7 +49,7 @@ AE2 Certus, Charged Certus and Fluix, the six Ender IO crystals, Malum Cthonic G
 
 ### Handles, bindings, grips, fletchings, coatings and tips
 
-92 part-only materials from mod items (`tools/parts.py`): metal, wood and bone rods, strings, silks, ropes and vines, leathers, furs and magic fabrics, feathers, scales, shells and boss drops as coatings, teeth, claws and spikes as tips, and boss eyes, tears and cores as jewelry settings.
+139 part-only materials from mod items (`tools/parts.py`): metal, wood and bone rods, strings, silks, ropes and vines, leathers, furs and magic fabrics, feathers, scales, shells and boss drops as coatings, teeth, claws and spikes as tips, and boss eyes, tears and cores as jewelry settings.
 
 Boss and creature drops include Ice and Fire's Dragon Bone and Witherbone handles, its dragon scales (one coating per element: the fire, ice and lightning colours each protect armor against their own element and dragon's breath), Hydra and Sea Serpent Fangs, Dread Shards, Deathworm Chitin, Siren Tears and Cockatrice Eyes; Cataclysm's Essence of the Storm, Void Core, Lava Power Cell, Chitin Claw, Void Jaw, Blazing Bone, Dying Ember, Lacrima and Amethyst Crab Shell; and Twilight Forest's Fiery Blood, Fiery Tears, Exanimate Essence, Borer Essence and Knightmetal Shards.
 
@@ -81,13 +85,15 @@ Most melt with lava (1500). Hotter metals (Dragonsteel, Cursium, Enderite, Supre
 
 ### Traits
 
-Nearly every material has a signature trait built on what its mod is known for (`tools/traits.py`, 235 traits). Most use Silent Gear's own effect types; seven new effect types add damage, repair and potion effects that depend on a condition (night, moon phase, rain, water, sunlight, sneaking and more), damage reduction against bosses and mob groups, pull-on-hit, Second Wind and Reveal.
+Nearly every material has a signature trait built on what its mod is known for (`tools/traits.py`, 273 traits). Most use Silent Gear's own effect types; seven new effect types add damage, repair and potion effects that depend on a condition (night, moon phase, rain, water, sunlight, sneaking and more), damage reduction against bosses and mob groups, pull-on-hit, Second Wind and Reveal.
 
 Traits that use another mod's potion effects or attributes ship in that mod's compat pack and only load when it is installed: Alex's Mobs, Ars Nouveau, L_Ender's Cataclysm, Ice and Fire, Malum, Occultism, Pastel, Thaumaturge and Twilight Forest. Boss and mob groups are entity tags under `silentcrossroads:` (for example `crimson_cult`, `ignis`, `end_mobs`), so packs can add their own mobs.
 
 A `mod_hook` effect type covers the traits that use another mod's own systems: Forge Energy stored on gear (any FE charger fills it; it can stand in for durability, add damage, give effects or shield armor), Thaumaturge vis aura repair, Forbidden Arcanus Aureal, ProjectE EMC, Klein Stars and area mining, Ender IO Soul Vials, Travel Anchors and liquid XP, Mystical Agriculture essence and Soul Jars, EvilCraft blood, Eidolon soul shards, Astral Sorcery attunement, Occultism familiars, and binding to an ME or RS interface so mined drops go into the network. These call the other mod by reflection, so none of them is needed to build or run; without the mod the trait does nothing.
 
 Each material carries its signature trait plus whichever of Silent Gear's traits and ours fit it, with no cap on the count (`tools/trait_sets.py`). Traits repeat across materials on purpose: not every pack has every mod, and parts such as coatings, tips and grips are a way to add a trait to gear. Levels follow where the material sits in progression: early game 1, mid game 2, late game 3, endgame 4 (never above a trait's maximum), with drawbacks heavier early and lighter later. High-tier coatings carry the material's traits one level lower. Materials whose own tools never lose durability in their mod (Dark and Red Matter, End Gobber, Allthemodium, Vibranium, Unobtainium and their alloys, ichor) have the Unbreakable trait.
+
+Traits for the newer mods: Zanite Edge (stronger the more worn, like Aether zanite), Gravitite Pulse, Skyborn, Ambrosial, Utheric and Forgotten Wrath (Undergarden mobs), Froststeel Chill, Regal Luster, Mana Mend (repairs from Botania mana items), Pixie's Grace, Gaia's Bane, Ashen Ward, Inflictor (less damage from the kind that last hit you), Emberforged, Iron's Spells spell power for each school plus Mana Well and Swift Casting, Apotheosis Keen Edge, Vampiric, Evasive and Armor Shredder, Echo Sense, Warden's Resolve, Sculk Bane, Soul Siphon, Hive Ambassador, Beenergized, Sticky Honey, Energite Cell, Flux Capacitor, Overclocked and Slime Bounce.
 
 Other traits: Soulbound (the item stays with you when you die), Replant (harvesting a grown crop replants it), Radiation Shield (armor counts as Mekanism hazmat gear, 25% of a full suit per level), Wrench (sneak-right-click rotates a block), Spellbound (hits cast the Ars Nouveau spell book or parchment in your offhand) Dragon Strike (fire, ice or lightning breath on a hit every 4 seconds, on the dragonsteels and their alloys), Lich, Hydra and Snow Queen Bane (each on drops from the Twilight boss before), Mirrored (immune to the Gorgon's stare and the Cockatrice's Wither), Trophy Hunter (bosses may drop an extra drop), Bonded (gear grows stronger the more you use it) and full-set bonuses for the Dragonsteels, Knightmetal, End Gobber, Awakened Draconium, Red Matter and Frostforged Steel.
 

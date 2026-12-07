@@ -1,0 +1,40 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "gem",
+      "intermediate"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/water_essence"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF3A8AE8",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.water_essence"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:setting": {
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:aquatic"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:swift_swim"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

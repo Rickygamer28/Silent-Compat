@@ -1,0 +1,40 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "gem",
+      "intermediate"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/ember_crystal"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FFF08A3A",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.ember_crystal"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:setting": {
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:emberforged"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:heat_resistant"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

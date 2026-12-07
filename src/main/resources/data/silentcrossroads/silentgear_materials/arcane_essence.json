@@ -1,0 +1,40 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "gem",
+      "basic"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/arcane_essence"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF5AA8F0",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.arcane_essence"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:setting": {
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:mana_well"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:arcane_focus"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

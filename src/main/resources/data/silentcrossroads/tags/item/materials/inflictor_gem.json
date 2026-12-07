@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "embers:inflictor_gem",
+      "required": false
+    },
+    {
+      "id": "embers:inflictor_gem_charged",
+      "required": false
+    }
+  ]
+}

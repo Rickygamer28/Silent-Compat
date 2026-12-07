@@ -138,6 +138,17 @@ public final class TraitEvents {
         return millibuckets - remaining;
     }
 
+    // ------------------------------------------------------------------ Zanite Edge: faster the more worn
+
+    @SubscribeEvent
+    public static void onBreakSpeed(net.neoforged.neoforge.event.entity.player.PlayerEvent.BreakSpeed event) {
+        ItemStack tool = event.getEntity().getMainHandItem();
+        float bonus = TraitScan.total(TraitScan.find(tool, Hook.ZANITE));
+        if (bonus > 0) {
+            event.setNewSpeed(event.getNewSpeed() * (1f + bonus * ModHookEffect.wornFraction(tool)));
+        }
+    }
+
     // ------------------------------------------------------------------ Trophy Hunter: extra boss drops
 
     @SubscribeEvent

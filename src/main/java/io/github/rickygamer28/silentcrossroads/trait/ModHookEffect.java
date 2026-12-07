@@ -66,10 +66,18 @@ public class ModHookEffect extends TraitEffect {
     private static final String OVERCHARGE_KEY = "silentcrossroads_overcharge";
     private static final String SPELL_KEY = "silentcrossroads_spellbound";
     private static final String STRIKE_KEY = "silentcrossroads_dragon_strike";
+    private static final String INFLICT_TYPE = "silentcrossroads_inflictor_type";
+    private static final String INFLICT_TIME = "silentcrossroads_inflictor_time";
     public static final String BOND_KEY = "silentcrossroads_bond";
     /** Uses per bond step, and the bonus each step gives. */
     public static final int BOND_USES = 200;
     public static final float BOND_STEP = 0.02f;
+
+    /** 0 for new gear, 1 for gear about to break. */
+    public static float wornFraction(ItemStack gear) {
+        int max = gear.getMaxDamage();
+        return max <= 0 ? 0f : Math.min(1f, gear.getDamageValue() / (float) max);
+    }
 
     /** Bond steps this gear has earned, capped at 5 per trait level. */
     public static int bondSteps(ItemStack gear, int level) {
@@ -155,7 +163,10 @@ public class ModHookEffect extends TraitEffect {
                         player.addEffect(new MobEffectInstance(holder, 60, lvl - 1, true, false, true)));
             }
             case MIMIC -> forEachMimicked(context, (other, ctx) -> other.onUpdate(ctx, equipped));
-            default -> {
+            case MANA_MEND -> {
+                if (!gear.isDamaged() || player.tickCount % (Math.max(1, interval) * 20) != 0) return;
+                int points = Math.min(gear.getDamageValue(), Math.max(1, Math.round(value * lvl)));
+                if (ModApis.Botania.requestMana(gear, player, cost * points)) repair(gear, points);
             }
         }
     }
@@ -240,6 +251,7 @@ public class ModHookEffect extends TraitEffect {
                 yield baseValue * (1f + value * lvl * damageBonus());
             }
             case BONDED -> baseValue * (1f + BOND_STEP * bondSteps(gear, lvl) * damageBonus());
+            case ZANITE -> baseValue * (1f + value * lvl * wornFraction(gear) * damageBonus());
             case PRIMAL_ASPECTS -> {
                 if (!ids.isEmpty()) {
                     String id = ids.get(player.getRandom().nextInt(ids.size()));
@@ -288,6 +300,18 @@ public class ModHookEffect extends TraitEffect {
     public float onEntityIncomingDamage(ItemStack armor, int traitLevel, LivingEntity target, DamageSource source,
                                         float amountIn, float originalAmount) {
         if (target.level().isClientSide || Config.disabled(this)) return amountIn;
+        if (hook == Hook.INFLICTOR) {
+            CompoundTag data = target.getPersistentData();
+            String type = source.typeHolder().unwrapKey().map(k -> k.location().toString()).orElse("");
+            long now = target.level().getGameTime();
+            float result = amountIn;
+            if (type.equals(data.getString(INFLICT_TYPE)) && now - data.getLong(INFLICT_TIME) < interval * 20L) {
+                result = amountIn * (1f - Math.min(0.6f, value * traitLevel * (float) Config.get(Config.DAMAGE_REDUCTION)));
+            }
+            data.putString(INFLICT_TYPE, type);
+            data.putLong(INFLICT_TIME, now);
+            return result;
+        }
         if (hook == Hook.ENERGY_SHIELD) {
             float share = (float) (value * traitLevel * Config.get(Config.DAMAGE_REDUCTION));
             float absorbed = amountIn * Math.min(0.8f, share);
@@ -447,7 +471,13 @@ public class ModHookEffect extends TraitEffect {
         // grows stronger with use: damage and a chance to save durability (stored on the item)
         BONDED,
         // bosses may drop one extra of their drops (TraitEvents)
-        TROPHY_HUNTER;
+        TROPHY_HUNTER,
+        // more damage (here) and mining speed (TraitEvents) the more worn the gear is, like Aether zanite
+        ZANITE,
+        // repairs from Botania mana items in the inventory
+        MANA_MEND,
+        // armor: less damage from the kind of damage that last hit you, for a while (Embers' inflictor gem)
+        INFLICTOR;
 
         public static final Codec<Hook> CODEC = StringRepresentable.fromEnum(Hook::values);
 

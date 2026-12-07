@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:warden",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:stalker",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "gear_type": "silentgear:armor",
+      "type": "silentgear:gear_type"
+    }
+  ],
+  "description": {
+    "translate": "trait.silentcrossroads.pixie_grace.desc"
+  },
+  "effects": [
+    {
+      "dodge_chance_per_level": 0.03,
+      "reduction_per_level": 0.0,
+      "type": "silentcrossroads:damage_reduction"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.pixie_grace"
+  }
+}

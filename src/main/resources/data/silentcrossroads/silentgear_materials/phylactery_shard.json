@@ -1,0 +1,45 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "gem",
+      "endgame"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/phylactery_shard"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF8A1A2A",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.phylactery_shard"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:setting": {
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:blood_pact"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:evoker"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:cursed"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

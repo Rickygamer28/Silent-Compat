@@ -1,0 +1,29 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.keen_edge.desc"
+  },
+  "effects": [
+    {
+      "attribute_modifiers": {
+        "all/any": [
+          {
+            "attribute": "apothic_attributes:crit_chance",
+            "operation": "add_value",
+            "values": [
+              0.03,
+              0.06,
+              0.09,
+              0.12
+            ]
+          }
+        ]
+      },
+      "type": "silentgear:attribute"
+    }
+  ],
+  "max_level": 4,
+  "name": {
+    "translate": "trait.silentcrossroads.keen_edge"
+  }
+}

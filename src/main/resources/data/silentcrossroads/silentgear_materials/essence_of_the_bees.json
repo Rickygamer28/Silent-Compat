@@ -1,0 +1,45 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "gem",
+      "advanced"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/essence_of_the_bees"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FFF0D85A",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.essence_of_the_bees"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:setting": {
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:beenergized"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:hive_ambassador"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:renew"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

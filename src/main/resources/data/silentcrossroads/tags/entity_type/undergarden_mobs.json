@@ -1,0 +1,61 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "undergarden:rotling",
+      "required": false
+    },
+    {
+      "id": "undergarden:rotwalker",
+      "required": false
+    },
+    {
+      "id": "undergarden:rotbeast",
+      "required": false
+    },
+    {
+      "id": "undergarden:rotbelcher",
+      "required": false
+    },
+    {
+      "id": "undergarden:brute",
+      "required": false
+    },
+    {
+      "id": "undergarden:nargoyle",
+      "required": false
+    },
+    {
+      "id": "undergarden:muncher",
+      "required": false
+    },
+    {
+      "id": "undergarden:sploogie",
+      "required": false
+    },
+    {
+      "id": "undergarden:gwib",
+      "required": false
+    },
+    {
+      "id": "undergarden:stoneborn",
+      "required": false
+    },
+    {
+      "id": "undergarden:scintling",
+      "required": false
+    },
+    {
+      "id": "undergarden:denizen",
+      "required": false
+    },
+    {
+      "id": "undergarden:forgotten",
+      "required": false
+    },
+    {
+      "id": "undergarden:forgotten_guardian",
+      "required": false
+    }
+  ]
+}

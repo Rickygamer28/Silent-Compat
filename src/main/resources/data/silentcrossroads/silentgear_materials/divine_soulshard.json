@@ -1,0 +1,40 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "gem",
+      "advanced"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/divine_soulshard"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FFF0E8A0",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.divine_soulshard"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:setting": {
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:divinity"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:holy"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

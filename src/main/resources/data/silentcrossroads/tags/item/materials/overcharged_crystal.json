@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "oritech:overcharged_crystal",
+      "required": false
+    }
+  ]
+}

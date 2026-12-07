@@ -1,0 +1,40 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "gem",
+      "basic"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/ambrosium"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FFF0E85A",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.ambrosium"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:setting": {
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:ambrosial"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:renew"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

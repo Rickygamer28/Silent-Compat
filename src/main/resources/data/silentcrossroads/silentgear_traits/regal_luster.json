@@ -1,0 +1,38 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.regal_luster.desc"
+  },
+  "effects": [
+    {
+      "attribute_modifiers": {
+        "all/any": [
+          {
+            "attribute": "minecraft:generic.luck",
+            "operation": "add_value",
+            "values": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          }
+        ]
+      },
+      "type": "silentgear:attribute"
+    },
+    {
+      "enchantments": {
+        "minecraft:fortune": [
+          1,
+          1,
+          2
+        ]
+      },
+      "type": "silentgear:enchantment"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.regal_luster"
+  }
+}

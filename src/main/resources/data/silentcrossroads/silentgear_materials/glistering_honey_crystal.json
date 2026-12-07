@@ -1,0 +1,40 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "gem",
+      "intermediate"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/glistering_honey_crystal"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FFF0C84A",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.glistering_honey_crystal"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:setting": {
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:hive_ambassador"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:beenergized"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

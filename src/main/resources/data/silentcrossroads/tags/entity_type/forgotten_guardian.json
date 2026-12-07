@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "undergarden:forgotten_guardian",
+      "required": false
+    },
+    {
+      "id": "undergarden:forgotten",
+      "required": false
+    }
+  ]
+}

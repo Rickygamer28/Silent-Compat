@@ -162,6 +162,16 @@ ENTITY_TAGS = {
     "hydra": e("twilightforest:hydra"),
     "snow_queen": e("twilightforest:snow_queen", "twilightforest:snow_guardian"),
     "gaze_mobs": e("iceandfire:gorgon", "iceandfire:cockatrice"),
+    "undergarden_mobs": e(*(f"undergarden:{m}" for m in (
+        "rotling", "rotwalker", "rotbeast", "rotbelcher", "brute", "nargoyle", "muncher", "sploogie", "gwib",
+        "stoneborn", "scintling", "denizen", "forgotten", "forgotten_guardian"))),
+    "forgotten_guardian": e("undergarden:forgotten_guardian", "undergarden:forgotten"),
+    "aether_bosses": e("aether:slider", "aether:valkyrie_queen", "aether:sun_spirit", "aether:valkyrie"),
+    "gaia_guardian": e("botania:doppleganger"),
+    "wardens": e("minecraft:warden", "deeperdarker:stalker"),
+    "sculk_mobs": e("minecraft:warden", "deeperdarker:stalker", "deeperdarker:sculk_snapper",
+                    "deeperdarker:sculk_centipede", "deeperdarker:sculk_leech", "deeperdarker:shattered",
+                    "deeperdarker:shriek_worm", "deeperdarker:angler_fish"),
     "ignis": e("cataclysm:ignis"),
     "harbinger": e("cataclysm:the_harbinger"),
     "ancient_remnant": e("cataclysm:ancient_remnant", "cataclysm:modern_remnant"),
@@ -395,6 +405,93 @@ for _el, _name, _what in (("fire", "Fire", "sets the target ablaze"),
     trait(f"dragon_strike_{_el}", f"Dragon Strike: {_name}",
           f"A hit {_what} and deals 15% more damage per level, once every 4 seconds, for 2 durability",
           [hook("dragon_strike", value=0.15, cost=2, interval=4, ids=[_el])], conditions=TOOL)
+# ---------------------------------------------------------------- 0.14: traits for the new mods
+# The Aether
+trait("zanite_edge", "Zanite Edge", "Like Aether zanite tools: the more worn it is, the more damage and mining "
+      "speed it has (up to +15% per level at no durability left)", [hook("zanite", value=0.15)], conditions=TOOL)
+trait("gravitite_pulse", "Gravitite Pulse", "Hits lift the target off the ground like gravitite tools",
+      [target("minecraft:levitation", 0.5)], conditions=TOOL)
+trait("ambrosial", "Ambrosial", "More maximum health", [attr("minecraft:generic.max_health", [1.0, 2.0, 3.0, 4.0])],
+      max_level=4)
+trait("skyborn", "Skyborn", "Less fall damage; less damage from the Aether's bosses",
+      [negate("minecraft:is_fall", 0.2), reduce(0.05, attacker_tag=T_("aether_bosses"))])
+# The Undergarden
+trait("utheric", "Utheric", "More damage to the Undergarden's rotspawn and other mobs; less damage from them",
+      [cdmg(0.2, target_tag=T_("undergarden_mobs")), reduce(0.05, attacker_tag=T_("undergarden_mobs"))])
+trait("forgotten_wrath", "Forgotten Wrath", "Much more damage to Undergarden mobs, like Forgotten tools; less "
+      "damage from the Forgotten Guardian", [cdmg(0.35, target_tag=T_("undergarden_mobs")),
+                                             reduce(0.08, attacker_tag=T_("forgotten_guardian"))], conditions=TOOL)
+trait("froststeel_chill", "Froststeel Chill", "Hits slow the target, like froststeel tools",
+      [target("minecraft:slowness", 1, amplifier=1)], conditions=TOOL)
+trait("regal_luster", "Regal Luster", "Luck and Fortune, from the Undergarden's royal gem",
+      [attr("minecraft:generic.luck", [1.0, 2.0, 3.0]), enchant("minecraft:fortune", [1, 1, 2])])
+# Botania
+trait("mana_mend", "Mana Mend", "Repairs by drawing Botania mana from mana tablets and rings in your inventory "
+      "(like manasteel gear); faster per level", [hook("mana_mend", value=1, cost=60, interval=2)])
+trait("pixie_grace", "Pixie's Grace", "Chance to dodge a hit, like elementium armor's pixies",
+      [reduce(dodge=0.03)], conditions=ARMOR)
+trait("gaia_bane", "Gaia's Bane", "More damage to the Gaia Guardian; less damage from it",
+      [cdmg(0.25, target_tag=T_("gaia_guardian")), reduce(0.08, attacker_tag=T_("gaia_guardian"))])
+# Embers
+trait("ashen_ward", "Ashen Ward", "Less fire and projectile damage, like the ashen cloak",
+      [negate("minecraft:is_fire", 0.15), reduce(0.05, projectiles=True)], conditions=ARMOR)
+trait("inflictor", "Inflictor", "Armor: after a hit, takes 10% less per level from the same kind of damage for 10 "
+      "seconds, like the inflictor gem", [hook("inflictor", value=0.1, interval=10)], conditions=ARMOR)
+trait("emberforged", "Emberforged", "Fire Aspect on weapons, and more damage in the Nether",
+      [enchant("minecraft:fire_aspect", [1, 1, 2]), cdmg(0.1, "in_nether")], conditions=TOOL)
+# Iron's Spells 'n Spellbooks: spell power per school, like their wizard armor
+for _tid, _name, _attr, _what in (
+        ("arcane_focus", "Arcane Focus", "spell_power", "spell power"),
+        ("pyromancy", "Pyromancy", "fire_spell_power", "fire spell power"),
+        ("cryomancy", "Cryomancy", "ice_spell_power", "ice spell power"),
+        ("stormcasting", "Stormcasting", "lightning_spell_power", "lightning spell power"),
+        ("divinity", "Divinity", "holy_spell_power", "holy spell power"),
+        ("blood_pact", "Blood Pact", "blood_spell_power", "blood spell power"),
+        ("evoker", "Evoker", "evocation_spell_power", "evocation spell power"),
+        ("sculk_whisper", "Eldritch Whisper", "eldritch_spell_power", "eldritch spell power")):
+    trait(_tid, _name, f"+5% {_what} per level (Iron's Spells)",
+          [attr(f"irons_spellbooks:{_attr}", [0.05, 0.1, 0.15, 0.2])], max_level=4, mod="irons_spellbooks")
+trait("mana_well", "Mana Well", "More Iron's Spells mana and mana regeneration",
+      [attr("irons_spellbooks:max_mana", [25.0, 50.0, 75.0, 100.0]),
+       attr("irons_spellbooks:mana_regen", [0.05, 0.1, 0.15, 0.2])], max_level=4, mod="irons_spellbooks")
+trait("swift_casting", "Swift Casting", "Shorter Iron's Spells cooldowns and cast times",
+      [attr("irons_spellbooks:cooldown_reduction", [0.04, 0.08, 0.12, 0.16]),
+       attr("irons_spellbooks:cast_time_reduction", [0.04, 0.08, 0.12, 0.16])], max_level=4, mod="irons_spellbooks")
+# Apotheosis (Apothic Attributes)
+trait("keen_edge", "Keen Edge", "+3% critical strike chance per level (Apotheosis)",
+      [attr("apothic_attributes:crit_chance", [0.03, 0.06, 0.09, 0.12])], max_level=4, mod="apothic_attributes")
+trait("vampiric", "Vampiric", "Heals for 2% of damage dealt per level (Apotheosis life steal)",
+      [attr("apothic_attributes:life_steal", [0.02, 0.04, 0.06, 0.08])], max_level=4, mod="apothic_attributes",
+      conditions=TOOL)
+trait("evasive", "Evasive", "+2% dodge chance per level (Apotheosis)",
+      [attr("apothic_attributes:dodge_chance", [0.02, 0.04, 0.06, 0.08])], max_level=4, mod="apothic_attributes",
+      conditions=ARMOR)
+trait("armor_shredder", "Armor Shredder", "Hits ignore 5% of the target's armor per level (Apotheosis armor shred)",
+      [attr("apothic_attributes:armor_shred", [0.05, 0.1, 0.15, 0.2])], max_level=4, mod="apothic_attributes",
+      conditions=TOOL)
+# Deeper and Darker
+trait("echo_sense", "Echo Sense", "Mobs near you glow while you stand in the dark", [reveal(6, "dark")])
+trait("wardens_resolve", "Warden's Resolve", "Immune to Darkness; less damage from the Warden and the Stalker",
+      [cancel("minecraft:darkness"), reduce(0.08, attacker_tag=T_("wardens"))])
+trait("sculk_bane", "Sculk Bane", "More damage to the Warden and sculk creatures", [cdmg(0.2, target_tag=T_("sculk_mobs"))])
+trait("soul_siphon", "Soul Siphon", "Kills give a few seconds of Regeneration",
+      [hook("kill_effect", interval=4, effect="minecraft:regeneration")], conditions=TOOL)
+# The Bumblezone
+trait("hive_ambassador", "Hive Ambassador", "Immune to the Bumblezone's Wrath of the Hive",
+      [cancel("the_bumblezone:wrath_of_the_hive")], max_level=1, mod="the_bumblezone")
+trait("beenergized", "Beenergized", "The Bumblezone's Beenergized while worn: faster movement",
+      [wielder("the_bumblezone:beenergized", [1, 1, 2])], mod="the_bumblezone")
+trait("sticky_honey", "Sticky Honey", "Hits slow the target", [target("minecraft:slowness", 1)], conditions=TOOL)
+# Oritech and Industrial Foregoing
+trait("energite_cell", "Energite Cell", "Holds 250k FE per level; spends 100 FE instead of durability",
+      [energy(250000, 100)])
+trait("flux_capacitor", "Flux Capacitor", "Holds 150k FE per level; each hit spends 300 FE for +8% damage per level",
+      [energy(150000), hook("energy_strike", value=0.08, cost=300)], conditions=TOOL)
+trait("overclocked", "Overclocked", "Holds 500k FE per level; spends 150 FE instead of durability and gives Haste "
+      "while held", [energy(500000, 150), hook("energy_effect", cost=20, effect="minecraft:haste")])
+trait("slime_bounce", "Slime Bounce", "Less fall damage and more knockback resistance, from pink slime",
+      [negate("minecraft:is_fall", 0.25),
+       attr("minecraft:generic.knockback_resistance", [0.1, 0.2, 0.3], key="armor/armor")])
 trait("forged", "Forged", "More armor", [attr("minecraft:generic.armor", [1.0, 2.0, 3.0], key="armor/armor")])
 trait("regal", "Regal", "Luck", [attr("minecraft:generic.luck", [1.0, 2.0, 3.0])])
 trait("naga_venom", "Naga Venom", "Poisons targets", [target("minecraft:poison", 2)])
