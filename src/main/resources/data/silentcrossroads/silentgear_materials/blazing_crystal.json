@@ -81,12 +81,12 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:flame_ward"
+          "trait": "silentcrossroads:fiery_forge"
         },
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:heat_resistant"
+          "trait": "silentgear:mighty"
         }
       ]
     },

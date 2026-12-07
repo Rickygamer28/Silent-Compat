@@ -80,6 +80,9 @@ public final class Config {
     public static final ModConfigSpec.BooleanValue BLINK = BUILDER
             .comment("Allow sneak-jump blinking (Alienis Cap).")
             .define("enable_blink", true);
+    public static final ModConfigSpec.BooleanValue RECALL = BUILDER
+            .comment("Allow Recall (sneak-right-click to teleport to your bed or world spawn).")
+            .define("enable_recall", true);
     public static final ModConfigSpec.DoubleValue TELEPORT_COOLDOWN = BUILDER
             .comment("Multiplies teleport and blink cooldowns.")
             .defineInRange("teleport_cooldown_multiplier", 1.0, 0.0, 100.0);

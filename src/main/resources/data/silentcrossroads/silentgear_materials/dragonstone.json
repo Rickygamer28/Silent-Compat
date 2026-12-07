@@ -134,12 +134,7 @@
         {
           "conditions": [],
           "level": 2,
-          "trait": "silentcrossroads:mana_mend"
-        },
-        {
-          "conditions": [],
-          "level": 1,
-          "trait": "silentgear:brilliant"
+          "trait": "silentgear:mighty"
         }
       ]
     },

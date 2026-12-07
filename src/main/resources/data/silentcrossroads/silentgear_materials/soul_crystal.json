@@ -25,13 +25,13 @@
       "traits": [
         {
           "conditions": [],
-          "level": 3,
-          "trait": "silentgear:renew"
+          "level": 1,
+          "trait": "silentgear:kitty_vision"
         },
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:kitty_vision"
+          "level": 3,
+          "trait": "silentcrossroads:ward_shell"
         }
       ]
     },

@@ -51,13 +51,13 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:refractive"
+          "level": 2,
+          "trait": "silentgear:lucky"
         },
         {
           "conditions": [],
           "level": 2,
-          "trait": "silentgear:lucky"
+          "trait": "silentcrossroads:gilded"
         }
       ]
     }

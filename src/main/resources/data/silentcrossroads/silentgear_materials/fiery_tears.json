@@ -26,17 +26,34 @@
         {
           "conditions": [],
           "level": 3,
+          "trait": "silentcrossroads:fiery_forge"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:thermocouple"
+        }
+      ]
+    },
+    "silentgear:tip": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 2.0
+      },
+      "durability": {
+        "operation": "ADD",
+        "value": 120.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
           "trait": "silentcrossroads:ghast_bane"
         },
         {
           "conditions": [],
           "level": 2,
           "trait": "silentgear:fiery"
-        },
-        {
-          "conditions": [],
-          "level": 1,
-          "trait": "silentgear:flame_ward"
         }
       ]
     }

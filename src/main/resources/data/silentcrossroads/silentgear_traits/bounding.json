@@ -17,6 +17,18 @@
             ],
             "type": "trait_level"
           }
+        ],
+        "silentgear:curio": [
+          {
+            "duration": 38,
+            "effect": "minecraft:jump_boost",
+            "levels": [
+              1,
+              1,
+              2
+            ],
+            "type": "trait_level"
+          }
         ]
       },
       "type": "silentgear:wielder_effect"

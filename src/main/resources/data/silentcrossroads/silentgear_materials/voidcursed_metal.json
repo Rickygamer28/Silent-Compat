@@ -74,6 +74,11 @@
         },
         {
           "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:ghost_ward"
+        },
+        {
+          "conditions": [],
           "level": 2,
           "trait": "silentcrossroads:void_hunger"
         }
@@ -130,6 +135,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentcrossroads:second_wind"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:ghost_ward"
         },
         {
           "conditions": [],

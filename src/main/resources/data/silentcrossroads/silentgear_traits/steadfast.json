@@ -1,0 +1,19 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.steadfast.desc"
+  },
+  "effects": [
+    {
+      "cleared_effects": [
+        "minecraft:weakness",
+        "minecraft:mining_fatigue"
+      ],
+      "type": "silentgear:cancel_effects"
+    }
+  ],
+  "max_level": 1,
+  "name": {
+    "translate": "trait.silentcrossroads.steadfast"
+  }
+}

@@ -71,6 +71,11 @@
         },
         {
           "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:bountiful_harvest"
+        },
+        {
+          "conditions": [],
           "level": 2,
           "trait": "silentcrossroads:essence_harvest"
         }

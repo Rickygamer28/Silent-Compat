@@ -30,8 +30,8 @@
         },
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:flame_ward"
+          "level": 3,
+          "trait": "silentcrossroads:fiery_forge"
         }
       ]
     }

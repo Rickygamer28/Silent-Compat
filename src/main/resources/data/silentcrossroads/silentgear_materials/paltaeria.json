@@ -81,12 +81,7 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:flutter"
-        },
-        {
-          "conditions": [],
-          "level": 1,
-          "trait": "silentgear:light"
+          "trait": "silentgear:moonwalker"
         }
       ]
     },

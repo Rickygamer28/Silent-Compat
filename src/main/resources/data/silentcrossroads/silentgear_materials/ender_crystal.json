@@ -81,12 +81,12 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:void_ward"
+          "trait": "silentgear:reach"
         },
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:reach"
+          "trait": "silentgear:magnetic"
         }
       ]
     },

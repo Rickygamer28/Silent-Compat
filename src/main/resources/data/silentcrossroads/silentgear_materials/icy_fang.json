@@ -45,6 +45,11 @@
           "conditions": [],
           "level": 2,
           "trait": "silentcrossroads:froststeel_chill"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:deep_freeze"
         }
       ]
     }

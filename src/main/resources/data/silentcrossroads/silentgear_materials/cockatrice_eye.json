@@ -25,13 +25,35 @@
       "traits": [
         {
           "conditions": [],
+          "level": 1,
+          "trait": "silentgear:kitty_vision"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:steadfast"
+        }
+      ]
+    },
+    "silentgear:tip": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 1.5
+      },
+      "durability": {
+        "operation": "ADD",
+        "value": 100.0
+      },
+      "traits": [
+        {
+          "conditions": [],
           "level": 2,
           "trait": "silentcrossroads:petrify"
         },
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:kitty_vision"
+          "level": 2,
+          "trait": "silentgear:jagged"
         }
       ]
     }

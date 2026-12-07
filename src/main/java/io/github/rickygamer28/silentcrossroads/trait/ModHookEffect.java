@@ -67,6 +67,7 @@ public class ModHookEffect extends TraitEffect {
     private static final String SPELL_KEY = "silentcrossroads_spellbound";
     private static final String STRIKE_KEY = "silentcrossroads_dragon_strike";
     private static final String INFLICT_TYPE = "silentcrossroads_inflictor_type";
+    public static final String GRIEVOUS_KEY = "silentcrossroads_grievous_until";
     private static final String INFLICT_TIME = "silentcrossroads_inflictor_time";
     public static final String BOND_KEY = "silentcrossroads_bond";
     /** Uses per bond step, and the bonus each step gives. */
@@ -163,6 +164,20 @@ public class ModHookEffect extends TraitEffect {
                         player.addEffect(new MobEffectInstance(holder, 60, lvl - 1, true, false, true)));
             }
             case MIMIC -> forEachMimicked(context, (other, ctx) -> other.onUpdate(ctx, equipped));
+            case WARD_SHELL -> {
+                if (!second || !equipped) return;
+                int quiet = player.tickCount - player.getLastHurtByMobTimestamp();
+                float cap = value * lvl;
+                if (quiet > interval * 20 && player.getAbsorptionAmount() < cap) {
+                    player.setAbsorptionAmount(Math.min(cap, player.getAbsorptionAmount() + 1f));
+                }
+            }
+            case XP_MEND -> {
+                if (!gear.isDamaged() || player.tickCount % (Math.max(1, interval) * 20) != 0) return;
+                if (player.totalExperience <= 0 && player.experienceLevel <= 0) return;
+                player.giveExperiencePoints(-1);
+                repair(gear, Math.min(gear.getDamageValue(), Math.max(1, Math.round(amount * lvl))));
+            }
             case MANA_MEND -> {
                 if (!gear.isDamaged() || player.tickCount % (Math.max(1, interval) * 20) != 0) return;
                 int points = Math.min(gear.getDamageValue(), Math.max(1, Math.round(value * lvl)));
@@ -252,6 +267,21 @@ public class ModHookEffect extends TraitEffect {
             }
             case BONDED -> baseValue * (1f + BOND_STEP * bondSteps(gear, lvl) * damageBonus());
             case ZANITE -> baseValue * (1f + value * lvl * wornFraction(gear) * damageBonus());
+            case DEEP_FREEZE -> {
+                target.setTicksFrozen(Math.max(target.getTicksFrozen(), target.getTicksRequiredToFreeze() + 40 * lvl));
+                yield baseValue;
+            }
+            case LUCKY_STRIKE -> player.getRandom().nextFloat() < value * lvl
+                    ? baseValue * (1f + amount * (float) Config.get(Config.DAMAGE_BONUS)) : baseValue;
+            case GRIEVOUS -> {
+                target.getPersistentData().putLong(GRIEVOUS_KEY, player.level().getGameTime() + interval * 20L * lvl);
+                yield baseValue;
+            }
+            case BLOOD_PRICE -> {
+                if (player.getFoodData().getFoodLevel() <= 6) yield baseValue;
+                player.causeFoodExhaustion(amount);
+                yield baseValue * (1f + value * lvl * damageBonus());
+            }
             case PRIMAL_ASPECTS -> {
                 if (!ids.isEmpty()) {
                     String id = ids.get(player.getRandom().nextInt(ids.size()));
@@ -477,7 +507,10 @@ public class ModHookEffect extends TraitEffect {
         // repairs from Botania mana items in the inventory
         MANA_MEND,
         // armor: less damage from the kind of damage that last hit you, for a while (Embers' inflictor gem)
-        INFLICTOR;
+        INFLICTOR,
+        // generic versions of mod traits: freeze, absorption shell, XP repair, crits, no-heal, pets, hunger for damage,
+        // extra crop drops, teleport home
+        DEEP_FREEZE, WARD_SHELL, XP_MEND, LUCKY_STRIKE, GRIEVOUS, BEASTMASTER, BLOOD_PRICE, BOUNTIFUL, RECALL;
 
         public static final Codec<Hook> CODEC = StringRepresentable.fromEnum(Hook::values);
 

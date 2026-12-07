@@ -26,12 +26,34 @@
         {
           "conditions": [],
           "level": 2,
+          "trait": "silentcrossroads:fiery_forge"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:searing"
+        }
+      ]
+    },
+    "silentgear:tip": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 1.5
+      },
+      "durability": {
+        "operation": "ADD",
+        "value": 90.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:emberforged"
         },
         {
           "conditions": [],
           "level": 2,
-          "trait": "silentgear:heat_resistant"
+          "trait": "silentgear:fiery"
         }
       ]
     }

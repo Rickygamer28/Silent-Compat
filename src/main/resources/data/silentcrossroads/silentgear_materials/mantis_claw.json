@@ -44,6 +44,11 @@
         {
           "conditions": [],
           "level": 1,
+          "trait": "silentcrossroads:grievous_wounds"
+        },
+        {
+          "conditions": [],
+          "level": 1,
           "trait": "silentcrossroads:mantis_strike"
         }
       ]

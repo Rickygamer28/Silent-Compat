@@ -15,6 +15,16 @@
             ],
             "type": "trait_level"
           }
+        ],
+        "silentgear:curio": [
+          {
+            "duration": 38,
+            "effect": "minecraft:water_breathing",
+            "levels": [
+              1
+            ],
+            "type": "trait_level"
+          }
         ]
       },
       "type": "silentgear:wielder_effect"

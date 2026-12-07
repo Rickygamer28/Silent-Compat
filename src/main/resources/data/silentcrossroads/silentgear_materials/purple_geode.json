@@ -133,13 +133,8 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:void_ward"
-        },
-        {
-          "conditions": [],
           "level": 2,
-          "trait": "silentgear:stellar"
+          "trait": "silentgear:bastion"
         }
       ]
     },

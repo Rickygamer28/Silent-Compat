@@ -81,12 +81,12 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:jagged"
+          "trait": "silentcrossroads:shade"
         },
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:void_ward"
+          "level": 2,
+          "trait": "silentgear:cursed"
         }
       ]
     },

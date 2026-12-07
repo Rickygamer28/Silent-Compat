@@ -26,12 +26,12 @@
         {
           "conditions": [],
           "level": 2,
-          "trait": "silentgear:light"
+          "trait": "silentgear:moonwalker"
         },
         {
           "conditions": [],
           "level": 2,
-          "trait": "silentgear:moonwalker"
+          "trait": "silentcrossroads:sky_walker"
         }
       ]
     }

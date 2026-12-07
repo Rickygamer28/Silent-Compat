@@ -1,0 +1,18 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.experience_mend.desc"
+  },
+  "effects": [
+    {
+      "amount": 2,
+      "hook": "xp_mend",
+      "interval_seconds": 2,
+      "type": "silentcrossroads:mod_hook"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.experience_mend"
+  }
+}

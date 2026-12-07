@@ -67,6 +67,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentcrossroads:frostproof"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:deep_freeze"
         }
       ]
     },

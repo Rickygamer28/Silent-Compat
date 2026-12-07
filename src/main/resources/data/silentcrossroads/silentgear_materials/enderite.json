@@ -70,6 +70,11 @@
         },
         {
           "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:recall"
+        },
+        {
+          "conditions": [],
           "level": 1,
           "trait": "silentcrossroads:void_rift"
         }
@@ -116,6 +121,11 @@
           "conditions": [],
           "level": 3,
           "trait": "silentgear:reach"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:recall"
         },
         {
           "conditions": [],

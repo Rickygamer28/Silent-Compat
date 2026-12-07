@@ -67,6 +67,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentcrossroads:chaotic_overload"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:chaos_strike"
         }
       ]
     },

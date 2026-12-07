@@ -21,7 +21,19 @@
   },
   "parent": "silentgear:empty",
   "properties": {
-    "silentgear:setting": {
+    "silentgear:coating": {
+      "armor_durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.25
+      },
+      "armor_toughness": {
+        "operation": "ADD",
+        "value": 2.5
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 18.0
+      },
       "traits": [
         {
           "conditions": [],
@@ -32,6 +44,20 @@
           "conditions": [],
           "level": 3,
           "trait": "silentgear:bastion"
+        }
+      ]
+    },
+    "silentgear:setting": {
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:bastion"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:ward_shell"
         }
       ]
     }

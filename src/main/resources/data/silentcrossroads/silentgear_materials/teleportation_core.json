@@ -26,12 +26,12 @@
         {
           "conditions": [],
           "level": 3,
-          "trait": "silentcrossroads:alienis_cap"
+          "trait": "silentcrossroads:overreach"
         },
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:void_ward"
+          "level": 3,
+          "trait": "silentcrossroads:sky_walker"
         }
       ]
     }

@@ -71,6 +71,11 @@
         {
           "conditions": [],
           "level": 2,
+          "trait": "silentcrossroads:recall"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:ender_lock"
         }
       ]
@@ -116,6 +121,11 @@
           "conditions": [],
           "level": 3,
           "trait": "silentgear:bastion"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:recall"
         },
         {
           "conditions": [],

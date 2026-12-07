@@ -81,12 +81,12 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:venom"
+          "trait": "silentcrossroads:quicksilver"
         },
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:lustrous"
+          "trait": "silentgear:cure_poison"
         }
       ]
     },

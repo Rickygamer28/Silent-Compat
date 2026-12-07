@@ -71,6 +71,11 @@
           "conditions": [],
           "level": 2,
           "trait": "silentgear:bastion"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:steadfast"
         }
       ]
     },
@@ -120,6 +125,11 @@
           "conditions": [],
           "level": 3,
           "trait": "silentgear:bastion"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:steadfast"
         }
       ]
     },

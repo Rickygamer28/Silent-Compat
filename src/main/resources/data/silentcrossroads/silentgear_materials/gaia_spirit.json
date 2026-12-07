@@ -26,17 +26,34 @@
         {
           "conditions": [],
           "level": 3,
+          "trait": "silentgear:mighty"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:ward_shell"
+        }
+      ]
+    },
+    "silentgear:tip": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 3.0
+      },
+      "durability": {
+        "operation": "ADD",
+        "value": 180.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
           "trait": "silentcrossroads:gaia_bane"
         },
         {
           "conditions": [],
           "level": 3,
           "trait": "silentgear:mighty"
-        },
-        {
-          "conditions": [],
-          "level": 3,
-          "trait": "silentcrossroads:mana_mend"
         }
       ]
     }

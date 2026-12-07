@@ -26,12 +26,12 @@
         {
           "conditions": [],
           "level": 2,
-          "trait": "silentgear:aquatic"
+          "trait": "silentgear:swift_swim"
         },
         {
           "conditions": [],
           "level": 2,
-          "trait": "silentgear:swift_swim"
+          "trait": "silentcrossroads:tidal"
         }
       ]
     }

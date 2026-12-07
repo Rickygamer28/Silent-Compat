@@ -1,0 +1,17 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.recall.desc"
+  },
+  "effects": [
+    {
+      "hook": "recall",
+      "interval_seconds": 300,
+      "type": "silentcrossroads:mod_hook"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.recall"
+  }
+}

@@ -80,13 +80,13 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:gold_digger"
+          "level": 2,
+          "trait": "silentcrossroads:gilded"
         },
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:malleable"
+          "level": 2,
+          "trait": "silentgear:lucky"
         }
       ]
     },

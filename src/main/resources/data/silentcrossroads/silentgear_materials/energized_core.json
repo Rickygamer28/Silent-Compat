@@ -31,7 +31,7 @@
         {
           "conditions": [],
           "level": 3,
-          "trait": "silentgear:accelerate"
+          "trait": "silentcrossroads:swiftness"
         }
       ]
     }

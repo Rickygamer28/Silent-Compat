@@ -81,12 +81,12 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:refractive"
+          "trait": "silentcrossroads:grasp"
         },
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:imperial"
+          "trait": "silentgear:lucky"
         }
       ]
     },

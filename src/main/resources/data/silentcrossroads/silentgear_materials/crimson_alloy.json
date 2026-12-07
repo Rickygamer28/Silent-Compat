@@ -67,6 +67,11 @@
         {
           "conditions": [],
           "level": 2,
+          "trait": "silentcrossroads:blood_price"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:crimson_rite"
         }
       ]

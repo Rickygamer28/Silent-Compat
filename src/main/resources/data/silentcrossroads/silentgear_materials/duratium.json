@@ -54,6 +54,11 @@
       "traits": [
         {
           "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:second_wind"
+        },
+        {
+          "conditions": [],
           "level": 2,
           "trait": "silentgear:sturdy"
         },
@@ -96,6 +101,11 @@
       "ranged_damage": 3.5,
       "rarity": 85.0,
       "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:second_wind"
+        },
         {
           "conditions": [],
           "level": 3,

@@ -75,13 +75,13 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentcrossroads:flux_capacitor"
+          "level": 2,
+          "trait": "silentcrossroads:swiftness"
         },
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:accelerate"
+          "level": 2,
+          "trait": "silentcrossroads:frenzy"
         }
       ]
     },

@@ -21,7 +21,19 @@
   },
   "parent": "silentgear:empty",
   "properties": {
-    "silentgear:setting": {
+    "silentgear:coating": {
+      "armor_durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.3
+      },
+      "armor_toughness": {
+        "operation": "ADD",
+        "value": 3.0
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 20.0
+      },
       "traits": [
         {
           "conditions": [],
@@ -37,6 +49,20 @@
           "conditions": [],
           "level": 3,
           "trait": "silentcrossroads:void_heart"
+        }
+      ]
+    },
+    "silentgear:setting": {
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:shade"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:steadfast"
         }
       ]
     }

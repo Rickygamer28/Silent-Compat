@@ -81,12 +81,7 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:brilliant"
-        },
-        {
-          "conditions": [],
-          "level": 1,
-          "trait": "silentgear:lustrous"
+          "trait": "silentgear:lucky"
         }
       ]
     },

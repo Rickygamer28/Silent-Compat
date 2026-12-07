@@ -80,13 +80,13 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:hard"
+          "level": 2,
+          "trait": "silentcrossroads:ward_shell"
         },
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:sturdy"
+          "level": 2,
+          "trait": "silentgear:bastion"
         }
       ]
     },

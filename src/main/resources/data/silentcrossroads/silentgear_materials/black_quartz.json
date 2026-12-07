@@ -81,12 +81,12 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:refractive"
+          "trait": "silentcrossroads:shade"
         },
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:jagged"
+          "trait": "silentgear:kitty_vision"
         }
       ]
     },

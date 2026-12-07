@@ -311,15 +311,15 @@ PARTS = {
     # ---- gem settings for rings and bracelets: boss eyes, tears and cores
     "siren_tear": ("Siren Tear", 0xFF8AE0E8, ["gem", "advanced"], ["iceandfire:siren_tear"], {"setting": setting()}),
     "cockatrice_eye": ("Cockatrice Eye", 0xFFD8B83A, ["gem", "advanced"], ["iceandfire:cockatrice_eye"],
-                       {"setting": setting()}),
+                       {"setting": setting(), "tip": tip(100, 1.5)}),
     "lacrima": ("Lacrima", 0xFF6AC8E0, ["gem", "intermediate"], ["cataclysm:lacrima"], {"setting": setting()}),
-    "void_core": ("Void Core", 0xFF4A2A7A, ["gem", "endgame"], ["cataclysm:void_core"], {"setting": setting()}),
+    "void_core": ("Void Core", 0xFF4A2A7A, ["gem", "endgame"], ["cataclysm:void_core"], {"setting": setting(), "coating": coating(0.3, 3.0, 20)}),
     "lava_power_cell": ("Lava Power Cell", 0xFFE0502A, ["gem", "endgame"], ["cataclysm:lava_power_cell"],
                         {"setting": setting()}),
     "fiery_tears": ("Fiery Tears", 0xFFF07A2A, ["gem", "advanced"], ["twilightforest:fiery_tears"],
-                    {"setting": setting()}),
+                    {"setting": setting(), "tip": tip(120, 2.0)}),
     "exanimate_essence": ("Exanimate Essence", 0xFFB8C8A0, ["gem", "intermediate"],
-                          ["twilightforest:exanimate_essence"], {"setting": setting()}),
+                          ["twilightforest:exanimate_essence"], {"setting": setting(), "tip": tip(90, 1.5)}),
 
     # ======== 0.14: Aether, Undergarden, Botania, Embers, Iron's Spells, Apotheosis, Deeper and Darker,
     # Bumblezone, Oritech, Mekanism, Create and Ars Nouveau
@@ -382,12 +382,12 @@ PARTS = {
 
     # ---- jewelry settings
     "ambrosium": ("Ambrosium", 0xFFF0E85A, ["gem", "basic"], ["aether:ambrosium_shard"], {"setting": setting()}),
-    "pixie_dust": ("Pixie Dust", 0xFFF0A0D8, ["gem", "intermediate"], ["botania:pixie_dust"], {"setting": setting()}),
-    "gaia_spirit": ("Gaia Spirit", 0xFFE8E8F8, ["gem", "endgame"], ["botania:life_essence"], {"setting": setting()}),
+    "pixie_dust": ("Pixie Dust", 0xFFF0A0D8, ["gem", "intermediate"], ["botania:pixie_dust"], {"setting": setting(), "coating": coating(0.15, 1.5, 12)}),
+    "gaia_spirit": ("Gaia Spirit", 0xFFE8E8F8, ["gem", "endgame"], ["botania:life_essence"], {"setting": setting(), "tip": tip(180, 3.0)}),
     "ember_crystal": ("Ember Crystal", 0xFFF08A3A, ["gem", "intermediate"], ["embers:ember_crystal"],
-                      {"setting": setting()}),
+                      {"setting": setting(), "tip": tip(90, 1.5)}),
     "inflictor_gem": ("Inflictor Gem", 0xFF8A2A3A, ["gem", "advanced"],
-                      ["embers:inflictor_gem", "embers:inflictor_gem_charged"], {"setting": setting()}),
+                      ["embers:inflictor_gem", "embers:inflictor_gem_charged"], {"setting": setting(), "coating": coating(0.25, 2.5, 18)}),
     "arcane_essence": ("Arcane Essence", 0xFF5AA8F0, ["gem", "basic"], ["irons_spellbooks:arcane_essence"],
                        {"setting": setting()}),
     "divine_soulshard": ("Divine Soulshard", 0xFFF0E8A0, ["gem", "advanced"], ["irons_spellbooks:divine_soulshard"],

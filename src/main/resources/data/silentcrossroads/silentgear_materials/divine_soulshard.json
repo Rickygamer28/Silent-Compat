@@ -30,8 +30,8 @@
         },
         {
           "conditions": [],
-          "level": 3,
-          "trait": "silentgear:holy"
+          "level": 1,
+          "trait": "silentgear:cure_wither"
         }
       ]
     }

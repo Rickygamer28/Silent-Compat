@@ -25,18 +25,30 @@
       "traits": [
         {
           "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:steadfast"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:cursed"
+        }
+      ]
+    },
+    "silentgear:tip": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 1.5
+      },
+      "durability": {
+        "operation": "ADD",
+        "value": 90.0
+      },
+      "traits": [
+        {
+          "conditions": [],
           "level": 2,
           "trait": "silentcrossroads:hydra_bane"
-        },
-        {
-          "conditions": [],
-          "level": 2,
-          "trait": "silentcrossroads:spell_damage"
-        },
-        {
-          "conditions": [],
-          "level": 2,
-          "trait": "silentcrossroads:chant_ward"
         },
         {
           "conditions": [],

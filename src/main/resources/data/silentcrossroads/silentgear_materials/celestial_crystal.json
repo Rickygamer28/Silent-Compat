@@ -80,13 +80,13 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:stellar"
+          "level": 2,
+          "trait": "silentcrossroads:starlit"
         },
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:lustrous"
+          "level": 2,
+          "trait": "silentcrossroads:starlight_lens"
         }
       ]
     },

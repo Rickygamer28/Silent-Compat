@@ -31,7 +31,7 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:renew"
+          "trait": "silentcrossroads:hibernate"
         }
       ]
     }

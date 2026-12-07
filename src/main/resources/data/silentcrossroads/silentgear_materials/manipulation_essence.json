@@ -26,12 +26,12 @@
         {
           "conditions": [],
           "level": 2,
-          "trait": "silentgear:accelerate"
+          "trait": "silentgear:reach"
         },
         {
           "conditions": [],
           "level": 2,
-          "trait": "silentgear:reach"
+          "trait": "silentcrossroads:frenzy"
         }
       ]
     }

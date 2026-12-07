@@ -144,12 +144,7 @@
         {
           "conditions": [],
           "level": 3,
-          "trait": "silentgear:renew"
-        },
-        {
-          "conditions": [],
-          "level": 3,
-          "trait": "silentgear:stellar"
+          "trait": "silentgear:lucky"
         }
       ]
     },

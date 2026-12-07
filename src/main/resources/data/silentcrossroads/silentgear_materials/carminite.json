@@ -108,13 +108,13 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:brilliant"
+          "level": 2,
+          "trait": "silentgear:mighty"
         },
         {
           "conditions": [],
           "level": 2,
-          "trait": "silentgear:fiery"
+          "trait": "silentcrossroads:ward_shell"
         }
       ]
     }

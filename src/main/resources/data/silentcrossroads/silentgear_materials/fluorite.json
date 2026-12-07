@@ -76,12 +76,12 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:refractive"
+          "trait": "silentcrossroads:lucid"
         },
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:lustrous"
+          "trait": "silentgear:lucky"
         }
       ]
     },

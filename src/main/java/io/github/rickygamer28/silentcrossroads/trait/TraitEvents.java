@@ -213,10 +213,36 @@ public final class TraitEvents {
     public static void onDamage(LivingIncomingDamageEvent event) {
         Entity attacker = event.getSource().getEntity();
         if (attacker == null || attacker instanceof Player || attacker.level().isClientSide) return;
+        // pets: Beastmaster makes your tamed animals hit harder and take less
+        if (attacker instanceof net.minecraft.world.entity.TamableAnimal pet && pet.getOwner() instanceof Player petOwner) {
+            float beast = TraitScan.total(TraitScan.equipped(petOwner, Hook.BEASTMASTER));
+            if (beast > 0) event.setAmount(event.getAmount() * (1f + beast * ModHookEffect.damageBonus()));
+        }
         Player owner = ModApis.Occultism.owner(attacker);
         if (owner == null) return;
         float bonus = TraitScan.total(TraitScan.equipped(owner, Hook.FAMILIAR_BOOST));
         if (bonus > 0) event.setAmount(event.getAmount() * (1f + bonus * ModHookEffect.damageBonus()));
+    }
+
+    @SubscribeEvent
+    public static void onPetHurt(LivingIncomingDamageEvent event) {
+        if (!(event.getEntity() instanceof net.minecraft.world.entity.TamableAnimal pet)
+                || !(pet.getOwner() instanceof Player owner) || pet.level().isClientSide) return;
+        float beast = TraitScan.total(TraitScan.equipped(owner, Hook.BEASTMASTER));
+        if (beast > 0) {
+            event.setAmount(event.getAmount() * (1f - Math.min(0.6f, beast * (float) Config.get(Config.DAMAGE_REDUCTION))));
+        }
+    }
+
+    // ------------------------------------------------------------------ Grievous Wounds: no healing
+
+    @SubscribeEvent
+    public static void onHeal(net.neoforged.neoforge.event.entity.living.LivingHealEvent event) {
+        CompoundTag data = event.getEntity().getPersistentData();
+        if (data.contains(ModHookEffect.GRIEVOUS_KEY)
+                && event.getEntity().level().getGameTime() < data.getLong(ModHookEffect.GRIEVOUS_KEY)) {
+            event.setCanceled(true);
+        }
     }
 
     // ------------------------------------------------------------------ block drops
@@ -237,6 +263,14 @@ public final class TraitEvents {
             ItemStack essence = ModApis.MysticalAgriculture.cropEssence(state.getBlock());
             if (!essence.isEmpty()) {
                 event.getDrops().add(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, essence));
+            }
+        }
+
+        if (state.getBlock() instanceof CropBlock grown && grown.isMaxAge(state) && !event.getDrops().isEmpty()) {
+            float bountiful = TraitScan.total(TraitScan.find(tool, Hook.BOUNTIFUL));
+            if (bountiful > 0 && level.getRandom().nextFloat() < bountiful) {
+                ItemEntity pick = event.getDrops().get(level.getRandom().nextInt(event.getDrops().size()));
+                event.getDrops().add(new ItemEntity(level, pick.getX(), pick.getY(), pick.getZ(), pick.getItem().copy()));
             }
         }
 
@@ -350,15 +384,38 @@ public final class TraitEvents {
         ItemStack stack = event.getItemStack();
         Level level = player.level();
 
-        if (player.isShiftKeyDown()) {
-            List<Found> area = TraitScan.find(stack, Hook.AREA_MINE);
-            if (area.isEmpty() || !Config.get(Config.AREA_MINING) || maxRadius(area) <= 0) return;
+        List<Found> area = TraitScan.find(stack, Hook.AREA_MINE);
+        if (player.isShiftKeyDown() && !area.isEmpty()) {
+            if (!Config.get(Config.AREA_MINING) || maxRadius(area) <= 0) return;
             if (!level.isClientSide) {
                 int max = maxRadius(area);
                 int radius = (stack.getOrDefault(ModComponents.MINE_RADIUS.get(), 0) + 1) % (max + 1);
                 stack.set(ModComponents.MINE_RADIUS.get(), radius);
                 int size = radius * 2 + 1;
                 player.displayClientMessage(Component.translatable("message.silentcrossroads.area_mine", size, size), true);
+            }
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            return;
+        }
+
+        List<Found> recall = TraitScan.find(stack, Hook.RECALL);
+        if (!recall.isEmpty() && player.isShiftKeyDown() && Config.get(Config.RECALL)
+                && !player.getCooldowns().isOnCooldown(stack.getItem())) {
+            if (player instanceof ServerPlayer server) {
+                ServerLevel home = server.server.getLevel(server.getRespawnDimension());
+                BlockPos spot = server.getRespawnPosition();
+                if (home == null || spot == null) {
+                    home = server.server.overworld();
+                    spot = home.getSharedSpawnPos();
+                }
+                server.teleportTo(home, spot.getX() + 0.5, spot.getY() + 1, spot.getZ() + 0.5, server.getYRot(), server.getXRot());
+                server.fallDistance = 0f;
+                home.playSound(null, spot, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1f, 1f);
+                int base = recall.stream().mapToInt(f -> f.effect().interval()).max().orElse(300);
+                int lvl = recall.stream().mapToInt(Found::level).max().orElse(1);
+                player.getCooldowns().addCooldown(stack.getItem(),
+                        (int) Math.max(100, base * 20 / lvl * Config.get(Config.TELEPORT_COOLDOWN)));
             }
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.SUCCESS);

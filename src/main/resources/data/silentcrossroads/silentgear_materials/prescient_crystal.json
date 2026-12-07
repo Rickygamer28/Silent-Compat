@@ -134,12 +134,12 @@
         {
           "conditions": [],
           "level": 2,
-          "trait": "silentgear:accelerate"
+          "trait": "silentgear:lucky"
         },
         {
           "conditions": [],
           "level": 2,
-          "trait": "silentgear:lucky"
+          "trait": "silentgear:reach"
         }
       ]
     },

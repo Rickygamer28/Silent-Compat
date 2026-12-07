@@ -76,6 +76,11 @@
           "conditions": [],
           "level": 4,
           "trait": "silentgear:jagged"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:chaos_strike"
         }
       ]
     }

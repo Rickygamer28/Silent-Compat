@@ -26,12 +26,12 @@
         {
           "conditions": [],
           "level": 2,
-          "trait": "silentgear:fiery"
+          "trait": "silentcrossroads:fiery_forge"
         },
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:flame_ward"
+          "level": 2,
+          "trait": "silentgear:mighty"
         }
       ]
     }

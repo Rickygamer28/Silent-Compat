@@ -25,18 +25,13 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentcrossroads:mirrored"
-        },
-        {
-          "conditions": [],
           "level": 2,
           "trait": "silentcrossroads:siren_ward"
         },
         {
           "conditions": [],
           "level": 2,
-          "trait": "silentgear:aquatic"
+          "trait": "silentcrossroads:tidal"
         },
         {
           "conditions": [],

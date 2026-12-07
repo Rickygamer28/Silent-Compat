@@ -25,18 +25,13 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
-          "trait": "silentgear:fiery"
-        },
-        {
-          "conditions": [],
-          "level": 1,
-          "trait": "silentgear:magmatic"
+          "level": 3,
+          "trait": "silentcrossroads:overclocked"
         },
         {
           "conditions": [],
           "level": 3,
-          "trait": "silentgear:heat_resistant"
+          "trait": "silentcrossroads:fiery_forge"
         }
       ]
     }

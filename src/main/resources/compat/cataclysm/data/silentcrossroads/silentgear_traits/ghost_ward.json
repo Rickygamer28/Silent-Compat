@@ -1,13 +1,9 @@
 {
   "conditions": [],
   "description": {
-    "translate": "trait.silentcrossroads.second_wind.desc"
+    "translate": "trait.silentcrossroads.ghost_ward.desc"
   },
   "effects": [
-    {
-      "cooldown_seconds": 600,
-      "type": "silentcrossroads:second_wind"
-    },
     {
       "cleared_effects": [
         "cataclysm:ghost_sickness"
@@ -17,6 +13,6 @@
   ],
   "max_level": 1,
   "name": {
-    "translate": "trait.silentcrossroads.second_wind"
+    "translate": "trait.silentcrossroads.ghost_ward"
   }
 }

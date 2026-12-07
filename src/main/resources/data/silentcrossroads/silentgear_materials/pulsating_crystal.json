@@ -76,12 +76,12 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:accelerate"
+          "trait": "silentcrossroads:moonlit"
         },
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:void_ward"
+          "trait": "silentcrossroads:bounding"
         }
       ]
     },

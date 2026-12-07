@@ -81,12 +81,12 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:stellar"
+          "trait": "silentcrossroads:starlit"
         },
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:refractive"
+          "trait": "silentcrossroads:farsight"
         }
       ]
     },

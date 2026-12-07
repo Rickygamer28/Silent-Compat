@@ -23,8 +23,11 @@ def attr(attribute, values, op="add_value", key="all/any"):
 
 
 def wielder(effect, levels, gear="silentgear:armor", kind="trait_level"):
-    return {"type": "silentgear:wielder_effect",
-            "potion_effects": {gear: [{"type": kind, "duration": 38, "effect": effect, "levels": levels}]}}
+    entry = [{"type": kind, "duration": 38, "effect": effect, "levels": levels}]
+    effects = {gear: entry}
+    if gear == "silentgear:armor" and kind == "trait_level":
+        effects["silentgear:curio"] = entry  # rings and bracelets too (Silent Gear keys jewelry as curio)
+    return {"type": "silentgear:wielder_effect", "potion_effects": effects}
 
 
 def target(effect, seconds, amplifier=0, gear="silentgear:all", max_level=3):
@@ -359,8 +362,9 @@ trait("ancient_guard", "Ancient Guard", "Knockback resistance; immune to the Cur
 trait("heavy_blow", "Heavy Blow", "More knockback; slows targets",
       [attr("minecraft:generic.attack_knockback", [0.5, 1.0, 1.5]), target("minecraft:slowness", 1)],
       conditions=TOOL)
-trait("second_wind", "Second Wind", "Survive one lethal hit every 10 minutes; immune to Ghost Sickness",
-      [second_wind(600), cancel("cataclysm:ghost_sickness")], mod="cataclysm", max_level=1)
+trait("second_wind", "Second Wind", "Survive one lethal hit every 10 minutes", [second_wind(600)], max_level=1)
+trait("ghost_ward", "Ghost Ward", "Immune to Cataclysm's Ghost Sickness", [cancel("cataclysm:ghost_sickness")],
+      mod="cataclysm", max_level=1)
 trait("void_rift", "Void Rift", "Chance to dodge hits; less damage from the Ender Guardian",
       [reduce(dodge=0.02), reduce(0.05, attacker_tag=T_("ender_guardian"))], conditions=ARMOR)
 trait("monstrous_charge", "Monstrous Charge", "More knockback; less damage from the Netherite Monstrosity",
@@ -496,6 +500,30 @@ trait("overclocked", "Overclocked", "Holds 500k FE per level; spends 150 FE inst
 trait("slime_bounce", "Slime Bounce", "Less fall damage and more knockback resistance, from pink slime",
       [negate("minecraft:is_fall", 0.25),
        attr("minecraft:generic.knockback_resistance", [0.1, 0.2, 0.3], key="armor/armor")])
+# ---------------------------------------------------------------- generic versions of mod traits (any pack)
+trait("steadfast", "Steadfast", "Immune to Weakness and Mining Fatigue",
+      [cancel("minecraft:weakness", "minecraft:mining_fatigue")], max_level=1)
+trait("deep_freeze", "Deep Freeze", "Hits freeze the target like powder snow (2 s per level)",
+      [hook("deep_freeze")], conditions=TOOL)
+trait("ward_shell", "Ward Shell", "Out of combat for 8 seconds, you regain absorption up to 2 hearts per level",
+      [hook("ward_shell", value=4, interval=8)])
+trait("experience_mend", "Experience Mend", "Repairs by spending your experience: 1 XP for 2 durability per level, "
+      "every 2 seconds", [hook("xp_mend", amount=2, interval=2)])
+trait("lucky_strike", "Lucky Strike", "5% chance per level for a hit to deal 50% more damage",
+      [hook("lucky_strike", value=0.05, amount=0.5)], conditions=TOOL)
+trait("grievous_wounds", "Grievous Wounds", "Targets you hit can't heal for 2 seconds per level",
+      [hook("grievous", interval=2)], conditions=TOOL)
+trait("chaos_strike", "Chaos Strike", "Each hit gives a random debuff: Slowness, Weakness, Poison, Wither or Glowing",
+      [hook("primal_aspects", ids=["minecraft:slowness", "minecraft:weakness", "minecraft:poison", "minecraft:wither",
+                                   "minecraft:glowing"])], conditions=TOOL)
+trait("beastmaster", "Beastmaster", "Your tamed wolves, cats and other pets deal 10% more damage per level and take "
+      "less", [hook("beastmaster", value=0.1)])
+trait("blood_price", "Blood Price", "Each hit costs a little hunger for 10% more damage per level (not below 3 "
+      "hunger)", [hook("blood_price", value=0.1, amount=1.0)], conditions=TOOL)
+trait("bountiful_harvest", "Bountiful Harvest", "10% chance per level of an extra drop from fully grown crops",
+      [hook("bountiful", value=0.1)], conditions=HARVEST)
+trait("recall", "Recall", "Sneak-right-click to teleport to your bed (or world spawn); 5 minute cooldown, shorter "
+      "per level", [hook("recall", interval=300)], max_level=3)
 trait("forged", "Forged", "More armor", [attr("minecraft:generic.armor", [1.0, 2.0, 3.0], key="armor/armor")])
 trait("regal", "Regal", "Luck", [attr("minecraft:generic.luck", [1.0, 2.0, 3.0])])
 trait("naga_venom", "Naga Venom", "Poisons targets", [target("minecraft:poison", 2)])
@@ -818,6 +846,7 @@ give("harbingers_bane", 2, "witherite", part="coating")
 give("ancient_guard", 2, "ancient_metal")
 give("heavy_blow", 1, "black_steel")
 give("second_wind", 1, "cursium")
+give("ghost_ward", 1, "cursium")
 give("void_rift", 2, "enderite")
 give("monstrous_charge", 2, "monsterous_horn")
 give("cataclysm_bone", 1, "koboleton_bone", part="rod")
@@ -983,7 +1012,7 @@ CONFIG_LANG = {
     C + "second_wind_cooldown_multiplier": "Second Wind cooldown multiplier",
     C + "repair": "Repair", C + "repair_speed_multiplier": "Repair speed multiplier",
     C + "rewards": "Rewards", C + "reward_multiplier": "Kill and harvest reward multiplier",
-    C + "mobility": "Teleports", C + "enable_travel_link": "Travel Link", C + "enable_blink": "Blink",
+    C + "mobility": "Teleports", C + "enable_travel_link": "Travel Link", C + "enable_blink": "Blink", C + "enable_recall": "Recall",
     C + "teleport_cooldown_multiplier": "Teleport cooldown multiplier",
     C + "mining": "Mining", C + "enable_area_mining": "Area mining", C + "max_area_radius": "Max area radius",
     C + "enable_linked_storage": "ME / RS link", C + "linked_storage_range": "Link range (0 = unlimited)",
@@ -1019,6 +1048,41 @@ def max_level(full_id, sg_max):
     if ns_ == "silentgear":
         return sg_max.get(name, 1)
     return TRAITS[name]["max_level"] if name in TRAITS else OLD_TRAIT_MAX.get(name, 3)
+
+
+# Silent Gear's own traits that do something on a ring or bracelet (checked against Silent Gear 4.2.5's trait files:
+# no tool/armor-only condition, and an effect that works from a worn curio)
+SG_JEWELRY = {"bastion", "cursed", "cure_poison", "cure_wither", "kitty_vision", "lucky", "mighty", "moonwalker",
+              "reach", "swift_swim", "turtle", "magnetic"}
+# Our effect types and hooks that run while jewelry is worn (it ticks as equipped and adds its attributes)
+JEWELRY_EFFECTS = {"silentgear:attribute", "silentgear:wielder_effect", "silentgear:cancel_effects",
+                   f"{NS}:conditional_wielder_effect", f"{NS}:reveal"}
+JEWELRY_HOOKS = {"energy_effect", "aureal_regen", "constellation", "ward_shell"}
+JEWELRY_SKIPPED = []
+
+
+def works_on_jewelry(full):
+    ns_, tid = full.split(":")
+    if ns_ == "silentgear":
+        return tid in SG_JEWELRY
+    files = glob.glob(os.path.join(ROOT, "**", f"silentgear_traits/{tid}.json"), recursive=True)
+    if not files:
+        return False
+    t = json.load(open(files[0]))
+    for c in t.get("conditions", []):
+        if c.get("gear_type") in ("silentgear:tool", "silentgear:armor", "silentgear:harvest_tool", "silentgear:weapon"):
+            return False
+    for e in t["effects"]:
+        if e["type"] == "silentgear:attribute" and any(k.startswith(("all/", "curio")) for k in e["attribute_modifiers"]):
+            return True
+        if e["type"] == "silentgear:wielder_effect" and any(k in ("silentgear:curio", "silentgear:all")
+                                                              for k in e["potion_effects"]):
+            return True
+        if e["type"] in JEWELRY_EFFECTS - {"silentgear:attribute", "silentgear:wielder_effect"}:
+            return True
+        if e["type"] == f"{NS}:mod_hook" and e["hook"] in JEWELRY_HOOKS:
+            return True
+    return False
 
 
 def apply_sets():
@@ -1062,13 +1126,19 @@ def apply_sets():
                 problems.append(f"{mid}/{part}")
                 continue
             props[key]["traits"] = [entry(sp, stage) for sp in specs]
+            if part == "setting":
+                kept = [t for t in props[key]["traits"] if works_on_jewelry(t["trait"])]
+                JEWELRY_SKIPPED.extend(f"{mid}: {t['trait']}" for t in props[key]["traits"] if t not in kept)
+                props[key]["traits"] = kept
         main_specs = [sp for sp in parts.get("main", [])
                       if sp.split("=")[0].rstrip("+-12").removeprefix("sc:") not in trait_sets.DRAWBACKS]
         if main_specs and "coating" not in parts and "silentgear:coating" in props:
             props["silentgear:coating"]["traits"] = [entry(sp, stage, -1) for sp in main_specs]
             AUTO_COATING[mid] = True
         if main_specs and "setting" not in parts and "silentgear:setting" in props:
-            props["silentgear:setting"]["traits"] = [entry(sp, stage, -1) for sp in main_specs[:2]]
+            # a gem's ring setting: its first two main traits that work on jewelry
+            usable = [e for e in (entry(sp, stage, -1) for sp in main_specs) if works_on_jewelry(e["trait"])]
+            props["silentgear:setting"]["traits"] = usable[:2]
         with open(path, "w") as f:
             json.dump(mat, f, indent=2, sort_keys=True)
             f.write("\n")
@@ -1158,6 +1228,13 @@ def main():
             f.write("\n")
     if missing:
         sys.exit(f"missing materials or parts: {missing}")
+    empty = [os.path.basename(f)[:-5] for f in glob.glob(os.path.join(MATS, "*.json"))
+             if "silentgear:setting" in json.load(open(f))["properties"]
+             and not json.load(open(f))["properties"]["silentgear:setting"].get("traits")]
+    if JEWELRY_SKIPPED:
+        print("setting traits left off (no effect on jewelry):", "; ".join(JEWELRY_SKIPPED))
+    if empty:
+        print("ring settings with no traits:", ", ".join(sorted(empty)))
     print(len(TRAITS), "traits,", sum(len(v) for v in ASSIGN.values()), "assignments; compat mods:", sorted(mods))
     return sorted(mods)
 

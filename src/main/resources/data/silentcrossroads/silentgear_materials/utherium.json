@@ -76,12 +76,12 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentcrossroads:utheric"
+          "trait": "silentcrossroads:steadfast"
         },
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:sharp"
+          "level": 2,
+          "trait": "silentgear:mighty"
         }
       ]
     },
