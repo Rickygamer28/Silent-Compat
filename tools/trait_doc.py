@@ -80,7 +80,7 @@ def mod_of(mid):
              "end_steel": "enderio", "dark_steel": "enderio", "soularium": "enderio", "pulsating_alloy": "enderio",
              "vibrant_alloy": "enderio", "energetic_alloy": "enderio", "starmetal": "astralsorcery",
              "draconium": "draconicevolution", "awakened_draconium": "draconicevolution",
-             "thaumium": "thaumaturge", "void_metal": "thaumaturge"}
+             "thaumium": "thaumaturge", "void_metal": "thaumaturge", "wrought_iron": "twilightforest"}
     if mid in known:
         return known[mid]
     for key in ("ingots", "gems", "storage_blocks"):
@@ -88,6 +88,15 @@ def mod_of(mid):
         if p and os.path.exists(p):
             return json.load(open(p))["values"][0]["id"].split(":")[0]
     return tag.split(":")[0] if tag else "?"
+
+
+TARGET_NAMES = {"nether_mobs": "Nether mobs", "end_mobs": "End mobs", "chaos_guardian": "Chaos Guardian",
+                "ender_guardian": "Ender Guardian", "netherite_monstrosity": "Netherite Monstrosity",
+                "harbinger": "the Harbinger", "ignis": "Ignis", "ancient_remnant": "Ancient Remnant",
+                "cataclysm_undead": "Cataclysm undead", "knight_phantoms": "Knight Phantoms", "piglich": "the Piglich",
+                "void_worm": "Void Worm", "fire_immune": "fire-immune mobs", "crimson_cult": "crimson cult",
+                "ice_creatures": "ice creatures", "fire_creatures": "fire creatures", "vengeance_spirits": "vengeance spirits"}
+CONDITION_NAMES = {"in_nether": "in the Nether", "in_end": "in the End", "open_sky_night": "open sky at night"}
 
 
 def hook(tid):
@@ -119,10 +128,14 @@ def hook(tid):
     for e in t["effects"]:
         tag = e.get("target_tag") or e.get("attacker_tag")
         if tag and tag.startswith("silentcrossroads:"):
-            return "Targets: " + tag.split(":")[1].replace("_", " ")
-        c = e.get("condition", {}).get("kind")
+            name = tag.split(":")[1]
+            return "Targets: " + TARGET_NAMES.get(name, name.replace("_", " "))
+        cond = e.get("condition", {})
+        c = cond.get("kind")
+        if c in ("on_block", "near_block"):
+            return "Condition: " + ("on " if c == "on_block" else "near ") + cond["block_tag"].split(":")[1]
         if c and c != "always":
-            return "Condition: " + c.replace("_", " ")
+            return "Condition: " + CONDITION_NAMES.get(c, c.replace("_", " "))
     return "—"
 
 

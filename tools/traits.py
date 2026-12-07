@@ -308,7 +308,7 @@ trait("prosperous", "Prosperous", "Fortune on tools", [enchant("minecraft:fortun
 trait("hazmat_grip", "Hazmat Grip", "Immune to poison", [cancel("minecraft:poison")])
 
 # Adventure and boss mods
-trait("dragonfire", "Dragonfire", "More damage to ice creatures and dragons", [cdmg(0.2, target_tag=T_("ice_creatures"))])
+trait("dragonfire", "Dragonfire", "More damage to ice dragons and other ice creatures", [cdmg(0.2, target_tag=T_("ice_creatures"))])
 trait("frostbite", "Frostbite", "Hits freeze the target in place; more damage to fire creatures",
       [target("iceandfire:frozen", 1), cdmg(0.2, target_tag=T_("fire_creatures"))], mod="iceandfire")
 trait("stormcaller", "Stormcaller", "More damage while it storms; immune to lightning",
@@ -339,14 +339,14 @@ trait("void_rift", "Void Rift", "Chance to dodge hits; less damage from the Ende
       [reduce(dodge=0.02), reduce(0.05, attacker_tag=T_("ender_guardian"))], conditions=ARMOR)
 trait("monstrous_charge", "Monstrous Charge", "More knockback; less damage from the Netherite Monstrosity",
       [attr("minecraft:generic.attack_knockback", [1.0, 2.0, 3.0]), reduce(0.05, attacker_tag=T_("netherite_monstrosity"))])
-trait("cataclysm_bone", "Grave Bane", "More damage to Cataclysm's undead", [cdmg(0.1, target_tag=T_("cataclysm_undead"))])
+trait("cataclysm_bone", "Grave Bane", "More damage to Koboletons and the Maledictus", [cdmg(0.1, target_tag=T_("cataclysm_undead"))])
 trait("rooted", "Rooted", "Repairs on grass or dirt; immune to hunger",
       [crepair(10, "on_block", "minecraft:dirt"), cancel("minecraft:hunger")])
 trait("photosynthesis", "Photosynthesis", "Repairs in sunlight", [crepair(10, "sunlight")])
 trait("armor_breaker", "Armor Breaker", "More damage the more armor the target has; more to Knight Phantoms",
       [cdmg(0.01, per_armor=True, max_bonus=0.25), cdmg(0.2, target_tag=T_("knight_phantoms"))], conditions=TOOL)
-trait("fiery_forge", "Fiery Forge", "Immune to burning (fire resistance)", [wielder("minecraft:fire_resistance", [1])])
-trait("ghast_bane", "Ghast Bane", "More damage to ghasts", [cdmg(0.2, target_tag=T_("ghasts"))])
+trait("fiery_forge", "Fiery Forge", "Fire resistance while worn", [wielder("minecraft:fire_resistance", [1])])
+trait("ghast_bane", "Ghast Bane", "More damage to ghasts, the Ur-Ghast and Carminite ghasts", [cdmg(0.2, target_tag=T_("ghasts"))])
 trait("serpent_coil", "Serpent Coil", "Knockback resistance",
       [attr("minecraft:generic.knockback_resistance", [0.1, 0.2, 0.3], key="armor/armor")])
 trait("insulated_fur", "Insulated", "Immune to freezing and Twilight Forest's Frosted",
@@ -365,7 +365,7 @@ trait("royal_guard", "Royal Guard", "More armor toughness",
 trait("dread", "Dread", "Hits blind the target", [target("minecraft:blindness", 2)])
 trait("petrify", "Petrify", "Hits slow the target a lot", [target("minecraft:slowness", 1, amplifier=1)])
 trait("mantis_strike", "Mantis Strike", "More damage while falling (critical hits)", [cdmg(0.1, "falling")])
-trait("kraken_grip", "Kraken Grip", "Pulls targets toward you", [onhit("pull", 0.3)], conditions=TOOL)
+trait("kraken_grip", "Kraken Grip", "Hits pull the target toward you", [onhit("pull", 0.3)], conditions=TOOL)
 trait("burrower", "Burrower", "Faster mining on dirt and sand", [mining("minecraft:mineable/shovel", 0.1)],
       conditions=HARVEST)
 trait("scaled", "Scaled", "More armor", [attr("minecraft:generic.armor", [0.5, 1.0, 1.5], key="armor/armor")])
