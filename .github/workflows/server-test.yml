@@ -31,7 +31,7 @@ jobs:
 
       - name: Install the NeoForge server
         run: |
-          NEO=$(grep '^neo_version=' gradle.properties | cut -d= -f2)
+          NEO=$(grep '^test_neo_version=' gradle.properties | cut -d= -f2)
           mkdir -p server
           curl -fsSL -o installer.jar "https://maven.neoforged.net/releases/net/neoforged/neoforge/$NEO/neoforge-$NEO-installer.jar"
           java -jar installer.jar --install-server server > installer.log 2>&1 || (tail -50 installer.log; exit 1)
@@ -80,7 +80,13 @@ jobs:
           hits = []
           for i, l in enumerate(log):
               if re.search(r"/(ERROR|FATAL)\]|/WARN\].*(silentcrossroads|Silent Gear|productivemetalworks|sgearmetalworks|[Mm]ixin)", l):
-                  hits.append("\n".join(log[i:i + 4]))
+                  # the line plus any exception lines under it (they don't start with a timestamp)
+                  block = [l]
+                  for nxt in log[i + 1:i + 6]:
+                      if nxt.startswith("["):
+                          break
+                      block.append(nxt)
+                  hits.append("\n".join(block))
           print(f"Server started: {started}")
           print(f"{len(hits)} errors or warnings")
           for h in hits:
