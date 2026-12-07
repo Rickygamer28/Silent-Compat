@@ -52,7 +52,13 @@ Every metal above, plus Fiery, Ironwood, Knightmetal, Steeleaf, Ignitium, Wither
 
 Most melt with lava (1500). Hotter metals (Dragonsteel, Cursium, Enderite, Supremium and up, the Allthemodium alloys and others) need Allthemodium's soul lava or high-powered heating coils (3000). No other mod's recipe can melt them colder.
 
-New traits: Mana Regen, Mana Boost, Spell Damage (Ars Nouveau), Swiftness, Knockback, Swift Sneak, Thorny, Withering, Weakening.
+### Traits
+
+Nearly every material has a signature trait built on what its mod is known for (`tools/traits.py`, 168 traits). Most use Silent Gear's own effect types; seven new effect types add damage, repair and potion effects that depend on a condition (night, moon phase, rain, water, sunlight, sneaking and more), damage reduction against bosses and mob groups, pull-on-hit, Second Wind and Reveal.
+
+Traits that use another mod's potion effects or attributes ship in that mod's compat pack and only load when it is installed: Alex's Mobs, Ars Nouveau, L_Ender's Cataclysm, Ice and Fire, Malum, Occultism, Pastel, Thaumaturge and Twilight Forest. Boss and mob groups are entity tags under `silentcrossroads:` (for example `crimson_cult`, `ignis`, `end_mobs`), so packs can add their own mobs.
+
+To change traits, edit `tools/traits.py` and run `tools/generate_all.sh`, which rebuilds every generated material, trait and tag.
 
 Most of these materials are ported from [SilentCompat](https://github.com/dragoni7/Silent-Compat) by dragoni7 (MIT), converted to Silent Gear 1.21 and rebalanced. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
