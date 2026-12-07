@@ -390,7 +390,7 @@ trait("serrated", "Serrated", "Targets bleed (wither)", [target("minecraft:withe
 trait("venomous", "Venomous", "Poisons targets", [target("minecraft:poison", 2)], conditions=TOOL)
 trait("death_roll", "Death Roll", "More damage to targets in water", [cdmg(0.15, in_water=True)])
 trait("ambush", "Ambush", "More damage while falling onto a target", [cdmg(0.2, "falling")])
-trait("elastic", "Elastic", "Faster bow draw", [attr("minecraft:generic.attack_speed", [0.05, 0.1, 0.15], op="add_multiplied_base")])
+trait("elastic", "Elastic", "Faster attacks", [attr("minecraft:generic.attack_speed", [0.05, 0.1, 0.15], op="add_multiplied_base")])
 trait("dodge", "Dodge", "Chance to dodge arrows", [reduce(dodge=0.025, projectiles=True)], conditions=ARMOR)
 trait("farsight", "Farsight", "Sneak to make nearby mobs glow", [reveal(8, "sneaking")])
 trait("angler", "Angler", "Luck of the Sea on fishing rods", [enchant("minecraft:luck_of_the_sea", [1, 2, 3])])
@@ -421,7 +421,7 @@ trait("crushing_claw", "Crushing Claw", "More damage against armored targets",
       [cdmg(0.01, per_armor=True, max_bonus=0.15)])
 trait("elder_guard", "Elder Guard", "Immune to Mining Fatigue", [cancel("minecraft:mining_fatigue")])
 trait("searing", "Searing", "Fire resistance in lava", [ceffect("minecraft:fire_resistance", "in_lava")])
-trait("soul_ward", "Soul Ward", "Less damage from undead", [reduce(0.05, attacker_tag="minecraft:undead")],
+trait("soul_ward", "Undead Ward", "Less damage from undead", [reduce(0.05, attacker_tag="minecraft:undead")],
       conditions=ARMOR)
 trait("binding", "Binding", "Hits pull mobs toward you", [onhit("pull", 0.2)], conditions=TOOL)
 trait("sculk_silence", "Sculk Silence", "Immune to Darkness", [cancel("minecraft:darkness")])
