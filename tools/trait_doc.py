@@ -1,0 +1,121 @@
+"""Prints the trait doc tables from tools/traits.py, grouped like the doc: python3 tools/trait_doc.py"""
+import glob
+import json
+import os
+import re
+
+HERE = os.path.dirname(__file__)
+ns = {"__file__": os.path.join(HERE, "traits.py"), "__name__": "doc"}
+exec(open(os.path.join(HERE, "traits.py")).read(), ns)
+TRAITS, ASSIGN, PLANNED = ns["TRAITS"], ns["ASSIGN"], ns["PLANNED"]
+R = os.path.join(HERE, "..", "src", "main", "resources")
+lang = json.load(open(os.path.join(R, "assets/silentcrossroads/lang/en_us.json")))
+
+MOD_NAMES = {
+    "ars_nouveau": "Ars Nouveau", "malum": "Malum", "forbidden_arcanus": "Forbidden Arcanus", "thaumaturge": "Thaumaturge",
+    "thaumadditions": "Thaumic Additions", "voidinspire": "Void Inspire", "thaumaturgetechcompats": "Thaumaturge Tech Compats",
+    "thaumaturgetinker": "Thaumaturge Tinkers", "thaumaturgicwonders": "Thaumic Wonders", "thaumictwilight": "Thaumic Twilight",
+    "occultism": "Occultism", "eidolon_repraised": "Eidolon", "astralsorcery": "Astral Sorcery", "hexerei": "Hexerei",
+    "evilcraft": "EvilCraft", "pastel": "Pastel", "enderio": "Ender IO", "powah": "Powah",
+    "draconicevolution": "Draconic Evolution", "draconicadditions": "Draconic Additions",
+    "immersiveengineering": "Immersive Engineering", "immersive_mechanical": "Immersive Mechanical", "create": "Create",
+    "ae2": "Applied Energistics 2", "refinedstorage": "Refined Storage", "projecte": "ProjectE",
+    "projectexpansion": "ProjectExpansion", "actuallyadditions": "Actually Additions",
+    "excessive_utilities": "Excessive Utilities", "timevortex": "Time Vortex", "justdirethings": "Just Dire Things",
+    "mysticalagriculture": "Mystical Agriculture", "mysticalagradditions": "Mystical Agradditions", "mekanism": "Mekanism",
+    "iceandfire": "Ice and Fire", "cataclysm": "L_Ender's Cataclysm", "twilightforest": "Twilight Forest",
+    "mowziesmobs": "Mowzie's Mobs", "wyrmroost": "Wyrmroost", "antarchy": "Antarchy", "knightquest": "Knight Quest",
+    "allthemodium": "Allthemodium", "alltheores": "All the Ores", "gobber2": "Gobber", "alexsmobs": "Alex's Mobs",
+    "quark": "Quark", "crittersandcompanions": "Critters and Companions", "companions": "Companions",
+    "upgrade_aquatic": "Upgrade Aquatic", "hybrid_aquatic": "Hybrid Aquatic", "starcatcher": "Starcatcher",
+    "tide": "Tide", "minecraft": "Vanilla", "c": "Several mods", "silentcrossroads": "Several mods",
+}
+SECTIONS = {
+    "Magic mods": {"ars_nouveau", "malum", "forbidden_arcanus", "thaumaturge", "thaumadditions", "voidinspire",
+                   "thaumaturgetechcompats", "thaumaturgetinker", "thaumaturgicwonders", "thaumictwilight", "occultism",
+                   "eidolon_repraised", "astralsorcery", "hexerei", "evilcraft", "pastel"},
+    "Tech mods": {"enderio", "powah", "draconicevolution", "draconicadditions", "immersiveengineering",
+                  "immersive_mechanical", "create", "ae2", "refinedstorage", "projecte", "projectexpansion",
+                  "actuallyadditions", "excessive_utilities", "timevortex", "justdirethings", "mysticalagriculture",
+                  "mysticalagradditions", "mekanism"},
+    "Adventure and boss mods": {"iceandfire", "cataclysm", "twilightforest", "mowziesmobs", "wyrmroost", "antarchy",
+                                "knightquest"},
+    "Ore mods": {"allthemodium", "alltheores", "gobber2"},
+    "Creatures, nature and vanilla": {"alexsmobs", "quark", "crittersandcompanions", "companions", "upgrade_aquatic",
+                                      "hybrid_aquatic", "starcatcher", "tide", "minecraft", "c", "silentcrossroads"},
+}
+PART_NAMES = {"rod": "handle", "binding": "binding", "grip": "grip", "lining": "lining", "coating": "coating",
+              "tip": "tip", "fletching": "fletching", "cord": "bow string"}
+EFFECT_HOOK = {
+    "silentcrossroads:conditional_damage": "damage", "silentcrossroads:conditional_repair": "repair",
+    "silentcrossroads:conditional_wielder_effect": "effect", "silentcrossroads:damage_reduction": "defence",
+}
+
+
+def mod_of(mid):
+    mat = json.load(open(os.path.join(R, f"data/silentcrossroads/silentgear_materials/{mid}.json")))
+    ing = mat["crafting"]["ingredient"]
+    tag = ing.get("tag", "") if isinstance(ing, dict) else ""
+    path = os.path.join(R, "data", *tag.split(":", 1)[0:1], "tags/item", tag.split(":", 1)[1] + ".json") if tag else ""
+    if path and os.path.exists(path):
+        vals = json.load(open(path))["values"]
+        for v in vals:
+            i = v["id"] if isinstance(v, dict) else v
+            if not i.startswith("#"):
+                return i.split(":")[0]
+    known = {"source_gem": "ars_nouveau", "carminite": "twilightforest", "fiery_ingot": "twilightforest",
+             "ironwood_ingot": "twilightforest", "knightly_ingot": "twilightforest", "steeleaf_ingot": "twilightforest",
+             "ignitium": "cataclysm", "witherite": "cataclysm", "treated_wood": "immersiveengineering",
+             "plastic": "mekanism", "prismarine_rod": "minecraft", "netherite_rod": "minecraft", "rope": "c",
+             "pewter": "eidolon_repraised", "arcane_gold": "eidolon_repraised", "fluix": "ae2",
+             "certus_quartz": "ae2", "charged_certus_quartz": "ae2"}
+    if mid in known:
+        return known[mid]
+    for key in ("ingots", "gems", "storage_blocks"):
+        p = os.path.join(R, f"data/c/tags/item/{key}/{tag.split('/')[-1]}.json") if tag else ""
+        if p and os.path.exists(p):
+            return json.load(open(p))["values"][0]["id"].split(":")[0]
+    return tag.split(":")[0] if tag else "?"
+
+
+def hook(tid):
+    if ":" in tid:
+        return "Silent Gear's own trait"
+    t = TRAITS[tid]
+    if t["mod"]:
+        kinds = {"silentgear:attribute": "attribute", "silentgear:cancel_effects": "effects",
+                 "silentgear:target_effect": "effect", "silentcrossroads:conditional_wielder_effect": "effect"}
+        k = next((kinds[e["type"]] for e in t["effects"] if e["type"] in kinds), "effects")
+        return f"{MOD_NAMES.get(t['mod'], t['mod'])} {k}"
+    for e in t["effects"]:
+        tag = e.get("target_tag") or e.get("attacker_tag")
+        if tag and tag.startswith("silentcrossroads:"):
+            return "Targets: " + tag.split(":")[1].replace("_", " ")
+        c = e.get("condition", {}).get("kind")
+        if c and c != "always":
+            return "Condition: " + c.replace("_", " ")
+    return "—"
+
+
+rows = {s: [] for s in SECTIONS}
+for f in sorted(glob.glob(os.path.join(R, "data/silentcrossroads/silentgear_materials/*.json"))):
+    mid = os.path.basename(f)[:-5]
+    mod = mod_of(mid)
+    section = next((s for s, mods in SECTIONS.items() if mod in mods), "Creatures, nature and vanilla")
+    name = lang.get(f"material.silentcrossroads.{mid}", mid)
+    for tid, lvl, part in ASSIGN.get(mid, []):
+        tname = lang.get(f"trait.silentcrossroads.{tid}", tid.split(":")[-1].replace("_", " ").title()) if ":" not in tid \
+            else tid.split(":")[1].title()
+        desc = TRAITS[tid]["desc"] if tid in TRAITS else {"silentgear:magmatic": "Auto-smelts drops",
+                                                          "silentgear:fiery": "Sets targets on fire"}[tid]
+        where = f" ({PART_NAMES[part]})" if part else ""
+        rows[section].append(f"| {name}{where} | {MOD_NAMES.get(mod, mod)} | {tname} | {hook(tid)} | {desc} | {lvl} | Built |")
+    if mid in PLANNED:
+        tname, hk, desc = PLANNED[mid]
+        rows[section].append(f"| {name} | {MOD_NAMES.get(mod, mod)} | {tname} | {hk} | {desc} | — | Planned |")
+
+for s, rs in rows.items():
+    with open(f"/tmp/doc_{s.split()[0].lower().strip(',')}.md", "w") as out:
+        out.write("| Material | Mod | Trait | Hooks into | What it does | Lv | Status |\n| --- | --- | --- | --- | --- | --- | --- |\n")
+        out.write("\n".join(sorted(rs, key=lambda r: (r.split("|")[2], r.split("|")[1]))) + "\n")
+    print(s, len(rs))

@@ -431,6 +431,9 @@ trait("conduit", "Conduit", "Water breathing and Conduit Power", [wielder("minec
 trait("tidecaller", "Tidecaller", "Conduit Power in water", [ceffect("minecraft:conduit_power", "in_water")])
 trait("fireproof_core", "Fireproof Core", "The item can't burn", [fireproof()])
 trait("warp_strike", "Warp Strike", "More damage while sprinting", [cdmg(0.1, "sprinting")])
+trait("wind_rider", "Wind Rider", "Faster movement while held", [attr("minecraft:generic.movement_speed", [0.03, 0.06, 0.09], op="add_multiplied_base")])
+trait("flock_strike", "Flock Strike", "More knockback", [attr("minecraft:generic.attack_knockback", [0.5, 1.0, 1.5])])
+trait("hungering", "Hungering", "Hits make the target hungry", [target("minecraft:hunger", 3)], conditions=TOOL)
 trait("kinetic", "Kinetic", "Faster mining while sprinting", [ceffect("minecraft:haste", "sprinting")])
 
 # Silent Gear traits reused where they are exactly the idea
@@ -523,6 +526,9 @@ give("eclipse", 2, "eclipse_alloy")
 give("prosperous", 1, "prosperity")
 give("hazmat_grip", 1, "plastic", part="rod")
 give("kinetic", 1, "andesite_alloy")
+give("wind_rider", 1, "amphithere_feather", part="fletching")
+give("flock_strike", 1, "stymphalian_feather", part="fletching")
+give("hungering", 1, "rotten_flesh")
 # Adventure
 give("dragonfire", 2, "dragonsteel_fire")
 give("frostbite", 2, "dragonsteel_ice")
@@ -675,6 +681,7 @@ PLANNED = {
     "ichorcloth_rod": ("Ichor Flow", "Thaumaturge vis aura", "Repairs from the aura"),
     "enchanted_string": ("Enchanted Weave", "—", "More enchantability"),
     "enchanted_fabric": ("Enchanted Weave", "—", "More enchantability"),
+    "enchanted_metal": ("Enchanted Weave", "\u2014", "More enchantability"),
     "mimicream": ("Mimic", "—", "Copies a trait from the other main material"),
 }
 
