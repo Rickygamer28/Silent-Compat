@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "twilightforest:red_thread",
+      "required": false
+    }
+  ]
+}

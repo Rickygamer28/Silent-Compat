@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "quark:ravager_hide",
+      "required": false
+    },
+    {
+      "id": "quark:bonded_ravager_hide",
+      "required": false
+    }
+  ]
+}

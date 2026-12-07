@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "wyrmroost:platinum_block",
+      "required": false
+    }
+  ]
+}

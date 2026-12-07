@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "antarchy:worm_tooth",
+      "required": false
+    }
+  ]
+}

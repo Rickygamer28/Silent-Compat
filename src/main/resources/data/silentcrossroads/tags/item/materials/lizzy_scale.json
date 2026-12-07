@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "knightquest:lizzy_scale",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "excessive_utilities:demon_ingot",
+      "required": false
+    }
+  ]
+}

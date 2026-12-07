@@ -1,0 +1,52 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "endgame"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/ender_dragon_scale"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF3A2A50",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.ender_dragon_scale"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:coating": {
+      "armor_durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.35
+      },
+      "armor_toughness": {
+        "operation": "ADD",
+        "value": 3.0
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 25.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:void_ward"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:fireproof"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

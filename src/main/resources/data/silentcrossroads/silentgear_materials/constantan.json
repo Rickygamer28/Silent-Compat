@@ -12,7 +12,11 @@
     "ingredient": {
       "tag": "c:ingots/constantan"
     },
-    "part_substitutes": {}
+    "part_substitutes": {
+      "silentgear:rod": {
+        "tag": "c:rods/constantan"
+      }
+    }
   },
   "display": {
     "color": "#FFE0A070",

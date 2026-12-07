@@ -1,0 +1,47 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "metal",
+      "advanced"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "c:rods/netherite"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF4A3A3A",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.netherite_rod"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:rod": {
+      "attack_damage": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.2
+      },
+      "durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.35
+      },
+      "harvest_speed": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.1
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:fireproof"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "antarchy:nightmare_scale",
+      "required": false
+    }
+  ]
+}

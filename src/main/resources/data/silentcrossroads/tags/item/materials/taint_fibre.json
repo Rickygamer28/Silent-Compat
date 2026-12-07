@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "thaumaturge:taint_fibre",
+      "required": false
+    },
+    {
+      "id": "thaumictwilight:tainted_twilight_fibre",
+      "required": false
+    }
+  ]
+}

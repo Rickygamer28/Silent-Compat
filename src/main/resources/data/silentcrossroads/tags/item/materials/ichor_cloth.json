@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "thaumaturgetinker:ichor_cloth",
+      "required": false
+    },
+    {
+      "id": "thaumaturgetinker:spell_cloth",
+      "required": false
+    }
+  ]
+}

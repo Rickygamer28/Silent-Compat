@@ -7,6 +7,13 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "draconicevolution"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/draconium_awakened"
+      }
     }
   ],
   "type": "productivemetalworks:item_casting",

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "immersive_mechanical:nugget_nichrome",
+      "required": false
+    }
+  ]
+}

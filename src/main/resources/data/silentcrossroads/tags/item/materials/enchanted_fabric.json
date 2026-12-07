@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "voidinspire:enchanted_thaumic_fabric",
+      "required": false
+    },
+    {
+      "id": "voidinspire:enchanted_void_fabric",
+      "required": false
+    }
+  ]
+}

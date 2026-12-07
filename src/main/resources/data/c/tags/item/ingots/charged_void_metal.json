@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "voidinspire:charged_void_metal",
+      "required": false
+    }
+  ]
+}

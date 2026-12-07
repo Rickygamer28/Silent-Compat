@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "thaumadditions:mithrillium_block",
+      "required": false
+    }
+  ]
+}

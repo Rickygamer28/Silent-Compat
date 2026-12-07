@@ -7,6 +7,13 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "malum"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:nuggets/soul_stained_steel"
+      }
     }
   ],
   "type": "productivemetalworks:item_casting",

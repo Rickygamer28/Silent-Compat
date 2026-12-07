@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "twilightforest:emperors_cloth",
+      "required": false
+    }
+  ]
+}

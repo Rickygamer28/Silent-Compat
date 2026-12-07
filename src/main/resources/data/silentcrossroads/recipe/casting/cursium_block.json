@@ -7,6 +7,13 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:storage_blocks/cursium"
+      }
     }
   ],
   "type": "productivemetalworks:block_casting",

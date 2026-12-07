@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "evilcraft:werewolf_fur",
+      "required": false
+    }
+  ]
+}

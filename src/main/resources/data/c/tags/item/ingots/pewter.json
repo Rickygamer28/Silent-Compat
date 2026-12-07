@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "eidolon_repraised:pewter_ingot",
+      "required": false
+    },
+    {
+      "id": "eidolon:pewter_ingot",
+      "required": false
+    }
+  ]
+}

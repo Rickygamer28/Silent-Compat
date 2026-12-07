@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "enderio:enticing_crystal",
+      "required": false
+    }
+  ]
+}

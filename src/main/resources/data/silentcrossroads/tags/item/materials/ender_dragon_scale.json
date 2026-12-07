@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "quark:dragon_scale",
+      "required": false
+    }
+  ]
+}

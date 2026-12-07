@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "eidolon_repraised:shadow_gem",
+      "required": false
+    },
+    {
+      "id": "eidolon:shadow_gem",
+      "required": false
+    }
+  ]
+}

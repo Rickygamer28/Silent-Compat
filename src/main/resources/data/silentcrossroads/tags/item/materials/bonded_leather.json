@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "quark:bonded_leather",
+      "required": false
+    },
+    {
+      "id": "quark:bonded_rabbit_hide",
+      "required": false
+    }
+  ]
+}

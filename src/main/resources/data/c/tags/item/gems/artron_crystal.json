@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "timevortex:artron_crystal",
+      "required": false
+    }
+  ]
+}

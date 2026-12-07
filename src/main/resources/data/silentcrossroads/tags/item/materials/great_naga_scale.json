@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "thaumictwilight:great_naga_scale",
+      "required": false
+    }
+  ]
+}

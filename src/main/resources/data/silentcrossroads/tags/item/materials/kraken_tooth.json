@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "antarchy:kraken_tooth",
+      "required": false
+    }
+  ]
+}

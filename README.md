@@ -19,24 +19,38 @@ Silent Crossroads adds Silent Gear materials for items from other mods. Each one
 
 | Mod | Metals |
 |---|---|
-| Allthemodium | Allthemodium, Vibranium, Unobtainium (with Allthemodium's own mining tiers) |
-| All The Ores / Immersive Engineering | Iridium, Constantan |
-| Ice and Fire | Fire, Ice and Lightning Dragonsteel |
-| Malum | Soul Stained Steel, Hallowed Gold |
-| Forbidden Arcanus | Deorum |
+| Allthemodium | Allthemodium, Vibranium, Unobtainium and their three alloys (with Allthemodium's own mining tiers) |
+| All The Ores / Immersive Engineering / Immersive Mechanical | Iridium, Constantan, Chrome, Nichrome |
+| Ice and Fire | Fire, Ice and Lightning Dragonsteel, Ghost Ingot |
+| Malum | Soul Stained Steel, Hallowed Gold, Malignant Pewter |
+| Forbidden Arcanus | Deorum, Obsidiansteel |
 | Draconic Evolution | Draconium, Awakened Draconium |
 | Gobber | Gobber, Nether Gobber, End Gobber |
-| Just Dire Things | Ferricore, Blazegold |
+| Just Dire Things | Ferricore, Blazegold, Eclipse Alloy |
 | Powah | Energized Steel |
 | Ender IO | Conductive, Energetic, Vibrant and Pulsating Alloy, Dark Steel, End Steel, Soularium (Redstone Alloy is already in Silent Gear) |
+| L_Ender's Cataclysm | Ancient Metal, Black Steel, Cursium, Enderite |
+| Thaumaturge and add-ons | Thaumium, Void Metal, Mithrillium, Adaminite, Mithminite, Arcane Silver, Silverleaf, Crimson Alloy, Dream Metal, Charged Void Metal, Crimson, Fibric, Rifting and Salis Metal |
+| Mystical Agriculture / Agradditions | Inferium, Prudentium, Tertium, Imperium, Supremium, Awakened Supremium, Soulium, Prosperity, Insanium |
+| Occultism / Eidolon | Iesnium, Pewter, Arcane Gold |
+| Refined Storage / ProjectExpansion | Quartz Enriched Iron and Copper, Ianthium |
+| Astral Sorcery, Excessive Utilities, Time Vortex, Twilight Forest | Starmetal, Demon Metal, Enchanted Metal, Evil Infused Iron, Zeiton, Zeiton Steel, Artronic Gold, Dwarf Star Alloy, Wrought Iron |
 
-Their stats sit on a ladder against Silent Gear's own metals: iron-tier metals near iron, diamond-tier near diamond, the endgame ones above tyrian steel, up to Unobtainium at the top. Made with `tools/add_metals.py`.
+Their stats sit on a ladder against Silent Gear's own metals: iron-tier metals near iron, diamond-tier near diamond, the endgame ones above tyrian steel, up to the Allthemodium alloys at the top. Netherite-tier and higher materials can also coat other gear. Made with `tools/add_metals.py` and `tools/group5.py`.
+
+### Gems and crystals (crafting table)
+
+ProjectE Dark and Red Matter, AE2 Certus, Charged Certus and Fluix, the six Ender IO crystals, Malum Cthonic Gold, Thaumaturge Amber and Primordial Pearl, Occultism Spirit Attuned Gem, Eidolon Shadow Gem, Just Dire Things Celestigem and Time Crystal, Forbidden Arcanus Arcane and Corrupted Arcane Crystal, the four Powah crystals, Actually Additions Black Quartz and its six crystals, All the Ores Cinnabar and Fluorite, EvilCraft Dark Gem, Astral Sorcery Rock and Celestial Crystal, Pastel shards and gems, Hexerei Selenite, Wyrmroost geodes, Quark Myalite and Time Vortex Artron Crystal. Gems also work as jewelry settings.
+
+### Handles, bindings, grips, fletchings, coatings and tips
+
+55 part-only materials from mod items (`tools/parts.py`): metal and wood rods, strings, silks, ropes and vines, leathers, furs and magic fabrics, feathers, dragon and serpent scales as coatings, and teeth and claws as tips. Mod-made metal rods (Allthemodium, Gobber, Immersive Mechanical and others) also stand in for a rod part.
 
 ### In the Foundry (with Productive Metalworks)
 
 Every metal above, plus Fiery, Ironwood, Knightmetal, Steeleaf, Ignitium, Witherite and Ender IO's Redstone Alloy, melts in the Foundry and casts back into ingots, nuggets (where the mod has them) and blocks. With Silent Gear Metalworks installed, their parts are cast like Silent Gear's own metals, and all of them can be mixed into alloys in the Gear Forge. Gem and mob-drop materials stay on the crafting table.
 
-Most melt with lava (1500). Dragonsteel (2000) and Awakened Draconium (2500) need a hotter Foundry: Allthemodium's soul lava or high-powered heating coils (3000).
+Most melt with lava (1500). Hotter metals (Dragonsteel, Cursium, Enderite, Supremium and up, the Allthemodium alloys and others) need Allthemodium's soul lava or high-powered heating coils (3000). No other mod's recipe can melt them colder.
 
 New traits: Mana Regen, Mana Boost, Spell Damage (Ars Nouveau), Swiftness, Knockback, Swift Sneak, Thorny, Withering, Weakening.
 

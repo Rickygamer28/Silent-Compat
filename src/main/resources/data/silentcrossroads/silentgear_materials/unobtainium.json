@@ -12,7 +12,11 @@
     "ingredient": {
       "tag": "c:ingots/unobtainium"
     },
-    "part_substitutes": {}
+    "part_substitutes": {
+      "silentgear:rod": {
+        "tag": "c:rods/unobtainium"
+      }
+    }
   },
   "display": {
     "color": "#FFC55BD9",
@@ -105,6 +109,44 @@
         "level_hint": "7",
         "name": "unobtainium"
       }
+    },
+    "silentgear:coating": {
+      "durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.6
+      },
+      "armor_durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.6
+      },
+      "attack_damage": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.48
+      },
+      "harvest_speed": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.24
+      },
+      "armor_toughness": {
+        "operation": "ADD",
+        "value": 8.0
+      },
+      "enchantment_value": {
+        "operation": "ADD",
+        "value": 5.0
+      },
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "c:incorrect_for_unobtainium_tool",
+        "level_hint": "7",
+        "name": "unobtainium"
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:malleable"
+        }
+      ]
     }
   }
 }

@@ -89,6 +89,15 @@
         "level_hint": "3",
         "name": "diamond"
       }
+    },
+    "silentgear:setting": {
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:accelerate"
+        }
+      ]
     }
   }
 }

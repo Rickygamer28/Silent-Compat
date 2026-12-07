@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "starcatcher:lava_crab_claw",
+      "required": false
+    }
+  ]
+}

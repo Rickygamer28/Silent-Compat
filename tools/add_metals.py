@@ -358,6 +358,15 @@ def tier_obj(tier):
     return {"incorrect_blocks_for_tool": tag, "level_hint": hint, "name": name}
 
 
+# Mod-made rods (c:rods/...) that can stand in for a rod part of the same material
+ROD_TAGS = {
+    "allthemodium": "c:rods/allthemodium", "vibranium": "c:rods/vibranium", "unobtainium": "c:rods/unobtainium",
+    "constantan": "c:rods/constantan", "iridium": "c:rods/iridium", "chrome": "c:rods/chrome",
+    "nichrome": "c:rods/nichrome", "gobber": "c:rods/gobber_rod", "gobber_nether": "c:rods/gobber_rod_nether",
+    "gobber_end": "c:rods/gobber_rod_end",
+}
+
+
 def material_json(mid, s, ingredient_tag):
     tier_rank = int(TIERS[s["tier"]][1])
     cats = list(s["cats"])
@@ -395,19 +404,37 @@ def material_json(mid, s, ingredient_tag):
         "harvest_tier": tier_obj(s["tier"]),
     }
     rod = s["rod"] or {"durability": {"operation": "MULTIPLY_TOTAL", "value": 0.2}}
+    props = {"silentgear:main": main, "silentgear:rod": rod, "silentgear:tip": tip}
+    first_trait = [{"conditions": [], "level": 1, "trait": s["traits"][0][0]}] if s["traits"] else []
+    if tier_rank >= 4:
+        # High tiers also coat other gear, like netherite: a share of their strength plus their tier
+        k = round(0.3 + 0.1 * (tier_rank - 4), 2)
+        props["silentgear:coating"] = {
+            "durability": {"operation": "MULTIPLY_TOTAL", "value": k},
+            "armor_durability": {"operation": "MULTIPLY_TOTAL", "value": k},
+            "attack_damage": {"operation": "MULTIPLY_TOTAL", "value": round(k * 0.8, 2)},
+            "harvest_speed": {"operation": "MULTIPLY_TOTAL", "value": round(k * 0.4, 2)},
+            "armor_toughness": {"operation": "ADD", "value": float(round(s["tough"] * 0.5, 1))},
+            "enchantment_value": {"operation": "ADD", "value": 5.0},
+            "harvest_tier": tier_obj(s["tier"]),
+            "traits": first_trait,
+        }
+    if "gem" in s["cats"]:
+        props["silentgear:setting"] = {"traits": first_trait}  # jewelry
     return {
         "type": "silentgear:simple",
         "parent": "silentgear:empty",
         "crafting": {"can_salvage": True, "categories": cats, "gear_type_blacklist": [],
-                     "ingredient": {"tag": ingredient_tag}, "part_substitutes": {}},
+                     "ingredient": {"tag": ingredient_tag},
+                     "part_substitutes": {"silentgear:rod": {"tag": ROD_TAGS[mid]}} if mid in ROD_TAGS else {}},
         "display": {"color": "#%08X" % s["color"], "main_texture_type": "HIGH_CONTRAST",
                     "name": {"translate": f"material.{NS}.{mid}"}, "name_prefix": ""},
-        "properties": {"silentgear:main": main, "silentgear:rod": rod, "silentgear:tip": tip},
+        "properties": props,
     }
 
 
 def loaded(*mods):
-    return [{"type": "neoforge:mod_loaded", "modid": m} for m in mods]
+    return [{"type": "neoforge:mod_loaded", "modid": m} for m in mods if m]
 
 
 def not_empty(tag):
@@ -419,7 +446,8 @@ def main():
         write(f"data/{NS}/tags/block/{name}.json",
               {"replace": False, "values": [{"id": v, "required": False} for v in values]})
     for tag, items in GEM_TAGS.items():
-        write(f"data/c/tags/item/{tag}.json",
+        ns, path = tag.split(":", 1) if ":" in tag else ("c", tag)
+        write(f"data/{ns}/tags/item/{path}.json",
               {"replace": False, "values": [{"id": i, "required": False} for i in items]})
     lang = {}
 
@@ -468,7 +496,7 @@ def main():
             item = first_item(form)
             if not item:
                 raise SystemExit(f"no cast result for {fid} {form}")
-            recipe = {"neoforge:conditions": loaded(PMW, mod), "type": f"{PMW}:{kind}",
+            recipe = {"neoforge:conditions": loaded(PMW, mod) + [not_empty(forms[form][1:])], "type": f"{PMW}:{kind}",
                       "cast": {"item": cast} if cast else [], "consume_cast": False,
                       "fluid": {"amount": amount, "tag": fluid_tag}, "result": {"count": 1, "id": item}}
             write(f"data/{NS}/recipe/casting/{fid}_{form}.json", recipe)
@@ -530,4 +558,7 @@ CAST_RESULTS = {
                                                    "pulsating_alloy", "dark_steel", "end_steel", "soularium")},
 }
 
+import group5  # noqa: E402
+
+group5.add(MATERIALS, FLUIDS, GEM_TAGS, CAST_RESULTS, m)
 main()

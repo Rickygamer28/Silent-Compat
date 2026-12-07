@@ -89,6 +89,15 @@
         "level_hint": "2",
         "name": "iron"
       }
+    },
+    "silentgear:setting": {
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:fiery"
+        }
+      ]
     }
   }
 }

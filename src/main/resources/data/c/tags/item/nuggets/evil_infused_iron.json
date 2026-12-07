@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "excessive_utilities:evil_infused_iron_nugget",
+      "required": false
+    }
+  ]
+}

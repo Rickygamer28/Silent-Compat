@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "thaumaturge:fabric",
+      "required": false
+    },
+    {
+      "id": "hexerei:cloth",
+      "required": false
+    },
+    {
+      "id": "hexerei:infused_fabric",
+      "required": false
+    }
+  ]
+}

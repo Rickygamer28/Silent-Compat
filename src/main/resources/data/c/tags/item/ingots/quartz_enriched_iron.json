@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "refinedstorage:quartz_enriched_iron",
+      "required": false
+    }
+  ]
+}

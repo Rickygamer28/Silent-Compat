@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "enderio:weather_crystal",
+      "required": false
+    }
+  ]
+}

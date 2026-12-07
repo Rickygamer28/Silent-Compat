@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "thaumadditions:adaminite_nugget",
+      "required": false
+    }
+  ]
+}

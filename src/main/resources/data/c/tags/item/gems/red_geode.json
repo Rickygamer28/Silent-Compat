@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "wyrmroost:red_geode",
+      "required": false
+    }
+  ]
+}

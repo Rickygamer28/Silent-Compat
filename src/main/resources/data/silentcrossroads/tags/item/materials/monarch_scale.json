@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "antarchy:king_scale",
+      "required": false
+    },
+    {
+      "id": "antarchy:queen_scale",
+      "required": false
+    }
+  ]
+}

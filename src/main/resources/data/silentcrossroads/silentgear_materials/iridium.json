@@ -12,7 +12,11 @@
     "ingredient": {
       "tag": "c:ingots/iridium"
     },
-    "part_substitutes": {}
+    "part_substitutes": {
+      "silentgear:rod": {
+        "tag": "c:rods/iridium"
+      }
+    }
   },
   "display": {
     "color": "#FFD5DCE6",

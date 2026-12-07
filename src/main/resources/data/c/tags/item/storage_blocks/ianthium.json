@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "projectexpansion:ianthium_block",
+      "required": false
+    }
+  ]
+}

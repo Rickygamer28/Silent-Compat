@@ -105,6 +105,44 @@
         "level_hint": "8",
         "name": "allthemodium_alloy"
       }
+    },
+    "silentgear:coating": {
+      "durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.7
+      },
+      "armor_durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.7
+      },
+      "attack_damage": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.56
+      },
+      "harvest_speed": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.28
+      },
+      "armor_toughness": {
+        "operation": "ADD",
+        "value": 8.5
+      },
+      "enchantment_value": {
+        "operation": "ADD",
+        "value": 5.0
+      },
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "c:incorrect_for_allthemodiumalloy_tool",
+        "level_hint": "8",
+        "name": "allthemodium_alloy"
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:malleable"
+        }
+      ]
     }
   }
 }

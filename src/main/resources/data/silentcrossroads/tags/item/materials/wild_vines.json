@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "quark:cut_vine",
+      "required": false
+    },
+    {
+      "id": "hexerei:willow_vines",
+      "required": false
+    },
+    {
+      "id": "antarchy:creepvine",
+      "required": false
+    },
+    {
+      "id": "antarchy:gorevine",
+      "required": false
+    },
+    {
+      "id": "antarchy:molting_vines",
+      "required": false
+    },
+    {
+      "id": "antarchy:spiraling_vines",
+      "required": false
+    },
+    {
+      "id": "allthemodium:ancient_cavevines",
+      "required": false
+    }
+  ]
+}

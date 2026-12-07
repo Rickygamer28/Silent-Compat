@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "voidinspire:enchanted_string",
+      "required": false
+    }
+  ]
+}

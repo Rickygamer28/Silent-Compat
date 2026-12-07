@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "forbidden_arcanus:dragon_scale",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:golden_dragon_scale",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:silver_dragon_scale",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:aquatic_dragon_scale",
+      "required": false
+    }
+  ]
+}

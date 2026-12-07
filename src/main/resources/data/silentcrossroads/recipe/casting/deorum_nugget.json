@@ -7,6 +7,13 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "forbidden_arcanus"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:nuggets/deorum"
+      }
     }
   ],
   "type": "productivemetalworks:item_casting",
