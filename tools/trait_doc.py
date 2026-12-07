@@ -123,7 +123,8 @@ def hook(tid):
     if t["mod"]:
         kinds = {"silentgear:attribute": "attribute", "silentgear:cancel_effects": "effects",
                  "silentgear:target_effect": "effect", "silentcrossroads:conditional_wielder_effect": "effect"}
-        k = next((kinds[e["type"]] for e in t["effects"] if e["type"] in kinds), "effects")
+        k = next((kinds[e["type"]] for e in t["effects"] if e["type"] in kinds and t["mod"] + ":" in json.dumps(e)),
+                 "effects")
         return f"{MOD_NAMES.get(t['mod'], t['mod'])} {k}"
     for e in t["effects"]:
         tag = e.get("target_tag") or e.get("attacker_tag")

@@ -456,20 +456,20 @@ trait("hungering", "Hungering", "Hits make the target hungry", [target("minecraf
 trait("kinetic", "Kinetic", "Faster mining while sprinting", [ceffect("minecraft:haste", "sprinting")])
 
 # Mod API traits: they call the other mod through ModApis.java and do nothing without it
-trait("aureal_gilding", "Aureal Gilding", "Kills restore Forbidden Arcanus Aureal; +15% XP",
+trait("aureal_gilding", "Aureal Gilding", "Kills restore Aureal; +15% XP",
       [hook("aureal_kill", value=1, amount=0.15)])
-trait("aureal_focus", "Aureal Focus", "Slowly restores Forbidden Arcanus Aureal while held or worn",
+trait("aureal_focus", "Aureal Focus", "Slowly restores Aureal while held or worn",
       [hook("aureal_regen", interval=30)])
-trait("aureal_drain", "Aureal Drain", "Each hit spends 1 Aureal for more damage",
+trait("aureal_drain", "Aureal Drain", "Each hit spends 1 Aureal for +15% damage per level",
       [hook("aureal_strike", value=0.15, cost=1)], conditions=TOOL)
-trait("vis_attuned", "Vis Attuned", "Repairs by drawing vis from the Thaumaturge aura",
+trait("vis_attuned", "Vis Attuned", "Repairs by drawing vis from the aura",
       [hook("aura_repair", value=1, cost=1, interval=10)])
 trait("void_hunger", "Void Hunger", "Repairs quickly from the aura, but each repair adds flux",
       [hook("aura_repair", value=2, cost=1, interval=4, amount=0.5)])
-trait("aura_mend", "Aura Mend", "Repairs from the Thaumaturge aura", [hook("aura_repair", value=2, cost=1, interval=6)])
-trait("primal_weave", "Primal Weave", "Repairs slowly from the Thaumaturge aura",
+trait("aura_mend", "Aura Mend", "Repairs from the aura", [hook("aura_repair", value=2, cost=1, interval=6)])
+trait("primal_weave", "Primal Weave", "Repairs slowly from the aura",
       [hook("aura_repair", value=1, cost=1, interval=12)])
-trait("ichor_flow", "Ichor Flow", "Repairs from the Thaumaturge aura", [hook("aura_repair", value=1, cost=1, interval=8)])
+trait("ichor_flow", "Ichor Flow", "Repairs from the aura", [hook("aura_repair", value=1, cost=1, interval=8)])
 trait("primal_aspects", "Primal Aspects", "Each hit applies a random primal aspect: Aer, Terra, Aqua, Ordo or Perditio",
       [hook("primal_aspects", ids=["minecraft:levitation", "minecraft:slowness", "minecraft:weakness",
                                    "minecraft:glowing", "minecraft:wither"])], conditions=TOOL)
@@ -477,13 +477,13 @@ trait("overcharge", "Overcharge", "Every 5th hit deals +50% damage per level",
       [hook("overcharge", value=0.5, amount=5)], conditions=TOOL)
 trait("alienis_cap", "Alienis Cap", "Sneak and jump to blink 4 blocks ahead per level (3 s cooldown)",
       [hook("blink", value=4, interval=3)])
-trait("spirit_bond", "Spirit Bond", "Your Occultism familiars and summoned spirits deal more damage",
+trait("spirit_bond", "Spirit Bond", "Your familiars and summoned spirits deal 15% more damage per level",
       [hook("familiar_boost", value=0.15)])
-trait("soul_reaping", "Soul Reaping", "Undead you kill can drop Eidolon soul shards",
+trait("soul_reaping", "Soul Reaping", "Undead you kill can drop soul shards (10% per level)",
       [hook("soul_shard", value=0.1)], conditions=TOOL)
-trait("constellation", "Constellation", "Your Astral Sorcery attunement grants its effect: Aevitas regeneration, "
+trait("constellation", "Constellation", "Your attunement grants its effect: Aevitas regeneration, "
       "Armara resistance, Discidia strength, Evorsio haste, Vicio speed", [hook("constellation")], max_level=1)
-trait("blood_thirst", "Blood Thirst", "Kills fill EvilCraft blood containers you carry (100 mB per level)",
+trait("blood_thirst", "Blood Thirst", "Kills fill blood containers you carry (100 mB per level)",
       [hook("blood_fill", value=100)], conditions=TOOL)
 trait("enchanted_weave", "Enchanted Weave", "More enchantability",
       [property_mod("silentgear:enchantment_value", 0.2)])
@@ -494,7 +494,7 @@ trait("dark_steel_core", "Dark Steel Core", "Holds 200k FE per level; spends 50 
 trait("pulse", "Pulse", "Holds 50k FE per level and recharges 20 FE a second per level", [energy(50000, 100, 20)])
 trait("travel_link", "Travel Link", "Right-click a Travel Anchor up to 32 blocks away per level to teleport onto it",
       [hook("travel_link", value=32, interval=1)])
-trait("soul_binding", "Soul Binding", "Kills can fill an empty Ender IO Soul Vial you carry (25% per level)",
+trait("soul_binding", "Soul Binding", "Kills can fill an empty Soul Vial you carry (25% per level)",
       [hook("soul_vial", value=0.25)], conditions=TOOL)
 trait("xp_resonance", "XP Resonance", "+25% XP per level from kills, poured into an XP tank you carry if you have one",
       [hook("xp_bonus", value=0.25, amount=1)], conditions=TOOL)
@@ -523,7 +523,7 @@ trait("matter_charge", "Matter Charge", "Sneak-right-click to switch between 1x1
       conditions=HARVEST)
 trait("matter_collapse", "Matter Collapse", "Sneak-right-click to switch between 1x1, 3x3 and 5x5 mining; repairs "
       "from Klein Stars", [hook("area_mine", value=2), hook("emc_repair", cost=64, interval=3)], conditions=HARVEST)
-trait("emc_condensing", "EMC Condensing", "Kills add ProjectE EMC (8 per point of the mob's max health per level)",
+trait("emc_condensing", "EMC Condensing", "Kills add EMC (8 per point of the mob's max health per level)",
       [hook("emc_kill", value=8)], conditions=TOOL)
 trait("temporal", "Temporal", "Mining 8 blocks in quick succession gives 10 s of Haste",
       [hook("mine_streak", amount=8, interval=10, effect="minecraft:haste")], conditions=HARVEST)
@@ -531,9 +531,8 @@ trait("chronal", "Chronal", "Kills give 8 s of Haste", [hook("kill_effect", inte
       conditions=TOOL)
 trait("time_warp", "Time Warp", "Sneak-right-click a block to speed it up by 100 ticks per level (crops, furnaces, "
       "machines); costs 5 durability", [hook("time_warp", amount=100, cost=5, interval=1)])
-trait("essence_harvest", "Essence Harvest", "10% chance per level of an extra essence from mature Mystical "
-      "Agriculture crops", [hook("essence_harvest", value=0.1, amount=6)], conditions=HARVEST, max_level=7)
-trait("soul_siphon", "Soul Siphon", "Kills add half a soul per level to Mystical Agriculture Soul Jars you carry",
+trait("essence_harvest", "Essence Harvest", "10% chance per level of an extra essence from mature crops", [hook("essence_harvest", value=0.1, amount=6)], conditions=HARVEST, max_level=7)
+trait("soul_siphon", "Soul Siphon", "Kills add half a soul per level to Soul Jars you carry",
       [hook("soul_jar", value=0.5)], conditions=TOOL)
 trait("mimic", "Mimic", "Repeats the strongest other trait on the gear, up to Mimic's level", [hook("mimic")])
 
@@ -749,7 +748,7 @@ give("constellation", 1, "celestial_crystal")
 give("blood_thirst", 1, "dark_gem")
 give("enchanted_weave", 1, "enchanted_string", "enchanted_fabric", "enchanted_metal")
 give("empowered", 1, "energetic_alloy")
-give("empowered", 2, "vibrant_alloy")
+give("empowered", 2, "vibrant_alloy", fixed=True)  # one step above Energetic Alloy
 give("dark_steel_core", 1, "dark_steel")
 give("pulse", 1, "pulsating_crystal")
 give("travel_link", 1, "pulsating_alloy")
