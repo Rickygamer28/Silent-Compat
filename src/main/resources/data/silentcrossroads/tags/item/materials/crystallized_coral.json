@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "cataclysm:crystallized_coral_fragments",
+      "required": false
+    },
+    {
+      "id": "cataclysm:crystallized_coral",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "advanced"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/chitin_claw"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF4A6A9A",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.chitin_claw"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:tip": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 1.5
+      },
+      "durability": {
+        "operation": "ADD",
+        "value": 110.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:crushing"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:aquatic"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:sharp"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

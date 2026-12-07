@@ -1,0 +1,58 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "gem",
+      "advanced"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/dread_shard"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF4AB8D8",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.dread_shard"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:tip": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 2.5
+      },
+      "durability": {
+        "operation": "ADD",
+        "value": 140.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:dread"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:cursed"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:jagged"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:chilled"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

@@ -1,0 +1,45 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "gem",
+      "intermediate"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/lacrima"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF6AC8E0",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.lacrima"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:setting": {
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:tidal"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:aquatic"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:swift_swim"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

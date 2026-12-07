@@ -1,0 +1,34 @@
+{
+  "conditions": [
+    {
+      "gear_type": "silentgear:armor",
+      "type": "silentgear:gear_type"
+    }
+  ],
+  "description": {
+    "translate": "trait.silentcrossroads.ice_dragonscale.desc"
+  },
+  "effects": [
+    {
+      "damage_type_tag": "silentcrossroads:dragon_ice",
+      "negated_damage_scale": 0.25,
+      "type": "silentgear:negate_damage"
+    },
+    {
+      "cleared_effects": [
+        "iceandfire:frozen"
+      ],
+      "type": "silentgear:cancel_effects"
+    },
+    {
+      "attacker_tag": "silentcrossroads:ice_dragons",
+      "dodge_chance_per_level": 0.0,
+      "reduction_per_level": 0.05,
+      "type": "silentcrossroads:damage_reduction"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.ice_dragonscale"
+  }
+}

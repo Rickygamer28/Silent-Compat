@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "cataclysm:lionfish_spike",
+      "required": false
+    }
+  ]
+}

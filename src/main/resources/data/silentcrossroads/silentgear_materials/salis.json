@@ -34,7 +34,7 @@
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
-      "durability": 550.0,
+      "durability": 552.0,
       "enchantment_value": 26.0,
       "harvest_speed": 8.0,
       "harvest_tier": {
@@ -84,7 +84,7 @@
       },
       "durability": {
         "operation": "ADD",
-        "value": 82.0
+        "value": 83.0
       },
       "harvest_speed": {
         "operation": "ADD",

@@ -29,7 +29,7 @@
       "armor/leggings": 6.0,
       "armor_durability": 35.0,
       "armor_toughness": 6.0,
-      "attack_damage": 4.0,
+      "attack_damage": 4.5,
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
@@ -42,10 +42,10 @@
         "name": "diamond"
       },
       "magic_armor": 8.0,
-      "magic_damage": 2.4,
+      "magic_damage": 2.7,
       "projectile_accuracy": 1.0,
       "projectile_speed": 1.0,
-      "ranged_damage": 2.7,
+      "ranged_damage": 2.8,
       "rarity": 60.0,
       "traits": [
         {
@@ -88,7 +88,7 @@
     "silentgear:tip": {
       "attack_damage": {
         "operation": "ADD",
-        "value": 1.0
+        "value": 1.1
       },
       "durability": {
         "operation": "ADD",

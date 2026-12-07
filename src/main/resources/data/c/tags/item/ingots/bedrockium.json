@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "excessive_utilities:bedrockium_ingot",
+      "required": false
+    }
+  ]
+}

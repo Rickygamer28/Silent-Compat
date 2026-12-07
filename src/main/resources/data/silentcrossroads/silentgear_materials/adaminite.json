@@ -92,9 +92,9 @@
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
-      "durability": 2486.0,
+      "durability": 2464.0,
       "enchantment_value": 26.0,
-      "harvest_speed": 13.0,
+      "harvest_speed": 13.5,
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_netherite_tool",
         "level_hint": "4",
@@ -147,11 +147,11 @@
       },
       "durability": {
         "operation": "ADD",
-        "value": 373.0
+        "value": 370.0
       },
       "harvest_speed": {
         "operation": "ADD",
-        "value": 1.9
+        "value": 2.0
       },
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_netherite_tool",

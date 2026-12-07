@@ -1,0 +1,45 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "gem",
+      "intermediate"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/exanimate_essence"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FFB8C8A0",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.exanimate_essence"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:setting": {
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:spell_damage"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:chant_ward"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:cursed"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

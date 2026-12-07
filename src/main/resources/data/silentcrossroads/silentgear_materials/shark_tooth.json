@@ -3,7 +3,7 @@
     "can_salvage": true,
     "categories": [
       "organic",
-      "intermediate"
+      "basic"
     ],
     "gear_type_blacklist": [],
     "ingredient": {
@@ -12,8 +12,8 @@
     "part_substitutes": {}
   },
   "display": {
-    "color": "#FFFCFBED",
-    "main_texture_type": "HIGH_CONTRAST",
+    "color": "#FFF0ECE0",
+    "main_texture_type": "LOW_CONTRAST",
     "name": {
       "translate": "material.silentcrossroads.shark_tooth"
     },
@@ -21,49 +21,30 @@
   },
   "parent": "silentgear:empty",
   "properties": {
-    "silentgear:main": {
-      "harvest_tier": {
-        "incorrect_blocks_for_tool": "minecraft:incorrect_for_iron_tool",
-        "level_hint": "2",
-        "name": "iron"
+    "silentgear:tip": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 1.0
       },
-      "projectile_accuracy": 1.0,
-      "projectile_speed": 1.2,
-      "ranged_damage": 1.5,
+      "durability": {
+        "operation": "ADD",
+        "value": 50.0
+      },
       "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:jagged"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:aquatic"
+        },
         {
           "conditions": [],
           "level": 1,
           "trait": "silentcrossroads:frenzy"
-        }
-      ]
-    },
-    "silentgear:tip": {
-      "attack_damage": {
-        "operation": "ADD",
-        "value": 2.0
-      },
-      "durability": {
-        "operation": "ADD",
-        "value": 156.0
-      },
-      "harvest_speed": {
-        "operation": "ADD",
-        "value": 2.2
-      },
-      "ranged_damage": {
-        "operation": "ADD",
-        "value": 1.0
-      },
-      "rarity": {
-        "operation": "ADD",
-        "value": 10.0
-      },
-      "traits": [
-        {
-          "conditions": [],
-          "level": 1,
-          "trait": "silentgear:sharp"
         }
       ]
     }

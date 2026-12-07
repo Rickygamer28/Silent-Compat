@@ -69,6 +69,10 @@ def coating(armor_dur, toughness, rarity, *tr):
             "rarity": op("ADD", rarity), "traits": traits(*tr)}
 
 
+def setting(*tr):
+    return {"traits": traits(*tr)}
+
+
 def tip(dur, atk, *tr):
     return {"durability": op("ADD", dur), "attack_damage": op("ADD", atk), "traits": traits(*tr)}
 
@@ -231,6 +235,91 @@ PARTS = {
                    {"tip": tip(70, 1.0, ("chipping", 1))}),
     "naga_fang": ("Naga Fang", 0xFF4AB07A, ["organic", "advanced"], ["mowziesmobs:naga_fang"],
                   {"tip": tip(100, 1.5, ("venom", 1))}),
+
+    # ======== 0.11: Ice and Fire, Cataclysm and Twilight Forest drops, and the pack rescan
+    # ---- handles
+    "dragonbone": ("Dragon Bone", 0xFFE6D8B8, ["organic", "advanced"], ["iceandfire:dragonbone"],
+                   {"rod": rod(0.3, 0.3, 0.1)}),
+    "witherbone": ("Witherbone", 0xFF3A3A3A, ["organic", "intermediate"], ["iceandfire:witherbone"],
+                   {"rod": rod(0.15, 0.2, 0.0)}),
+    "blazing_bone": ("Blazing Bone", 0xFFF08A30, ["organic", "advanced"], ["cataclysm:blazing_bone"],
+                     {"rod": rod(0.25, 0.25, 0.1)}),
+    "werewolf_bone": ("Werewolf Bone", 0xFFB8A890, ["organic", "intermediate"], ["evilcraft:werewolf_bone"],
+                      {"rod": rod(0.15, 0.15, 0.0)}),
+    "cuttlebone": ("Cuttlebone", 0xFFF0ECE0, ["organic", "basic"], ["hybrid_aquatic:cuttlebone"],
+                   {"rod": rod(0.05, 0.05, 0.1)}),
+
+    # ---- dragon scales, one coating per element (the four colours of each element count the same)
+    "fire_dragonscale": ("Fire Dragon Scales", 0xFFB03A28, ["organic", "advanced"], "#iceandfire:scales/dragon/fire",
+                         {"coating": coating(0.3, 3.0, 20)}),
+    "ice_dragonscale": ("Ice Dragon Scales", 0xFF8AC8E8, ["organic", "advanced"], "#iceandfire:scales/dragon/ice",
+                        {"coating": coating(0.3, 3.0, 20)}),
+    "lightning_dragonscale": ("Lightning Dragon Scales", 0xFF7A4AC0, ["organic", "advanced"],
+                              "#iceandfire:scales/dragon/lightning", {"coating": coating(0.3, 3.0, 20)}),
+
+    # ---- more coatings
+    "deathworm_chitin": ("Deathworm Chitin", 0xFFD8C080, ["organic", "intermediate"],
+                         ["iceandfire:deathworm_chitin_yellow", "iceandfire:deathworm_chitin_white",
+                          "iceandfire:deathworm_chitin_red"], {"coating": coating(0.2, 1.5, 12)}),
+    "essence_of_the_storm": ("Essence of the Storm", 0xFF5A8AE0, ["organic", "endgame"],
+                             ["cataclysm:essence_of_the_storm"], {"coating": coating(0.35, 3.0, 25)}),
+    "amethyst_crab_shell": ("Amethyst Crab Shell", 0xFF9A6AD0, ["organic", "intermediate"],
+                            ["cataclysm:amethyst_crab_shell"], {"coating": coating(0.2, 2.0, 15)}),
+    "crystallized_coral": ("Crystallized Coral", 0xFFE07A8A, ["gem", "intermediate"],
+                           ["cataclysm:crystallized_coral_fragments", "cataclysm:crystallized_coral"],
+                           {"coating": coating(0.15, 1.5, 12)}),
+    "fiery_blood": ("Fiery Blood", 0xFFC8201A, ["organic", "advanced"], ["twilightforest:fiery_blood"],
+                    {"coating": coating(0.3, 2.5, 20)}),
+    "armor_shard": ("Knightmetal Shard", 0xFFB8C0A8, ["metal", "intermediate"], ["twilightforest:armor_shard"],
+                    {"coating": coating(0.2, 2.0, 12)}),
+    "insect_chitin": ("Insect Chitin", 0xFF5A4A2A, ["organic", "intermediate"], ["antarchy:chitin"],
+                      {"coating": coating(0.2, 1.5, 12)}),
+    "crab_shell": ("Crab Shell", 0xFFD0603A, ["organic", "basic"], ["quark:crab_shell"],
+                   {"coating": coating(0.1, 1.0, 8)}),
+
+    # ---- tips
+    "hydra_fang": ("Hydra Fang", 0xFF6A9A4A, ["organic", "advanced"], ["iceandfire:hydra_fang"],
+                   {"tip": tip(120, 2.0)}),
+    "sea_serpent_fang": ("Sea Serpent Fang", 0xFFD8E8E0, ["organic", "advanced"], ["iceandfire:sea_serpent_fang"],
+                         {"tip": tip(110, 2.0)}),
+    "dread_shard": ("Dread Shard", 0xFF4AB8D8, ["gem", "advanced"], ["iceandfire:dread_shard"],
+                    {"tip": tip(140, 2.5)}),
+    "chitin_claw": ("Chitin Claw", 0xFF4A6A9A, ["organic", "advanced"], ["cataclysm:chitin_claw"],
+                    {"tip": tip(110, 1.5)}),
+    "void_jaw": ("Void Jaw", 0xFF3A2A5A, ["organic", "advanced"], ["cataclysm:void_jaw"],
+                 {"tip": tip(120, 2.0)}),
+    "lionfish_spike": ("Lionfish Spike", 0xFFE08A60, ["organic", "intermediate"], ["cataclysm:lionfish_spike"],
+                       {"tip": tip(60, 1.0)}),
+    "dying_ember": ("Dying Ember", 0xFFE0602A, ["organic", "advanced"], ["cataclysm:dying_ember"],
+                    {"tip": tip(100, 1.5)}),
+    "borer_essence": ("Borer Essence", 0xFF8A6A4A, ["organic", "intermediate"], ["twilightforest:borer_essence"],
+                      {"tip": tip(80, 1.0)}),
+    "hercules_horn": ("Hercules Horn", 0xFF3A2A1A, ["organic", "advanced"], ["antarchy:hercules_horn"],
+                      {"tip": tip(150, 2.5)}),
+    "wilden_horn": ("Wilden Horn", 0xFFA88A6A, ["organic", "intermediate"],
+                    ["ars_nouveau:wilden_horn", "ars_nouveau:wilden_spike"], {"tip": tip(80, 1.5)}),
+    "shark_tooth": ("Shark Tooth", 0xFFF0ECE0, ["organic", "basic"], ["hybrid_aquatic:shark_tooth"],
+                    {"tip": tip(50, 1.0)}),
+    "crab_claw": ("Crab Claw", 0xFFD0503A, ["organic", "basic"],
+                  [f"hybrid_aquatic:{c}_claw" for c in ("coconut_crab", "dungeness_crab", "fiddler_crab", "flower_crab",
+                                                        "ghost_crab", "lightfoot_crab", "lobster", "spider_crab",
+                                                        "vampire_crab", "yeti_crab")],
+                  {"tip": tip(50, 0.5)}),
+    "dark_spike": ("Dark Spike", 0xFF3A2A3A, ["organic", "intermediate"], ["evilcraft:dark_spike"],
+                   {"tip": tip(70, 1.5)}),
+
+    # ---- gem settings for rings and bracelets: boss eyes, tears and cores
+    "siren_tear": ("Siren Tear", 0xFF8AE0E8, ["gem", "advanced"], ["iceandfire:siren_tear"], {"setting": setting()}),
+    "cockatrice_eye": ("Cockatrice Eye", 0xFFD8B83A, ["gem", "advanced"], ["iceandfire:cockatrice_eye"],
+                       {"setting": setting()}),
+    "lacrima": ("Lacrima", 0xFF6AC8E0, ["gem", "intermediate"], ["cataclysm:lacrima"], {"setting": setting()}),
+    "void_core": ("Void Core", 0xFF4A2A7A, ["gem", "endgame"], ["cataclysm:void_core"], {"setting": setting()}),
+    "lava_power_cell": ("Lava Power Cell", 0xFFE0502A, ["gem", "endgame"], ["cataclysm:lava_power_cell"],
+                        {"setting": setting()}),
+    "fiery_tears": ("Fiery Tears", 0xFFF07A2A, ["gem", "advanced"], ["twilightforest:fiery_tears"],
+                    {"setting": setting()}),
+    "exanimate_essence": ("Exanimate Essence", 0xFFB8C8A0, ["gem", "intermediate"],
+                          ["twilightforest:exanimate_essence"], {"setting": setting()}),
 }
 
 

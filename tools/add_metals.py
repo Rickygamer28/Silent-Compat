@@ -185,6 +185,18 @@ MATERIALS = {
     "nitro_crystal": m("Nitro Crystal", "powah", 0xFFE85050, "netherite", 2600, 7.0, 16.0, 23, 6.0, 22, 85,
                        [("silentgear:accelerate", 3), ("silentgear:magnetic", 1)], cats=("gem", "endgame"), casting=False,
                        ingredient="c:gems/nitro_crystal"),
+
+    # ---- 0.11 pack rescan: metals no material used yet (crafting table, no molten fluid)
+    "titanium": m("Titanium", "antarchy", 0xFFC8CCD8, "diamond", 1500, 4.0, 10.0, 20, 4.0, 14, 55,
+                  [("silentgear:light", 1), ("silentgear:hard", 1)], casting=False),
+    "bedrockium": m("Bedrockium", "excessive_utilities", 0xFF4A4A4A, "netherite", 3600, 8.5, 9.0, 25, 12.0, 8, 85,
+                    [("silentgear:heavy", 1), ("silentgear:adamant", 2)], cats=("metal", "endgame"), casting=False),
+    "unstable_ingot": m("Unstable Ingot", "excessive_utilities", 0xFFE8E8F0, "diamond", 1000, 4.5, 13.0, 18, 3.0, 20,
+                        70, [("silentgear:jagged", 2), ("silentgear:brittle", 1)], casting=False),
+    "buddysteel": m("Buddysteel", "buddycards", 0xFF8AB0D8, "iron", 400, 2.5, 7.0, 15, 0.5, 22, 40,
+                    [("silentgear:lucky", 1), ("silentgear:malleable", 1)], casting=False),
+    "perfect_buddysteel": m("Perfect Buddysteel", "buddycards", 0xFFE8C860, "diamond", 1300, 3.5, 10.0, 19, 3.0, 26,
+                            70, [("silentgear:lucky", 2), ("silentgear:fortunate", 1)], casting=False),
 }
 
 # Tags we add for items whose mod doesn't tag them (all optional)
@@ -195,6 +207,10 @@ GEM_TAGS = {
     "gems/niotic_crystal": ["powah:crystal_niotic", "powah:niotic_crystal"],
     "gems/spirited_crystal": ["powah:crystal_spirited", "powah:spirited_crystal"],
     "gems/nitro_crystal": ["powah:crystal_nitro"],
+    "ingots/bedrockium": ["excessive_utilities:bedrockium_ingot"],
+    "ingots/unstable_ingot": ["excessive_utilities:unstable_ingot"],
+    "ingots/buddysteel": ["buddycards:buddysteel_ingot"],
+    "ingots/perfect_buddysteel": ["buddycards:perfect_buddysteel_ingot"],
 }
 
 # ---------------------------------------------------------------- molten metals

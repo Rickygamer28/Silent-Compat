@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:deathworm_chitin_yellow",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_chitin_white",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_chitin_red",
+      "required": false
+    }
+  ]
+}

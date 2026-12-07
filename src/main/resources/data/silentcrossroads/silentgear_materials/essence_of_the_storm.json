@@ -1,0 +1,62 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "endgame"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/essence_of_the_storm"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF5A8AE0",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.essence_of_the_storm"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:coating": {
+      "armor_durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.35
+      },
+      "armor_toughness": {
+        "operation": "ADD",
+        "value": 3.0
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 25.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:stormcaller"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:insulated"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:light"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:aquatic"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

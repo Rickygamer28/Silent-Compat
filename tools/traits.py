@@ -155,6 +155,9 @@ ENTITY_TAGS = {
                                                       "eldritch_golem", "eldritch_guardian", "eldritch_warden")]),
     "taint": e(*[f"thaumaturge:{x}" for x in ("taint_crawler", "taint_seed", "taint_seed_prime", "taint_swarm",
                                                "taintacle", "taintacle_giant", "taintacle_small")]),
+    "fire_dragons": e("iceandfire:fire_dragon"),
+    "ice_dragons": e("iceandfire:ice_dragon"),
+    "lightning_dragons": e("iceandfire:lightning_dragon"),
     "ignis": e("cataclysm:ignis"),
     "harbinger": e("cataclysm:the_harbinger"),
     "ancient_remnant": e("cataclysm:ancient_remnant", "cataclysm:modern_remnant"),
@@ -179,6 +182,12 @@ ENTITY_TAGS = {
 }
 for k in ENTITY_TAGS:
     ENTITY_TAGS[k] = ENTITY_TAGS[k]
+# Damage type tags: each dragon's breath plus the vanilla damage of its element
+DAMAGE_TAGS = {
+    "dragon_fire": ["iceandfire:dragon_fire", "#minecraft:is_fire"],
+    "dragon_ice": ["iceandfire:dragon_ice", "#minecraft:is_freezing"],
+    "dragon_lightning": ["iceandfire:dragon_lightning", "#minecraft:is_lightning"],
+}
 T_ = lambda name: f"{NS}:{name}"  # noqa: E731
 
 
@@ -354,6 +363,13 @@ trait("insulated_fur", "Insulated", "Immune to freezing and Twilight Forest's Fr
 trait("yeti_hide", "Yeti Hide", "Immune to freezing and Frosted; less damage from ice creatures",
       [negate("minecraft:is_freezing", 0.34), cancel("twilightforest:frosted"),
        reduce(0.05, attacker_tag=T_("ice_creatures"))], mod="twilightforest")
+trait("fire_dragonscale", "Fire Dragon Scales", "Armor: less fire damage, fire dragon breath included, and less damage from fire dragons",
+      [negate(T_("dragon_fire"), 0.25), reduce(0.05, attacker_tag=T_("fire_dragons"))], conditions=ARMOR)
+trait("ice_dragonscale", "Ice Dragon Scales", "Armor: less freezing damage, ice dragon breath included, immune to being frozen, and less damage from ice dragons",
+      [negate(T_("dragon_ice"), 0.25), cancel("iceandfire:frozen"), reduce(0.05, attacker_tag=T_("ice_dragons"))],
+      conditions=ARMOR, mod="iceandfire")
+trait("lightning_dragonscale", "Lightning Dragon Scales", "Armor: less lightning damage, lightning dragon breath included, and less damage from lightning dragons",
+      [negate(T_("dragon_lightning"), 0.25), reduce(0.05, attacker_tag=T_("lightning_dragons"))], conditions=ARMOR)
 trait("forged", "Forged", "More armor", [attr("minecraft:generic.armor", [1.0, 2.0, 3.0], key="armor/armor")])
 trait("regal", "Regal", "Luck", [attr("minecraft:generic.luck", [1.0, 2.0, 3.0])])
 trait("naga_venom", "Naga Venom", "Poisons targets", [target("minecraft:poison", 2)])
@@ -812,6 +828,10 @@ sys.path.insert(0, os.path.dirname(__file__))
 from trait_sets import SIGNATURE_CAP, STAGE_LEVEL  # noqa: E402
 
 # Crossroads alloys carry both parents' signature traits (alloy_defs.py), except Unbreakable
+# Ice and Fire dragon scale coatings: each protects against its own element
+for _el in ("fire", "ice", "lightning"):
+    give(f"{_el}_dragonscale", 3, f"{_el}_dragonscale", part="coating")
+
 from alloy_defs import ALLOYS as _ALLOYS  # noqa: E402
 
 for _alloy in _ALLOYS:
@@ -961,6 +981,9 @@ def main():
     })
     write(f"assets/{NS}/lang/en_us.json", lang)
     # entity tags
+    for name, ids in DAMAGE_TAGS.items():
+        write(f"data/{NS}/tags/damage_type/{name}.json",
+              {"replace": False, "values": [{"id": i, "required": False} for i in ids]})
     for name, ids in ENTITY_TAGS.items():
         write(f"data/{NS}/tags/entity_type/{name}.json",
               {"replace": False, "values": [{"id": i, "required": False} for i in ids]})

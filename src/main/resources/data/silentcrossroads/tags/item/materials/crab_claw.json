@@ -1,0 +1,45 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "hybrid_aquatic:coconut_crab_claw",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:dungeness_crab_claw",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:fiddler_crab_claw",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:flower_crab_claw",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:ghost_crab_claw",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:lightfoot_crab_claw",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:lobster_claw",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:spider_crab_claw",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:vampire_crab_claw",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:yeti_crab_claw",
+      "required": false
+    }
+  ]
+}

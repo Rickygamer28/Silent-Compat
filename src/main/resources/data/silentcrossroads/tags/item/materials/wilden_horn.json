@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ars_nouveau:wilden_horn",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:wilden_spike",
+      "required": false
+    }
+  ]
+}

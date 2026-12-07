@@ -28,9 +28,14 @@ MOD_NAMES = {
     "allthemodium": "Allthemodium", "alltheores": "All the Ores", "gobber2": "Gobber", "alexsmobs": "Alex's Mobs",
     "quark": "Quark", "crittersandcompanions": "Critters and Companions", "companions": "Companions",
     "upgrade_aquatic": "Upgrade Aquatic", "hybrid_aquatic": "Hybrid Aquatic", "starcatcher": "Starcatcher",
-    "tide": "Tide", "minecraft": "Vanilla", "c": "Several mods", "silentcrossroads": "Several mods",
+    "tide": "Tide", "buddycards": "Buddycards", "minecraft": "Vanilla", "c": "Several mods", "silentcrossroads": "Several mods",
 }
+import sys
+sys.path.insert(0, HERE)
+from alloy_defs import ALLOYS
+ALLOY_MODS = {a.id: " + ".join(MOD_NAMES.get(m, m) for m in a.mods) for a in ALLOYS}
 SECTIONS = {
+    "Crossroads alloys": set(),
     "Magic mods": {"ars_nouveau", "malum", "forbidden_arcanus", "thaumaturge", "thaumadditions", "voidinspire",
                    "thaumaturgetechcompats", "thaumaturgetinker", "thaumaturgicwonders", "thaumictwilight", "occultism",
                    "eidolon_repraised", "astralsorcery", "hexerei", "evilcraft", "pastel"},
@@ -143,8 +148,8 @@ def hook(tid):
 rows = {s: [] for s in SECTIONS}
 for f in sorted(glob.glob(os.path.join(R, "data/silentcrossroads/silentgear_materials/*.json"))):
     mid = os.path.basename(f)[:-5]
-    mod = mod_of(mid)
-    section = next((s for s, mods in SECTIONS.items() if mod in mods), "Creatures, nature and vanilla")
+    mod = ALLOY_MODS.get(mid) or mod_of(mid)
+    section = "Crossroads alloys" if mid in ALLOY_MODS else next((s for s, mods in SECTIONS.items() if mod in mods), "Creatures, nature and vanilla")
     name = lang.get(f"material.silentcrossroads.{mid}", mid)
     mat = json.load(open(f))
     for tid, _hint, part, _fixed in ASSIGN.get(mid, []):

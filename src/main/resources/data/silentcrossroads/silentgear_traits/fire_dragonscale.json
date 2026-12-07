@@ -1,0 +1,28 @@
+{
+  "conditions": [
+    {
+      "gear_type": "silentgear:armor",
+      "type": "silentgear:gear_type"
+    }
+  ],
+  "description": {
+    "translate": "trait.silentcrossroads.fire_dragonscale.desc"
+  },
+  "effects": [
+    {
+      "damage_type_tag": "silentcrossroads:dragon_fire",
+      "negated_damage_scale": 0.25,
+      "type": "silentgear:negate_damage"
+    },
+    {
+      "attacker_tag": "silentcrossroads:fire_dragons",
+      "dodge_chance_per_level": 0.0,
+      "reduction_per_level": 0.05,
+      "type": "silentcrossroads:damage_reduction"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.fire_dragonscale"
+  }
+}

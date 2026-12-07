@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "quark:crab_shell",
+      "required": false
+    }
+  ]
+}

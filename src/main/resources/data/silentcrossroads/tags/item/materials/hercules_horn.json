@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "antarchy:hercules_horn",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "twilightforest:armor_shard",
+      "required": false
+    }
+  ]
+}
