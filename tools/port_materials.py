@@ -126,6 +126,14 @@ def target_effect_trait(effect, seconds_per_level, levels=3):
 ARMOR = [{"type": "silentgear:or", "values": [{"type": "silentgear:gear_type", "gear_type": "silentgear:armor"},
                                                {"type": "silentgear:gear_type", "gear_type": "silentgear:curio"}]}]
 
+def t_mod(definition):
+    """The mod whose attribute a trait uses, if it isn't vanilla."""
+    import re
+    found = re.findall(r'"attribute": "([a-z0-9_]+):', json.dumps(definition))
+    mods = {m for m in found if m != "minecraft"}
+    return mods.pop() if mods else None
+
+
 # Our own data-only traits: id -> (definition, English name, English description)
 TRAITS = {
     "mana_regen": (attribute_trait("ars_nouveau:ars_nouveau.perk.mana_regen", [1.0, 2.0, 3.0, 4.0, 5.0]),
@@ -339,7 +347,11 @@ def main():
         t = dict(definition)
         t["name"] = {"translate": f"trait.{NS}.{tid}"}
         t["description"] = {"translate": f"trait.{NS}.{tid}.desc"}
-        write(os.path.join(ROOT, f"data/{NS}/silentgear_traits/{tid}.json"), dict(sorted(t.items())))
+        # Traits that use another mod's attributes ship in a pack that is only added when that mod is
+        # installed (see CompatPacks.java); Silent Gear can't skip a trait whose attribute is missing.
+        mod = t_mod(definition)
+        base = f"compat/{mod}/" if mod else ""
+        write(os.path.join(ROOT, f"{base}data/{NS}/silentgear_traits/{tid}.json"), dict(sorted(t.items())))
         lang[f"trait.{NS}.{tid}"] = name
         lang[f"trait.{NS}.{tid}.desc"] = desc
 

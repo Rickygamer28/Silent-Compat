@@ -12,5 +12,6 @@
   },
   "client": [
     "FoundryControllerScreenMixin"
-  ]
+  ],
+  "plugin": "io.github.rickygamer28.silentcrossroads.mixinplugin.SilentCrossroadsMixinPlugin"
 }

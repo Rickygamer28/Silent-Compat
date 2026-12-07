@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        setup: [silentgear-only, with-metalworks]
+        setup: [silentgear-only, with-metalworks, with-ars-nouveau]
     steps:
       - uses: actions/checkout@v4
 
@@ -48,6 +48,11 @@ jobs:
           }
           modrinth silent-gear "$(grep '^test_silentgear_version=' gradle.properties | cut -d= -f2)"
           modrinth silent-lib "$(grep '^test_silentlib_version=' gradle.properties | cut -d= -f2)"
+          if [ "${{ matrix.setup }}" = "with-ars-nouveau" ]; then
+            modrinth ars-nouveau 5.14.0
+            modrinth curios 9.6
+            modrinth geckolib 4.9
+          fi
           if [ "${{ matrix.setup }}" = "with-metalworks" ]; then
             get productive-metalworks 1184570 "$(grep '^metalworks_file=' gradle.properties | cut -d= -f2)"
             get silent-gear-metalworks 1199188 "$(grep '^test_sgearmetalworks_file=' gradle.properties | cut -d= -f2)"

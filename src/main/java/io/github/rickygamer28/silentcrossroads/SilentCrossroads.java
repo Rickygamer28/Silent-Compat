@@ -18,6 +18,7 @@ public class SilentCrossroads {
     public static volatile boolean metalworksLoaded = false;
 
     public SilentCrossroads(IEventBus modBus, ModContainer container) {
+        modBus.addListener(CompatPacks::onAddPackFinders);
         // Everything that touches Productive Metalworks lives in the compat package and is only
         // class-loaded when the mod is present, so Silent Crossroads still runs without it.
         if (ModList.get().isLoaded(MetalworksCompat.METALWORKS_ID)) {

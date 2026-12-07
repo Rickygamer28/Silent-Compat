@@ -507,7 +507,8 @@ def main():
         lang[f"fluid_type.{NS}.molten_{fid}"] = english
         java_rows.append(f'            new Spec("{fid}", 0x{color:08X}, {light}, {temp})')
 
-    path = f"data/{PMW}/data_maps/fluid/unit_map.json"
+    # Only added when Productive Metalworks is installed (CompatPacks.java), so the data map type exists
+    path = f"compat/{PMW}/data/{PMW}/data_maps/fluid/unit_map.json"
     existing = json.load(open(os.path.join(ROOT, path)))
     existing["values"].update(units)
     write(path, existing)
