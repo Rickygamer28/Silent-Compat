@@ -165,11 +165,13 @@ def add(MATERIALS, FLUIDS, GEM_TAGS, CAST_RESULTS, m):
         ["eidolon_repraised:shadow_gem", "eidolon:shadow_gem"])
 
     # ---------------------------------------------------------------- ProjectE and ProjectExpansion
-    gem("dark_matter", "Dark Matter", "projecte", 0xFF1A1020, "netherite", 3200, 8.0, 14.0, 25, 7.0, 15, 90,
-        T(("silentgear:mighty", 2), ("silentgear:hard", 2)), ["projecte:dark_matter"], cats=("gem", "endgame"))
-    gem("red_matter", "Red Matter", "projecte", 0xFFC01818, "allthemodium", 4500, 10.0, 17.0, 27, 9.0, 18, 100,
-        T(("silentgear:mighty", 3), ("silentgear:accelerate", 2), ("silentgear:hard", 2)), ["projecte:red_matter"],
-        cats=("gem", "endgame"))
+    # Dark and Red Matter act as ingots: they melt, cast, and their parts are cast with Silent Gear Metalworks
+    metal("dark_matter", "Dark Matter", "projecte", 0xFF1A1020, "netherite", 3200, 8.0, 14.0, 25, 7.0, 15, 90,
+          T(("silentgear:mighty", 2), ("silentgear:hard", 2)), 2500, light=4,
+          ingot="projecte:dark_matter", block="projecte:dark_matter_block", cats=("metal", "endgame"))
+    metal("red_matter", "Red Matter", "projecte", 0xFFC01818, "allthemodium", 4500, 10.0, 17.0, 27, 9.0, 18, 100,
+          T(("silentgear:mighty", 3), ("silentgear:accelerate", 2), ("silentgear:hard", 2)), 3000, light=12,
+          ingot="projecte:red_matter", block="projecte:red_matter_block", cats=("metal", "endgame"))
     metal("ianthium", "Ianthium", "projectexpansion", 0xFF8A5AE0, "diamond", 1500, 4.5, 9.0, 20, 2.0, 18, 60,
           T(("silentgear:lucky", 1), ("silentgear:accelerate", 1)), 1400,
           nugget="projectexpansion:ianthium_nugget", block="projectexpansion:ianthium_block")

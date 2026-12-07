@@ -4,12 +4,13 @@
   "crafting": {
     "can_salvage": true,
     "categories": [
-      "gem",
-      "endgame"
+      "metal",
+      "endgame",
+      "casting"
     ],
     "gear_type_blacklist": [],
     "ingredient": {
-      "tag": "c:gems/dark_matter"
+      "tag": "c:ingots/dark_matter"
     },
     "part_substitutes": {}
   },
@@ -120,15 +121,6 @@
         "level_hint": "4",
         "name": "netherite"
       },
-      "traits": [
-        {
-          "conditions": [],
-          "level": 1,
-          "trait": "silentgear:mighty"
-        }
-      ]
-    },
-    "silentgear:setting": {
       "traits": [
         {
           "conditions": [],

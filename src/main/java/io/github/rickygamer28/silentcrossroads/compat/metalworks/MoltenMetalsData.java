@@ -72,6 +72,8 @@ final class MoltenMetalsData {
             new Spec("iesnium", 0xFF5AC8E8, 8, 1600),
             new Spec("pewter", 0xFF9AA0A8, 8, 900),
             new Spec("arcane_gold", 0xFFF0C850, 8, 1000),
+            new Spec("dark_matter", 0xFF1A1020, 4, 2500),
+            new Spec("red_matter", 0xFFC01818, 12, 3000),
             new Spec("ianthium", 0xFF8A5AE0, 8, 1400),
             new Spec("quartz_enriched_iron", 0xFFD8D8E0, 8, 1000),
             new Spec("quartz_enriched_copper", 0xFFE8A080, 8, 900),

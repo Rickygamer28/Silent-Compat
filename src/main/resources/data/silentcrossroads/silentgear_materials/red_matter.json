@@ -4,12 +4,13 @@
   "crafting": {
     "can_salvage": true,
     "categories": [
-      "gem",
-      "endgame"
+      "metal",
+      "endgame",
+      "casting"
     ],
     "gear_type_blacklist": [],
     "ingredient": {
-      "tag": "c:gems/red_matter"
+      "tag": "c:ingots/red_matter"
     },
     "part_substitutes": {}
   },
@@ -125,15 +126,6 @@
         "level_hint": "5",
         "name": "allthemodium"
       },
-      "traits": [
-        {
-          "conditions": [],
-          "level": 1,
-          "trait": "silentgear:mighty"
-        }
-      ]
-    },
-    "silentgear:setting": {
       "traits": [
         {
           "conditions": [],
