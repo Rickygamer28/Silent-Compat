@@ -76,6 +76,11 @@
           "conditions": [],
           "level": 2,
           "trait": "silentcrossroads:chaotic_overload"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:unbreakable"
         }
       ]
     },
@@ -130,6 +135,11 @@
           "conditions": [],
           "level": 3,
           "trait": "silentcrossroads:chaotic_overload"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:unbreakable"
         }
       ]
     },
@@ -149,7 +159,7 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:void_ward"
+          "trait": "silentcrossroads:unbreakable"
         }
       ]
     },

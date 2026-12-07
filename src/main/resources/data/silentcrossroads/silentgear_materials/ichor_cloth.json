@@ -43,12 +43,12 @@
         {
           "conditions": [],
           "level": 3,
-          "trait": "silentgear:renew"
+          "trait": "silentcrossroads:ichor_flow"
         },
         {
           "conditions": [],
-          "level": 3,
-          "trait": "silentcrossroads:ichor_flow"
+          "level": 1,
+          "trait": "silentcrossroads:unbreakable"
         }
       ]
     },
@@ -67,6 +67,11 @@
           "conditions": [],
           "level": 3,
           "trait": "silentgear:flexible"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:unbreakable"
         }
       ]
     }

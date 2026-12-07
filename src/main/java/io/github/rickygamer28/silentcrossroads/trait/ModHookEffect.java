@@ -208,6 +208,7 @@ public class ModHookEffect extends TraitEffect {
     @Override
     public int onDurabilityDamage(TraitActionContext context, int damageTaken) {
         if (Config.disabled(this)) return damageTaken;
+        if (hook == Hook.UNBREAKABLE) return 0;
         if (hook == Hook.ENERGY_STORAGE && cost > 0 && damageTaken > 0
                 && GearEnergy.spend(context.gear(), energyCost(cost) * damageTaken)) {
             return 0;
@@ -362,7 +363,9 @@ public class ModHookEffect extends TraitEffect {
         // other mods' resources, handled here
         AURA_REPAIR, EMC_REPAIR, AUREAL_REGEN, AUREAL_STRIKE, CONSTELLATION, FAMILIAR_BOOST,
         // one-offs
-        TIME_WARP, PRIMAL_ASPECTS, OVERCHARGE, MIMIC;
+        TIME_WARP, PRIMAL_ASPECTS, OVERCHARGE, MIMIC,
+        // never loses durability, like the source mod's own tools
+        UNBREAKABLE;
 
         public static final Codec<Hook> CODEC = StringRepresentable.fromEnum(Hook::values);
 

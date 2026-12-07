@@ -787,6 +787,8 @@
   "trait.silentcrossroads.travel_link.desc": "Right-click a Travel Anchor up to 32 blocks away per level to teleport onto it",
   "trait.silentcrossroads.troll_hide": "Troll Hide",
   "trait.silentcrossroads.troll_hide.desc": "Regeneration in darkness; knockback resistance",
+  "trait.silentcrossroads.unbreakable": "Unbreakable",
+  "trait.silentcrossroads.unbreakable.desc": "Never loses durability, like this material's own tools in its mod",
   "trait.silentcrossroads.unyielding": "Unyielding",
   "trait.silentcrossroads.unyielding.desc": "Less explosion damage",
   "trait.silentcrossroads.vengeance_bane": "Vengeance Bane",

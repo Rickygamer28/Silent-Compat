@@ -99,8 +99,8 @@ t("tertium", main=["organic", "fortunate", "lucky"])
 t("adaminite", main=["renew", "hard", "adamant", "mighty-1"], stage="X")
 t("charged_void_metal", main=["renew", "void_ward", "accelerate", "jagged"])
 t("cursium", main=["sc:withering", "cursed", "renew-1"])
-t("dark_matter", main=["hard", "mighty", "malleable"])
-t("draconium", main=["magnetic", "hard", "sturdy"])
+t("dark_matter", main=["sc:unbreakable", "hard", "mighty", "malleable"])
+t("draconium", main=["sc:unbreakable", "magnetic", "hard", "sturdy"])
 t("dragonsteel_fire", main=["fiery", "flame_ward", "malleable", "heat_resistant", "chilled-2"])
 t("dragonsteel_ice", main=["chilled", "snow_walker", "malleable", "venom-1"])
 t("dragonsteel_lightning", main=["accelerate", "light", "malleable", "swift_swim-1"])
@@ -109,7 +109,7 @@ t("eclipse_alloy", main=["renew", "void_ward", "kitty_vision", "moonwalker"])
 t("end_steel", main=["sturdy", "void_ward", "bastion"])
 t("enderite", main=["void_ward", "accelerate", "reach"])
 t("fiery_ingot", main=["fiery", "flame_ward", "heat_resistant"])
-t("gobber_end", main=["void_ward", "renew", "lucky", "flexible"])
+t("gobber_end", main=["sc:unbreakable", "void_ward", "renew", "lucky", "flexible"])
 t("gobber_nether", main=["heat_resistant", "flexible", "flame_ward", "lucky"])
 t("mithminite", main=["renew", "stellar", "mighty-1", "void_ward"], stage="X")
 t("supremium", main=["organic", "fortunate", "lucky"])
@@ -117,14 +117,14 @@ t("awakened_supremium", main=["organic", "fortunate", "lucky", "renew-1"], stage
 t("insanium", main=["organic", "fortunate", "lucky", "accelerate", "renew-1"], stage="X")
 
 # --- endgame
-t("allthemodium", main=["malleable", "crushing", "brilliant", "heat_resistant", "flame_ward"])
-t("vibranium", main=["malleable", "crushing", "flame_ward", "light", "accelerate-1"])
-t("unobtainium", main=["malleable", "crushing", "void_ward", "renew-1", "mighty-1"])
-t("vibranium_allthemodium_alloy", main=["malleable", "crushing", "flame_ward", "light", "reach-1"])
-t("unobtainium_allthemodium_alloy", main=["malleable", "crushing", "void_ward", "flame_ward", "renew-1"])
-t("unobtainium_vibranium_alloy", main=["malleable", "crushing", "void_ward", "cure_wither", "light", "mighty-1"])
-t("awakened_draconium", main=["magnetic", "renew", "flame_ward", "sturdy", "void_ward"])
-t("red_matter", main=["mighty", "hard", "malleable", "accelerate-1"])
+t("allthemodium", main=["sc:unbreakable", "malleable", "crushing", "brilliant", "heat_resistant", "flame_ward"])
+t("vibranium", main=["sc:unbreakable", "malleable", "crushing", "flame_ward", "light", "accelerate-1"])
+t("unobtainium", main=["sc:unbreakable", "malleable", "crushing", "void_ward", "renew-1", "mighty-1"])
+t("vibranium_allthemodium_alloy", main=["sc:unbreakable", "malleable", "crushing", "flame_ward", "light", "reach-1"])
+t("unobtainium_allthemodium_alloy", main=["sc:unbreakable", "malleable", "crushing", "void_ward", "flame_ward", "renew-1"])
+t("unobtainium_vibranium_alloy", main=["sc:unbreakable", "malleable", "crushing", "void_ward", "cure_wither", "light", "mighty-1"])
+t("awakened_draconium", main=["sc:unbreakable", "magnetic", "renew", "flame_ward", "sturdy", "void_ward"])
+t("red_matter", main=["sc:unbreakable", "mighty", "hard", "malleable", "accelerate-1"])
 
 # ======================================================================= gems and crystals
 # --- early
@@ -185,7 +185,7 @@ t("nitro_crystal", main=["accelerate", "magnetic", "light"])
 t("prescient_crystal", main=["accelerate", "lucky", "reach"])
 t("purple_geode", main=["void_ward", "stellar", "bastion"])
 t("primordial_pearl", main=["renew", "stellar", "lucky", "void_ward"], stage="X")
-t("chaos_heart", main=["mighty", "void_ward", "accelerate", "jagged"])
+t("chaos_heart", main=["sc:unbreakable", "mighty", "void_ward", "accelerate", "jagged"])
 
 # ======================================================================= creature drops (main materials)
 t("bear_fur", main=["rustic", "bastion", "soft"], grip=["soft"], lining=["bastion", "organic"], stage="E")
@@ -278,10 +278,10 @@ t("zeith_fur", grip=["flexible", "snow_walker"], lining=["snow_walker", "flexibl
 t("great_naga_scale", coating=["sturdy", "bastion", "aquatic"], stage="M")
 
 # --- late and endgame
-t("ichor_cloth", grip=["flexible", "renew"], lining=["light", "flexible"], stage="L")
-t("ichorcloth_rod", rod=["light", "renew"], stage="L")
+t("ichor_cloth", grip=["sc:unbreakable", "flexible"], lining=["sc:unbreakable", "light", "flexible"], stage="L")
+t("ichorcloth_rod", rod=["sc:unbreakable", "light"], stage="L")
 t("mimicream", coating=["synergistic"], stage="L")
-t("chaos_shard", coating=["void_ward", "mighty-1", "accelerate-1"], tip=["mighty", "jagged"], stage="X")
+t("chaos_shard", coating=["sc:unbreakable", "void_ward", "mighty-1", "accelerate-1"], tip=["mighty", "jagged"], stage="X")
 t("ender_dragon_scale", coating=["void_ward", "fireproof", "bastion", "flame_ward"], stage="L")
 t("ender_dragonbone", rod=["flexible", "fireproof", "sturdy"], stage="L")
 t("heart_of_the_sea", setting=["swift_swim", "sc:mana_regen", "aquatic"], stage="L")
@@ -297,6 +297,10 @@ t("mithminite_handle", rod=["stellar", "renew-1"], stage="X")
 
 # Not listed: the feathers (amphithere, emu, roadrunner, stymphalian) and twisting and weeping vines keep their
 # signature or the trait they were ported with.
+
+# Unbreakable ("sc:unbreakable") goes on materials whose own tools never lose durability in their mod: ProjectE's
+# Dark and Red Matter, Draconic Evolution's draconium and chaos tools, End Gobber, Allthemodium, Vibranium,
+# Unobtainium and their alloys, and Thaumaturge Tinkers' ichor (Kami) gear. Coatings of those materials carry it.
 
 # Signature traits that are strong per level: capped below their stage level.
 # Dodge stacks on all four armor pieces, so 2 levels already give a 20% (Foresight) or 16% (Void Rift) chance.

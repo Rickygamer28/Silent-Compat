@@ -54,6 +54,11 @@
           "conditions": [],
           "level": 3,
           "trait": "silentcrossroads:chaos_splinter"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:unbreakable"
         }
       ]
     },

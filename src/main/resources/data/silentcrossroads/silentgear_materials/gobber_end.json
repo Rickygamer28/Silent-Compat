@@ -81,6 +81,11 @@
           "conditions": [],
           "level": 2,
           "trait": "silentcrossroads:ender_step"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:unbreakable"
         }
       ]
     },
@@ -135,6 +140,11 @@
           "conditions": [],
           "level": 3,
           "trait": "silentcrossroads:ender_step"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:unbreakable"
         }
       ]
     },

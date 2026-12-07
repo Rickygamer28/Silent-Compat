@@ -534,6 +534,8 @@ trait("time_warp", "Time Warp", "Sneak-right-click a block to speed it up by 100
 trait("essence_harvest", "Essence Harvest", "10% chance per level of an extra essence from mature crops", [hook("essence_harvest", value=0.1, amount=6)], conditions=HARVEST, max_level=7)
 trait("soul_siphon", "Soul Siphon", "Kills add half a soul per level to Soul Jars you carry",
       [hook("soul_jar", value=0.5)], conditions=TOOL)
+trait("unbreakable", "Unbreakable", "Never loses durability, like this material's own tools in its mod",
+      [hook("unbreakable")], max_level=1)
 trait("mimic", "Mimic", "Repeats the strongest other trait on the gear, up to Mimic's level", [hook("mimic")])
 
 # Silent Gear traits reused where they are exactly the idea (and their max levels)
@@ -957,6 +959,9 @@ def main():
                 coat = props["silentgear:coating"]["traits"]
                 coat[:] = [x for x in coat if x["trait"] != full]
                 coat.append({"conditions": [], "level": max(1, level - 1), "trait": full})
+        for prop in props.values():
+            lst = prop.get("traits", [])
+            lst.sort(key=lambda x: x["trait"] == f"{NS}:unbreakable")
         with open(path, "w") as f:
             json.dump(mat, f, indent=2, sort_keys=True)
             f.write("\n")

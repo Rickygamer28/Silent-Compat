@@ -1,0 +1,16 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.unbreakable.desc"
+  },
+  "effects": [
+    {
+      "hook": "unbreakable",
+      "type": "silentcrossroads:mod_hook"
+    }
+  ],
+  "max_level": 1,
+  "name": {
+    "translate": "trait.silentcrossroads.unbreakable"
+  }
+}

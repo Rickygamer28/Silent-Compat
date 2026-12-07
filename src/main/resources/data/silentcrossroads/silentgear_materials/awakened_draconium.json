@@ -82,6 +82,11 @@
           "conditions": [],
           "level": 2,
           "trait": "silentcrossroads:shield_capacitor"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:unbreakable"
         }
       ]
     },
@@ -141,6 +146,11 @@
           "conditions": [],
           "level": 3,
           "trait": "silentcrossroads:shield_capacitor"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:unbreakable"
         }
       ]
     },
