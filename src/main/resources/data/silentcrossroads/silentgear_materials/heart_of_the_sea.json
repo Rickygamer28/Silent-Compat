@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -21,6 +19,7 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:setting": {
       "attack_damage": {
@@ -36,8 +35,8 @@
         {
           "conditions": [
             {
-              "type": "silentgear:material_ratio",
-              "ratio": 0.5
+              "ratio": 0.5,
+              "type": "silentgear:material_ratio"
             }
           ],
           "level": 2,
@@ -46,14 +45,20 @@
         {
           "conditions": [
             {
-              "type": "silentgear:material_ratio",
-              "ratio": 0.5
+              "ratio": 0.5,
+              "type": "silentgear:material_ratio"
             }
           ],
           "level": 2,
           "trait": "silentcrossroads:mana_regen"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:conduit"
         }
       ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

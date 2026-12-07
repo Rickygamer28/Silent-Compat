@@ -1,0 +1,27 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.rooted.desc"
+  },
+  "effects": [
+    {
+      "amount": 1,
+      "condition": {
+        "block_tag": "minecraft:dirt",
+        "kind": "on_block"
+      },
+      "interval_ticks": 200,
+      "type": "silentcrossroads:conditional_repair"
+    },
+    {
+      "cleared_effects": [
+        "minecraft:hunger"
+      ],
+      "type": "silentgear:cancel_effects"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.rooted"
+  }
+}

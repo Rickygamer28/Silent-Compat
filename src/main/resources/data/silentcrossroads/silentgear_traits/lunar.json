@@ -1,0 +1,28 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.lunar.desc"
+  },
+  "effects": [
+    {
+      "bonus_per_level": 0.1,
+      "condition": {
+        "kind": "moonlight"
+      },
+      "type": "silentcrossroads:conditional_damage"
+    },
+    {
+      "amplifier": 0,
+      "condition": {
+        "kind": "full_moon"
+      },
+      "effect": "minecraft:regeneration",
+      "scale_amplifier": false,
+      "type": "silentcrossroads:conditional_wielder_effect"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.lunar"
+  }
+}

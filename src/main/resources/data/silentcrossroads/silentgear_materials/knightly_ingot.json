@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -22,50 +20,57 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:main": {
-      "durability": 1100.0,
+      "armor": 20.0,
+      "armor/boots": 3,
+      "armor/chestplate": 8,
+      "armor/helmet": 3,
+      "armor/leggings": 6,
       "armor_durability": 20.0,
-      "enchantment_value": 16.0,
-      "harvest_speed": 8.0,
+      "armor_toughness": 6.0,
       "attack_damage": 3.5,
-      "magic_damage": 1.0,
       "attack_speed": 0.2,
       "attack_speed/axe": -0.1,
-      "armor": 20.0,
-      "armor/helmet": 3,
-      "armor/chestplate": 8,
-      "armor/leggings": 6,
-      "armor/boots": 3,
-      "armor_toughness": 6.0,
-      "magic_armor": 6.0,
-      "ranged_damage": 0.5,
-      "draw_speed": 0.0,
-      "rarity": 50.0,
       "charging_value": 1.0,
+      "draw_speed": 0.0,
+      "durability": 1100.0,
+      "enchantment_value": 16.0,
+      "harvest_speed": 8.0,
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "twilightforest:incorrect_for_knightmetal_tool",
+        "level_hint": "3",
+        "name": "knightmetal"
+      },
+      "magic_armor": 6.0,
+      "magic_damage": 1.0,
+      "ranged_damage": 0.5,
+      "rarity": 50.0,
       "traits": [
         {
           "conditions": [],
           "level": 2,
           "trait": "silentgear:adamant"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:armor_breaker"
         }
-      ],
-      "harvest_tier": {
-        "incorrect_blocks_for_tool": "twilightforest:incorrect_for_knightmetal_tool",
-        "level_hint": "3",
-        "name": "knightmetal"
-      }
+      ]
     },
     "silentgear:rod": {
-      "durability": {
-        "operation": "MULTIPLY_TOTAL",
-        "value": 0.2
-      },
       "attack_damage": {
         "operation": "MULTIPLY_TOTAL",
         "value": 0.26
       },
+      "durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.2
+      },
       "rarity": 50.0
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

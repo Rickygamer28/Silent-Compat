@@ -1,0 +1,19 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.farsight.desc"
+  },
+  "effects": [
+    {
+      "condition": {
+        "kind": "sneaking"
+      },
+      "range_per_level": 8,
+      "type": "silentcrossroads:reveal"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.farsight"
+  }
+}

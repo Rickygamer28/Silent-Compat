@@ -1,0 +1,34 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.eclipse.desc"
+  },
+  "effects": [
+    {
+      "potion_effects": {
+        "silentgear:helmet": [
+          {
+            "duration": 38,
+            "effect": "minecraft:night_vision",
+            "levels": [
+              1
+            ],
+            "type": "trait_level"
+          }
+        ]
+      },
+      "type": "silentgear:wielder_effect"
+    },
+    {
+      "bonus_per_level": 0.1,
+      "condition": {
+        "kind": "night"
+      },
+      "type": "silentcrossroads:conditional_damage"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.eclipse"
+  }
+}

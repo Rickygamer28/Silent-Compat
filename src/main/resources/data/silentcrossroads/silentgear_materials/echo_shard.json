@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -21,19 +19,20 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:rod": {
-      "harvest_speed": {
+      "attack_damage": {
         "operation": "MULTIPLY_TOTAL",
-        "value": 0.2
+        "value": 0.15
       },
       "attack_speed": {
         "operation": "ADD",
         "value": 0.2
       },
-      "attack_damage": {
+      "harvest_speed": {
         "operation": "MULTIPLY_TOTAL",
-        "value": 0.15
+        "value": 0.2
       },
       "ranged_damage": {
         "operation": "MULTIPLY_TOTAL",
@@ -54,8 +53,14 @@
           "conditions": [],
           "level": 2,
           "trait": "silentgear:ancient"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:sculk_silence"
         }
       ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -21,10 +19,19 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:fletching": {
+      "projectile_accuracy": 1.2,
       "projectile_speed": 0.8,
-      "projectile_accuracy": 1.2
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:dodge"
+        }
+      ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

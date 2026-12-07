@@ -1,0 +1,28 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.soul_ward_halo.desc"
+  },
+  "effects": [
+    {
+      "attribute_modifiers": {
+        "all/any": [
+          {
+            "attribute": "malum:soul_ward_capacity",
+            "operation": "add_value",
+            "values": [
+              2.0,
+              4.0,
+              6.0
+            ]
+          }
+        ]
+      },
+      "type": "silentgear:attribute"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.soul_ward_halo"
+  }
+}

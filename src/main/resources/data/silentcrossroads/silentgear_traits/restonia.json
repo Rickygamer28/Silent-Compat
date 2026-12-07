@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "gear_type": "silentgear:tool",
+      "type": "silentgear:gear_type"
+    }
+  ],
+  "description": {
+    "translate": "trait.silentcrossroads.restonia.desc"
+  },
+  "effects": [
+    {
+      "amplifier": 0,
+      "condition": {
+        "kind": "always"
+      },
+      "effect": "minecraft:haste",
+      "scale_amplifier": false,
+      "type": "silentcrossroads:conditional_wielder_effect"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.restonia"
+  }
+}

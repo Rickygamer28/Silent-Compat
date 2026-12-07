@@ -39,6 +39,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:lustrous"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:siren_ward"
         }
       ]
     }

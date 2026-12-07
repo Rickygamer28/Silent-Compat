@@ -1,0 +1,27 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.void_ripper.desc"
+  },
+  "effects": [
+    {
+      "bonus_per_level": 0.15,
+      "condition": {
+        "kind": "in_end"
+      },
+      "type": "silentcrossroads:conditional_damage"
+    },
+    {
+      "bonus_per_level": 0.2,
+      "condition": {
+        "kind": "always"
+      },
+      "target_tag": "silentcrossroads:void_worm",
+      "type": "silentcrossroads:conditional_damage"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.void_ripper"
+  }
+}

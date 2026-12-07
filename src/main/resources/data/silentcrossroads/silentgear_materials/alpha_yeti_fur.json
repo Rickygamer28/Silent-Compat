@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -22,15 +20,16 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:grip": {
-      "durability": {
-        "operation": "ADD",
-        "value": 100.0
-      },
       "attack_speed": {
         "operation": "ADD",
         "value": 0.3
+      },
+      "durability": {
+        "operation": "ADD",
+        "value": 100.0
       },
       "rarity": 80.0,
       "traits": [
@@ -51,13 +50,13 @@
         "operation": "ADD",
         "value": 50.0
       },
-      "knockback_resistance": {
-        "operation": "ADD",
-        "value": 0.2
-      },
       "armor_toughness": {
         "operation": "ADD",
         "value": 1.0
+      },
+      "knockback_resistance": {
+        "operation": "ADD",
+        "value": 0.2
       },
       "traits": [
         {
@@ -73,18 +72,18 @@
       ]
     },
     "silentgear:main": {
-      "durability": 640.0,
-      "armor_durability": 20.0,
-      "enchantment_value": 16.0,
       "armor": 20.0,
-      "armor/helmet": 4.0,
-      "armor/chestplate": 7.0,
-      "armor/leggings": 6.0,
       "armor/boots": 3.0,
+      "armor/chestplate": 7.0,
+      "armor/helmet": 4.0,
+      "armor/leggings": 6.0,
+      "armor_durability": 20.0,
       "armor_toughness": 8.0,
+      "charging_value": 1.0,
+      "durability": 640.0,
+      "enchantment_value": 16.0,
       "magic_armor": 6.0,
       "rarity": 80.0,
-      "charging_value": 1.0,
       "traits": [
         {
           "conditions": [],
@@ -99,8 +98,8 @@
         {
           "conditions": [
             {
-              "type": "silentgear:material_ratio",
-              "ratio": 0.5
+              "ratio": 0.5,
+              "type": "silentgear:material_ratio"
             }
           ],
           "level": 1,
@@ -114,14 +113,20 @@
         {
           "conditions": [
             {
-              "type": "silentgear:gear_type",
-              "gear_type": "silentgear:boots"
+              "gear_type": "silentgear:boots",
+              "type": "silentgear:gear_type"
             }
           ],
           "level": 1,
           "trait": "silentgear:snow_walker"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:yeti_hide"
         }
       ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

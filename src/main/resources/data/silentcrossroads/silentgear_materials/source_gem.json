@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -21,7 +19,113 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
+    "silentgear:main": {
+      "armor": 14.0,
+      "armor/boots": 2,
+      "armor/chestplate": 6,
+      "armor/helmet": 2,
+      "armor/leggings": 4,
+      "armor_durability": 8.0,
+      "armor_toughness": 0.0,
+      "attack_damage": 2.0,
+      "attack_speed": 0.0,
+      "charging_value": 1.0,
+      "draw_speed": -0.4,
+      "durability": 300.0,
+      "enchantment_value": 20.0,
+      "harvest_speed": 8.0,
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "minecraft:incorrect_for_iron_tool",
+        "level_hint": "2",
+        "name": "iron"
+      },
+      "magic_armor": 10.0,
+      "magic_damage": 3.0,
+      "projectile_accuracy": 1.0,
+      "projectile_speed": 0.9,
+      "ranged_damage": 1.1,
+      "rarity": 20.0,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:brittle"
+        },
+        {
+          "conditions": [
+            {
+              "type": "silentgear:or",
+              "values": [
+                {
+                  "count": 2,
+                  "type": "silentgear:material_count"
+                },
+                {
+                  "ratio": 0.55,
+                  "type": "silentgear:material_ratio"
+                }
+              ]
+            }
+          ],
+          "level": 1,
+          "trait": "silentcrossroads:mana_regen"
+        },
+        {
+          "conditions": [
+            {
+              "type": "silentgear:or",
+              "values": [
+                {
+                  "count": 2,
+                  "type": "silentgear:material_count"
+                },
+                {
+                  "ratio": 0.55,
+                  "type": "silentgear:material_ratio"
+                }
+              ]
+            }
+          ],
+          "level": 3,
+          "trait": "silentcrossroads:mana_boost"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:source_attuned"
+        }
+      ]
+    },
+    "silentgear:rod": {
+      "harvest_speed": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.2
+      },
+      "traits": [
+        {
+          "conditions": [
+            {
+              "ratio": 0.5,
+              "type": "silentgear:material_ratio"
+            }
+          ],
+          "level": 5,
+          "trait": "silentgear:brittle"
+        },
+        {
+          "conditions": [
+            {
+              "ratio": 0.5,
+              "type": "silentgear:material_ratio"
+            }
+          ],
+          "level": 4,
+          "trait": "silentgear:lustrous"
+        }
+      ]
+    },
     "silentgear:setting": {
       "traits": [
         {
@@ -41,118 +145,23 @@
         }
       ]
     },
-    "silentgear:main": {
-      "durability": 300.0,
-      "armor_durability": 8.0,
-      "enchantment_value": 20.0,
-      "rarity": 20.0,
-      "charging_value": 1.0,
-      "harvest_speed": 8.0,
-      "attack_damage": 2.0,
-      "magic_damage": 3.0,
-      "attack_speed": 0.0,
-      "ranged_damage": 1.1,
-      "draw_speed": -0.4,
-      "projectile_speed": 0.9,
-      "projectile_accuracy": 1.0,
-      "armor": 14.0,
-      "armor/helmet": 2,
-      "armor/chestplate": 6,
-      "armor/leggings": 4,
-      "armor/boots": 2,
-      "armor_toughness": 0.0,
-      "magic_armor": 10.0,
-      "traits": [
-        {
-          "conditions": [],
-          "level": 1,
-          "trait": "silentgear:brittle"
-        },
-        {
-          "conditions": [
-            {
-              "type": "silentgear:or",
-              "values": [
-                {
-                  "type": "silentgear:material_count",
-                  "count": 2
-                },
-                {
-                  "type": "silentgear:material_ratio",
-                  "ratio": 0.55
-                }
-              ]
-            }
-          ],
-          "level": 1,
-          "trait": "silentcrossroads:mana_regen"
-        },
-        {
-          "conditions": [
-            {
-              "type": "silentgear:or",
-              "values": [
-                {
-                  "type": "silentgear:material_count",
-                  "count": 2
-                },
-                {
-                  "type": "silentgear:material_ratio",
-                  "ratio": 0.55
-                }
-              ]
-            }
-          ],
-          "level": 3,
-          "trait": "silentcrossroads:mana_boost"
-        }
-      ],
-      "harvest_tier": {
-        "incorrect_blocks_for_tool": "minecraft:incorrect_for_iron_tool",
-        "level_hint": "2",
-        "name": "iron"
-      }
-    },
-    "silentgear:rod": {
-      "harvest_speed": {
-        "operation": "MULTIPLY_TOTAL",
-        "value": 0.2
-      },
-      "traits": [
-        {
-          "conditions": [
-            {
-              "type": "silentgear:material_ratio",
-              "ratio": 0.5
-            }
-          ],
-          "level": 5,
-          "trait": "silentgear:brittle"
-        },
-        {
-          "conditions": [
-            {
-              "type": "silentgear:material_ratio",
-              "ratio": 0.5
-            }
-          ],
-          "level": 4,
-          "trait": "silentgear:lustrous"
-        }
-      ]
-    },
     "silentgear:tip": {
-      "durability": {
-        "operation": "ADD",
-        "value": -256.0
-      },
       "armor_durability": {
         "operation": "ADD",
         "value": -9.0
       },
+      "durability": {
+        "operation": "ADD",
+        "value": -256.0
+      },
       "harvest_speed": {
         "operation": "ADD",
         "value": 1.0
+      },
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "minecraft:incorrect_for_iron_tool",
+        "level_hint": "2",
+        "name": "iron"
       },
       "magic_damage": {
         "operation": "ADD",
@@ -173,12 +182,8 @@
           "level": 1,
           "trait": "silentgear:holy"
         }
-      ],
-      "harvest_tier": {
-        "incorrect_blocks_for_tool": "minecraft:incorrect_for_iron_tool",
-        "level_hint": "2",
-        "name": "iron"
-      }
+      ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -22,10 +20,11 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:fletching": {
-      "projectile_speed": 1.1,
       "projectile_accuracy": 0.8,
+      "projectile_speed": 1.1,
       "traits": [
         {
           "conditions": [],
@@ -35,14 +34,14 @@
       ]
     },
     "silentgear:main": {
-      "durability": 0.0,
-      "armor_durability": 10.0,
-      "enchantment_value": 7.0,
-      "rarity": 10.0,
-      "charging_value": 0.7,
-      "armor_durability/elytra": 10.0,
       "armor": 2.0,
+      "armor_durability": 10.0,
+      "armor_durability/elytra": 10.0,
+      "charging_value": 0.7,
+      "durability": 0.0,
+      "enchantment_value": 7.0,
       "magic_armor": 1.0,
+      "rarity": 10.0,
       "traits": [
         {
           "conditions": [],
@@ -53,8 +52,14 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:light"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:survivor"
         }
       ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

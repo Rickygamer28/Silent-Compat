@@ -1,0 +1,19 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.ambush.desc"
+  },
+  "effects": [
+    {
+      "bonus_per_level": 0.2,
+      "condition": {
+        "kind": "falling"
+      },
+      "type": "silentcrossroads:conditional_damage"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.ambush"
+  }
+}

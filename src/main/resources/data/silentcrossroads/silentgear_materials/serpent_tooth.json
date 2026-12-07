@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -21,18 +19,30 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:main": {
-      "projectile_speed": 1.0,
-      "projectile_accuracy": 1.2,
-      "ranged_damage": 1.6,
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_diamond_tool",
         "level_hint": "3",
         "name": "diamond"
-      }
+      },
+      "projectile_accuracy": 1.2,
+      "projectile_speed": 1.0,
+      "ranged_damage": 1.6,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:magma_bite"
+        }
+      ]
     },
     "silentgear:tip": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 2.5
+      },
       "durability": {
         "operation": "ADD",
         "value": 256.0
@@ -40,10 +50,6 @@
       "harvest_speed": {
         "operation": "ADD",
         "value": 1.2
-      },
-      "attack_damage": {
-        "operation": "ADD",
-        "value": 2.5
       },
       "ranged_damage": {
         "operation": "ADD",
@@ -66,5 +72,6 @@
         }
       ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

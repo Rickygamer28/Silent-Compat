@@ -1,0 +1,27 @@
+{
+  "conditions": [
+    {
+      "gear_type": "silentgear:armor",
+      "type": "silentgear:gear_type"
+    }
+  ],
+  "description": {
+    "translate": "trait.silentcrossroads.spiked.desc"
+  },
+  "effects": [
+    {
+      "enchantments": {
+        "minecraft:thorns": [
+          1,
+          2,
+          3
+        ]
+      },
+      "type": "silentgear:enchantment"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.spiked"
+  }
+}

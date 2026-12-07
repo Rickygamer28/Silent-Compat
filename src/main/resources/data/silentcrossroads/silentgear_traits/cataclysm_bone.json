@@ -1,0 +1,20 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.cataclysm_bone.desc"
+  },
+  "effects": [
+    {
+      "bonus_per_level": 0.1,
+      "condition": {
+        "kind": "always"
+      },
+      "target_tag": "silentcrossroads:cataclysm_undead",
+      "type": "silentcrossroads:conditional_damage"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.cataclysm_bone"
+  }
+}

@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -21,6 +19,7 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:binding": {
       "durability": {
@@ -42,16 +41,16 @@
       ]
     },
     "silentgear:main": {
-      "armor_durability": 15.0,
-      "enchantment_value": 12.0,
       "armor": 12.0,
-      "armor/helmet": 2.0,
-      "armor/chestplate": 5.0,
-      "armor/leggings": 4.0,
       "armor/boots": 1.0,
+      "armor/chestplate": 5.0,
+      "armor/helmet": 2.0,
+      "armor/leggings": 4.0,
+      "armor_durability": 15.0,
+      "charging_value": 0.9,
+      "enchantment_value": 12.0,
       "magic_armor": 3.0,
       "rarity": 15.0,
-      "charging_value": 0.9,
       "traits": [
         {
           "conditions": [],
@@ -62,8 +61,14 @@
           "conditions": [],
           "level": 2,
           "trait": "silentgear:crude"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:binding"
         }
       ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

@@ -1,0 +1,21 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.antivenom.desc"
+  },
+  "effects": [
+    {
+      "amplifier": 0,
+      "condition": {
+        "kind": "always"
+      },
+      "effect": "alexsmobs:poison_resistance",
+      "scale_amplifier": false,
+      "type": "silentcrossroads:conditional_wielder_effect"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.antivenom"
+  }
+}

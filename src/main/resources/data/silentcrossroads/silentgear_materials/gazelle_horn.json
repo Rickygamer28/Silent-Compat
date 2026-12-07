@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -21,18 +19,34 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:main": {
-      "projectile_speed": 1.0,
-      "projectile_accuracy": 0.5,
-      "ranged_damage": 2.0,
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_stone_tool",
         "level_hint": "1",
         "name": "stone"
-      }
+      },
+      "projectile_accuracy": 0.5,
+      "projectile_speed": 1.0,
+      "ranged_damage": 2.0,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:bounding"
+        }
+      ]
     },
     "silentgear:tip": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 1.5
+      },
+      "attack_speed/spear": {
+        "operation": "ADD",
+        "value": 0.1
+      },
       "durability": {
         "operation": "ADD",
         "value": 156.0
@@ -40,14 +54,6 @@
       "harvest_speed": {
         "operation": "ADD",
         "value": 2.4
-      },
-      "attack_speed/spear": {
-        "operation": "ADD",
-        "value": 0.1
-      },
-      "attack_damage": {
-        "operation": "ADD",
-        "value": 1.5
       },
       "ranged_damage": {
         "operation": "ADD",
@@ -65,5 +71,6 @@
         }
       ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

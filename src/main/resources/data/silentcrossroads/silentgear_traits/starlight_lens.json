@@ -1,0 +1,21 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.starlight_lens.desc"
+  },
+  "effects": [
+    {
+      "amplifier": 0,
+      "condition": {
+        "kind": "sunlight"
+      },
+      "effect": "minecraft:haste",
+      "scale_amplifier": false,
+      "type": "silentcrossroads:conditional_wielder_effect"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.starlight_lens"
+  }
+}

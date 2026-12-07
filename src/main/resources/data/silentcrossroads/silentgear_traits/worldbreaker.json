@@ -1,0 +1,25 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.worldbreaker.desc"
+  },
+  "effects": [
+    {
+      "bonus_per_level": 0.2,
+      "condition": {
+        "kind": "always"
+      },
+      "target_tag": "silentcrossroads:piglich",
+      "type": "silentcrossroads:conditional_damage"
+    },
+    {
+      "block_tag": "minecraft:mineable/pickaxe",
+      "speed_modifier": 0.1,
+      "type": "silentgear:block_mining_speed"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.worldbreaker"
+  }
+}

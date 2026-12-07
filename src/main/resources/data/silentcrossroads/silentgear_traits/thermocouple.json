@@ -1,0 +1,26 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.thermocouple.desc"
+  },
+  "effects": [
+    {
+      "amplifier": 0,
+      "condition": {
+        "kind": "in_nether"
+      },
+      "effect": "minecraft:haste",
+      "scale_amplifier": false,
+      "type": "silentcrossroads:conditional_wielder_effect"
+    },
+    {
+      "damage_type_tag": "minecraft:is_freezing",
+      "negated_damage_scale": 0.34,
+      "type": "silentgear:negate_damage"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.thermocouple"
+  }
+}

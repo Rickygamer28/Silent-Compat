@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -26,33 +24,72 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
-    "silentgear:main": {
-      "durability": 2324.0,
-      "armor_durability": 49.0,
-      "enchantment_value": 17.0,
-      "rarity": 65.0,
-      "charging_value": 0.8,
+    "silentgear:coating": {
+      "armor_durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.3
+      },
+      "armor_toughness": {
+        "operation": "ADD",
+        "value": 4.5
+      },
+      "attack_damage": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.24
+      },
+      "durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.3
+      },
+      "enchantment_value": {
+        "operation": "ADD",
+        "value": 5.0
+      },
+      "harvest_speed": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.12
+      },
       "harvest_tier": {
         "incorrect_blocks_for_tool": "silentcrossroads:incorrect_for_nether_gobber_tools",
         "level_hint": "4",
         "name": "gobber_nether"
       },
-      "harvest_speed": 13.5,
-      "attack_damage": 6.0,
-      "magic_damage": 3.6,
-      "attack_speed": 0.0,
-      "ranged_damage": 3.3,
-      "draw_speed": 0.0,
-      "projectile_speed": 1.0,
-      "projectile_accuracy": 1.0,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:flame_ward"
+        }
+      ]
+    },
+    "silentgear:main": {
       "armor": 22.0,
-      "armor/helmet": 4.0,
-      "armor/chestplate": 8.0,
-      "armor/leggings": 6.0,
       "armor/boots": 4.0,
+      "armor/chestplate": 8.0,
+      "armor/helmet": 4.0,
+      "armor/leggings": 6.0,
+      "armor_durability": 49.0,
       "armor_toughness": 9.0,
+      "attack_damage": 6.0,
+      "attack_speed": 0.0,
+      "charging_value": 0.8,
+      "draw_speed": 0.0,
+      "durability": 2324.0,
+      "enchantment_value": 17.0,
+      "harvest_speed": 13.5,
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "silentcrossroads:incorrect_for_nether_gobber_tools",
+        "level_hint": "4",
+        "name": "gobber_nether"
+      },
       "magic_armor": 9.0,
+      "magic_damage": 3.6,
+      "projectile_accuracy": 1.0,
+      "projectile_speed": 1.0,
+      "ranged_damage": 3.3,
+      "rarity": 65.0,
       "traits": [
         {
           "conditions": [],
@@ -63,6 +100,11 @@
           "conditions": [],
           "level": 3,
           "trait": "silentgear:flexible"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:lava_wader"
         }
       ]
     },
@@ -73,6 +115,10 @@
       }
     },
     "silentgear:tip": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 1.5
+      },
       "durability": {
         "operation": "ADD",
         "value": 349.0
@@ -81,57 +127,16 @@
         "operation": "ADD",
         "value": 2.0
       },
-      "attack_damage": {
-        "operation": "ADD",
-        "value": 1.5
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "silentcrossroads:incorrect_for_nether_gobber_tools",
+        "level_hint": "4",
+        "name": "gobber_nether"
       },
       "rarity": {
         "operation": "ADD",
         "value": 16.0
-      },
-      "harvest_tier": {
-        "incorrect_blocks_for_tool": "silentcrossroads:incorrect_for_nether_gobber_tools",
-        "level_hint": "4",
-        "name": "gobber_nether"
       }
-    },
-    "silentgear:coating": {
-      "durability": {
-        "operation": "MULTIPLY_TOTAL",
-        "value": 0.3
-      },
-      "armor_durability": {
-        "operation": "MULTIPLY_TOTAL",
-        "value": 0.3
-      },
-      "attack_damage": {
-        "operation": "MULTIPLY_TOTAL",
-        "value": 0.24
-      },
-      "harvest_speed": {
-        "operation": "MULTIPLY_TOTAL",
-        "value": 0.12
-      },
-      "armor_toughness": {
-        "operation": "ADD",
-        "value": 4.5
-      },
-      "enchantment_value": {
-        "operation": "ADD",
-        "value": 5.0
-      },
-      "harvest_tier": {
-        "incorrect_blocks_for_tool": "silentcrossroads:incorrect_for_nether_gobber_tools",
-        "level_hint": "4",
-        "name": "gobber_nether"
-      },
-      "traits": [
-        {
-          "conditions": [],
-          "level": 1,
-          "trait": "silentgear:flame_ward"
-        }
-      ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

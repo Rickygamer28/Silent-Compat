@@ -1,0 +1,27 @@
+{
+  "conditions": [
+    {
+      "gear_type": "silentgear:harvest_tool",
+      "type": "silentgear:gear_type"
+    }
+  ],
+  "description": {
+    "translate": "trait.silentcrossroads.prosperous.desc"
+  },
+  "effects": [
+    {
+      "enchantments": {
+        "minecraft:fortune": [
+          1,
+          2,
+          3
+        ]
+      },
+      "type": "silentgear:enchantment"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.prosperous"
+  }
+}

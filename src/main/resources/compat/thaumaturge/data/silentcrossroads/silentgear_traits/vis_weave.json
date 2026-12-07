@@ -1,0 +1,28 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.vis_weave.desc"
+  },
+  "effects": [
+    {
+      "attribute_modifiers": {
+        "armor/armor": [
+          {
+            "attribute": "thaumaturge:vis_discount",
+            "operation": "add_value",
+            "values": [
+              0.03,
+              0.06,
+              0.09
+            ]
+          }
+        ]
+      },
+      "type": "silentgear:attribute"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.vis_weave"
+  }
+}

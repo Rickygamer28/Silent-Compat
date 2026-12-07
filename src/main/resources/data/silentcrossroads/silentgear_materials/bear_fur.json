@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -22,15 +20,16 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:grip": {
-      "repair_efficiency": {
-        "operation": "MULTIPLY_BASE",
-        "value": 0.1
-      },
       "harvest_speed": {
         "operation": "MULTIPLY_BASE",
         "value": 0.05
+      },
+      "repair_efficiency": {
+        "operation": "MULTIPLY_BASE",
+        "value": 0.1
       },
       "traits": [
         {
@@ -64,25 +63,31 @@
       ]
     },
     "silentgear:main": {
-      "durability": 0.0,
-      "armor_durability": 7.0,
-      "enchantment_value": 14.0,
-      "rarity": 10.0,
-      "charging_value": 0.8,
-      "armor_durability/elytra": 9.0,
       "armor": 7.0,
-      "armor/helmet": 1.0,
-      "armor/chestplate": 3.0,
-      "armor/leggings": 2.0,
       "armor/boots": 1.0,
+      "armor/chestplate": 3.0,
+      "armor/helmet": 1.0,
+      "armor/leggings": 2.0,
+      "armor_durability": 7.0,
+      "armor_durability/elytra": 9.0,
+      "charging_value": 0.8,
+      "durability": 0.0,
+      "enchantment_value": 14.0,
       "magic_armor": 10.0,
+      "rarity": 10.0,
       "traits": [
         {
           "conditions": [],
           "level": 1,
           "trait": "silentgear:rustic"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:hibernate"
         }
       ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

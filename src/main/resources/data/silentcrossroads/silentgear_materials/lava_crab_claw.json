@@ -35,6 +35,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:fiery"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:searing"
         }
       ]
     }

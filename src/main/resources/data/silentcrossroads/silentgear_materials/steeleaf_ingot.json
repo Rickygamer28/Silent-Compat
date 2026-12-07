@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -23,10 +21,11 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:fletching": {
-      "projectile_speed": 1.2,
       "projectile_accuracy": 1.1,
+      "projectile_speed": 1.2,
       "rarity": 40.0,
       "traits": [
         {
@@ -37,20 +36,26 @@
       ]
     },
     "silentgear:main": {
-      "durability": 900.0,
+      "armor": 19.0,
       "armor_durability": 10.0,
+      "armor_toughness": 4.0,
+      "attack_damage": 3.0,
+      "attack_speed": 0.2,
+      "attack_speed/axe": -0.1,
+      "charging_value": 1.2,
+      "draw_speed": 0.2,
+      "durability": 900.0,
       "enchantment_value": 17.0,
       "harvest_speed": 9.0,
-      "attack_speed/axe": -0.1,
-      "attack_damage": 3.0,
-      "magic_damage": 2.0,
-      "attack_speed": 0.2,
-      "armor": 19.0,
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "twilightforest:incorrect_for_steeleaf_tool",
+        "level_hint": "3",
+        "name": "steeleaf"
+      },
       "magic_armor": 7.0,
+      "magic_damage": 2.0,
       "ranged_damage": 1.3,
-      "draw_speed": 0.2,
       "rarity": 40.0,
-      "charging_value": 1.2,
       "traits": [
         {
           "conditions": [],
@@ -68,12 +73,12 @@
               "type": "silentgear:or",
               "values": [
                 {
-                  "type": "silentgear:material_count",
-                  "count": 3
+                  "count": 3,
+                  "type": "silentgear:material_count"
                 },
                 {
-                  "type": "silentgear:material_ratio",
-                  "ratio": 0.35
+                  "ratio": 0.35,
+                  "type": "silentgear:material_ratio"
                 }
               ]
             }
@@ -85,14 +90,14 @@
           "conditions": [],
           "level": 1,
           "trait": "silentcrossroads:mana_boost"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:photosynthesis"
         }
-      ],
-      "harvest_tier": {
-        "incorrect_blocks_for_tool": "twilightforest:incorrect_for_steeleaf_tool",
-        "level_hint": "3",
-        "name": "steeleaf"
-      },
-      "armor_toughness": 4.0
+      ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

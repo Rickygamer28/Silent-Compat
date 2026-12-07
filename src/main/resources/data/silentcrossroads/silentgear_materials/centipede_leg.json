@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -21,6 +19,7 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:lining": {
       "armor_durability": {
@@ -41,16 +40,21 @@
       ]
     },
     "silentgear:main": {
-      "durability": 0.0,
-      "armor_durability": 37.0,
-      "enchantment_value": 10.0,
-      "rarity": 30.0,
-      "charging_value": 0.8,
       "armor": 14.0,
+      "armor_durability": 37.0,
       "armor_toughness": 6.0,
-      "ranged_damage": 1.0,
+      "charging_value": 0.8,
       "draw_speed": 0.3,
+      "durability": 0.0,
+      "enchantment_value": 10.0,
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "minecraft:incorrect_for_diamond_tool",
+        "level_hint": "3",
+        "name": "diamond"
+      },
       "magic_armor": 8.0,
+      "ranged_damage": 1.0,
+      "rarity": 30.0,
       "traits": [
         {
           "conditions": [],
@@ -66,13 +70,14 @@
           "conditions": [],
           "level": 2,
           "trait": "silentgear:flexible"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:venomous"
         }
-      ],
-      "harvest_tier": {
-        "incorrect_blocks_for_tool": "minecraft:incorrect_for_diamond_tool",
-        "level_hint": "3",
-        "name": "diamond"
-      }
+      ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

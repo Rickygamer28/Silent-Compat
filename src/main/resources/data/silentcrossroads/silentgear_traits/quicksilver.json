@@ -1,0 +1,59 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.quicksilver.desc"
+  },
+  "effects": [
+    {
+      "effects_by_level": {
+        "silentgear:all": {
+          "1": [
+            {
+              "amplifier": 0,
+              "duration": 40,
+              "id": "minecraft:poison",
+              "show_icon": true
+            }
+          ],
+          "2": [
+            {
+              "amplifier": 0,
+              "duration": 80,
+              "id": "minecraft:poison",
+              "show_icon": true
+            }
+          ],
+          "3": [
+            {
+              "amplifier": 0,
+              "duration": 120,
+              "id": "minecraft:poison",
+              "show_icon": true
+            }
+          ]
+        }
+      },
+      "type": "silentgear:target_effect"
+    },
+    {
+      "attribute_modifiers": {
+        "all/any": [
+          {
+            "attribute": "minecraft:generic.attack_speed",
+            "operation": "add_multiplied_base",
+            "values": [
+              0.1,
+              0.2,
+              0.3
+            ]
+          }
+        ]
+      },
+      "type": "silentgear:attribute"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.quicksilver"
+  }
+}

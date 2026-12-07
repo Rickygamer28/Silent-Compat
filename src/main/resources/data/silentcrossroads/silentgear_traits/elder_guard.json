@@ -1,0 +1,18 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.elder_guard.desc"
+  },
+  "effects": [
+    {
+      "cleared_effects": [
+        "minecraft:mining_fatigue"
+      ],
+      "type": "silentgear:cancel_effects"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.elder_guard"
+  }
+}

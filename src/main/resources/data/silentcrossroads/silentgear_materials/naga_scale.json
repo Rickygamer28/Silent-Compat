@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -22,8 +20,13 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:grip": {
+      "attack_speed": {
+        "operation": "ADD",
+        "value": 0.15
+      },
       "durability": {
         "operation": "ADD",
         "value": 44.0
@@ -31,10 +34,6 @@
       "harvest_speed": {
         "operation": "ADD",
         "value": 0.5
-      },
-      "attack_speed": {
-        "operation": "ADD",
-        "value": 0.15
       },
       "rarity": {
         "operation": "ADD",
@@ -71,14 +70,14 @@
       ]
     },
     "silentgear:main": {
-      "durability": 440.0,
-      "armor_durability": 21.0,
-      "enchantment_value": 16.0,
       "armor": 18.0,
+      "armor_durability": 21.0,
       "armor_toughness": 2.0,
+      "charging_value": 1.0,
+      "durability": 440.0,
+      "enchantment_value": 16.0,
       "magic_armor": 6.0,
       "rarity": 60.0,
-      "charging_value": 1.0,
       "traits": [
         {
           "conditions": [],
@@ -94,8 +93,14 @@
           "conditions": [],
           "level": 2,
           "trait": "silentcrossroads:mana_regen"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:serpent_coil"
         }
       ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

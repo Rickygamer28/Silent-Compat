@@ -52,6 +52,11 @@
           "conditions": [],
           "level": 2,
           "trait": "silentgear:flexible"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:vis_weave"
         }
       ]
     }

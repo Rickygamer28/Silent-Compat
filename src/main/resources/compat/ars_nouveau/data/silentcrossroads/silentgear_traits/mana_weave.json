@@ -1,0 +1,28 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.mana_weave.desc"
+  },
+  "effects": [
+    {
+      "attribute_modifiers": {
+        "all/any": [
+          {
+            "attribute": "ars_nouveau:ars_nouveau.perk.mana_regen",
+            "operation": "add_value",
+            "values": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          }
+        ]
+      },
+      "type": "silentgear:attribute"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.mana_weave"
+  }
+}

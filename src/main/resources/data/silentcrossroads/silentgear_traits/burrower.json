@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "gear_type": "silentgear:harvest_tool",
+      "type": "silentgear:gear_type"
+    }
+  ],
+  "description": {
+    "translate": "trait.silentcrossroads.burrower.desc"
+  },
+  "effects": [
+    {
+      "block_tag": "minecraft:mineable/shovel",
+      "speed_modifier": 0.1,
+      "type": "silentgear:block_mining_speed"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.burrower"
+  }
+}

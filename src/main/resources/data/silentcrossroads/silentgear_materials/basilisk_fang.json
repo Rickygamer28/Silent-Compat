@@ -35,6 +35,11 @@
           "conditions": [],
           "level": 2,
           "trait": "silentgear:venom"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:petrify"
         }
       ]
     }

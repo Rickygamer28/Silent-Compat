@@ -40,6 +40,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:jagged"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:kraken_grip"
         }
       ]
     }

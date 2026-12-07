@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -21,24 +19,25 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:main": {
-      "armor_durability": 20.0,
-      "enchantment_value": 0.0,
-      "rarity": 10.0,
-      "charging_value": 0.6,
-      "repair_value": 0.0,
       "armor": 19.0,
-      "armor/helmet": 3.0,
-      "armor/chestplate": 7.0,
-      "armor/leggings": 6.0,
       "armor/boots": 3.0,
+      "armor/chestplate": 7.0,
+      "armor/helmet": 3.0,
+      "armor/leggings": 6.0,
+      "armor_durability": 20.0,
       "armor_toughness": 2.0,
+      "charging_value": 0.6,
+      "enchantment_value": 0.0,
       "knockback_resistance": {
         "operation": "ADD",
         "value": 2.0
       },
       "magic_armor": 4.0,
+      "rarity": 10.0,
+      "repair_value": 0.0,
       "traits": [
         {
           "conditions": [],
@@ -49,17 +48,22 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:crude"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:shell_up"
         }
       ]
     },
     "silentgear:rod": {
-      "harvest_speed": {
-        "operation": "MULTIPLY_TOTAL",
-        "value": -0.1
-      },
       "attack_damage": {
         "operation": "ADD",
         "value": 1.0
+      },
+      "harvest_speed": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": -0.1
       },
       "traits": [
         {
@@ -74,5 +78,6 @@
         }
       ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

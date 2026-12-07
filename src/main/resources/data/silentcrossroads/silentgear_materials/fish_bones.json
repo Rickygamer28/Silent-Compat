@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -21,8 +19,33 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:rod": {
+      "attack_damage": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": -0.75
+      },
+      "attack_speed": {
+        "operation": "ADD",
+        "value": 0.5
+      },
+      "attack_speed/axe": {
+        "operation": "ADD",
+        "value": 0.0
+      },
+      "attack_speed/dagger": {
+        "operation": "ADD",
+        "value": 1.0
+      },
+      "attack_speed/knife": {
+        "operation": "ADD",
+        "value": 1.0
+      },
+      "draw_speed": {
+        "operation": "ADD",
+        "value": 0.5
+      },
       "durability": {
         "operation": "ADD",
         "value": 100.0
@@ -30,30 +53,6 @@
       "harvest_speed": {
         "operation": "MULTIPLY_TOTAL",
         "value": 0.2
-      },
-      "attack_speed": {
-        "operation": "ADD",
-        "value": 0.5
-      },
-      "attack_speed/knife": {
-        "operation": "ADD",
-        "value": 1.0
-      },
-      "attack_speed/dagger": {
-        "operation": "ADD",
-        "value": 1.0
-      },
-      "attack_speed/axe": {
-        "operation": "ADD",
-        "value": 0.0
-      },
-      "attack_damage": {
-        "operation": "MULTIPLY_TOTAL",
-        "value": -0.75
-      },
-      "draw_speed": {
-        "operation": "ADD",
-        "value": 0.5
       },
       "ranged_damage": {
         "operation": "MULTIPLY_TOTAL",
@@ -65,8 +64,14 @@
           "conditions": [],
           "level": 3,
           "trait": "silentgear:chipping"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:angler"
         }
       ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

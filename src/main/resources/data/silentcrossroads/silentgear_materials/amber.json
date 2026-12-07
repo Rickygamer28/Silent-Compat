@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -21,33 +19,34 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:main": {
-      "durability": 180.0,
+      "armor": 10.0,
+      "armor/boots": 1.0,
+      "armor/chestplate": 4.0,
+      "armor/helmet": 2.0,
+      "armor/leggings": 3.0,
       "armor_durability": 13.0,
-      "enchantment_value": 20.0,
-      "rarity": 25.0,
+      "armor_toughness": 0.0,
+      "attack_damage": 1.0,
+      "attack_speed": 0.0,
       "charging_value": 0.8,
+      "draw_speed": 0.0,
+      "durability": 180.0,
+      "enchantment_value": 20.0,
+      "harvest_speed": 4.0,
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_stone_tool",
         "level_hint": "1",
         "name": "stone"
       },
-      "harvest_speed": 4.0,
-      "attack_damage": 1.0,
-      "magic_damage": 0.6,
-      "attack_speed": 0.0,
-      "ranged_damage": 1.8,
-      "draw_speed": 0.0,
-      "projectile_speed": 1.0,
-      "projectile_accuracy": 1.0,
-      "armor": 10.0,
-      "armor/helmet": 2.0,
-      "armor/chestplate": 4.0,
-      "armor/leggings": 3.0,
-      "armor/boots": 1.0,
-      "armor_toughness": 0.0,
       "magic_armor": 4.0,
+      "magic_damage": 0.6,
+      "projectile_accuracy": 1.0,
+      "projectile_speed": 1.0,
+      "ranged_damage": 1.8,
+      "rarity": 25.0,
       "traits": [
         {
           "conditions": [],
@@ -58,6 +57,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:organic"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:ordo_seal"
         }
       ]
     },
@@ -65,29 +69,6 @@
       "durability": {
         "operation": "MULTIPLY_TOTAL",
         "value": 0.2
-      }
-    },
-    "silentgear:tip": {
-      "durability": {
-        "operation": "ADD",
-        "value": 27.0
-      },
-      "harvest_speed": {
-        "operation": "ADD",
-        "value": 0.6
-      },
-      "attack_damage": {
-        "operation": "ADD",
-        "value": 0.2
-      },
-      "rarity": {
-        "operation": "ADD",
-        "value": 6.0
-      },
-      "harvest_tier": {
-        "incorrect_blocks_for_tool": "minecraft:incorrect_for_stone_tool",
-        "level_hint": "1",
-        "name": "stone"
       }
     },
     "silentgear:setting": {
@@ -98,6 +79,30 @@
           "trait": "silentgear:light"
         }
       ]
+    },
+    "silentgear:tip": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 0.2
+      },
+      "durability": {
+        "operation": "ADD",
+        "value": 27.0
+      },
+      "harvest_speed": {
+        "operation": "ADD",
+        "value": 0.6
+      },
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "minecraft:incorrect_for_stone_tool",
+        "level_hint": "1",
+        "name": "stone"
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 6.0
+      }
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

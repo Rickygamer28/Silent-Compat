@@ -1,0 +1,20 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.magma_bite.desc"
+  },
+  "effects": [
+    {
+      "bonus_per_level": 0.15,
+      "condition": {
+        "kind": "always"
+      },
+      "target_tag": "silentcrossroads:fire_immune",
+      "type": "silentcrossroads:conditional_damage"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.magma_bite"
+  }
+}

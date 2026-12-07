@@ -39,6 +39,11 @@
           "conditions": [],
           "level": 2,
           "trait": "silentgear:sturdy"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:tainted_coils"
         }
       ]
     }

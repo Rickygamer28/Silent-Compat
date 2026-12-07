@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -21,6 +19,7 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:setting": {
       "traits": [
@@ -48,6 +47,11 @@
           "conditions": [],
           "level": 2,
           "trait": "silentcrossroads:spell_damage"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:starborn"
         }
       ]
     },
@@ -56,21 +60,21 @@
         "operation": "ADD",
         "value": 4.0
       },
-      "ranged_damage": {
-        "operation": "ADD",
-        "value": 4.0
-      },
-      "repair_efficiency": {
-        "operation": "MULTIPLY_BASE",
-        "value": -0.2
-      },
       "durability": {
         "operation": "ADD",
         "value": -400.0
       },
+      "ranged_damage": {
+        "operation": "ADD",
+        "value": 4.0
+      },
       "rarity": {
         "operation": "ADD",
         "value": 40.0
+      },
+      "repair_efficiency": {
+        "operation": "MULTIPLY_BASE",
+        "value": -0.2
       },
       "traits": [
         {
@@ -90,5 +94,6 @@
         }
       ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

@@ -1,0 +1,22 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.bandit.desc"
+  },
+  "effects": [
+    {
+      "enchantments": {
+        "minecraft:looting": [
+          1,
+          1,
+          2
+        ]
+      },
+      "type": "silentgear:enchantment"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.bandit"
+  }
+}

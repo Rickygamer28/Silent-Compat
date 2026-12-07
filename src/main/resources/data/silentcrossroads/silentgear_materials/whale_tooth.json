@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -21,20 +19,28 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:main": {
-      "projectile_speed": 0.2,
       "projectile_accuracy": 0.5,
-      "ranged_damage": 2.0
+      "projectile_speed": 0.2,
+      "ranged_damage": 2.0,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:echolocation"
+        }
+      ]
     },
     "silentgear:tip": {
-      "durability": {
-        "operation": "ADD",
-        "value": 256.0
-      },
       "attack_damage": {
         "operation": "ADD",
         "value": 2.5
+      },
+      "durability": {
+        "operation": "ADD",
+        "value": 256.0
       },
       "ranged_damage": {
         "operation": "ADD",
@@ -57,5 +63,6 @@
         }
       ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

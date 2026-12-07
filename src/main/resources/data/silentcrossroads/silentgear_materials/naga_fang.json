@@ -35,6 +35,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:venom"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:naga_venom"
         }
       ]
     }

@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -21,12 +19,9 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:coating": {
-      "durability": {
-        "operation": "ADD",
-        "value": -10.0
-      },
       "armor_durability": {
         "operation": "ADD",
         "value": -5.0
@@ -35,13 +30,23 @@
         "operation": "ADD",
         "value": 1.0
       },
+      "durability": {
+        "operation": "ADD",
+        "value": -10.0
+      },
       "traits": [
         {
           "conditions": [],
           "level": 2,
           "trait": "silentgear:bastion"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:antivenom"
         }
       ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

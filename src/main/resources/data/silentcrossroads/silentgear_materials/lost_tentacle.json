@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -22,6 +20,7 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:binding": {
       "repair_efficiency": {
@@ -38,15 +37,20 @@
           "conditions": [],
           "level": 1,
           "trait": "silentcrossroads:swiftness"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:grasp"
         }
       ]
     },
     "silentgear:cord": {
-      "ranged_damage": {
+      "draw_speed": {
         "operation": "MULTIPLY_BASE",
         "value": 0.15
       },
-      "draw_speed": {
+      "ranged_damage": {
         "operation": "MULTIPLY_BASE",
         "value": 0.15
       },
@@ -67,5 +71,6 @@
         }
       ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

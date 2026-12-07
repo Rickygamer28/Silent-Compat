@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "gear_type": "silentgear:harvest_tool",
+      "type": "silentgear:gear_type"
+    }
+  ],
+  "description": {
+    "translate": "trait.silentcrossroads.budding_growth.desc"
+  },
+  "effects": [
+    {
+      "base_chance": 0.5,
+      "bonus_multiplier": 1.0,
+      "ingredient": {
+        "tag": "c:gems"
+      },
+      "matched_items_text_for_wiki": "gems",
+      "type": "silentgear:bonus_drops"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.budding_growth"
+  }
+}

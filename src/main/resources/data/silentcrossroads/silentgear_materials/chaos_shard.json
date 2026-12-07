@@ -44,6 +44,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:mighty"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:chaos_splinter"
         }
       ]
     },

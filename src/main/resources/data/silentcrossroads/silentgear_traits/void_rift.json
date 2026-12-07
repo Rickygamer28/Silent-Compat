@@ -1,0 +1,28 @@
+{
+  "conditions": [
+    {
+      "gear_type": "silentgear:armor",
+      "type": "silentgear:gear_type"
+    }
+  ],
+  "description": {
+    "translate": "trait.silentcrossroads.void_rift.desc"
+  },
+  "effects": [
+    {
+      "dodge_chance_per_level": 0.02,
+      "reduction_per_level": 0.0,
+      "type": "silentcrossroads:damage_reduction"
+    },
+    {
+      "attacker_tag": "silentcrossroads:ender_guardian",
+      "dodge_chance_per_level": 0.0,
+      "reduction_per_level": 0.05,
+      "type": "silentcrossroads:damage_reduction"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.void_rift"
+  }
+}

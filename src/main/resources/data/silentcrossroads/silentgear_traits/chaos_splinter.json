@@ -1,0 +1,26 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.chaos_splinter.desc"
+  },
+  "effects": [
+    {
+      "attacker_tag": "silentcrossroads:chaos_guardian",
+      "dodge_chance_per_level": 0.0,
+      "reduction_per_level": 0.05,
+      "type": "silentcrossroads:damage_reduction"
+    },
+    {
+      "bonus_per_level": 0.2,
+      "condition": {
+        "kind": "always"
+      },
+      "target_tag": "silentcrossroads:chaos_guardian",
+      "type": "silentcrossroads:conditional_damage"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.chaos_splinter"
+  }
+}

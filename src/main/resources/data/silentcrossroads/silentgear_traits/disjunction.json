@@ -1,0 +1,20 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.disjunction.desc"
+  },
+  "effects": [
+    {
+      "cleared_effects": [
+        "minecraft:poison",
+        "minecraft:hunger",
+        "minecraft:nausea"
+      ],
+      "type": "silentgear:cancel_effects"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.disjunction"
+  }
+}

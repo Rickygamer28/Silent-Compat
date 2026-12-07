@@ -1,0 +1,41 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "thaumaturge:cultist_cleric",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:cultist_knight",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:cultist_leader",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:cultist_ranger",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:cultist_ranger_captain",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:eldritch_crab",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:eldritch_golem",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:eldritch_guardian",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:eldritch_warden",
+      "required": false
+    }
+  ]
+}

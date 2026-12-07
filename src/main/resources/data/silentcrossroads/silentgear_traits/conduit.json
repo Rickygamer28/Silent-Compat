@@ -1,0 +1,36 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.conduit.desc"
+  },
+  "effects": [
+    {
+      "potion_effects": {
+        "silentgear:armor": [
+          {
+            "duration": 38,
+            "effect": "minecraft:water_breathing",
+            "levels": [
+              1
+            ],
+            "type": "trait_level"
+          }
+        ]
+      },
+      "type": "silentgear:wielder_effect"
+    },
+    {
+      "amplifier": 0,
+      "condition": {
+        "kind": "in_water"
+      },
+      "effect": "minecraft:conduit_power",
+      "scale_amplifier": false,
+      "type": "silentcrossroads:conditional_wielder_effect"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.conduit"
+  }
+}

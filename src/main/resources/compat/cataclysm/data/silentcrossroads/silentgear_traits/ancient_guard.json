@@ -1,0 +1,40 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.ancient_guard.desc"
+  },
+  "effects": [
+    {
+      "attribute_modifiers": {
+        "armor/armor": [
+          {
+            "attribute": "minecraft:generic.knockback_resistance",
+            "operation": "add_value",
+            "values": [
+              0.1,
+              0.2,
+              0.3
+            ]
+          }
+        ]
+      },
+      "type": "silentgear:attribute"
+    },
+    {
+      "cleared_effects": [
+        "cataclysm:curse_of_desert"
+      ],
+      "type": "silentgear:cancel_effects"
+    },
+    {
+      "attacker_tag": "silentcrossroads:ancient_remnant",
+      "dodge_chance_per_level": 0.0,
+      "reduction_per_level": 0.05,
+      "type": "silentcrossroads:damage_reduction"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.ancient_guard"
+  }
+}

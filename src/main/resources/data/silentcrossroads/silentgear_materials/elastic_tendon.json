@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -22,6 +20,7 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:binding": {
       "repair_efficiency": {
@@ -43,6 +42,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentcrossroads:swiftness"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:elastic"
         }
       ]
     },
@@ -59,5 +63,6 @@
         }
       ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

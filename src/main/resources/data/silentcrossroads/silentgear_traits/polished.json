@@ -1,0 +1,17 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.polished.desc"
+  },
+  "effects": [
+    {
+      "activation_chance": 0.1,
+      "effect_scale": -1,
+      "type": "silentgear:durability"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.polished"
+  }
+}

@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -21,20 +19,21 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:main": {
-      "durability": 0.0,
-      "armor_durability": 19.0,
-      "enchantment_value": 10.0,
       "armor": 12.0,
-      "armor/helmet": 2,
-      "armor/chestplate": 5,
-      "armor/leggings": 3,
       "armor/boots": 2,
-      "magic_armor": 6.0,
+      "armor/chestplate": 5,
+      "armor/helmet": 2,
+      "armor/leggings": 3,
+      "armor_durability": 19.0,
       "armor_toughness": 2.0,
-      "rarity": 15.0,
       "charging_value": 0.7,
+      "durability": 0.0,
+      "enchantment_value": 10.0,
+      "magic_armor": 6.0,
+      "rarity": 15.0,
       "traits": [
         {
           "conditions": [],
@@ -50,8 +49,14 @@
           "conditions": [],
           "level": 2,
           "trait": "silentcrossroads:knockback"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:rut"
         }
       ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

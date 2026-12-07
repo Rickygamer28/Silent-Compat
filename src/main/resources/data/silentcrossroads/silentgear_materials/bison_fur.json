@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -22,18 +20,19 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:coating": {
+      "armor_durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.1
+      },
       "durability": [
         {
           "operation": "MULTIPLY_TOTAL",
           "value": 0.1
         }
       ],
-      "armor_durability": {
-        "operation": "MULTIPLY_TOTAL",
-        "value": 0.1
-      },
       "traits": [
         {
           "conditions": [],
@@ -48,14 +47,20 @@
         {
           "conditions": [
             {
-              "type": "silentgear:gear_type",
-              "gear_type": "silentgear:boots"
+              "gear_type": "silentgear:boots",
+              "type": "silentgear:gear_type"
             }
           ],
           "level": 1,
           "trait": "silentgear:snow_walker"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:stampede"
         }
       ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

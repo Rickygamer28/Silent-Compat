@@ -44,6 +44,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:light"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:soul_ward"
         }
       ]
     }

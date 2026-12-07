@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -23,32 +21,38 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:main": {
-      "durability": 2000.0,
+      "armor": 22.0,
+      "armor/boots": 4,
+      "armor/chestplate": 8,
+      "armor/helmet": 4,
+      "armor/leggings": 6,
       "armor_durability": 25.0,
+      "armor_toughness": 8.0,
+      "attack_damage": 6.0,
+      "attack_speed/axe": 0.0,
+      "charging_value": 1.1,
+      "draw_speed": 0.15,
+      "durability": 2000.0,
       "enchantment_value": 16.0,
       "harvest_speed": 13.0,
-      "attack_damage": 6.0,
-      "magic_damage": 3.0,
-      "attack_speed/axe": 0.0,
-      "armor": 22.0,
-      "armor/helmet": 4,
-      "armor/chestplate": 8,
-      "armor/leggings": 6,
-      "armor/boots": 4,
-      "armor_toughness": 8.0,
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "twilightforest:incorrect_for_fiery_tool",
+        "level_hint": "4",
+        "name": "fiery"
+      },
       "magic_armor": 10.0,
+      "magic_damage": 3.0,
       "ranged_damage": 2.0,
-      "draw_speed": 0.15,
       "rarity": 60.0,
-      "charging_value": 1.1,
       "traits": [
         {
           "conditions": [
             {
-              "type": "silentgear:material_ratio",
-              "ratio": 0.75
+              "ratio": 0.75,
+              "type": "silentgear:material_ratio"
             }
           ],
           "level": 1,
@@ -57,49 +61,45 @@
         {
           "conditions": [
             {
-              "type": "silentgear:material_ratio",
-              "ratio": 0.75
-            }
-          ],
-          "level": 1,
-          "trait": "silentgear:magmatic"
-        },
-        {
-          "conditions": [
-            {
               "type": "silentgear:or",
               "values": [
                 {
-                  "type": "silentgear:material_count",
-                  "count": 2
+                  "count": 2,
+                  "type": "silentgear:material_count"
                 },
                 {
-                  "type": "silentgear:material_ratio",
-                  "ratio": 0.75
+                  "ratio": 0.75,
+                  "type": "silentgear:material_ratio"
                 }
               ]
             }
           ],
           "level": 2,
           "trait": "silentgear:fiery"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:magmatic"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:fiery_forge"
         }
-      ],
-      "harvest_tier": {
-        "incorrect_blocks_for_tool": "twilightforest:incorrect_for_fiery_tool",
-        "level_hint": "4",
-        "name": "fiery"
-      }
+      ]
     },
     "silentgear:rod": {
-      "durability": {
-        "operation": "MULTIPLY_TOTAL",
-        "value": 0.23
-      },
       "attack_damage": {
         "operation": "MULTIPLY_TOTAL",
         "value": 0.17
       },
+      "durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.23
+      },
       "rarity": 60.0
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

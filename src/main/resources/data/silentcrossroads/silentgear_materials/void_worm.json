@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -21,25 +19,16 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:coating": {
-      "durability": [
-        {
-          "operation": "MULTIPLY_TOTAL",
-          "value": 3.2
-        },
-        {
-          "operation": "ADD",
-          "value": 10.0
-        }
-      ],
-      "repair_efficiency": {
-        "operation": "ADD",
-        "value": -0.5
-      },
       "armor_durability": {
         "operation": "MULTIPLY_TOTAL",
         "value": 3.2
+      },
+      "armor_toughness": {
+        "operation": "ADD",
+        "value": 8.0
       },
       "attack_damage": [
         {
@@ -55,6 +44,20 @@
         "operation": "ADD",
         "value": -0.2
       },
+      "durability": [
+        {
+          "operation": "MULTIPLY_TOTAL",
+          "value": 3.2
+        },
+        {
+          "operation": "ADD",
+          "value": 10.0
+        }
+      ],
+      "knockback_resistance": {
+        "operation": "ADD",
+        "value": 8.0
+      },
       "magic_damage": {
         "operation": "ADD",
         "value": 3.0
@@ -63,17 +66,13 @@
         "operation": "ADD",
         "value": 3.0
       },
-      "armor_toughness": {
-        "operation": "ADD",
-        "value": 8.0
-      },
-      "knockback_resistance": {
-        "operation": "ADD",
-        "value": 8.0
-      },
       "rarity": {
         "operation": "ADD",
         "value": 80.0
+      },
+      "repair_efficiency": {
+        "operation": "ADD",
+        "value": -0.5
       },
       "traits": [
         {
@@ -90,6 +89,11 @@
           "conditions": [],
           "level": 2,
           "trait": "silentcrossroads:spell_damage"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:void_ripper"
         }
       ]
     },
@@ -121,8 +125,8 @@
         {
           "conditions": [
             {
-              "type": "silentgear:material_ratio",
-              "ratio": 0.66
+              "ratio": 0.66,
+              "type": "silentgear:material_ratio"
             }
           ],
           "level": 5,
@@ -130,5 +134,6 @@
         }
       ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

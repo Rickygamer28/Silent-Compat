@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -22,7 +20,40 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
+    "silentgear:main": {
+      "armor": 18.0,
+      "armor/boots": 3.0,
+      "armor/chestplate": 7.0,
+      "armor/helmet": 3.0,
+      "armor/leggings": 5.0,
+      "armor_durability": 15.0,
+      "armor_toughness": 2.0,
+      "charging_value": 1.2,
+      "enchantment_value": 10.0,
+      "magic_armor": 8.0,
+      "projectile_accuracy": 0.6,
+      "projectile_speed": 1.5,
+      "rarity": 10.0,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 5,
+          "trait": "silentgear:brittle"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:moonwalker"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:warp_strike"
+        }
+      ]
+    },
     "silentgear:setting": {
       "traits": [
         {
@@ -36,33 +67,7 @@
           "trait": "silentcrossroads:mana_boost"
         }
       ]
-    },
-    "silentgear:main": {
-      "armor_durability": 15.0,
-      "enchantment_value": 10.0,
-      "rarity": 10.0,
-      "charging_value": 1.2,
-      "armor": 18.0,
-      "armor/helmet": 3.0,
-      "armor/chestplate": 7.0,
-      "armor/leggings": 5.0,
-      "armor/boots": 3.0,
-      "armor_toughness": 2.0,
-      "magic_armor": 8.0,
-      "projectile_speed": 1.5,
-      "projectile_accuracy": 0.6,
-      "traits": [
-        {
-          "conditions": [],
-          "level": 5,
-          "trait": "silentgear:brittle"
-        },
-        {
-          "conditions": [],
-          "level": 1,
-          "trait": "silentgear:moonwalker"
-        }
-      ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

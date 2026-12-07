@@ -1,0 +1,15 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.fireproof_core.desc"
+  },
+  "effects": [
+    {
+      "type": "silentgear:fireproof"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.fireproof_core"
+  }
+}

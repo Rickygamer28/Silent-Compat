@@ -40,6 +40,11 @@
           "conditions": [],
           "level": 3,
           "trait": "silentgear:flexible"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:supple"
         }
       ]
     },

@@ -1,0 +1,43 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.fluorescent.desc"
+  },
+  "effects": [
+    {
+      "effects_by_level": {
+        "silentgear:all": {
+          "1": [
+            {
+              "amplifier": 0,
+              "duration": 100,
+              "id": "minecraft:glowing",
+              "show_icon": true
+            }
+          ],
+          "2": [
+            {
+              "amplifier": 0,
+              "duration": 200,
+              "id": "minecraft:glowing",
+              "show_icon": true
+            }
+          ],
+          "3": [
+            {
+              "amplifier": 0,
+              "duration": 300,
+              "id": "minecraft:glowing",
+              "show_icon": true
+            }
+          ]
+        }
+      },
+      "type": "silentgear:target_effect"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.fluorescent"
+  }
+}

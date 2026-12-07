@@ -1,0 +1,28 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.adamant_will.desc"
+  },
+  "effects": [
+    {
+      "cleared_effects": [
+        "minecraft:weakness",
+        "minecraft:mining_fatigue"
+      ],
+      "type": "silentgear:cancel_effects"
+    },
+    {
+      "amplifier": 0,
+      "condition": {
+        "kind": "always"
+      },
+      "effect": "thaumaturge:warp_ward",
+      "scale_amplifier": false,
+      "type": "silentcrossroads:conditional_wielder_effect"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.adamant_will"
+  }
+}

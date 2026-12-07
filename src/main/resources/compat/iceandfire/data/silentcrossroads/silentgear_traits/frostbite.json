@@ -1,0 +1,51 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.frostbite.desc"
+  },
+  "effects": [
+    {
+      "effects_by_level": {
+        "silentgear:all": {
+          "1": [
+            {
+              "amplifier": 0,
+              "duration": 20,
+              "id": "iceandfire:frozen",
+              "show_icon": true
+            }
+          ],
+          "2": [
+            {
+              "amplifier": 0,
+              "duration": 40,
+              "id": "iceandfire:frozen",
+              "show_icon": true
+            }
+          ],
+          "3": [
+            {
+              "amplifier": 0,
+              "duration": 60,
+              "id": "iceandfire:frozen",
+              "show_icon": true
+            }
+          ]
+        }
+      },
+      "type": "silentgear:target_effect"
+    },
+    {
+      "bonus_per_level": 0.2,
+      "condition": {
+        "kind": "always"
+      },
+      "target_tag": "silentcrossroads:fire_creatures",
+      "type": "silentcrossroads:conditional_damage"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.frostbite"
+  }
+}

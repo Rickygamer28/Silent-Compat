@@ -1,0 +1,24 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.harbingers_bane.desc"
+  },
+  "effects": [
+    {
+      "cleared_effects": [
+        "minecraft:wither"
+      ],
+      "type": "silentgear:cancel_effects"
+    },
+    {
+      "attacker_tag": "silentcrossroads:harbinger",
+      "dodge_chance_per_level": 0.0,
+      "reduction_per_level": 0.05,
+      "type": "silentcrossroads:damage_reduction"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.harbingers_bane"
+  }
+}

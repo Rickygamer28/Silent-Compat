@@ -1,0 +1,22 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.emeradic.desc"
+  },
+  "effects": [
+    {
+      "enchantments": {
+        "minecraft:looting": [
+          1,
+          2,
+          3
+        ]
+      },
+      "type": "silentgear:enchantment"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.emeradic"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.frostproof.desc"
+  },
+  "effects": [
+    {
+      "damage_type_tag": "minecraft:is_freezing",
+      "negated_damage_scale": 0.34,
+      "type": "silentgear:negate_damage"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.frostproof"
+  }
+}

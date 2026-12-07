@@ -1,0 +1,22 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.second_wind.desc"
+  },
+  "effects": [
+    {
+      "cooldown_seconds": 600,
+      "type": "silentcrossroads:second_wind"
+    },
+    {
+      "cleared_effects": [
+        "cataclysm:ghost_sickness"
+      ],
+      "type": "silentgear:cancel_effects"
+    }
+  ],
+  "max_level": 1,
+  "name": {
+    "translate": "trait.silentcrossroads.second_wind"
+  }
+}

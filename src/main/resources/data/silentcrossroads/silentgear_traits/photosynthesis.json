@@ -1,0 +1,20 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.photosynthesis.desc"
+  },
+  "effects": [
+    {
+      "amount": 1,
+      "condition": {
+        "kind": "sunlight"
+      },
+      "interval_ticks": 200,
+      "type": "silentcrossroads:conditional_repair"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.photosynthesis"
+  }
+}

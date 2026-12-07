@@ -1,0 +1,30 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.lava_strider.desc"
+  },
+  "effects": [
+    {
+      "amplifier": 0,
+      "condition": {
+        "kind": "in_lava"
+      },
+      "effect": "alexsmobs:lava_vision",
+      "scale_amplifier": false,
+      "type": "silentcrossroads:conditional_wielder_effect"
+    },
+    {
+      "amplifier": 0,
+      "condition": {
+        "kind": "in_lava"
+      },
+      "effect": "minecraft:fire_resistance",
+      "scale_amplifier": false,
+      "type": "silentcrossroads:conditional_wielder_effect"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.lava_strider"
+  }
+}

@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -21,18 +19,30 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:main": {
-      "projectile_speed": 1.1,
-      "projectile_accuracy": 1.0,
-      "ranged_damage": 2.0,
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_iron_tool",
         "level_hint": "2",
         "name": "iron"
-      }
+      },
+      "projectile_accuracy": 1.0,
+      "projectile_speed": 1.1,
+      "ranged_damage": 2.0,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:serrated"
+        }
+      ]
     },
     "silentgear:tip": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 2.5
+      },
       "durability": {
         "operation": "ADD",
         "value": 56.0
@@ -40,10 +50,6 @@
       "harvest_speed": {
         "operation": "ADD",
         "value": 2.3
-      },
-      "attack_damage": {
-        "operation": "ADD",
-        "value": 2.5
       },
       "ranged_damage": {
         "operation": "ADD",
@@ -66,5 +72,6 @@
         }
       ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

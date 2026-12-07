@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -22,12 +20,21 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:coating": {
       "armor_toughness/helmet": {
         "operation": "ADD",
         "value": 1.0
-      }
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:monstrous_charge"
+        }
+      ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

@@ -1,0 +1,17 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.ferric_pull.desc"
+  },
+  "effects": [
+    {
+      "effect_range": 4.0,
+      "pull_strength": 0.04,
+      "type": "silentgear:item_magnet"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.ferric_pull"
+  }
+}

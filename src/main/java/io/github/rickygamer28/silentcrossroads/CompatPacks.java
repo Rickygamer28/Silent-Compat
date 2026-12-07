@@ -15,7 +15,8 @@ import java.util.List;
  * doesn't exist, and NeoForge warns about data maps whose type doesn't exist, so this keeps the log clean.
  */
 public final class CompatPacks {
-    private static final List<String> MODS = List.of("ars_nouveau", "productivemetalworks");
+    private static final List<String> MODS = List.of("alexsmobs", "ars_nouveau", "cataclysm", "iceandfire", "malum",
+            "occultism", "pastel", "productivemetalworks", "thaumaturge", "twilightforest");
 
     private CompatPacks() {}
 

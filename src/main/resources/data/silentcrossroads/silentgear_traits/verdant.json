@@ -1,0 +1,21 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.verdant.desc"
+  },
+  "effects": [
+    {
+      "amount": 1,
+      "condition": {
+        "block_tag": "minecraft:leaves",
+        "kind": "near_block"
+      },
+      "interval_ticks": 300,
+      "type": "silentcrossroads:conditional_repair"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.verdant"
+  }
+}

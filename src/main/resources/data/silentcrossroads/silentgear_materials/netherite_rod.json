@@ -39,6 +39,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:fireproof"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:fireproof_core"
         }
       ]
     }

@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -22,8 +20,41 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:coating": {
+      "armor/boots": {
+        "operation": "ADD",
+        "value": 1.0
+      },
+      "armor/chestplate": {
+        "operation": "ADD",
+        "value": 2.0
+      },
+      "armor/helmet": {
+        "operation": "ADD",
+        "value": 1.0
+      },
+      "armor/leggings": {
+        "operation": "ADD",
+        "value": 1.0
+      },
+      "armor_durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.21621621622
+      },
+      "armor_toughness": {
+        "operation": "ADD",
+        "value": 3.0
+      },
+      "attack_damage": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 1.0
+      },
+      "attack_speed": {
+        "operation": "ADD",
+        "value": -0.5
+      },
       "durability": [
         {
           "operation": "MULTIPLY_TOTAL",
@@ -34,53 +65,26 @@
           "value": 2.0
         }
       ],
-      "armor_durability": {
-        "operation": "MULTIPLY_TOTAL",
-        "value": 0.21621621622
+      "enchantment_value": {
+        "operation": "ADD",
+        "value": 5.0
       },
       "harvest_speed": {
         "operation": "MULTIPLY_TOTAL",
         "value": 0.125
       },
-      "attack_damage": {
-        "operation": "MULTIPLY_TOTAL",
-        "value": 1.0
-      },
-      "attack_speed": {
-        "operation": "ADD",
-        "value": -0.5
-      },
-      "magic_damage": {
-        "operation": "MULTIPLY_TOTAL",
-        "value": 1.0
-      },
-      "armor/helmet": {
-        "operation": "ADD",
-        "value": 1.0
-      },
-      "armor/chestplate": {
-        "operation": "ADD",
-        "value": 2.0
-      },
-      "armor/leggings": {
-        "operation": "ADD",
-        "value": 1.0
-      },
-      "armor/boots": {
-        "operation": "ADD",
-        "value": 1.0
-      },
-      "armor_toughness": {
-        "operation": "ADD",
-        "value": 3.0
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "minecraft:incorrect_for_netherite_tool",
+        "level_hint": "4",
+        "name": "netherite"
       },
       "knockback_resistance": {
         "operation": "ADD",
         "value": 1.5
       },
-      "enchantment_value": {
-        "operation": "ADD",
-        "value": 5.0
+      "magic_damage": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 1.0
       },
       "traits": [
         {
@@ -97,13 +101,14 @@
           "conditions": [],
           "level": 1,
           "trait": "silentcrossroads:withering"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:harbingers_bane"
         }
-      ],
-      "harvest_tier": {
-        "incorrect_blocks_for_tool": "minecraft:incorrect_for_netherite_tool",
-        "level_hint": "4",
-        "name": "netherite"
-      }
+      ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

@@ -1,0 +1,8 @@
+#!/bin/sh
+# Regenerates every generated data file, in order: each step builds on the files the one before wrote.
+set -e
+cd "$(dirname "$0")"
+python3 port_materials.py
+python3 add_metals.py
+python3 parts.py
+python3 traits.py

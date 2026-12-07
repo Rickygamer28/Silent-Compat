@@ -1,0 +1,22 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.angler.desc"
+  },
+  "effects": [
+    {
+      "enchantments": {
+        "minecraft:luck_of_the_sea": [
+          1,
+          2,
+          3
+        ]
+      },
+      "type": "silentgear:enchantment"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.angler"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.starborn.desc"
+  },
+  "effects": [
+    {
+      "cleared_effects": [
+        "minecraft:wither"
+      ],
+      "type": "silentgear:cancel_effects"
+    },
+    {
+      "amount": 1,
+      "condition": {
+        "kind": "always"
+      },
+      "interval_ticks": 200,
+      "type": "silentcrossroads:conditional_repair"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.starborn"
+  }
+}

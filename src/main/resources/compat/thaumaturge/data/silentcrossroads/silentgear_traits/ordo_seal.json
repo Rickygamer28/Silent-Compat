@@ -1,0 +1,19 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.ordo_seal.desc"
+  },
+  "effects": [
+    {
+      "cleared_effects": [
+        "thaumaturge:flux_taint",
+        "thaumaturge:vis_exhaust"
+      ],
+      "type": "silentgear:cancel_effects"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.ordo_seal"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.sculk_silence.desc"
+  },
+  "effects": [
+    {
+      "cleared_effects": [
+        "minecraft:darkness"
+      ],
+      "type": "silentgear:cancel_effects"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.sculk_silence"
+  }
+}

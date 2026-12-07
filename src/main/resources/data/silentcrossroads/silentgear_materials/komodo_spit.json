@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -21,6 +19,7 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:coating": {
       "traits": [
@@ -28,8 +27,14 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:venom"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:septic_bite"
         }
       ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }
