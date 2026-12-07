@@ -39,12 +39,12 @@
         {
           "conditions": [],
           "level": 3,
-          "trait": "silentgear:sharp"
+          "trait": "silentcrossroads:armor_breaker"
         },
         {
           "conditions": [],
           "level": 3,
-          "trait": "silentgear:jagged"
+          "trait": "silentgear:sharp"
         }
       ]
     }

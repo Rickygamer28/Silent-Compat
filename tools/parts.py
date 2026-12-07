@@ -400,7 +400,7 @@ PARTS = {
                          ["irons_spellbooks:dead_king_phylactery_shard"], {"setting": setting()}),
     "gem_dust": ("Gem Dust", 0xFFD8B8F0, ["gem", "intermediate"], ["apotheosis:gem_dust"], {"setting": setting()}),
     "soul_crystal": ("Soul Crystal", 0xFF5AE8E8, ["gem", "endgame"], ["deeperdarker:soul_crystal"],
-                     {"setting": setting()}),
+                     {"setting": setting(), "tip": tip(140, 2.0)}),
     "glistering_honey_crystal": ("Glistering Honey Crystal", 0xFFF0C84A, ["gem", "intermediate"],
                                  ["the_bumblezone:glistering_honey_crystal"], {"setting": setting()}),
     "essence_of_the_bees": ("Essence of the Bees", 0xFFF0D85A, ["gem", "advanced"],

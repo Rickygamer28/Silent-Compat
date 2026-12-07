@@ -26,12 +26,34 @@
         {
           "conditions": [],
           "level": 3,
-          "trait": "silentcrossroads:soul_harvest"
+          "trait": "silentgear:renew"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:kitty_vision"
+        }
+      ]
+    },
+    "silentgear:tip": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 2.0
+      },
+      "durability": {
+        "operation": "ADD",
+        "value": 140.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:soul_leech"
         },
         {
           "conditions": [],
           "level": 3,
-          "trait": "silentgear:renew"
+          "trait": "silentcrossroads:soul_harvest"
         }
       ]
     }

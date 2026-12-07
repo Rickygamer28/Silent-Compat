@@ -476,6 +476,8 @@ trait("echo_sense", "Echo Sense", "Mobs near you glow while you stand in the dar
 trait("wardens_resolve", "Warden's Resolve", "Immune to Darkness; less damage from the Warden and the Stalker",
       [cancel("minecraft:darkness"), reduce(0.08, attacker_tag=T_("wardens"))])
 trait("sculk_bane", "Sculk Bane", "More damage to the Warden and sculk creatures", [cdmg(0.2, target_tag=T_("sculk_mobs"))])
+trait("soul_leech", "Soul Leech", "Heals you for 3% of the damage you deal per level",
+      [onhit("life_steal", 0.03)], conditions=TOOL)
 trait("soul_harvest", "Soul Harvest", "Kills give a few seconds of Regeneration",
       [hook("kill_effect", interval=4, effect="minecraft:regeneration")], conditions=TOOL)
 # The Bumblezone

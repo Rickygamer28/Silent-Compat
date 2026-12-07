@@ -972,6 +972,8 @@
   "trait.silentcrossroads.soul_forged.desc": "Fire resistance with a full set",
   "trait.silentcrossroads.soul_harvest": "Soul Harvest",
   "trait.silentcrossroads.soul_harvest.desc": "Kills give a few seconds of Regeneration",
+  "trait.silentcrossroads.soul_leech": "Soul Leech",
+  "trait.silentcrossroads.soul_leech.desc": "Heals you for 3% of the damage you deal per level",
   "trait.silentcrossroads.soul_reaping": "Soul Reaping",
   "trait.silentcrossroads.soul_reaping.desc": "Undead you kill can drop soul shards (10% per level)",
   "trait.silentcrossroads.soul_siphon": "Soul Siphon",
