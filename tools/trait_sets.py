@@ -392,9 +392,9 @@ t("timeworn_fabric", grip=["sc:keen_edge", "flexible"], lining=["sc:evasive", "f
 # --- Deeper and Darker
 t("sculk_bone", rod=["sc:echo_sense", "flexible", "kitty_vision"], stage="M")
 t("resonarium", coating=["sc:echo_sense", "bastion", "sc:sculk_bane"], stage="M")
-t("sculk_jaw", tip=["sc:sculk_bane", "jagged", "sc:soul_siphon"], stage="M")
+t("sculk_jaw", tip=["sc:sculk_bane", "jagged", "sc:soul_harvest"], stage="M")
 t("warden_carapace", coating=["sc:wardens_resolve", "adamant", "bastion", "sc:echo_sense"], stage="L")
-t("soul_crystal", setting=["sc:soul_siphon", "renew"], stage="L")
+t("soul_crystal", setting=["sc:soul_harvest", "renew"], stage="L")
 t("reinforced_echo_shard", tip=["sc:sculk_bane", "sharp", "jagged"], stage="L")
 # --- The Bumblezone
 t("honey_crystal", coating=["sc:sticky_honey", "organic", "sc:hive_ambassador"], stage="E")

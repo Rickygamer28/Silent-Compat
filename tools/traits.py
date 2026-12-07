@@ -211,6 +211,8 @@ TRAITS = {}
 
 
 def trait(tid, name, desc, effects, max_level=3, mod=None, conditions=None):
+    if tid in TRAITS:
+        raise SystemExit(f"trait {tid} is defined twice")
     TRAITS[tid] = dict(name=name, desc=desc, effects=effects, max_level=max_level, mod=mod,
                        conditions=conditions or [])
 
@@ -474,7 +476,7 @@ trait("echo_sense", "Echo Sense", "Mobs near you glow while you stand in the dar
 trait("wardens_resolve", "Warden's Resolve", "Immune to Darkness; less damage from the Warden and the Stalker",
       [cancel("minecraft:darkness"), reduce(0.08, attacker_tag=T_("wardens"))])
 trait("sculk_bane", "Sculk Bane", "More damage to the Warden and sculk creatures", [cdmg(0.2, target_tag=T_("sculk_mobs"))])
-trait("soul_siphon", "Soul Siphon", "Kills give a few seconds of Regeneration",
+trait("soul_harvest", "Soul Harvest", "Kills give a few seconds of Regeneration",
       [hook("kill_effect", interval=4, effect="minecraft:regeneration")], conditions=TOOL)
 # The Bumblezone
 trait("hive_ambassador", "Hive Ambassador", "Immune to the Bumblezone's Wrath of the Hive",
