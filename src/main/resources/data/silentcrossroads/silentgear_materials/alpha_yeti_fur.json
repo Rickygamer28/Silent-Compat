@@ -35,13 +35,8 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
-          "trait": "silentgear:sturdy"
-        },
-        {
-          "conditions": [],
           "level": 1,
-          "trait": "silentgear:soft"
+          "trait": "silentgear:sturdy"
         }
       ]
     },
@@ -61,13 +56,8 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
-          "trait": "silentgear:sturdy"
-        },
-        {
-          "conditions": [],
           "level": 1,
-          "trait": "silentgear:chilled"
+          "trait": "silentgear:sturdy"
         }
       ]
     },
@@ -88,37 +78,12 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:chilled"
-        },
-        {
-          "conditions": [],
-          "level": 1,
-          "trait": "silentgear:soft"
-        },
-        {
-          "conditions": [
-            {
-              "ratio": 0.5,
-              "type": "silentgear:material_ratio"
-            }
-          ],
-          "level": 1,
-          "trait": "silentgear:mighty"
-        },
-        {
-          "conditions": [],
-          "level": 4,
-          "trait": "silentgear:flutter"
-        },
-        {
-          "conditions": [
-            {
-              "gear_type": "silentgear:boots",
-              "type": "silentgear:gear_type"
-            }
-          ],
-          "level": 1,
           "trait": "silentgear:snow_walker"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:chilled"
         },
         {
           "conditions": [],

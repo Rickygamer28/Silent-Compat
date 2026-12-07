@@ -65,15 +65,15 @@
       "armor/chestplate": 8.0,
       "armor/helmet": 4.0,
       "armor/leggings": 6.0,
-      "armor_durability": 58.0,
-      "armor_toughness": 10.0,
+      "armor_durability": 57.0,
+      "armor_toughness": 9.5,
       "attack_damage": 7.0,
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
-      "durability": 2850.0,
+      "durability": 2810.0,
       "enchantment_value": 30.0,
-      "harvest_speed": 15.5,
+      "harvest_speed": 14.0,
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_netherite_tool",
         "level_hint": "4",
@@ -88,12 +88,12 @@
       "traits": [
         {
           "conditions": [],
-          "level": 3,
+          "level": 2,
           "trait": "silentgear:renew"
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 1,
           "trait": "silentgear:stellar"
         },
         {

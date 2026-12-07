@@ -46,7 +46,7 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
+          "level": 1,
           "trait": "silentgear:soft"
         }
       ]
@@ -83,21 +83,11 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:bastion"
-        },
-        {
-          "conditions": [],
-          "level": 3,
+          "level": 2,
           "trait": "silentgear:soft"
         },
         {
-          "conditions": [
-            {
-              "gear_type": "silentgear:boots",
-              "type": "silentgear:gear_type"
-            }
-          ],
+          "conditions": [],
           "level": 1,
           "trait": "silentgear:snow_walker"
         },

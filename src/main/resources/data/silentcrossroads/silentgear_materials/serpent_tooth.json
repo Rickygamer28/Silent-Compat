@@ -33,7 +33,7 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
+          "level": 1,
           "trait": "silentcrossroads:magma_bite"
         }
       ]
@@ -62,12 +62,7 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
-          "trait": "silentgear:eroded"
-        },
-        {
-          "conditions": [],
-          "level": 2,
+          "level": 1,
           "trait": "silentgear:sharp"
         }
       ]

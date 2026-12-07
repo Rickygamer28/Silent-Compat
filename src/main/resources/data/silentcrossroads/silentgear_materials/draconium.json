@@ -61,27 +61,27 @@
       ]
     },
     "silentgear:main": {
-      "armor": 21.0,
+      "armor": 22.0,
       "armor/boots": 4.0,
       "armor/chestplate": 8.0,
-      "armor/helmet": 3.0,
+      "armor/helmet": 4.0,
       "armor/leggings": 6.0,
       "armor_durability": 47.0,
-      "armor_toughness": 10.5,
+      "armor_toughness": 10.0,
       "attack_damage": 6.5,
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
-      "durability": 2240.0,
+      "durability": 2243.0,
       "enchantment_value": 18.0,
-      "harvest_speed": 15.0,
+      "harvest_speed": 14.0,
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_netherite_tool",
         "level_hint": "4",
         "name": "netherite"
       },
       "magic_armor": 9.0,
-      "magic_damage": 4.0,
+      "magic_damage": 3.9,
       "projectile_accuracy": 1.0,
       "projectile_speed": 1.0,
       "ranged_damage": 3.5,
@@ -94,12 +94,12 @@
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 1,
           "trait": "silentgear:hard"
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 1,
           "trait": "silentcrossroads:energy_core"
         }
       ]

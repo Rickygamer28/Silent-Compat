@@ -41,18 +41,13 @@
       "traits": [
         {
           "conditions": [],
-          "level": 4,
-          "trait": "silentgear:malleable"
+          "level": 2,
+          "trait": "silentgear:ancient"
         },
         {
           "conditions": [],
           "level": 1,
           "trait": "silentgear:flexible"
-        },
-        {
-          "conditions": [],
-          "level": 2,
-          "trait": "silentgear:ancient"
         },
         {
           "conditions": [],

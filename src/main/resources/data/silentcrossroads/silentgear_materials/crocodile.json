@@ -36,12 +36,7 @@
       "rarity": 20.0,
       "traits": [
         {
-          "conditions": [
-            {
-              "count": 3,
-              "type": "silentgear:material_count"
-            }
-          ],
+          "conditions": [],
           "level": 1,
           "trait": "silentgear:turtle"
         },

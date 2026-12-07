@@ -37,11 +37,6 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
-          "trait": "silentgear:renew"
-        },
-        {
-          "conditions": [],
           "level": 3,
           "trait": "silentgear:flexible"
         },
@@ -58,11 +53,6 @@
         "value": 6.0
       },
       "traits": [
-        {
-          "conditions": [],
-          "level": 2,
-          "trait": "silentgear:renew"
-        },
         {
           "conditions": [],
           "level": 3,

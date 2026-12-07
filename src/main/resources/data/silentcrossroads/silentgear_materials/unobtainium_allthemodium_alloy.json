@@ -89,12 +89,12 @@
       "traits": [
         {
           "conditions": [],
-          "level": 5,
+          "level": 4,
           "trait": "silentgear:malleable"
         },
         {
           "conditions": [],
-          "level": 5,
+          "level": 3,
           "trait": "silentgear:crushing"
         },
         {
@@ -103,23 +103,13 @@
           "trait": "silentgear:void_ward"
         },
         {
-          "conditions": [
-            {
-              "gear_type": "silentgear:armor",
-              "type": "silentgear:gear_type"
-            }
-          ],
-          "level": 1,
-          "trait": "silentgear:brilliant"
-        },
-        {
           "conditions": [],
-          "level": 3,
+          "level": 1,
           "trait": "silentcrossroads:soul_forged"
         },
         {
           "conditions": [],
-          "level": 3,
+          "level": 2,
           "trait": "silentcrossroads:overreach"
         }
       ]

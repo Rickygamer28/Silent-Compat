@@ -30,6 +30,11 @@
       "traits": [
         {
           "conditions": [],
+          "level": 1,
+          "trait": "silentgear:hard"
+        },
+        {
+          "conditions": [],
           "level": 2,
           "trait": "silentcrossroads:monstrous_charge"
         }

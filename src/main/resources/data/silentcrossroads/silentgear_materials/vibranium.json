@@ -93,12 +93,12 @@
       "traits": [
         {
           "conditions": [],
-          "level": 5,
+          "level": 4,
           "trait": "silentgear:malleable"
         },
         {
           "conditions": [],
-          "level": 4,
+          "level": 3,
           "trait": "silentgear:crushing"
         },
         {
@@ -108,12 +108,7 @@
         },
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:cure_wither"
-        },
-        {
-          "conditions": [],
-          "level": 3,
+          "level": 2,
           "trait": "silentcrossroads:kinetic_absorb"
         }
       ]

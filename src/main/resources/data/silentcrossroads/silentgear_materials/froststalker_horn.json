@@ -71,12 +71,12 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:chipping"
+          "trait": "silentgear:chilled"
         },
         {
           "conditions": [],
-          "level": 3,
-          "trait": "silentgear:synergistic"
+          "level": 1,
+          "trait": "silentgear:sharp"
         }
       ]
     }

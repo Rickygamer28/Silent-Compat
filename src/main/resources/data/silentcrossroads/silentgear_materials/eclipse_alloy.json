@@ -61,18 +61,18 @@
       ]
     },
     "silentgear:main": {
-      "armor": 22.0,
+      "armor": 23.0,
       "armor/boots": 5.0,
       "armor/chestplate": 8.0,
-      "armor/helmet": 3.0,
+      "armor/helmet": 4.0,
       "armor/leggings": 6.0,
       "armor_durability": 55.0,
-      "armor_toughness": 11.0,
+      "armor_toughness": 10.5,
       "attack_damage": 7.5,
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
-      "durability": 2739.0,
+      "durability": 2729.0,
       "enchantment_value": 20.0,
       "harvest_speed": 17.0,
       "harvest_tier": {
@@ -91,11 +91,6 @@
           "conditions": [],
           "level": 2,
           "trait": "silentgear:renew"
-        },
-        {
-          "conditions": [],
-          "level": 2,
-          "trait": "silentgear:accelerate"
         },
         {
           "conditions": [],

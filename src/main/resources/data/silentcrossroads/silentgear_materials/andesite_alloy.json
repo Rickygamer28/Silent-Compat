@@ -50,18 +50,13 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
-          "trait": "silentgear:crude"
+          "level": 1,
+          "trait": "silentgear:malleable"
         },
         {
-          "conditions": [
-            {
-              "ratio": 0.66,
-              "type": "silentgear:material_ratio"
-            }
-          ],
+          "conditions": [],
           "level": 1,
-          "trait": "silentgear:magnetic"
+          "trait": "silentgear:crude"
         },
         {
           "conditions": [],
@@ -89,7 +84,7 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
+          "level": 1,
           "trait": "silentgear:crude"
         }
       ]

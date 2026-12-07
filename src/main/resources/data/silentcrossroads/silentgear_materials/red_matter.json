@@ -89,13 +89,8 @@
       "traits": [
         {
           "conditions": [],
-          "level": 3,
-          "trait": "silentgear:mighty"
-        },
-        {
-          "conditions": [],
           "level": 2,
-          "trait": "silentgear:accelerate"
+          "trait": "silentgear:mighty"
         },
         {
           "conditions": [],
@@ -104,7 +99,7 @@
         },
         {
           "conditions": [],
-          "level": 3,
+          "level": 1,
           "trait": "silentcrossroads:matter_collapse"
         }
       ]

@@ -89,7 +89,7 @@
       "traits": [
         {
           "conditions": [],
-          "level": 3,
+          "level": 2,
           "trait": "silentgear:magnetic"
         },
         {
@@ -104,7 +104,7 @@
         },
         {
           "conditions": [],
-          "level": 3,
+          "level": 1,
           "trait": "silentcrossroads:shield_capacitor"
         }
       ]

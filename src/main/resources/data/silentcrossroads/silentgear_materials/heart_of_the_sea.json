@@ -29,27 +29,12 @@
       "traits": [
         {
           "conditions": [],
-          "level": 5,
+          "level": 3,
           "trait": "silentgear:swift_swim"
         },
         {
-          "conditions": [
-            {
-              "ratio": 0.5,
-              "type": "silentgear:material_ratio"
-            }
-          ],
-          "level": 2,
-          "trait": "silentgear:bastion"
-        },
-        {
-          "conditions": [
-            {
-              "ratio": 0.5,
-              "type": "silentgear:material_ratio"
-            }
-          ],
-          "level": 2,
+          "conditions": [],
+          "level": 1,
           "trait": "silentcrossroads:mana_regen"
         },
         {

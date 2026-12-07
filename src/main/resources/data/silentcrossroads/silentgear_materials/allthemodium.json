@@ -93,37 +93,22 @@
       "traits": [
         {
           "conditions": [],
-          "level": 4,
+          "level": 3,
           "trait": "silentgear:malleable"
         },
         {
           "conditions": [],
-          "level": 3,
+          "level": 2,
           "trait": "silentgear:crushing"
         },
         {
-          "conditions": [
-            {
-              "gear_type": "silentgear:armor",
-              "type": "silentgear:gear_type"
-            }
-          ],
+          "conditions": [],
           "level": 1,
           "trait": "silentgear:brilliant"
         },
         {
-          "conditions": [
-            {
-              "gear_type": "silentgear:armor",
-              "type": "silentgear:gear_type"
-            }
-          ],
-          "level": 2,
-          "trait": "silentgear:swift_swim"
-        },
-        {
           "conditions": [],
-          "level": 3,
+          "level": 1,
           "trait": "silentcrossroads:soul_forged"
         }
       ]

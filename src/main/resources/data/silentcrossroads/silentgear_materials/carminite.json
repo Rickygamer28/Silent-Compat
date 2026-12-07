@@ -47,38 +47,23 @@
       },
       "traits": [
         {
-          "conditions": [
-            {
-              "ratio": 0.5,
-              "type": "silentgear:material_ratio"
-            }
-          ],
-          "level": 4,
-          "trait": "silentgear:gold_digger"
-        },
-        {
           "conditions": [],
           "level": 1,
-          "trait": "silentcrossroads:mana_boost"
-        },
-        {
-          "conditions": [],
-          "level": 1,
-          "trait": "silentcrossroads:spell_damage"
+          "trait": "silentgear:jagged"
         }
       ]
     },
     "silentgear:main": {
       "armor": 14.0,
       "armor_durability": 5.0,
-      "armor_toughness": 1.0,
+      "armor_toughness": 0.5,
       "attack_damage": 2.5,
       "attack_speed": 0.0,
       "charging_value": 1.0,
       "draw_speed": -0.1,
-      "durability": 358.0,
+      "durability": 350.0,
       "enchantment_value": 16.0,
-      "harvest_speed": 8.5,
+      "harvest_speed": 8.0,
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_iron_tool",
         "level_hint": "2",
@@ -95,6 +80,11 @@
         {
           "conditions": [],
           "level": 1,
+          "trait": "silentgear:jagged"
+        },
+        {
+          "conditions": [],
+          "level": 1,
           "trait": "silentcrossroads:ghast_bane"
         }
       ]
@@ -102,29 +92,9 @@
     "silentgear:setting": {
       "traits": [
         {
-          "conditions": [
-            {
-              "ratio": 0.5,
-              "type": "silentgear:material_ratio"
-            }
-          ],
-          "level": 4,
-          "trait": "silentgear:reach"
-        },
-        {
           "conditions": [],
           "level": 1,
-          "trait": "silentcrossroads:mana_regen"
-        },
-        {
-          "conditions": [],
-          "level": 1,
-          "trait": "silentcrossroads:mana_boost"
-        },
-        {
-          "conditions": [],
-          "level": 2,
-          "trait": "silentcrossroads:spell_damage"
+          "trait": "silentgear:brilliant"
         }
       ]
     }

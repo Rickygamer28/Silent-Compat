@@ -39,7 +39,7 @@
       "traits": [
         {
           "conditions": [],
-          "level": 5,
+          "level": 3,
           "trait": "silentgear:brittle"
         },
         {
@@ -60,11 +60,6 @@
           "conditions": [],
           "level": 1,
           "trait": "silentcrossroads:mana_regen"
-        },
-        {
-          "conditions": [],
-          "level": 1,
-          "trait": "silentcrossroads:mana_boost"
         }
       ]
     }

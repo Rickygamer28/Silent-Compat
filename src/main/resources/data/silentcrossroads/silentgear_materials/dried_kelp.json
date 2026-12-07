@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -21,24 +19,25 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:fletching": {
-      "projectile_speed": 0.9,
-      "projectile_accuracy": 1.2
+      "projectile_accuracy": 1.2,
+      "projectile_speed": 0.9
     },
     "silentgear:grip": {
-      "repair_efficiency": {
-        "operation": "MULTIPLY_BASE",
-        "value": 0.1
-      },
       "durability": {
         "operation": "ADD",
         "value": -40.0
       },
+      "repair_efficiency": {
+        "operation": "MULTIPLY_BASE",
+        "value": 0.1
+      },
       "traits": [
         {
           "conditions": [],
-          "level": 5,
+          "level": 2,
           "trait": "silentgear:soft"
         }
       ]
@@ -55,29 +54,25 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:crude"
-        },
-        {
-          "conditions": [],
-          "level": 3,
+          "level": 2,
           "trait": "silentgear:swift_swim"
         }
       ]
     },
     "silentgear:main": {
-      "durability": 0.0,
-      "armor_durability": 8.0,
-      "enchantment_value": 3.0,
-      "rarity": 5.0,
-      "charging_value": 0.6,
-      "armor_durability/elytra": 6.0,
       "armor": 4.0,
-      "armor/helmet": 1.0,
-      "armor/chestplate": 2.0,
-      "armor/leggings": 2.0,
       "armor/boots": 1.0,
-      "magic_armor": 2.0
+      "armor/chestplate": 2.0,
+      "armor/helmet": 1.0,
+      "armor/leggings": 2.0,
+      "armor_durability": 8.0,
+      "armor_durability/elytra": 6.0,
+      "charging_value": 0.6,
+      "durability": 0.0,
+      "enchantment_value": 3.0,
+      "magic_armor": 2.0,
+      "rarity": 5.0
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

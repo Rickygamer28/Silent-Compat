@@ -1,6 +1,4 @@
 {
-  "type": "silentgear:simple",
-  "parent": "silentgear:empty",
   "crafting": {
     "can_salvage": true,
     "categories": [
@@ -22,19 +20,20 @@
     },
     "name_prefix": ""
   },
+  "parent": "silentgear:empty",
   "properties": {
     "silentgear:coating": {
-      "harvest_speed": {
-        "operation": "MULTIPLY_TOTAL",
-        "value": 0.1
+      "armor_toughness": {
+        "operation": "ADD",
+        "value": 0.5
       },
       "attack_damage": {
         "operation": "ADD",
         "value": 1.0
       },
-      "armor_toughness": {
-        "operation": "ADD",
-        "value": 0.5
+      "harvest_speed": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.1
       },
       "traits": [
         {
@@ -49,5 +48,6 @@
         }
       ]
     }
-  }
+  },
+  "type": "silentgear:simple"
 }

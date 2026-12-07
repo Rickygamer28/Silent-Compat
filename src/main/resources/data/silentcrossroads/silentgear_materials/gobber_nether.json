@@ -60,32 +60,32 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:flame_ward"
+          "trait": "silentgear:heat_resistant"
         }
       ]
     },
     "silentgear:main": {
-      "armor": 23.0,
+      "armor": 22.0,
       "armor/boots": 4.0,
-      "armor/chestplate": 9.0,
+      "armor/chestplate": 8.0,
       "armor/helmet": 4.0,
       "armor/leggings": 6.0,
-      "armor_durability": 52.0,
-      "armor_toughness": 9.5,
+      "armor_durability": 49.0,
+      "armor_toughness": 9.0,
       "attack_damage": 6.0,
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
-      "durability": 2458.0,
+      "durability": 2324.0,
       "enchantment_value": 17.0,
-      "harvest_speed": 15.5,
+      "harvest_speed": 13.5,
       "harvest_tier": {
         "incorrect_blocks_for_tool": "silentcrossroads:incorrect_for_nether_gobber_tools",
         "level_hint": "4",
         "name": "gobber_nether"
       },
       "magic_armor": 9.0,
-      "magic_damage": 3.5,
+      "magic_damage": 3.6,
       "projectile_accuracy": 1.0,
       "projectile_speed": 1.0,
       "ranged_damage": 3.3,
@@ -94,16 +94,16 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:flame_ward"
-        },
-        {
-          "conditions": [],
-          "level": 3,
-          "trait": "silentgear:flexible"
+          "trait": "silentgear:heat_resistant"
         },
         {
           "conditions": [],
           "level": 2,
+          "trait": "silentgear:flexible"
+        },
+        {
+          "conditions": [],
+          "level": 1,
           "trait": "silentcrossroads:lava_wader"
         }
       ]

@@ -34,7 +34,7 @@
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
-      "durability": 1566.0,
+      "durability": 1564.0,
       "enchantment_value": 18.0,
       "harvest_speed": 9.0,
       "harvest_tier": {
@@ -51,7 +51,7 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
+          "level": 1,
           "trait": "silentcrossroads:weakening"
         },
         {

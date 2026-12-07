@@ -536,7 +536,7 @@ trait("soul_siphon", "Soul Siphon", "Kills add half a soul per level to Soul Jar
       [hook("soul_jar", value=0.5)], conditions=TOOL)
 trait("mimic", "Mimic", "Repeats the strongest other trait on the gear, up to Mimic's level", [hook("mimic")])
 
-# Silent Gear traits reused where they are exactly the idea (their max levels, for auto_level)
+# Silent Gear traits reused where they are exactly the idea (and their max levels)
 SG_MAX_LEVEL = {"silentgear:magmatic": 1, "silentgear:fiery": 2}
 SG = {"magmatic": "silentgear:magmatic", "fiery": "silentgear:fiery"}
 
@@ -545,7 +545,7 @@ ASSIGN = {}
 
 
 def give(trait_id, level, *materials, part=None, fixed=False):
-    """level is only a hint: auto_level() sets it from the material's tier unless fixed is True."""
+    """Gives the trait at this level; trait_sets.LEVELS can override it per material."""
     for m in materials:
         ASSIGN.setdefault(m, []).append((trait_id, level, part, fixed))
 
@@ -776,6 +776,9 @@ for lvl, mat in enumerate(("inferium", "prudentium", "tertium", "imperium", "sup
 give("soul_siphon", 1, "soulium")
 give("mimic", 1, "mimicream")
 
+sys.path.insert(0, os.path.dirname(__file__))
+from trait_sets import LEVELS as SETS_LEVELS  # noqa: E402
+
 # Ideas not built yet, listed in the doc
 PLANNED = {}
 
@@ -802,45 +805,49 @@ CONFIG_LANG = {
 }
 
 
-# ---------------------------------------------------------------- levels by tier
-BANDS = {"wood": "stone", "stone": "stone", "iron": "iron", "ironwood": "iron", "diamond": "diamond",
-         "gobber": "diamond", "knightmetal": "diamond", "steeleaf": "diamond", "netherite": "netherite",
-         "fiery": "netherite", "gobber_nether": "netherite", "gobber_end": "netherite", "allthemodium": "top",
-         "vibranium": "top", "unobtainium": "top", "allthemodium_alloy": "top"}
-MAJOR_HOOKS = {"area_mine", "energy_shield", "mimic", "linked_storage", "drops_to_inventory", "travel_link",
-               "blink", "time_warp"}
-
-
-def band_of(mat):
-    main = mat["properties"].get("silentgear:main", {})
-    tier = main.get("harvest_tier")
-    name = tier.get("name") if isinstance(tier, dict) else None
-    return BANDS.get(name)
-
-
-def is_major(tid):
-    """Traits whose effect doesn't grow much with level, or is strong at level 1: they stay low."""
-    if ":" in tid:
-        return False
-    for e in TRAITS[tid]["effects"]:
-        if e["type"] == f"{NS}:mod_hook" and (e["hook"] in MAJOR_HOOKS or
-                                              (e["hook"] == "energy_storage" and e.get("cost", 0) > 0)):
-            return True
-        if e["type"] in (f"{NS}:second_wind",) or (e["type"] == f"{NS}:damage_reduction"
-                                                   and e.get("dodge_chance_per_level", 0) > 0):
-            return True
-    return False
-
-
-def auto_level(tid, level, part, fixed, band):
-    """Stone and iron 1, diamond 2 (1 for major traits), netherite 2, Allthemodium tier and up 3; parts 1."""
-    max_level = TRAITS[tid]["max_level"] if tid in TRAITS else SG_MAX_LEVEL.get(tid, 1)
-    if fixed or band is None:
-        return min(level, max_level)
-    if part:
-        return 1
-    wanted = {"stone": 1, "iron": 1, "diamond": 1 if is_major(tid) else 2, "netherite": 2, "top": 3}[band]
-    return max(1, min(wanted, max_level))
+def apply_sets():
+    """Replaces each listed part's traits with the set from trait_sets.py."""
+    sys.path.insert(0, os.path.dirname(__file__))
+    import trait_sets
+    known_sg = {line.strip() for line in open(os.path.join(os.path.dirname(__file__), "silentgear_traits.txt"))
+                if line.strip() and not line.startswith("#")}
+    ours = set(TRAITS) | {"knockback", "swift_sneak", "swiftness", "thorns", "weakening", "withering",
+                          "mana_boost", "mana_regen", "spell_damage"}
+    problems = []
+    for mid, parts in trait_sets.S.items():
+        path = os.path.join(MATS, f"{mid}.json")
+        if not os.path.exists(path):
+            problems.append(mid)
+            continue
+        mat = json.load(open(path))
+        props = mat["properties"]
+        for part, traits in parts.items():
+            key = f"silentgear:{part}"
+            if key not in props:
+                problems.append(f"{mid}/{part}")
+                continue
+            entries = []
+            for name, level in traits:
+                if name.startswith("sc:"):
+                    if name[3:] not in ours:
+                        problems.append(f"{mid}: {name}")
+                    full = f"{NS}:{name[3:]}"
+                else:
+                    if name not in known_sg:
+                        problems.append(f"{mid}: {name}")
+                    full = f"silentgear:{name}"
+                entries.append({"conditions": [], "level": level, "trait": full})
+            props[key]["traits"] = entries
+        if "main" in parts and parts["main"]:
+            first = parts["main"][0]
+            first_id = f"{NS}:{first[0][3:]}" if first[0].startswith("sc:") else f"silentgear:{first[0]}"
+            for extra in ("coating", "setting"):
+                if extra not in parts and f"silentgear:{extra}" in props:
+                    props[f"silentgear:{extra}"]["traits"] = [{"conditions": [], "level": 1, "trait": first_id}]
+        with open(path, "w") as f:
+            json.dump(mat, f, indent=2, sort_keys=True)
+            f.write("\n")
+    return problems
 
 
 def write(path, obj):
@@ -883,8 +890,8 @@ def main():
         if not os.path.exists(mcmeta):
             write(f"compat/{mod}/pack.mcmeta",
                   {"pack": {"description": f"Silent Crossroads: {mod} compatibility", "pack_format": 34}})
-    # give traits to materials
-    missing = []
+    # flavor traits from trait_sets.py, then the signature traits on top
+    missing = apply_sets()
     for mid, entries in ASSIGN.items():
         path = os.path.join(MATS, f"{mid}.json")
         if not os.path.exists(path):
@@ -892,9 +899,9 @@ def main():
             continue
         mat = json.load(open(path))
         props = mat["properties"]
-        band = band_of(mat)
-        for tid, level, part, fixed in entries:
-            level = auto_level(tid, level, part, fixed, band)
+        for tid, level, part, _fixed in entries:
+            level = SETS_LEVELS.get((mid, tid), level)
+            level = min(level, TRAITS[tid]["max_level"] if tid in TRAITS else SG_MAX_LEVEL.get(tid, 1))
             parts = [f"silentgear:{part}"] if part else (["silentgear:main"] if "silentgear:main" in props
                                                           else [next(iter(props))])
             full = tid if ":" in tid else f"{NS}:{tid}"

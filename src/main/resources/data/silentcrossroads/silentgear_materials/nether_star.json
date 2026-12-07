@@ -25,27 +25,12 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
-          "trait": "silentgear:cursed"
-        },
-        {
-          "conditions": [],
-          "level": 2,
+          "level": 1,
           "trait": "silentgear:mighty"
         },
         {
           "conditions": [],
-          "level": 3,
-          "trait": "silentcrossroads:swiftness"
-        },
-        {
-          "conditions": [],
           "level": 1,
-          "trait": "silentcrossroads:mana_regen"
-        },
-        {
-          "conditions": [],
-          "level": 2,
           "trait": "silentcrossroads:spell_damage"
         },
         {
@@ -79,18 +64,8 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
-          "trait": "silentgear:chipping"
-        },
-        {
-          "conditions": [],
-          "level": 2,
-          "trait": "silentgear:cursed"
-        },
-        {
-          "conditions": [],
-          "level": 2,
-          "trait": "silentcrossroads:swiftness"
+          "level": 1,
+          "trait": "silentcrossroads:withering"
         }
       ]
     }

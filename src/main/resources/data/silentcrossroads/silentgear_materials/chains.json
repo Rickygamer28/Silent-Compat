@@ -30,13 +30,13 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
-          "trait": "silentgear:crude"
+          "level": 1,
+          "trait": "silentgear:sturdy"
         },
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:hard"
+          "trait": "silentgear:crude"
         }
       ]
     },
@@ -55,12 +55,12 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:light"
+          "trait": "silentgear:crude"
         },
         {
           "conditions": [],
-          "level": 2,
-          "trait": "silentgear:crude"
+          "level": 1,
+          "trait": "silentgear:sturdy"
         },
         {
           "conditions": [],

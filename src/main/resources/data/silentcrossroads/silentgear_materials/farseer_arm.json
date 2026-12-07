@@ -37,23 +37,13 @@
       "traits": [
         {
           "conditions": [],
-          "level": 3,
+          "level": 2,
           "trait": "silentgear:flexible"
         },
         {
           "conditions": [],
-          "level": 3,
-          "trait": "silentgear:rustic"
-        },
-        {
-          "conditions": [
-            {
-              "ratio": 0.5,
-              "type": "silentgear:material_ratio"
-            }
-          ],
           "level": 1,
-          "trait": "silentcrossroads:weakening"
+          "trait": "silentgear:rustic"
         },
         {
           "conditions": [],

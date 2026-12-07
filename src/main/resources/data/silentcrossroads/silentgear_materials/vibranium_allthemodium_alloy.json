@@ -89,12 +89,12 @@
       "traits": [
         {
           "conditions": [],
-          "level": 5,
+          "level": 4,
           "trait": "silentgear:malleable"
         },
         {
           "conditions": [],
-          "level": 4,
+          "level": 3,
           "trait": "silentgear:crushing"
         },
         {
@@ -103,18 +103,8 @@
           "trait": "silentgear:flame_ward"
         },
         {
-          "conditions": [
-            {
-              "gear_type": "silentgear:armor",
-              "type": "silentgear:gear_type"
-            }
-          ],
-          "level": 2,
-          "trait": "silentgear:swift_swim"
-        },
-        {
           "conditions": [],
-          "level": 3,
+          "level": 1,
           "trait": "silentcrossroads:overreach"
         }
       ]

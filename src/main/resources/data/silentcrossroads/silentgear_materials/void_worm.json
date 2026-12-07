@@ -82,13 +82,8 @@
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 1,
           "trait": "silentgear:adamant"
-        },
-        {
-          "conditions": [],
-          "level": 2,
-          "trait": "silentcrossroads:spell_damage"
         },
         {
           "conditions": [],
@@ -120,16 +115,6 @@
         {
           "conditions": [],
           "level": 2,
-          "trait": "silentgear:flexible"
-        },
-        {
-          "conditions": [
-            {
-              "ratio": 0.66,
-              "type": "silentgear:material_ratio"
-            }
-          ],
-          "level": 5,
           "trait": "silentgear:hard"
         }
       ]

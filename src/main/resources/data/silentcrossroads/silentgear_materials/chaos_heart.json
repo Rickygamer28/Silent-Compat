@@ -88,7 +88,7 @@
       "traits": [
         {
           "conditions": [],
-          "level": 3,
+          "level": 2,
           "trait": "silentgear:mighty"
         },
         {
@@ -99,11 +99,6 @@
         {
           "conditions": [],
           "level": 2,
-          "trait": "silentgear:accelerate"
-        },
-        {
-          "conditions": [],
-          "level": 3,
           "trait": "silentcrossroads:chaotic_overload"
         }
       ]

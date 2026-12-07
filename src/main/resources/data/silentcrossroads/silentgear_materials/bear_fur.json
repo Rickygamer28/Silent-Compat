@@ -48,17 +48,12 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:rustic"
+          "trait": "silentgear:bastion"
         },
         {
           "conditions": [],
           "level": 1,
           "trait": "silentgear:organic"
-        },
-        {
-          "conditions": [],
-          "level": 1,
-          "trait": "silentgear:bastion"
         }
       ]
     },

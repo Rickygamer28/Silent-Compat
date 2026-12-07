@@ -30,11 +30,6 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:lucky"
-        },
-        {
-          "conditions": [],
           "level": 2,
           "trait": "silentgear:flexible"
         },

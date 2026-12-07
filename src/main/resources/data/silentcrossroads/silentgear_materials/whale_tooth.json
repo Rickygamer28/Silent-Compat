@@ -53,13 +53,13 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
-          "trait": "silentgear:chipping"
+          "level": 1,
+          "trait": "silentgear:aquatic"
         },
         {
           "conditions": [],
-          "level": 3,
-          "trait": "silentgear:flexible"
+          "level": 1,
+          "trait": "silentgear:chipping"
         }
       ]
     }

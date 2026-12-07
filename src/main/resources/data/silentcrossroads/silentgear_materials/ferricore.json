@@ -34,7 +34,7 @@
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
-      "durability": 537.0,
+      "durability": 533.0,
       "enchantment_value": 12.0,
       "harvest_speed": 7.0,
       "harvest_tier": {
@@ -51,13 +51,13 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:magnetic"
+          "level": 2,
+          "trait": "silentgear:malleable"
         },
         {
           "conditions": [],
-          "level": 2,
-          "trait": "silentgear:malleable"
+          "level": 1,
+          "trait": "silentgear:sturdy"
         },
         {
           "conditions": [],

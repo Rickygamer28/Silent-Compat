@@ -41,21 +41,6 @@
       },
       "traits": [
         {
-          "conditions": [
-            {
-              "type": "silentgear:or",
-              "values": [
-                {
-                  "ratio": 1.0,
-                  "type": "silentgear:material_ratio"
-                }
-              ]
-            }
-          ],
-          "level": 1,
-          "trait": "silentgear:terminus"
-        },
-        {
           "conditions": [],
           "level": 1,
           "trait": "silentcrossroads:spell_damage"
@@ -99,38 +84,9 @@
       },
       "traits": [
         {
-          "conditions": [
-            {
-              "type": "silentgear:or",
-              "values": [
-                {
-                  "ratio": 1.0,
-                  "type": "silentgear:material_ratio"
-                }
-              ]
-            }
-          ],
+          "conditions": [],
           "level": 1,
-          "trait": "silentgear:terminus"
-        },
-        {
-          "conditions": [
-            {
-              "type": "silentgear:or",
-              "values": [
-                {
-                  "count": 2,
-                  "type": "silentgear:material_count"
-                },
-                {
-                  "ratio": 0.55,
-                  "type": "silentgear:material_ratio"
-                }
-              ]
-            }
-          ],
-          "level": 1,
-          "trait": "silentcrossroads:mana_regen"
+          "trait": "silentcrossroads:spell_damage"
         }
       ]
     },
@@ -163,31 +119,7 @@
       "rarity": 20.0,
       "traits": [
         {
-          "conditions": [
-            {
-              "type": "silentgear:or",
-              "values": [
-                {
-                  "count": 2,
-                  "type": "silentgear:material_count"
-                },
-                {
-                  "ratio": 0.55,
-                  "type": "silentgear:material_ratio"
-                }
-              ]
-            }
-          ],
-          "level": 1,
-          "trait": "silentcrossroads:mana_regen"
-        },
-        {
-          "conditions": [
-            {
-              "ratio": 0.55,
-              "type": "silentgear:material_ratio"
-            }
-          ],
+          "conditions": [],
           "level": 1,
           "trait": "silentcrossroads:mana_boost"
         },

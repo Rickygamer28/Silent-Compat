@@ -43,17 +43,12 @@
         "name": "stone"
       },
       "magic_armor": 4.0,
-      "magic_damage": 0.5,
+      "magic_damage": 0.6,
       "projectile_accuracy": 1.0,
       "projectile_speed": 1.0,
       "ranged_damage": 1.8,
       "rarity": 20.0,
       "traits": [
-        {
-          "conditions": [],
-          "level": 1,
-          "trait": "silentgear:soft"
-        },
         {
           "conditions": [],
           "level": 1,

@@ -55,11 +55,6 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:brilliant"
-        },
-        {
-          "conditions": [],
           "level": 2,
           "trait": "silentgear:flexible"
         },

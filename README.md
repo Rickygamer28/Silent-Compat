@@ -60,7 +60,7 @@ Traits that use another mod's potion effects or attributes ship in that mod's co
 
 A `mod_hook` effect type covers the traits that use another mod's own systems: Forge Energy stored on gear (any FE charger fills it; it can stand in for durability, add damage, give effects or shield armor), Thaumaturge vis aura repair, Forbidden Arcanus Aureal, ProjectE EMC, Klein Stars and area mining, Ender IO Soul Vials, Travel Anchors and liquid XP, Mystical Agriculture essence and Soul Jars, EvilCraft blood, Eidolon soul shards, Astral Sorcery attunement, Occultism familiars, and binding to an ME or RS interface so mined drops go into the network. These call the other mod by reflection, so none of them is needed to build or run; without the mod the trait does nothing.
 
-Trait levels follow the material's tier: stone and iron 1, diamond 2 (1 for the strongest traits), netherite 2, Allthemodium and up 3; handles, bindings and other parts 1. After the traits are set, `tools/balance.py` puts every material on its tier's stat range and trims stats by up to 12% on materials with strong traits (or lifts them up to 6% on weak ones), so no material is best at everything.
+Besides its signature trait, each material carries one or two of Silent Gear's own traits, picked material by material in `tools/trait_sets.py` so they fit together: no two traits doing the same job, traits only on parts where they work, and small drawbacks.
 
 To change traits, edit `tools/traits.py` and run `tools/generate_all.sh`, which rebuilds every generated material, trait and tag.
 

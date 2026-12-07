@@ -37,11 +37,6 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:cure_poison"
-        },
-        {
-          "conditions": [],
           "level": 2,
           "trait": "silentgear:flexible"
         }
@@ -53,11 +48,6 @@
         "value": 3.0
       },
       "traits": [
-        {
-          "conditions": [],
-          "level": 1,
-          "trait": "silentgear:cure_poison"
-        },
         {
           "conditions": [],
           "level": 2,

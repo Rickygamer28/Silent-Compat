@@ -42,13 +42,8 @@
       "traits": [
         {
           "conditions": [],
-          "level": 3,
-          "trait": "silentgear:flexible"
-        },
-        {
-          "conditions": [],
           "level": 2,
-          "trait": "silentgear:ancient"
+          "trait": "silentgear:flexible"
         }
       ]
     },
@@ -81,18 +76,13 @@
       "traits": [
         {
           "conditions": [],
-          "level": 3,
+          "level": 2,
           "trait": "silentgear:flexible"
         },
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:flame_ward"
-        },
-        {
-          "conditions": [],
-          "level": 2,
-          "trait": "silentcrossroads:mana_regen"
+          "trait": "silentgear:aquatic"
         },
         {
           "conditions": [],

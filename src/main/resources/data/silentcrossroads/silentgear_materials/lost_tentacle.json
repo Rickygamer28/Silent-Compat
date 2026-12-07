@@ -30,13 +30,8 @@
       "traits": [
         {
           "conditions": [],
-          "level": 5,
+          "level": 3,
           "trait": "silentgear:flexible"
-        },
-        {
-          "conditions": [],
-          "level": 1,
-          "trait": "silentcrossroads:swiftness"
         },
         {
           "conditions": [],
@@ -66,7 +61,7 @@
         },
         {
           "conditions": [],
-          "level": 3,
+          "level": 1,
           "trait": "silentgear:aquatic"
         }
       ]

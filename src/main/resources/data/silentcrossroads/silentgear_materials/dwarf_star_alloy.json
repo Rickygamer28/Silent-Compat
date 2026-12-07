@@ -66,15 +66,15 @@
       "armor/chestplate": 9.0,
       "armor/helmet": 4.0,
       "armor/leggings": 7.0,
-      "armor_durability": 62.0,
-      "armor_toughness": 11.0,
+      "armor_durability": 60.0,
+      "armor_toughness": 10.0,
       "attack_damage": 7.5,
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
-      "durability": 3077.0,
+      "durability": 2971.0,
       "enchantment_value": 20.0,
-      "harvest_speed": 13.5,
+      "harvest_speed": 13.0,
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_netherite_tool",
         "level_hint": "4",
@@ -91,11 +91,6 @@
           "conditions": [],
           "level": 2,
           "trait": "silentgear:hard"
-        },
-        {
-          "conditions": [],
-          "level": 1,
-          "trait": "silentgear:bastion"
         },
         {
           "conditions": [],

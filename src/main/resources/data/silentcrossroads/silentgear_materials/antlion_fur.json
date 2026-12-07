@@ -38,11 +38,6 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:heat_resistant"
-        },
-        {
-          "conditions": [],
           "level": 2,
           "trait": "silentgear:flexible"
         }
@@ -50,11 +45,6 @@
     },
     "silentgear:lining": {
       "traits": [
-        {
-          "conditions": [],
-          "level": 3,
-          "trait": "silentgear:flexible"
-        },
         {
           "conditions": [],
           "level": 1,

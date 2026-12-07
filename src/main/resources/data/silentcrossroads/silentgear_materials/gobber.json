@@ -71,12 +71,12 @@
       "armor/helmet": 3.0,
       "armor/leggings": 5.0,
       "armor_durability": 38.0,
-      "armor_toughness": 5.5,
+      "armor_toughness": 5.0,
       "attack_damage": 3.5,
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
-      "durability": 1698.0,
+      "durability": 1693.0,
       "enchantment_value": 15.0,
       "harvest_speed": 9.0,
       "harvest_tier": {
@@ -85,7 +85,7 @@
         "name": "gobber"
       },
       "magic_armor": 8.0,
-      "magic_damage": 2.0,
+      "magic_damage": 2.1,
       "projectile_accuracy": 1.0,
       "projectile_speed": 1.0,
       "ranged_damage": 2.5,
@@ -103,7 +103,7 @@
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 1,
           "trait": "silentcrossroads:gobber_glide"
         }
       ]

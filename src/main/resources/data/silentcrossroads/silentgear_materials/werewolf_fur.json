@@ -57,12 +57,7 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:snow_walker"
-        },
-        {
-          "conditions": [],
-          "level": 3,
+          "level": 2,
           "trait": "silentgear:flexible"
         }
       ]

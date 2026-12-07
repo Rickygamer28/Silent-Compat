@@ -42,16 +42,6 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:flutter"
-        },
-        {
-          "conditions": [
-            {
-              "gear_type": "silentgear:boots",
-              "type": "silentgear:gear_type"
-            }
-          ],
-          "level": 1,
           "trait": "silentgear:snow_walker"
         },
         {

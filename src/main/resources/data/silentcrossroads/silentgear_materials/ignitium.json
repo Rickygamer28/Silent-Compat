@@ -90,11 +90,6 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:flame_ward"
-        },
-        {
-          "conditions": [],
-          "level": 1,
           "trait": "silentgear:fiery"
         },
         {

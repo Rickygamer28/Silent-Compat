@@ -36,7 +36,7 @@
       ]
     },
     "silentgear:main": {
-      "armor": 18.0,
+      "armor": 19.0,
       "armor_durability": 10.0,
       "armor_toughness": 4.0,
       "attack_damage": 3.0,
@@ -44,9 +44,9 @@
       "attack_speed/axe": -0.1,
       "charging_value": 1.2,
       "draw_speed": 0.2,
-      "durability": 857.0,
+      "durability": 900.0,
       "enchantment_value": 17.0,
-      "harvest_speed": 8.5,
+      "harvest_speed": 9.0,
       "harvest_tier": {
         "incorrect_blocks_for_tool": "twilightforest:incorrect_for_steeleaf_tool",
         "level_hint": "3",
@@ -64,36 +64,17 @@
         },
         {
           "conditions": [],
-          "level": 3,
+          "level": 2,
           "trait": "silentgear:malleable"
         },
         {
-          "conditions": [
-            {
-              "type": "silentgear:or",
-              "values": [
-                {
-                  "count": 3,
-                  "type": "silentgear:material_count"
-                },
-                {
-                  "ratio": 0.35,
-                  "type": "silentgear:material_ratio"
-                }
-              ]
-            }
-          ],
-          "level": 2,
+          "conditions": [],
+          "level": 1,
           "trait": "silentgear:fortunate"
         },
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentcrossroads:mana_boost"
-        },
-        {
-          "conditions": [],
-          "level": 2,
           "trait": "silentcrossroads:photosynthesis"
         }
       ]
