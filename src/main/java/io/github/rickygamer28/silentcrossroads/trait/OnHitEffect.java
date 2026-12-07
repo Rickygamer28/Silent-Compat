@@ -1,5 +1,6 @@
 package io.github.rickygamer28.silentcrossroads.trait;
 
+import io.github.rickygamer28.silentcrossroads.Config;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -49,7 +50,9 @@ public class OnHitEffect extends TraitEffect {
     @Override
     public float onAttackEntity(TraitActionContext context, LivingEntity target, float baseValue) {
         Player player = context.player();
-        if (player == null || player.level().isClientSide || condition.strength(player) <= 0f) return baseValue;
+        if (player == null || player.level().isClientSide || condition.strength(player) <= 0f || Config.disabled(this)) {
+            return baseValue;
+        }
         float amount = value * context.traitLevel();
         switch (kind) {
             case LIFE_STEAL -> player.heal(baseValue * amount);

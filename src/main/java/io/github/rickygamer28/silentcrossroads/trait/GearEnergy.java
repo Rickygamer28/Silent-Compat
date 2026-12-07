@@ -1,5 +1,6 @@
 package io.github.rickygamer28.silentcrossroads.trait;
 
+import io.github.rickygamer28.silentcrossroads.Config;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -23,7 +24,7 @@ public final class GearEnergy {
     public static int capacity(ItemStack stack) {
         float total = 0f;
         for (TraitScan.Found f : TraitScan.find(stack, ModHookEffect.Hook.ENERGY_STORAGE)) total += f.value();
-        return Math.max(0, Math.round(total));
+        return (int) Math.max(0, Math.min(Integer.MAX_VALUE, total * Config.get(Config.ENERGY_CAPACITY)));
     }
 
     public static int stored(ItemStack stack) {

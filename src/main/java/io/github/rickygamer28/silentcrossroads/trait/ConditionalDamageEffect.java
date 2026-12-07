@@ -1,5 +1,6 @@
 package io.github.rickygamer28.silentcrossroads.trait;
 
+import io.github.rickygamer28.silentcrossroads.Config;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -58,12 +59,12 @@ public class ConditionalDamageEffect extends TraitEffect {
 
     @Override
     public float onAttackEntity(TraitActionContext context, LivingEntity target, float baseValue) {
-        if (context.player() == null) return baseValue;
+        if (context.player() == null || Config.disabled(this)) return baseValue;
         if (targetTag.isPresent() && !target.getType().is(targetTag.get())) return baseValue;
         if (targetInWater && !target.isInWaterOrBubble()) return baseValue;
         float strength = condition.strength(context.player());
         if (strength <= 0f) return baseValue;
-        float extra = bonus * context.traitLevel() * strength;
+        float extra = bonus * context.traitLevel() * strength * (float) Config.get(Config.DAMAGE_BONUS);
         if (perArmorPoint) extra *= target.getArmorValue();
         return baseValue * (1f + Math.min(extra, maxBonus));
     }

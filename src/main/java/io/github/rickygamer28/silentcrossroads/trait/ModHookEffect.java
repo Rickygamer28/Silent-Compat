@@ -3,6 +3,7 @@ package io.github.rickygamer28.silentcrossroads.trait;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.github.rickygamer28.silentcrossroads.Config;
 import io.github.rickygamer28.silentcrossroads.compat.ModApis;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -102,16 +103,19 @@ public class ModHookEffect extends TraitEffect {
     public void onUpdate(TraitActionContext context, boolean isEquipped) {
         Player player = context.player();
         ItemStack gear = context.gear();
-        if (player == null || player.level().isClientSide) return;
+        if (player == null || player.level().isClientSide || Config.disabled(this)) return;
         Level level = player.level();
         int lvl = Math.max(1, context.traitLevel());
         boolean second = player.tickCount % 20 == 0;
+        final boolean equipped = TraitScan.equipped(player, gear, isEquipped);
         switch (hook) {
             case ENERGY_STORAGE -> {
-                if (second && amount > 0) GearEnergy.receive(gear, Math.round(amount * lvl));
+                if (second && amount > 0) {
+                    GearEnergy.receive(gear, (int) Math.round(amount * lvl * Config.get(Config.ENERGY_RECHARGE)));
+                }
             }
             case ENERGY_EFFECT -> {
-                if (second && isEquipped && effect.isPresent() && GearEnergy.spend(gear, cost)) {
+                if (second && equipped && effect.isPresent() && GearEnergy.spend(gear, energyCost(cost))) {
                     player.addEffect(new MobEffectInstance(effect.get(), 60, lvl - 1, true, false, true));
                 }
             }
@@ -130,21 +134,29 @@ public class ModHookEffect extends TraitEffect {
                 }
             }
             case AUREAL_REGEN -> {
-                if (isEquipped && player.tickCount % every(lvl) == 0) ModApis.ForbiddenArcanus.addAureal(player, 1);
+                if (equipped && player.tickCount % every(lvl) == 0) ModApis.ForbiddenArcanus.addAureal(player, 1);
             }
             case CONSTELLATION -> {
-                if (!second || !isEquipped) return;
+                if (!second || !equipped) return;
                 ModApis.AstralSorcery.attunedEffect(player).ifPresent(holder ->
                         player.addEffect(new MobEffectInstance(holder, 60, lvl - 1, true, false, true)));
             }
-            case MIMIC -> forEachMimicked(context, (other, ctx) -> other.onUpdate(ctx, isEquipped));
+            case MIMIC -> forEachMimicked(context, (other, ctx) -> other.onUpdate(ctx, equipped));
             default -> {
             }
         }
     }
 
     private int every(int level) {
-        return Math.max(20, interval * 20 / Math.max(1, level));
+        return Math.max(20, (int) (interval * 20 / Math.max(1, level) / Config.get(Config.REPAIR_SPEED)));
+    }
+
+    static int energyCost(int base) {
+        return (int) Math.round(base * Config.get(Config.ENERGY_COST));
+    }
+
+    static float damageBonus() {
+        return (float) Config.get(Config.DAMAGE_BONUS);
     }
 
     private static void repair(ItemStack gear, int points) {
@@ -156,23 +168,23 @@ public class ModHookEffect extends TraitEffect {
     @Override
     public float onAttackEntity(TraitActionContext context, LivingEntity target, float baseValue) {
         Player player = context.player();
-        if (player == null || player.level().isClientSide) return baseValue;
+        if (player == null || player.level().isClientSide || Config.disabled(this)) return baseValue;
         int lvl = Math.max(1, context.traitLevel());
         ItemStack gear = context.gear();
         return switch (hook) {
             case ENERGY_STRIKE -> {
-                if (!GearEnergy.spend(gear, cost)) yield baseValue;
+                if (!GearEnergy.spend(gear, energyCost(cost))) yield baseValue;
                 if (amount > 0) target.igniteForSeconds(amount * lvl);
-                yield baseValue * (1f + value * lvl);
+                yield baseValue * (1f + value * lvl * damageBonus());
             }
             case AUREAL_STRIKE -> ModApis.ForbiddenArcanus.spendAureal(player, cost)
-                    ? baseValue * (1f + value * lvl) : baseValue;
+                    ? baseValue * (1f + value * lvl * damageBonus()) : baseValue;
             case OVERCHARGE -> {
                 CompoundTag data = player.getPersistentData();
                 int hits = data.getInt(OVERCHARGE_KEY) + 1;
                 int every = Math.max(2, Math.round(amount));
                 data.putInt(OVERCHARGE_KEY, hits % every);
-                yield hits >= every ? baseValue * (1f + value * lvl) : baseValue;
+                yield hits >= every ? baseValue * (1f + value * lvl * damageBonus()) : baseValue;
             }
             case PRIMAL_ASPECTS -> {
                 if (!ids.isEmpty()) {
@@ -195,8 +207,9 @@ public class ModHookEffect extends TraitEffect {
 
     @Override
     public int onDurabilityDamage(TraitActionContext context, int damageTaken) {
+        if (Config.disabled(this)) return damageTaken;
         if (hook == Hook.ENERGY_STORAGE && cost > 0 && damageTaken > 0
-                && GearEnergy.spend(context.gear(), cost * damageTaken)) {
+                && GearEnergy.spend(context.gear(), energyCost(cost) * damageTaken)) {
             return 0;
         }
         if (hook == Hook.MIMIC) {
@@ -212,10 +225,11 @@ public class ModHookEffect extends TraitEffect {
     @Override
     public float onEntityIncomingDamage(ItemStack armor, int traitLevel, LivingEntity target, DamageSource source,
                                         float amountIn, float originalAmount) {
-        if (target.level().isClientSide) return amountIn;
+        if (target.level().isClientSide || Config.disabled(this)) return amountIn;
         if (hook == Hook.ENERGY_SHIELD) {
-            float absorbed = amountIn * Math.min(0.8f, value * traitLevel);
-            int energy = Math.round(absorbed * cost);
+            float share = (float) (value * traitLevel * Config.get(Config.DAMAGE_REDUCTION));
+            float absorbed = amountIn * Math.min(0.8f, share);
+            int energy = Math.round(absorbed * energyCost(cost));
             if (absorbed > 0 && GearEnergy.spend(armor, energy)) return amountIn - absorbed;
         }
         if (hook == Hook.MIMIC) {
@@ -234,7 +248,7 @@ public class ModHookEffect extends TraitEffect {
 
     @Override
     public void onGetAttributeModifiers(TraitActionContext context, ItemAttributeModifiers.Builder builder) {
-        if (hook == Hook.MIMIC) {
+        if (hook == Hook.MIMIC && !Config.disabled(this)) {
             forEachMimicked(context, (other, ctx) -> other.onGetAttributeModifiers(ctx, builder));
         }
     }
@@ -245,11 +259,12 @@ public class ModHookEffect extends TraitEffect {
     public InteractionResult onItemUse(UseOnContext context, int traitLevel) {
         Player player = context.getPlayer();
         Level level = context.getLevel();
-        if (player == null || !player.isShiftKeyDown()) return InteractionResult.PASS;
+        if (player == null || !player.isShiftKeyDown() || Config.disabled(this)) return InteractionResult.PASS;
         BlockPos pos = context.getClickedPos();
         ItemStack gear = context.getItemInHand();
         switch (hook) {
             case LINKED_STORAGE -> {
+                if (!Config.get(Config.LINKED_STORAGE)) return InteractionResult.PASS;
                 if (level.isClientSide) return InteractionResult.SUCCESS;
                 if (level.getCapability(Capabilities.ItemHandler.BLOCK, pos, context.getClickedFace()) == null) {
                     player.displayClientMessage(Component.translatable("message.silentcrossroads.link_no_storage"), true);
@@ -261,9 +276,11 @@ public class ModHookEffect extends TraitEffect {
                 return InteractionResult.SUCCESS;
             }
             case TIME_WARP -> {
-                if (player.getCooldowns().isOnCooldown(gear.getItem())) return InteractionResult.PASS;
+                if (!Config.get(Config.TIME_WARP) || player.getCooldowns().isOnCooldown(gear.getItem())) {
+                    return InteractionResult.PASS;
+                }
                 if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
-                int ticks = Math.round(amount) * Math.max(1, traitLevel);
+                int ticks = (int) Math.round(amount * Math.max(1, traitLevel) * Config.get(Config.TIME_WARP_TICKS));
                 accelerate(server, pos, ticks);
                 gear.hurtAndBreak(Math.max(1, cost), player, LivingEntity.getSlotForHand(context.getHand()));
                 player.getCooldowns().addCooldown(gear.getItem(), Math.max(10, interval * 20));

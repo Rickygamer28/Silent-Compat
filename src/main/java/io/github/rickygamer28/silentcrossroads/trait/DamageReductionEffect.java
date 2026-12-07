@@ -1,5 +1,6 @@
 package io.github.rickygamer28.silentcrossroads.trait;
 
+import io.github.rickygamer28.silentcrossroads.Config;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -60,14 +61,16 @@ public class DamageReductionEffect extends TraitEffect {
     @Override
     public float onEntityIncomingDamage(ItemStack armor, int traitLevel, LivingEntity target, DamageSource source,
                                         float amount, float originalAmount) {
+        if (Config.disabled(this)) return amount;
         if (projectilesOnly && !source.is(DamageTypeTags.IS_PROJECTILE)) return amount;
         if (meleeOnly && (source.getDirectEntity() == null || source.getDirectEntity() != source.getEntity())) return amount;
         if (attackerTag.isPresent()) {
             Entity attacker = source.getEntity();
             if (attacker == null || !attacker.getType().is(attackerTag.get())) return amount;
         }
-        if (dodgeChance > 0f && target.getRandom().nextFloat() < dodgeChance * traitLevel) return 0f;
-        if (reduction > 0f) return amount * Math.max(0f, 1f - reduction * traitLevel);
+        float mult = (float) Config.get(Config.DAMAGE_REDUCTION);
+        if (dodgeChance > 0f && target.getRandom().nextFloat() < dodgeChance * traitLevel * mult) return 0f;
+        if (reduction > 0f) return amount * Math.max(0f, 1f - reduction * traitLevel * mult);
         return amount;
     }
 

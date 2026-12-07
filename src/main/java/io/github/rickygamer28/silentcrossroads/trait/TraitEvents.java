@@ -1,5 +1,6 @@
 package io.github.rickygamer28.silentcrossroads.trait;
 
+import io.github.rickygamer28.silentcrossroads.Config;
 import io.github.rickygamer28.silentcrossroads.compat.ModApis;
 import io.github.rickygamer28.silentcrossroads.trait.ModHookEffect.Hook;
 import io.github.rickygamer28.silentcrossroads.trait.TraitScan.Found;
@@ -64,31 +65,34 @@ public final class TraitEvents {
         LivingEntity killed = event.getEntity();
         ItemStack weapon = player.getMainHandItem();
         var random = player.getRandom();
+        float reward = (float) Config.get(Config.KILL_REWARDS);
 
         for (Found f : TraitScan.find(weapon, Hook.KILL_EFFECT)) {
-            if (f.effect().effect().isEmpty() || !GearEnergy.spend(weapon, f.effect().cost())) continue;
+            if (f.effect().effect().isEmpty() || !GearEnergy.spend(weapon, ModHookEffect.energyCost(f.effect().cost()))) {
+                continue;
+            }
             player.addEffect(new MobEffectInstance(f.effect().effect().get(),
                     Math.max(20, f.effect().interval() * 20), f.level() - 1));
         }
         for (Found f : TraitScan.find(weapon, Hook.AUREAL_KILL)) {
-            ModApis.ForbiddenArcanus.addAureal(player, Math.max(1, Math.round(f.value())));
+            ModApis.ForbiddenArcanus.addAureal(player, Math.max(1, Math.round(f.value() * reward)));
         }
         for (Found f : TraitScan.find(weapon, Hook.SOUL_VIAL)) {
-            if (random.nextFloat() < f.value()) ModApis.EnderIO.fillSoulVial(player, killed);
+            if (random.nextFloat() < f.value() * reward) ModApis.EnderIO.fillSoulVial(player, killed);
         }
         for (Found f : TraitScan.find(weapon, Hook.SOUL_JAR)) {
-            ModApis.MysticalAgriculture.addSouls(player, killed, f.value());
+            ModApis.MysticalAgriculture.addSouls(player, killed, f.value() * reward);
         }
         for (Found f : TraitScan.find(weapon, Hook.SOUL_SHARD)) {
-            if (killed.getType().is(EntityTypeTags.UNDEAD) && random.nextFloat() < f.value()) {
+            if (killed.getType().is(EntityTypeTags.UNDEAD) && random.nextFloat() < f.value() * reward) {
                 ModApis.eidolonSoulShard().ifPresent(item -> killed.spawnAtLocation(new ItemStack(item)));
             }
         }
         for (Found f : TraitScan.find(weapon, Hook.BLOOD_FILL)) {
-            ModApis.fluid("evilcraft:blood").ifPresent(blood -> fill(player, blood, Math.round(f.value())));
+            ModApis.fluid("evilcraft:blood").ifPresent(blood -> fill(player, blood, Math.round(f.value() * reward)));
         }
         for (Found f : TraitScan.find(weapon, Hook.EMC_KILL)) {
-            ModApis.ProjectE.addEmc(player, (long) (f.value() * killed.getMaxHealth()));
+            ModApis.ProjectE.addEmc(player, (long) (f.value() * killed.getMaxHealth() * reward));
         }
     }
 
@@ -101,7 +105,7 @@ public final class TraitEvents {
         float bonus = TraitScan.total(xp);
         for (Found f : TraitScan.find(weapon, Hook.AUREAL_KILL)) bonus += f.effect().amount();
         int base = event.getDroppedExperience();
-        int extra = Math.round(base * bonus);
+        int extra = Math.round(base * bonus * (float) Config.get(Config.KILL_REWARDS));
         if (extra <= 0) return;
         boolean toTank = xp.stream().anyMatch(f -> f.effect().amount() > 0);
         if (toTank) {
@@ -142,7 +146,7 @@ public final class TraitEvents {
         Player owner = ModApis.Occultism.owner(attacker);
         if (owner == null) return;
         float bonus = TraitScan.total(TraitScan.equipped(owner, Hook.FAMILIAR_BOOST));
-        if (bonus > 0) event.setAmount(event.getAmount() * (1f + bonus));
+        if (bonus > 0) event.setAmount(event.getAmount() * (1f + bonus * ModHookEffect.damageBonus()));
     }
 
     // ------------------------------------------------------------------ block drops
@@ -159,22 +163,24 @@ public final class TraitEvents {
             int tier = ModApis.MysticalAgriculture.cropTier(state.getBlock());
             if (tier <= 0 || tier > Math.round(f.effect().amount())) continue;
             if (!(state.getBlock() instanceof CropBlock crop) || !crop.isMaxAge(state)) continue;
-            if (level.random.nextFloat() >= f.value()) continue;
+            if (level.random.nextFloat() >= f.value() * Config.get(Config.KILL_REWARDS)) continue;
             ItemStack essence = ModApis.MysticalAgriculture.cropEssence(state.getBlock());
             if (!essence.isEmpty()) {
                 event.getDrops().add(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, essence));
             }
         }
 
-        if (!TraitScan.find(tool, Hook.LINKED_STORAGE).isEmpty()) {
+        if (Config.get(Config.LINKED_STORAGE) && !TraitScan.find(tool, Hook.LINKED_STORAGE).isEmpty()) {
             GlobalPos link = tool.get(ModComponents.STORAGE_LINK.get());
-            if (link != null && link.dimension() == level.dimension() && level.isLoaded(link.pos())) {
+            int range = Config.get(Config.LINK_RANGE);
+            if (link != null && link.dimension() == level.dimension() && level.isLoaded(link.pos())
+                    && (range <= 0 || link.pos().distSqr(pos) <= (double) range * range)) {
                 IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, link.pos(), null);
                 if (handler != null) insertDrops(event.getDrops(), handler);
             }
         }
 
-        if (!TraitScan.find(tool, Hook.DROPS_TO_INVENTORY).isEmpty()) {
+        if (Config.get(Config.DROPS_TO_INVENTORY) && !TraitScan.find(tool, Hook.DROPS_TO_INVENTORY).isEmpty()) {
             Iterator<ItemEntity> it = event.getDrops().iterator();
             while (it.hasNext()) {
                 ItemEntity drop = it.next();
@@ -217,6 +223,7 @@ public final class TraitEvents {
             data.putInt(STREAK_COUNT, count);
         }
 
+        if (!Config.get(Config.AREA_MINING)) return;
         List<Found> area = TraitScan.find(tool, Hook.AREA_MINE);
         if (area.isEmpty()) return;
         int radius = Math.min(tool.getOrDefault(ModComponents.MINE_RADIUS.get(), 0), maxRadius(area));
@@ -249,7 +256,7 @@ public final class TraitEvents {
     private static int maxRadius(List<Found> area) {
         int max = 0;
         for (Found f : area) max = Math.max(max, Math.round(f.effect().value()));
-        return max;
+        return Math.min(max, Config.get(Config.MAX_AREA_RADIUS));
     }
 
     // ------------------------------------------------------------------ right-click in the air
@@ -262,7 +269,7 @@ public final class TraitEvents {
 
         if (player.isShiftKeyDown()) {
             List<Found> area = TraitScan.find(stack, Hook.AREA_MINE);
-            if (area.isEmpty()) return;
+            if (area.isEmpty() || !Config.get(Config.AREA_MINING) || maxRadius(area) <= 0) return;
             if (!level.isClientSide) {
                 int max = maxRadius(area);
                 int radius = (stack.getOrDefault(ModComponents.MINE_RADIUS.get(), 0) + 1) % (max + 1);
@@ -276,7 +283,9 @@ public final class TraitEvents {
         }
 
         List<Found> travel = TraitScan.find(stack, Hook.TRAVEL_LINK);
-        if (travel.isEmpty() || player.getCooldowns().isOnCooldown(stack.getItem())) return;
+        if (travel.isEmpty() || !Config.get(Config.TRAVEL_LINK) || player.getCooldowns().isOnCooldown(stack.getItem())) {
+            return;
+        }
         float range = TraitScan.total(travel);
         HitResult hit = player.pick(range, 1f, false);
         if (!(hit instanceof BlockHitResult blockHit) || hit.getType() != HitResult.Type.BLOCK) return;
@@ -292,7 +301,8 @@ public final class TraitEvents {
             server.fallDistance = 0f;
             level.playSound(null, feet, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1f, 1f);
             int cooldown = travel.stream().mapToInt(f -> f.effect().interval()).max().orElse(1);
-            player.getCooldowns().addCooldown(stack.getItem(), Math.max(10, cooldown * 20));
+            player.getCooldowns().addCooldown(stack.getItem(),
+                    (int) Math.max(10, cooldown * 20 * Config.get(Config.TELEPORT_COOLDOWN)));
         }
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
@@ -303,12 +313,14 @@ public final class TraitEvents {
     @SubscribeEvent
     public static void onJump(LivingEvent.LivingJumpEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || !player.isShiftKeyDown()) return;
+        if (!Config.get(Config.BLINK)) return;
         List<Found> blink = TraitScan.equipped(player, Hook.BLINK);
         if (blink.isEmpty()) return;
         CompoundTag data = player.getPersistentData();
         long now = player.level().getGameTime();
         int cooldown = blink.stream().mapToInt(f -> f.effect().interval()).max().orElse(5);
-        if (data.contains(BLINK_TIME) && now - data.getLong(BLINK_TIME) < cooldown * 20L) return;
+        long wait = (long) (cooldown * 20L * Config.get(Config.TELEPORT_COOLDOWN));
+        if (data.contains(BLINK_TIME) && now - data.getLong(BLINK_TIME) < wait) return;
 
         float distance = Math.min(16f, TraitScan.total(blink));
         Vec3 look = player.getLookAngle();

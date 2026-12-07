@@ -779,6 +779,28 @@ give("mimic", 1, "mimicream")
 PLANNED = {}
 
 
+C = "silentcrossroads.configuration."
+CONFIG_LANG = {
+    C + "title": "Silent Crossroads",
+    C + "section.silentcrossroads.server.toml": "Trait settings",
+    C + "section.silentcrossroads.server.toml.title": "Silent Crossroads trait settings",
+    C + "disabled_traits": "Disabled traits",
+    C + "energy": "Energy", C + "capacity_multiplier": "Capacity multiplier", C + "cost_multiplier": "Cost multiplier",
+    C + "recharge_multiplier": "Self-recharge multiplier",
+    C + "combat": "Combat", C + "damage_bonus_multiplier": "Damage bonus multiplier",
+    C + "damage_reduction_multiplier": "Damage reduction multiplier",
+    C + "second_wind_cooldown_multiplier": "Second Wind cooldown multiplier",
+    C + "repair": "Repair", C + "repair_speed_multiplier": "Repair speed multiplier",
+    C + "rewards": "Rewards", C + "reward_multiplier": "Kill and harvest reward multiplier",
+    C + "mobility": "Teleports", C + "enable_travel_link": "Travel Link", C + "enable_blink": "Blink",
+    C + "teleport_cooldown_multiplier": "Teleport cooldown multiplier",
+    C + "mining": "Mining", C + "enable_area_mining": "Area mining", C + "max_area_radius": "Max area radius",
+    C + "enable_linked_storage": "ME / RS link", C + "linked_storage_range": "Link range (0 = unlimited)",
+    C + "enable_drops_to_inventory": "Ender Pocket", C + "enable_time_warp": "Time Warp",
+    C + "time_warp_tick_multiplier": "Time Warp tick multiplier",
+}
+
+
 def write(path, obj):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -807,6 +829,7 @@ def main():
         "message.silentcrossroads.link_no_storage": "That block can't hold items",
         "message.silentcrossroads.area_mine": "Area mining: %sx%s",
         "tooltip.silentcrossroads.energy": "Energy: %s / %s FE",
+        **CONFIG_LANG,
     })
     write(f"assets/{NS}/lang/en_us.json", lang)
     # entity tags

@@ -1,5 +1,6 @@
 package io.github.rickygamer28.silentcrossroads.trait;
 
+import io.github.rickygamer28.silentcrossroads.Config;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -52,8 +53,9 @@ public class ConditionalWielderEffect extends TraitEffect {
     @Override
     public void onUpdate(TraitActionContext context, boolean isEquipped) {
         Player player = context.player();
-        if (!isEquipped || player == null || player.level().isClientSide || player.tickCount % 20 != 0) return;
-        if (condition.strength(player) <= 0f) return;
+        if (player == null || player.level().isClientSide || player.tickCount % 20 != 0) return;
+        if (!TraitScan.equipped(player, context.gear(), isEquipped)) return;
+        if (condition.strength(player) <= 0f || Config.disabled(this)) return;
         int amp = amplifier + (scaleAmplifier ? context.traitLevel() - 1 : 0);
         player.addEffect(new MobEffectInstance(effect, 50, amp, true, false, true));
     }

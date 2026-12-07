@@ -1,5 +1,6 @@
 package io.github.rickygamer28.silentcrossroads.trait;
 
+import io.github.rickygamer28.silentcrossroads.Config;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -39,10 +40,10 @@ public class SecondWindEffect extends TraitEffect {
     @Override
     public float onEntityIncomingDamage(ItemStack armor, int traitLevel, LivingEntity target, DamageSource source,
                                         float amount, float originalAmount) {
-        if (target.level().isClientSide || amount < target.getHealth()) return amount;
+        if (target.level().isClientSide || amount < target.getHealth() || Config.disabled(this)) return amount;
         CompoundTag data = target.getPersistentData();
         long now = target.level().getGameTime();
-        if (now - data.getLong(KEY) < cooldown * 20L && data.contains(KEY)) return amount;
+        if (now - data.getLong(KEY) < (long) (cooldown * 20L * Config.get(Config.SECOND_WIND_COOLDOWN)) && data.contains(KEY)) return amount;
         data.putLong(KEY, now);
         return Math.max(0f, target.getHealth() - 1f);
     }

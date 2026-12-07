@@ -1,5 +1,6 @@
 package io.github.rickygamer28.silentcrossroads.trait;
 
+import io.github.rickygamer28.silentcrossroads.Config;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -44,8 +45,8 @@ public class ConditionalRepairEffect extends TraitEffect {
     public void onUpdate(TraitActionContext context, boolean isEquipped) {
         Player player = context.player();
         ItemStack gear = context.gear();
-        if (player == null || player.level().isClientSide || !gear.isDamaged()) return;
-        int every = Math.max(1, interval / Math.max(1, context.traitLevel()));
+        if (player == null || player.level().isClientSide || !gear.isDamaged() || Config.disabled(this)) return;
+        int every = Math.max(1, (int) (interval / Math.max(1, context.traitLevel()) / Config.get(Config.REPAIR_SPEED)));
         if (player.tickCount % every != 0 || condition.strength(player) <= 0f) return;
         gear.setDamageValue(Math.max(0, gear.getDamageValue() - amount));
     }

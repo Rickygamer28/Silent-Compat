@@ -25,11 +25,11 @@ import net.neoforged.neoforge.capabilities.ItemCapability;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.math.BigInteger;
-import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.Arrays;
 
 /**
  * Calls into other mods by reflection, so Silent Crossroads needs none of them to build or run. Every method checks
@@ -37,8 +37,8 @@ import java.util.Set;
  * call is logged once.
  */
 public final class ModApis {
-    private static final Map<String, Method> METHODS = new HashMap<>();
-    private static final Set<String> FAILED = new HashSet<>();
+    private static final Map<String, Method> METHODS = new ConcurrentHashMap<>();
+    private static final Set<String> FAILED = ConcurrentHashMap.newKeySet();
 
     private ModApis() {}
 
@@ -51,7 +51,7 @@ public final class ModApis {
     }
 
     private static Method method(String cls, String name, Class<?>... params) throws ReflectiveOperationException {
-        String key = cls + "#" + name + "/" + params.length;
+        String key = cls + "#" + name + Arrays.toString(params);
         Method m = METHODS.get(key);
         if (m == null) {
             m = findMethod(cls(cls), name, params);

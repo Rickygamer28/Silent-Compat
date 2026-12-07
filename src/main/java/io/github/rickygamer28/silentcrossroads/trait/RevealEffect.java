@@ -1,5 +1,6 @@
 package io.github.rickygamer28.silentcrossroads.trait;
 
+import io.github.rickygamer28.silentcrossroads.Config;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -42,8 +43,9 @@ public class RevealEffect extends TraitEffect {
     @Override
     public void onUpdate(TraitActionContext context, boolean isEquipped) {
         Player player = context.player();
-        if (!isEquipped || player == null || player.level().isClientSide || player.tickCount % 40 != 0) return;
-        if (condition.strength(player) <= 0f) return;
+        if (player == null || player.level().isClientSide || player.tickCount % 40 != 0) return;
+        if (!TraitScan.equipped(player, context.gear(), isEquipped)) return;
+        if (condition.strength(player) <= 0f || Config.disabled(this)) return;
         double r = range * context.traitLevel();
         for (Mob mob : player.level().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(r))) {
             mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, 50, 0, true, false));
