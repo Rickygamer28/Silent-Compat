@@ -51,6 +51,11 @@
         {
           "conditions": [],
           "level": 2,
+          "trait": "silentcrossroads:trophy_hunter"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentgear:lucky"
         },
         {

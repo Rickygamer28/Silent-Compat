@@ -37,6 +37,14 @@ ALLOYS = [
           "minecraft:dragon_breath", "L", ("4B2A7A", "1E1A24")),
     Alloy("awakened_red_matter", "Awakened Red Matter", ("awakened_draconium", "red_matter"),
           ("draconicevolution", "projecte"), "minecraft:nether_star", "X", ("E0702A", "A3121A")),
+    Alloy("hellforged_steel", "Hellforged Steel", ("fiery_ingot", "ignitium"), ("twilightforest", "cataclysm"),
+          "minecraft:blaze_powder", "L", ("E04A1A", "3A1A14")),
+    Alloy("stormcharged_steel", "Stormcharged Steel", ("dragonsteel_lightning", "energized_steel"),
+          ("iceandfire", "powah"), "minecraft:lightning_rod", "L", ("8A5AE0", "E0C84A")),
+    Alloy("eclipsed_starmetal", "Eclipsed Starmetal", ("eclipse_alloy", "starmetal"),
+          ("justdirethings", "astralsorcery"), "minecraft:phantom_membrane", "L", ("2A2050", "6A8AE0")),
+    Alloy("abyssal_bedrockium", "Abyssal Bedrockium", ("bedrockium", "ancient_metal"),
+          ("excessive_utilities", "cataclysm"), "minecraft:crying_obsidian", "L", ("2A2A30", "C9A66B")),
 ]
 
 BY_ID = {a.id: a for a in ALLOYS}

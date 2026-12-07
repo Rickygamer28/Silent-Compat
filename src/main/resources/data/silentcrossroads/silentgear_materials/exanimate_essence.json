@@ -26,6 +26,11 @@
         {
           "conditions": [],
           "level": 2,
+          "trait": "silentcrossroads:hydra_bane"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:spell_damage"
         },
         {

@@ -1,0 +1,26 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.hydra_bane.desc"
+  },
+  "effects": [
+    {
+      "bonus_per_level": 0.2,
+      "condition": {
+        "kind": "always"
+      },
+      "target_tag": "silentcrossroads:hydra",
+      "type": "silentcrossroads:conditional_damage"
+    },
+    {
+      "attacker_tag": "silentcrossroads:hydra",
+      "dodge_chance_per_level": 0.0,
+      "reduction_per_level": 0.05,
+      "type": "silentcrossroads:damage_reduction"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.hydra_bane"
+  }
+}

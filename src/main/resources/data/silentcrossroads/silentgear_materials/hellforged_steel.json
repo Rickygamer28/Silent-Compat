@@ -1,0 +1,100 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "advanced",
+      "metal",
+      "organic"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "c:ingots/hellforged_steel"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FFE04A1A",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.hellforged_steel"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:main": {
+      "armor": 23.0,
+      "armor/boots": 4.0,
+      "armor/chestplate": 9.0,
+      "armor/helmet": 4.0,
+      "armor/leggings": 6.0,
+      "armor_durability": 26.0,
+      "armor_toughness": 8.5,
+      "attack_damage": 6.5,
+      "attack_speed/axe": 0.0,
+      "charging_value": 1.1,
+      "draw_speed": 0.15,
+      "durability": 2100.0,
+      "enchantment_value": 16.0,
+      "harvest_speed": 13.5,
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "twilightforest:incorrect_for_fiery_tool",
+        "level_hint": "4",
+        "name": "fiery"
+      },
+      "magic_armor": 10.0,
+      "magic_damage": 3.0,
+      "ranged_damage": 2.0,
+      "rarity": 65.0,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:dragon_strike_fire"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:fiery"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:flame_ward"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:heat_resistant"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:inferno_shell"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:magmatic"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:fiery_forge"
+        }
+      ]
+    },
+    "silentgear:rod": {
+      "attack_damage": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.17
+      },
+      "durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.23
+      },
+      "rarity": 60.0
+    }
+  },
+  "type": "silentgear:simple"
+}

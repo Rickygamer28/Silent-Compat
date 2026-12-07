@@ -1,0 +1,42 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/fiery"
+    },
+    {
+      "tag": "c:ingots/fiery"
+    },
+    {
+      "tag": "c:ingots/ignitium"
+    },
+    {
+      "tag": "c:ingots/ignitium"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "twilightforest",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "modid": "cataclysm",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "modid": "productivemetalworks",
+        "type": "neoforge:mod_loaded"
+      }
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "silentcrossroads:hellforged_steel_ingot"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

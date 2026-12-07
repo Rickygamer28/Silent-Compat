@@ -1,58 +1,158 @@
 [
   {
+    "catalyst": "minecraft:soul_sand",
     "id": "spirit_steel",
+    "inputs": [
+      "c:molten_soul_stained_steel",
+      "c:molten_dark_steel"
+    ],
     "mods": [
       "malum",
       "enderio"
-    ]
+    ],
+    "output": "silentcrossroads:molten_spirit_steel"
   },
   {
+    "catalyst": "minecraft:redstone",
     "id": "arcane_conduit",
+    "inputs": [
+      "c:molten_thaumium",
+      "c:molten_energized_steel"
+    ],
     "mods": [
       "thaumaturge",
       "powah"
-    ]
+    ],
+    "output": "silentcrossroads:molten_arcane_conduit"
   },
   {
+    "catalyst": "minecraft:glowstone_dust",
     "id": "starlit_fluix",
+    "inputs": [
+      "c:molten_starmetal",
+      "c:molten_fluix"
+    ],
     "mods": [
       "astralsorcery",
       "ae2"
-    ]
+    ],
+    "output": "silentcrossroads:molten_starlit_fluix"
   },
   {
+    "catalyst": "minecraft:amethyst_shard",
     "id": "sanctified_gold",
+    "inputs": [
+      "c:molten_hallowed_gold",
+      "c:molten_deorum"
+    ],
     "mods": [
       "malum",
       "forbidden_arcanus"
-    ]
+    ],
+    "output": "silentcrossroads:molten_sanctified_gold"
   },
   {
+    "catalyst": "minecraft:blue_ice",
     "id": "frostforged_steel",
+    "inputs": [
+      "c:molten_dragonsteel_ice",
+      "c:molten_knightmetal"
+    ],
     "mods": [
       "iceandfire",
       "twilightforest"
-    ]
+    ],
+    "output": "silentcrossroads:molten_frostforged_steel"
   },
   {
+    "catalyst": "minecraft:ender_eye",
     "id": "voidcursed_metal",
+    "inputs": [
+      "c:molten_cursium",
+      "c:molten_void_metal"
+    ],
     "mods": [
       "cataclysm",
       "thaumaturge"
-    ]
+    ],
+    "output": "silentcrossroads:molten_voidcursed_metal"
   },
   {
+    "catalyst": "minecraft:dragon_breath",
     "id": "draconic_matter",
+    "inputs": [
+      "c:molten_draconium",
+      "c:molten_dark_matter"
+    ],
     "mods": [
       "draconicevolution",
       "projecte"
-    ]
+    ],
+    "output": "silentcrossroads:molten_draconic_matter"
   },
   {
+    "catalyst": "minecraft:nether_star",
     "id": "awakened_red_matter",
+    "inputs": [
+      "c:molten_awakened_draconium",
+      "c:molten_red_matter"
+    ],
     "mods": [
       "draconicevolution",
       "projecte"
-    ]
+    ],
+    "output": "silentcrossroads:molten_awakened_red_matter"
+  },
+  {
+    "catalyst": "minecraft:blaze_powder",
+    "id": "hellforged_steel",
+    "inputs": [
+      "c:molten_fiery",
+      "c:molten_ignitium"
+    ],
+    "mods": [
+      "twilightforest",
+      "cataclysm"
+    ],
+    "output": "silentcrossroads:molten_hellforged_steel"
+  },
+  {
+    "catalyst": "minecraft:lightning_rod",
+    "id": "stormcharged_steel",
+    "inputs": [
+      "c:molten_dragonsteel_lightning",
+      "c:molten_energized_steel"
+    ],
+    "mods": [
+      "iceandfire",
+      "powah"
+    ],
+    "output": "silentcrossroads:molten_stormcharged_steel"
+  },
+  {
+    "catalyst": "minecraft:phantom_membrane",
+    "id": "eclipsed_starmetal",
+    "inputs": [
+      "c:molten_eclipse_alloy",
+      "c:molten_starmetal"
+    ],
+    "mods": [
+      "justdirethings",
+      "astralsorcery"
+    ],
+    "output": "silentcrossroads:molten_eclipsed_starmetal"
+  },
+  {
+    "catalyst": "minecraft:crying_obsidian",
+    "id": "abyssal_bedrockium",
+    "inputs": [
+      "c:molten_bedrockium",
+      "c:molten_ancient_metal"
+    ],
+    "mods": [
+      "excessive_utilities",
+      "cataclysm"
+    ],
+    "output": "silentcrossroads:molten_abyssal_bedrockium"
   }
 ]

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "silentcrossroads:abyssal_bedrockium_ingot",
+      "required": false
+    }
+  ]
+}

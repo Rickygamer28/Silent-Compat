@@ -51,6 +51,11 @@
         {
           "conditions": [],
           "level": 1,
+          "trait": "silentcrossroads:bonded"
+        },
+        {
+          "conditions": [],
+          "level": 1,
           "trait": "silentgear:lucky"
         },
         {

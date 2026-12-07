@@ -575,6 +575,37 @@ def main():
         lang[f"fluid_type.{NS}.molten_{fid}"] = english
         java_rows.append(f'            new Spec("{fid}", 0x{color:08X}, {light}, {temp})')
 
+    # Crossroads alloys: with Productive Metalworks they are mixed in the Gear Forge (GearForgeBlockEntity) into
+    # their own molten metal, which casts into the alloy ingot and melts back
+    import sys
+    sys.path.insert(0, HERE)
+    from alloy_defs import ALLOYS
+    tag_temp = {forms["ingot"][1:]: spec[4] for spec in FLUIDS.values() for forms in [spec[5]] if "ingot" in forms}
+    mats = os.path.join(ROOT, f"data/{NS}/silentgear_materials")
+    for a in ALLOYS:
+        temps = []
+        for parent in a.parents:
+            tag = json.load(open(os.path.join(mats, f"{parent}.json")))["crafting"]["ingredient"].get("tag")
+            if tag not in tag_temp:
+                raise SystemExit(f"alloy {a.id}: parent {parent} ({tag}) has no molten metal")
+            temps.append(tag_temp[tag])
+        fid, temp = a.id, max(temps)
+        fluid = f"{NS}:molten_{fid}"
+        cond = loaded(PMW, *a.mods)
+        write(f"data/c/tags/fluid/molten_{fid}.json", {"replace": False, "values": [{"id": fluid, "required": False}]})
+        write(f"data/{NS}/recipe/melting/{fid}_ingot.json", {
+            "neoforge:conditions": cond, "type": f"{PMW}:item_melting", "ingredient": {"tag": f"c:ingots/{fid}"},
+            "maximum_temperature": 0, "minimum_temperature": temp, "result": [{"amount": INGOT, "id": fluid}]})
+        write(f"data/{NS}/recipe/casting/{fid}_ingot.json", {
+            "neoforge:conditions": cond, "type": f"{PMW}:item_casting", "cast": {"item": f"{PMW}:ingot_cast"},
+            "consume_cast": False, "fluid": {"amount": INGOT, "tag": f"c:molten_{fid}"},
+            "result": {"count": 1, "id": f"{NS}:{fid}_ingot"}})
+        units[fluid] = {"neoforge:conditions": loaded(PMW),
+                        "units": [{"amount": NUGGET, "unit": "nugget"}, {"amount": INGOT, "unit": "ingot"},
+                                  {"amount": BLOCK, "unit": "block"}]}
+        lang[f"fluid_type.{NS}.molten_{fid}"] = f"Molten {a.name}"
+        java_rows.append(f'            new Spec("{fid}", 0xFF{a.colors[0].upper()}, 10, {temp})')
+
     # Only added when Productive Metalworks is installed (CompatPacks.java), so the data map type exists
     path = f"compat/{PMW}/data/{PMW}/data_maps/fluid/unit_map.json"
     existing = json.load(open(os.path.join(ROOT, path)))
@@ -630,5 +661,12 @@ CAST_RESULTS = {
 import group5  # noqa: E402
 
 group5.add(MATERIALS, FLUIDS, GEM_TAGS, CAST_RESULTS, m)
+
+# Crossroads alloy parents that had no molten form, so the Gear Forge can mix every alloy
+FLUIDS["bedrockium"] = ("excessive_utilities", "Molten Bedrockium", 0xFF4A4A4A, 4, 3000,
+                        {"ingot": "#c:ingots/bedrockium"}, {"ingots/bedrockium": "excessive_utilities:bedrockium_ingot"})
+FLUIDS["fluix"] = ("ae2", "Molten Fluix", 0xFF8A4FD8, 10, 1200, {"ingot": "#c:gems/fluix"},
+                   {"gems/fluix": "ae2:fluix_crystal"})
+
 rebalance(MATERIALS)
 main()

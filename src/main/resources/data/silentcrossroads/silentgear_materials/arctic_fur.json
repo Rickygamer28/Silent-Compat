@@ -64,6 +64,11 @@
         {
           "conditions": [],
           "level": 2,
+          "trait": "silentcrossroads:snow_queen_bane"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentgear:bastion"
         },
         {

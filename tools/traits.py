@@ -158,6 +158,10 @@ ENTITY_TAGS = {
     "fire_dragons": e("iceandfire:fire_dragon"),
     "ice_dragons": e("iceandfire:ice_dragon"),
     "lightning_dragons": e("iceandfire:lightning_dragon"),
+    "lich": e("twilightforest:lich", "twilightforest:lich_minion"),
+    "hydra": e("twilightforest:hydra"),
+    "snow_queen": e("twilightforest:snow_queen", "twilightforest:snow_guardian"),
+    "gaze_mobs": e("iceandfire:gorgon", "iceandfire:cockatrice"),
     "ignis": e("cataclysm:ignis"),
     "harbinger": e("cataclysm:the_harbinger"),
     "ancient_remnant": e("cataclysm:ancient_remnant", "cataclysm:modern_remnant"),
@@ -187,6 +191,7 @@ DAMAGE_TAGS = {
     "dragon_fire": ["iceandfire:dragon_fire", "#minecraft:is_fire"],
     "dragon_ice": ["iceandfire:dragon_ice", "#minecraft:is_freezing"],
     "dragon_lightning": ["iceandfire:dragon_lightning", "#minecraft:is_lightning"],
+    "gorgon": ["iceandfire:gorgon"],
 }
 T_ = lambda name: f"{NS}:{name}"  # noqa: E731
 
@@ -370,6 +375,26 @@ trait("ice_dragonscale", "Ice Dragon Scales", "Armor: less freezing damage, ice 
       conditions=ARMOR, mod="iceandfire")
 trait("lightning_dragonscale", "Lightning Dragon Scales", "Armor: less lightning damage, lightning dragon breath included, and less damage from lightning dragons",
       [negate(T_("dragon_lightning"), 0.25), reduce(0.05, attacker_tag=T_("lightning_dragons"))], conditions=ARMOR)
+# Twilight Forest boss banes: each sits on materials from the boss before, so beating one helps with the next
+trait("lich_bane", "Lich Bane", "More damage to the Twilight Lich and its minions; less damage from them",
+      [cdmg(0.2, target_tag=T_("lich")), reduce(0.05, attacker_tag=T_("lich"))])
+trait("hydra_bane", "Hydra Bane", "More damage to the Hydra; less damage from it",
+      [cdmg(0.2, target_tag=T_("hydra")), reduce(0.05, attacker_tag=T_("hydra"))])
+trait("snow_queen_bane", "Snow Queen Bane", "More damage to the Snow Queen and her guardians; less damage from them",
+      [cdmg(0.2, target_tag=T_("snow_queen")), reduce(0.05, attacker_tag=T_("snow_queen"))])
+trait("mirrored", "Mirrored", "Armor: immune to the Gorgon's stare and to Wither (the Cockatrice's gaze); less damage from both",
+      [negate(T_("gorgon"), 1.0), cancel("minecraft:wither"), reduce(0.1, attacker_tag=T_("gaze_mobs"))],
+      conditions=ARMOR, max_level=1)
+trait("trophy_hunter", "Trophy Hunter", "Bosses killed with it have a 10% chance per level to drop one extra of their drops",
+      [hook("trophy_hunter", value=0.1)], conditions=TOOL)
+trait("bonded", "Bonded", "Grows with use: every 200 uses adds 2% damage and a 2% chance to save durability, up to 5 steps per level",
+      [hook("bonded")], conditions=TOOL)
+for _el, _name, _what in (("fire", "Fire", "sets the target ablaze"),
+                          ("ice", "Ice", "freezes the target in place"),
+                          ("lightning", "Lightning", "calls lightning on the target")):
+    trait(f"dragon_strike_{_el}", f"Dragon Strike: {_name}",
+          f"A hit {_what} and deals 15% more damage per level, once every 4 seconds, for 2 durability",
+          [hook("dragon_strike", value=0.15, cost=2, interval=4, ids=[_el])], conditions=TOOL)
 trait("forged", "Forged", "More armor", [attr("minecraft:generic.armor", [1.0, 2.0, 3.0], key="armor/armor")])
 trait("regal", "Regal", "Luck", [attr("minecraft:generic.luck", [1.0, 2.0, 3.0])])
 trait("naga_venom", "Naga Venom", "Poisons targets", [target("minecraft:poison", 2)])
@@ -977,6 +1002,10 @@ def main():
         "message.silentcrossroads.link_no_storage": "That block can't hold items",
         "message.silentcrossroads.area_mine": "Area mining: %sx%s",
         "tooltip.silentcrossroads.energy": "Energy: %s / %s FE",
+        "tooltip.silentcrossroads.bond": "Bond: %s / %s (+%s%%)",
+        "jei.silentcrossroads.gear_forge_alloys": "Gear Forge: Crossroads Alloys",
+        "jei.silentcrossroads.gear_forge_alloys.tip": "Pour both metals into the Gear Forge basin in equal amounts and Mix; cast the molten alloy on an ingot cast",
+        "message.silentcrossroads.gear_forge.crossroads_ratio": "%s needs equal amounts of both metals",
         **CONFIG_LANG,
     })
     write(f"assets/{NS}/lang/en_us.json", lang)

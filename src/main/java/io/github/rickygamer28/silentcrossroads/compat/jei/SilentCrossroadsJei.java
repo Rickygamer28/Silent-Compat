@@ -1,0 +1,61 @@
+package io.github.rickygamer28.silentcrossroads.compat.jei;
+
+import io.github.rickygamer28.silentcrossroads.AlloyItems;
+import io.github.rickygamer28.silentcrossroads.SilentCrossroads;
+import mezz.jei.api.IModPlugin;
+import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
+import mezz.jei.api.registration.IRecipeCategoryRegistration;
+import mezz.jei.api.registration.IRecipeRegistration;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.fml.ModList;
+
+import java.util.List;
+
+/**
+ * JEI page for the Crossroads alloys made in the Gear Forge. JEI only loads this class when it is installed, and
+ * the page only appears with Productive Metalworks (without it the alloys use a crafting-table recipe, which JEI
+ * already shows).
+ */
+@JeiPlugin
+public class SilentCrossroadsJei implements IModPlugin {
+    private static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(SilentCrossroads.MOD_ID, "jei");
+    private static final ResourceLocation CONTROLLER =
+            ResourceLocation.fromNamespaceAndPath(SilentCrossroads.MOD_ID, "gear_forge_controller");
+
+    private static boolean enabled() {
+        return ModList.get().isLoaded("productivemetalworks");
+    }
+
+    @Override
+    public ResourceLocation getPluginUid() {
+        return UID;
+    }
+
+    @Override
+    public void registerCategories(IRecipeCategoryRegistration registration) {
+        if (!enabled()) return;
+        registration.addRecipeCategories(new GearForgeAlloyCategory(registration.getJeiHelpers().getGuiHelper(), icon()));
+    }
+
+    @Override
+    public void registerRecipes(IRecipeRegistration registration) {
+        if (!enabled()) return;
+        List<AlloyItems.Recipe> recipes = AlloyItems.recipes().stream().filter(AlloyItems.Recipe::available).toList();
+        registration.addRecipes(GearForgeAlloyCategory.TYPE, recipes);
+    }
+
+    @Override
+    public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        if (!enabled()) return;
+        registration.addRecipeCatalyst(icon(), GearForgeAlloyCategory.TYPE);
+    }
+
+    private static ItemStack icon() {
+        var item = BuiltInRegistries.ITEM.get(CONTROLLER);
+        return new ItemStack(item == Items.AIR ? Items.BLAST_FURNACE : item);
+    }
+}

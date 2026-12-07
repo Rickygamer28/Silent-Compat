@@ -233,7 +233,10 @@ public class GearForgeBlockEntity extends BlockEntity implements MenuProvider {
     private MetalStack toMetal(FluidStack fluid) {
         if (level == null || fluid.isEmpty() || MoltenAlloy.is(fluid)) return null;
         MetalMaterialMap.Entry entry = MetalMaterialMap.get(level, fluid);
-        if (entry == null) return null;
+        if (entry == null) {
+            // not a Silent Gear metal, but a Crossroads alloy input (Fluix, Bedrockium...)
+            return isAlloyInput(fluid) ? new MetalStack(fluid.copy(), MoltenAlloy.INGOT, fluid.getHoverName()) : null;
+        }
         return new MetalStack(fluid.copy(), entry.unitAmount(), materialName(entry, fluid));
     }
 
@@ -377,6 +380,32 @@ public class GearForgeBlockEntity extends BlockEntity implements MenuProvider {
             return;
         }
 
+        // A Crossroads alloy: its two metals, nothing else
+        if (basin.size() == 2) {
+            for (io.github.rickygamer28.silentcrossroads.AlloyItems.Recipe recipe
+                    : io.github.rickygamer28.silentcrossroads.AlloyItems.recipes()) {
+                if (!recipe.available() || !matches(recipe)) continue;
+                int a = basin.get(0).ingots(), b = basin.get(1).ingots();
+                var outFluid = recipe.fluid(recipe.output()).orElseThrow();
+                FluidStack out = new FluidStack(outFluid, MoltenAlloy.INGOT);
+                if (a != b) {
+                    error("crossroads_ratio", out.getHoverName());
+                    return;
+                }
+                out.setAmount(a * MoltenAlloy.INGOT);
+                if (foundry.fill(out.copy(), IFluidHandler.FluidAction.SIMULATE) < out.getAmount()) {
+                    error("foundry_full");
+                    return;
+                }
+                foundry.fill(out.copy(), IFluidHandler.FluidAction.EXECUTE);
+                basin.clear();
+                success("mixed", a, out.getHoverName());
+                setChanged();
+                refreshFoundryView();
+                return;
+            }
+        }
+
         List<MaterialInstance> list = alloyMaterialList();
         if (list == null) {
             SilentCrossroads.LOGGER.warn("Gear Forge at {}: basin metals {} are not all Silent Gear metals", worldPosition, basin.stream().map(m -> m.fluid.getFluid()).toList());
@@ -429,6 +458,19 @@ public class GearForgeBlockEntity extends BlockEntity implements MenuProvider {
             }
         }
         return list;
+    }
+
+    private boolean matches(io.github.rickygamer28.silentcrossroads.AlloyItems.Recipe recipe) {
+        FluidStack x = basin.get(0).fluid, y = basin.get(1).fluid;
+        return (x.is(recipe.inputA()) && y.is(recipe.inputB())) || (x.is(recipe.inputB()) && y.is(recipe.inputA()));
+    }
+
+    private static boolean isAlloyInput(FluidStack fluid) {
+        for (io.github.rickygamer28.silentcrossroads.AlloyItems.Recipe recipe
+                : io.github.rickygamer28.silentcrossroads.AlloyItems.recipes()) {
+            if (fluid.is(recipe.inputA()) || fluid.is(recipe.inputB())) return true;
+        }
+        return false;
     }
 
     private static int gcd(int a, int b) {

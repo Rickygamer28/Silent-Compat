@@ -65,6 +65,18 @@ public class ModHookEffect extends TraitEffect {
 
     private static final String OVERCHARGE_KEY = "silentcrossroads_overcharge";
     private static final String SPELL_KEY = "silentcrossroads_spellbound";
+    private static final String STRIKE_KEY = "silentcrossroads_dragon_strike";
+    public static final String BOND_KEY = "silentcrossroads_bond";
+    /** Uses per bond step, and the bonus each step gives. */
+    public static final int BOND_USES = 200;
+    public static final float BOND_STEP = 0.02f;
+
+    /** Bond steps this gear has earned, capped at 5 per trait level. */
+    public static int bondSteps(ItemStack gear, int level) {
+        net.minecraft.world.item.component.CustomData data = gear.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+        int uses = data == null ? 0 : data.copyTag().getInt(BOND_KEY);
+        return Math.min(5 * Math.max(1, level), uses / BOND_USES);
+    }
 
     private final Hook hook;
     private final float value;
@@ -197,6 +209,37 @@ public class ModHookEffect extends TraitEffect {
                 }
                 yield baseValue;
             }
+            case DRAGON_STRIKE -> {
+                CompoundTag data = player.getPersistentData();
+                long now = player.level().getGameTime();
+                if (now - data.getLong(STRIKE_KEY) < Math.max(20, interval * 20L)) yield baseValue;
+                data.putLong(STRIKE_KEY, now);
+                String element = ids.isEmpty() ? "fire" : ids.get(0);
+                switch (element) {
+                    case "ice" -> {
+                        target.setTicksFrozen(target.getTicksRequiredToFreeze() + 60 * lvl);
+                        Holder<MobEffect> frozen = BuiltInRegistries.MOB_EFFECT
+                                .getHolder(ResourceLocation.parse("iceandfire:frozen")).map(h -> (Holder<MobEffect>) h)
+                                .orElse(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN);
+                        target.addEffect(new MobEffectInstance(frozen, 40 * lvl, 2), player);
+                    }
+                    case "lightning" -> {
+                        if (player.level() instanceof ServerLevel level) {
+                            net.minecraft.world.entity.LightningBolt bolt =
+                                    net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.create(level);
+                            if (bolt != null) {
+                                bolt.moveTo(target.position());
+                                bolt.setVisualOnly(true);
+                                level.addFreshEntity(bolt);
+                            }
+                        }
+                    }
+                    default -> target.igniteForSeconds(4f * lvl);
+                }
+                if (cost > 0) gear.hurtAndBreak(cost, player, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+                yield baseValue * (1f + value * lvl * damageBonus());
+            }
+            case BONDED -> baseValue * (1f + BOND_STEP * bondSteps(gear, lvl) * damageBonus());
             case PRIMAL_ASPECTS -> {
                 if (!ids.isEmpty()) {
                     String id = ids.get(player.getRandom().nextInt(ids.size()));
@@ -220,6 +263,13 @@ public class ModHookEffect extends TraitEffect {
     public int onDurabilityDamage(TraitActionContext context, int damageTaken) {
         if (Config.disabled(this)) return damageTaken;
         if (hook == Hook.UNBREAKABLE) return 0;
+        if (hook == Hook.BONDED && damageTaken > 0) {
+            ItemStack gear = context.gear();
+            net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+                    gear, tag -> tag.putInt(BOND_KEY, tag.getInt(BOND_KEY) + 1));
+            int steps = bondSteps(gear, context.traitLevel());
+            if (steps > 0 && Math.random() < steps * BOND_STEP) return 0;
+        }
         if (hook == Hook.ENERGY_STORAGE && cost > 0 && damageTaken > 0
                 && GearEnergy.spend(context.gear(), energyCost(cost) * damageTaken)) {
             return 0;
@@ -391,7 +441,13 @@ public class ModHookEffect extends TraitEffect {
         UNBREAKABLE,
         // kept on death (TraitEvents), crops replanted (TraitEvents), Mekanism radiation (GearEnergy), rotate blocks,
         // cast the offhand Ars Nouveau spell on hit
-        SOULBOUND, REPLANT, RADIATION_SHIELD, WRENCH, SPELLBOUND;
+        SOULBOUND, REPLANT, RADIATION_SHIELD, WRENCH, SPELLBOUND,
+        // breath-style elemental strike (ids: fire, ice or lightning) on a cooldown, costs durability
+        DRAGON_STRIKE,
+        // grows stronger with use: damage and a chance to save durability (stored on the item)
+        BONDED,
+        // bosses may drop one extra of their drops (TraitEvents)
+        TROPHY_HUNTER;
 
         public static final Codec<Hook> CODEC = StringRepresentable.fromEnum(Hook::values);
 

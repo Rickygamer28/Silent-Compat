@@ -25,6 +25,13 @@
     {
       "modid": "powah",
       "type": "neoforge:mod_loaded"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "modid": "productivemetalworks",
+        "type": "neoforge:mod_loaded"
+      }
     }
   ],
   "result": {

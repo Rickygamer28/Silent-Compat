@@ -51,7 +51,12 @@ Boss and creature drops include Ice and Fire's Dragon Bone and Witherbone handle
 
 ### Crossroads alloys
 
-Eight alloy ingots made from two mods' metals, which only exist when both mods are installed. Each is crafted from 2 of each metal and a catalyst, sits at the stronger metal's tier with stats 5% above it (always below the top Allthemodium alloy), and carries both metals' signature traits.
+Twelve alloy ingots made from two mods' metals, which only exist when both mods are installed.
+
+- **Without Productive Metalworks:** crafting table, 2 of each metal and a catalyst make 2 ingots.
+- **With Productive Metalworks:** the crafting recipe is off and the **Gear Forge** makes them. Melt both metals in the Foundry, pull equal amounts of each into the Gear Forge basin and press Mix; the Foundry gets half as much molten alloy, which casts into alloy ingots on an ingot cast (and the ingots melt back). Every input metal melts, including Fluix and Bedrockium. With JEI installed, a "Gear Forge: Crossroads Alloys" page shows every recipe.
+
+Each alloy sits at the stronger metal's tier with stats 5% above it (always below the top Allthemodium alloy), and carries both metals' signature traits.
 
 | Alloy | Made from | Catalyst |
 |---|---|---|
@@ -62,7 +67,11 @@ Eight alloy ingots made from two mods' metals, which only exist when both mods a
 | Frostforged Steel | Ice and Fire Ice Dragonsteel + Twilight Forest Knightmetal | Blue Ice |
 | Voidcursed Metal | Cataclysm Cursium + Thaumaturge Void Metal | Eye of Ender |
 | Draconic Matter | Draconic Evolution Draconium + ProjectE Dark Matter | Dragon's Breath |
-| Awakened Red Matter | Awakened Draconium + Red Matter | Nether Star | Mod-made metal rods (Allthemodium, Gobber, Immersive Mechanical and others) also stand in for a rod part.
+| Awakened Red Matter | Awakened Draconium + Red Matter | Nether Star |
+| Hellforged Steel | Twilight Forest Fiery + Cataclysm Ignitium | Blaze Powder |
+| Stormcharged Steel | Ice and Fire Lightning Dragonsteel + Powah Energized Steel | Lightning Rod |
+| Eclipsed Starmetal | Just Dire Things Eclipse Alloy + Astral Sorcery Starmetal | Phantom Membrane |
+| Abyssal Bedrockium | Excessive Utilities Bedrockium + Cataclysm Ancient Metal | Crying Obsidian | Mod-made metal rods (Allthemodium, Gobber, Immersive Mechanical and others) also stand in for a rod part.
 
 ### In the Foundry (with Productive Metalworks)
 
@@ -72,7 +81,7 @@ Most melt with lava (1500). Hotter metals (Dragonsteel, Cursium, Enderite, Supre
 
 ### Traits
 
-Nearly every material has a signature trait built on what its mod is known for (`tools/traits.py`, 226 traits). Most use Silent Gear's own effect types; seven new effect types add damage, repair and potion effects that depend on a condition (night, moon phase, rain, water, sunlight, sneaking and more), damage reduction against bosses and mob groups, pull-on-hit, Second Wind and Reveal.
+Nearly every material has a signature trait built on what its mod is known for (`tools/traits.py`, 235 traits). Most use Silent Gear's own effect types; seven new effect types add damage, repair and potion effects that depend on a condition (night, moon phase, rain, water, sunlight, sneaking and more), damage reduction against bosses and mob groups, pull-on-hit, Second Wind and Reveal.
 
 Traits that use another mod's potion effects or attributes ship in that mod's compat pack and only load when it is installed: Alex's Mobs, Ars Nouveau, L_Ender's Cataclysm, Ice and Fire, Malum, Occultism, Pastel, Thaumaturge and Twilight Forest. Boss and mob groups are entity tags under `silentcrossroads:` (for example `crimson_cult`, `ignis`, `end_mobs`), so packs can add their own mobs.
 
@@ -80,7 +89,7 @@ A `mod_hook` effect type covers the traits that use another mod's own systems: F
 
 Each material carries its signature trait plus whichever of Silent Gear's traits and ours fit it, with no cap on the count (`tools/trait_sets.py`). Traits repeat across materials on purpose: not every pack has every mod, and parts such as coatings, tips and grips are a way to add a trait to gear. Levels follow where the material sits in progression: early game 1, mid game 2, late game 3, endgame 4 (never above a trait's maximum), with drawbacks heavier early and lighter later. High-tier coatings carry the material's traits one level lower. Materials whose own tools never lose durability in their mod (Dark and Red Matter, End Gobber, Allthemodium, Vibranium, Unobtainium and their alloys, ichor) have the Unbreakable trait.
 
-Other traits: Soulbound (the item stays with you when you die), Replant (harvesting a grown crop replants it), Radiation Shield (armor counts as Mekanism hazmat gear, 25% of a full suit per level), Wrench (sneak-right-click rotates a block), Spellbound (hits cast the Ars Nouveau spell book or parchment in your offhand) and full-set bonuses for the Dragonsteels, Knightmetal, End Gobber, Awakened Draconium, Red Matter and Frostforged Steel.
+Other traits: Soulbound (the item stays with you when you die), Replant (harvesting a grown crop replants it), Radiation Shield (armor counts as Mekanism hazmat gear, 25% of a full suit per level), Wrench (sneak-right-click rotates a block), Spellbound (hits cast the Ars Nouveau spell book or parchment in your offhand) Dragon Strike (fire, ice or lightning breath on a hit every 4 seconds, on the dragonsteels and their alloys), Lich, Hydra and Snow Queen Bane (each on drops from the Twilight boss before), Mirrored (immune to the Gorgon's stare and the Cockatrice's Wither), Trophy Hunter (bosses may drop an extra drop), Bonded (gear grows stronger the more you use it) and full-set bonuses for the Dragonsteels, Knightmetal, End Gobber, Awakened Draconium, Red Matter and Frostforged Steel.
 
 To change traits, edit `tools/traits.py` and run `tools/generate_all.sh`, which rebuilds every generated material, trait and tag.
 

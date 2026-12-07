@@ -82,6 +82,11 @@
         {
           "conditions": [],
           "level": 2,
+          "trait": "silentcrossroads:lich_bane"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentgear:flexible"
         },
         {

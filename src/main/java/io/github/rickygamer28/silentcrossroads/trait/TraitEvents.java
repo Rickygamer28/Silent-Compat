@@ -138,6 +138,32 @@ public final class TraitEvents {
         return millibuckets - remaining;
     }
 
+    // ------------------------------------------------------------------ Trophy Hunter: extra boss drops
+
+    @SubscribeEvent
+    public static void onBossDrops(net.neoforged.neoforge.event.entity.living.LivingDropsEvent event) {
+        LivingEntity dead = event.getEntity();
+        if (dead instanceof Player || !dead.getType().is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES)) return;
+        if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
+        float chance = TraitScan.total(TraitScan.held(player, Hook.TROPHY_HUNTER));
+        if (chance <= 0 || event.getDrops().isEmpty() || player.getRandom().nextFloat() >= chance) return;
+        java.util.List<ItemEntity> drops = new java.util.ArrayList<>(event.getDrops());
+        ItemEntity pick = drops.get(player.getRandom().nextInt(drops.size()));
+        ItemStack extra = pick.getItem().copyWithCount(1);
+        event.getDrops().add(new ItemEntity(dead.level(), pick.getX(), pick.getY(), pick.getZ(), extra));
+    }
+
+    @SubscribeEvent
+    public static void onBondTooltip(net.neoforged.neoforge.event.entity.player.ItemTooltipEvent event) {
+        ItemStack stack = event.getItemStack();
+        for (Found f : TraitScan.find(stack, Hook.BONDED)) {
+            int steps = ModHookEffect.bondSteps(stack, f.level());
+            event.getToolTip().add(Component.translatable("tooltip.silentcrossroads.bond", steps, 5 * Math.max(1, f.level()),
+                    Math.round(steps * ModHookEffect.BOND_STEP * 100)).withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
+            break;
+        }
+    }
+
     // ------------------------------------------------------------------ Soulbound: kept on death
 
     @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOW)

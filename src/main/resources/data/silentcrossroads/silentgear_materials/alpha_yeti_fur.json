@@ -92,6 +92,11 @@
       "traits": [
         {
           "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:snow_queen_bane"
+        },
+        {
+          "conditions": [],
           "level": 1,
           "trait": "silentgear:snow_walker"
         },

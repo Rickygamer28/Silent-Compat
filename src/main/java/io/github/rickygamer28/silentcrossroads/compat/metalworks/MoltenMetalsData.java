@@ -87,7 +87,21 @@ final class MoltenMetalsData {
             new Spec("dwarf_star_alloy", 0xFFE8E0F8, 12, 2200),
             new Spec("chrome", 0xFFE0E8F0, 8, 1300),
             new Spec("nichrome", 0xFFC8C0B0, 8, 1300),
-            new Spec("wrought_iron", 0xFF6A6460, 8, 1000)
+            new Spec("wrought_iron", 0xFF6A6460, 8, 1000),
+            new Spec("bedrockium", 0xFF4A4A4A, 4, 3000),
+            new Spec("fluix", 0xFF8A4FD8, 10, 1200),
+            new Spec("spirit_steel", 0xFF7B4FA8, 10, 1300),
+            new Spec("arcane_conduit", 0xFF5E4A8C, 10, 1100),
+            new Spec("starlit_fluix", 0xFF2B3F8C, 10, 1500),
+            new Spec("sanctified_gold", 0xFFF2D27A, 10, 1100),
+            new Spec("frostforged_steel", 0xFF9FD8F0, 10, 2000),
+            new Spec("voidcursed_metal", 0xFF2A1F33, 10, 1800),
+            new Spec("draconic_matter", 0xFF4B2A7A, 10, 2500),
+            new Spec("awakened_red_matter", 0xFFE0702A, 10, 3000),
+            new Spec("hellforged_steel", 0xFFE04A1A, 10, 1500),
+            new Spec("stormcharged_steel", 0xFF8A5AE0, 10, 2000),
+            new Spec("eclipsed_starmetal", 0xFF2A2050, 10, 1500),
+            new Spec("abyssal_bedrockium", 0xFF2A2A30, 10, 3000)
     );
 
     private MoltenMetalsData() {}

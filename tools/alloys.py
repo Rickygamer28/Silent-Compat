@@ -34,8 +34,8 @@ def write(path, obj):
 
 
 def tier_rank(mat):
-    tier = mat["properties"]["silentgear:main"].get("harvest_tier", {})
-    return tier.get("level_hint", 0) if isinstance(tier, dict) else 0
+    tier = mat["properties"].get("silentgear:main", {}).get("harvest_tier", {})
+    return int(tier.get("level_hint", 0)) if isinstance(tier, dict) else 0
 
 
 def num(v):
@@ -48,7 +48,7 @@ def alloy_material(alloy):
     strong, weak = (a, b) if tier_rank(a) >= tier_rank(b) else (b, a)
     mat = copy.deepcopy(strong)
     main = mat["properties"]["silentgear:main"]
-    sm, wm = strong["properties"]["silentgear:main"], weak["properties"]["silentgear:main"]
+    sm, wm = strong["properties"]["silentgear:main"], weak["properties"].get("silentgear:main", {})
     old_armor = num(main.get("armor")) or 0
     for key in SCALED:
         x, y = num(sm.get(key)), num(wm.get(key))
@@ -120,6 +120,16 @@ def ingot_texture(colors, path):
     img.save(path)
 
 
+def molten_of(ingredient):
+    """The Foundry fluid tag a parent melts into, from the melting recipes add_metals.py wrote."""
+    tag = ingredient.get("tag")
+    for f in sorted(os.listdir(os.path.join(ROOT, f"data/{NS}/recipe/melting"))):
+        r = json.load(open(os.path.join(ROOT, f"data/{NS}/recipe/melting", f)))
+        if r["ingredient"].get("tag") == tag:
+            return "c:" + r["result"][0]["id"].split(":", 1)[1]  # its common fluid tag, c:molten_<metal>
+    raise SystemExit(f"no molten metal for {tag}")
+
+
 def main():
     lang_path = os.path.join(ROOT, f"assets/{NS}/lang/en_us.json")
     lang = json.load(open(lang_path))
@@ -130,6 +140,8 @@ def main():
         item = f"{NS}:{alloy.id}_ingot"
         write(f"data/c/tags/item/ingots/{alloy.id}.json", {"replace": False, "values": [{"id": item, "required": False}]})
         conditions = [{"type": "neoforge:mod_loaded", "modid": m} for m in alloy.mods]
+        # with Productive Metalworks the Gear Forge makes it instead (add_metals.py writes those recipes)
+        conditions.append({"type": "neoforge:not", "value": {"type": "neoforge:mod_loaded", "modid": "productivemetalworks"}})
         ing_a, ing_b = a["crafting"]["ingredient"], b["crafting"]["ingredient"]
         write(f"data/{NS}/recipe/alloy/{alloy.id}.json", {
             "neoforge:conditions": conditions, "type": "minecraft:crafting_shapeless", "category": "misc",
@@ -140,7 +152,8 @@ def main():
         ingot_texture(alloy.colors, os.path.join(ROOT, f"assets/{NS}/textures/item/{alloy.id}_ingot.png"))
         lang[f"material.{NS}.{alloy.id}"] = alloy.name
         lang[f"item.{NS}.{alloy.id}_ingot"] = f"{alloy.name} Ingot"
-        listing.append({"id": alloy.id, "mods": list(alloy.mods)})
+        listing.append({"id": alloy.id, "mods": list(alloy.mods), "catalyst": alloy.catalyst,
+                        "inputs": [molten_of(ing_a), molten_of(ing_b)], "output": f"{NS}:molten_{alloy.id}"})
     write(f"assets/{NS}/lang/en_us.json", lang)
     write(f"assets/{NS}/alloys.json", listing)
     print(len(ALLOYS), "alloys")

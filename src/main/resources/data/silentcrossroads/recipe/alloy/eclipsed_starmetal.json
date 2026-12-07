@@ -1,0 +1,42 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/eclipsealloy"
+    },
+    {
+      "tag": "c:ingots/eclipsealloy"
+    },
+    {
+      "tag": "c:ingots/starmetal"
+    },
+    {
+      "tag": "c:ingots/starmetal"
+    },
+    {
+      "item": "minecraft:phantom_membrane"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "justdirethings",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "modid": "astralsorcery",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "modid": "productivemetalworks",
+        "type": "neoforge:mod_loaded"
+      }
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "silentcrossroads:eclipsed_starmetal_ingot"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

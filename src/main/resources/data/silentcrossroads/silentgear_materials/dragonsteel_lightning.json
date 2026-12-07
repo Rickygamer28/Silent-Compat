@@ -55,6 +55,11 @@
       "traits": [
         {
           "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:dragon_strike_lightning"
+        },
+        {
+          "conditions": [],
           "level": 1,
           "trait": "silentcrossroads:set_storm"
         },
@@ -112,6 +117,11 @@
       "ranged_damage": 4.0,
       "rarity": 95.0,
       "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:dragon_strike_lightning"
+        },
         {
           "conditions": [],
           "level": 1,

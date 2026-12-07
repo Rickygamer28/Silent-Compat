@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivemetalworks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "type": "productivemetalworks:item_melting",
+  "ingredient": {
+    "tag": "c:ingots/voidcursed_metal"
+  },
+  "maximum_temperature": 0,
+  "minimum_temperature": 1800,
+  "result": [
+    {
+      "amount": 90,
+      "id": "silentcrossroads:molten_voidcursed_metal"
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
@@ -26,6 +27,40 @@ import java.util.List;
 public final class AlloyItems {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(SilentCrossroads.MOD_ID);
     private static final List<DeferredItem<Item>> REGISTERED = new ArrayList<>();
+    private static final List<Recipe> RECIPES = new ArrayList<>();
+
+    /**
+     * How the Gear Forge makes an alloy: equal amounts of the two input fluids (Productive Metalworks Foundry metals)
+     * become half as much of the output fluid, which casts into the ingot.
+     */
+    public record Recipe(String id, net.minecraft.tags.TagKey<net.minecraft.world.level.material.Fluid> inputA,
+                         net.minecraft.tags.TagKey<net.minecraft.world.level.material.Fluid> inputB,
+                         ResourceLocation output, ResourceLocation ingot) {
+        public List<net.minecraft.world.level.material.Fluid> fluids(
+                net.minecraft.tags.TagKey<net.minecraft.world.level.material.Fluid> tag) {
+            List<net.minecraft.world.level.material.Fluid> out = new ArrayList<>();
+            for (var holder : net.minecraft.core.registries.BuiltInRegistries.FLUID.getTagOrEmpty(tag)) {
+                var fluid = holder.value();
+                if (fluid.isSource(fluid.defaultFluidState())) out.add(fluid);
+            }
+            return out;
+        }
+
+        public java.util.Optional<net.minecraft.world.level.material.Fluid> fluid(ResourceLocation rl) {
+            return net.minecraft.core.registries.BuiltInRegistries.FLUID.getOptional(rl)
+                    .filter(f -> f != net.minecraft.world.level.material.Fluids.EMPTY);
+        }
+
+        public boolean available() {
+            return !fluids(inputA).isEmpty() && !fluids(inputB).isEmpty() && fluid(output).isPresent()
+                    && net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(ingot);
+        }
+    }
+
+    /** The alloys whose mods are all installed. */
+    public static List<Recipe> recipes() {
+        return RECIPES;
+    }
 
     private AlloyItems() {}
 
@@ -37,11 +72,22 @@ public final class AlloyItems {
                 allLoaded &= ModList.get().isLoaded(mod.getAsString());
             }
             if (allLoaded) {
-                REGISTERED.add(ITEMS.registerSimpleItem(alloy.get("id").getAsString() + "_ingot"));
+                String id = alloy.get("id").getAsString();
+                REGISTERED.add(ITEMS.registerSimpleItem(id + "_ingot"));
+                if (alloy.has("inputs")) {
+                    JsonArray in = alloy.getAsJsonArray("inputs");
+                    RECIPES.add(new Recipe(id, fluidTag(in.get(0).getAsString()), fluidTag(in.get(1).getAsString()),
+                            ResourceLocation.parse(alloy.get("output").getAsString()),
+                            ResourceLocation.fromNamespaceAndPath(SilentCrossroads.MOD_ID, id + "_ingot")));
+                }
             }
         }
         ITEMS.register(modBus);
         modBus.addListener(AlloyItems::onCreativeTab);
+    }
+
+    private static net.minecraft.tags.TagKey<net.minecraft.world.level.material.Fluid> fluidTag(String id) {
+        return net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.FLUID, ResourceLocation.parse(id));
     }
 
     private static JsonArray readList() {

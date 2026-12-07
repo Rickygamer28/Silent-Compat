@@ -55,6 +55,11 @@
       "traits": [
         {
           "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:dragon_strike_ice"
+        },
+        {
+          "conditions": [],
           "level": 1,
           "trait": "silentcrossroads:set_frost"
         },
@@ -112,6 +117,11 @@
       "ranged_damage": 3.9,
       "rarity": 95.0,
       "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:dragon_strike_ice"
+        },
         {
           "conditions": [],
           "level": 1,

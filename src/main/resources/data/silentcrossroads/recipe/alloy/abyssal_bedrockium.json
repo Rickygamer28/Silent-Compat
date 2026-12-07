@@ -1,0 +1,42 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/bedrockium"
+    },
+    {
+      "tag": "c:ingots/bedrockium"
+    },
+    {
+      "tag": "c:ingots/ancient_metal"
+    },
+    {
+      "tag": "c:ingots/ancient_metal"
+    },
+    {
+      "item": "minecraft:crying_obsidian"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "excessive_utilities",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "modid": "cataclysm",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "modid": "productivemetalworks",
+        "type": "neoforge:mod_loaded"
+      }
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "silentcrossroads:abyssal_bedrockium_ingot"
+  },
+  "type": "minecraft:crafting_shapeless"
+}
