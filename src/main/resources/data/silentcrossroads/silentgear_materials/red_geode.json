@@ -34,10 +34,10 @@
         "name": "diamond"
       },
       "harvest_speed": 9.0,
-      "attack_damage": 5.0,
-      "magic_damage": 3.0,
+      "attack_damage": 4.0,
+      "magic_damage": 2.4,
       "attack_speed": 0.0,
-      "ranged_damage": 3.0,
+      "ranged_damage": 2.7,
       "draw_speed": 0.0,
       "projectile_speed": 1.0,
       "projectile_accuracy": 1.0,
@@ -46,7 +46,7 @@
       "armor/chestplate": 7.0,
       "armor/leggings": 6.0,
       "armor/boots": 3.0,
-      "armor_toughness": 2.5,
+      "armor_toughness": 6.0,
       "magic_armor": 8.0,
       "traits": [
         {
@@ -73,7 +73,7 @@
       },
       "attack_damage": {
         "operation": "ADD",
-        "value": 1.2
+        "value": 1.0
       },
       "rarity": {
         "operation": "ADD",

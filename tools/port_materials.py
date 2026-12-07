@@ -158,7 +158,18 @@ TRAITS = {
 # Rebalance against Silent Gear 1.21's own materials (iron 15 armor, diamond 20/8, crimson steel 22/10).
 # Their values were tuned for Silent Gear 1.20; these pull the outliers back in line.
 BALANCE = {
-    "fiery_ingot": {"armor": 21.0},             # was 24: above crimson steel
+    # Metals and gems, put on the same ladder as tools/add_metals.py (see LADDER there)
+    "fiery_ingot": {"durability": 2000.0, "attack_damage": 6.0, "harvest_speed": 13.0, "armor": 22.0,
+                    "armor_toughness": 8.0},    # Twilight's fiery is netherite-level
+    "knightly_ingot": {"durability": 1100.0, "attack_damage": 3.5, "harvest_speed": 8.0, "armor": 20.0,
+                       "armor_toughness": 6.0},  # knightmetal is diamond-level
+    "steeleaf_ingot": {"durability": 900.0, "attack_damage": 3.0, "harvest_speed": 9.0, "armor": 19.0,
+                       "armor_toughness": 4.0},  # was 131 durability with a diamond tier
+    "ironwood_ingot": {"durability": 400.0, "attack_damage": 2.5, "harvest_speed": 6.5, "armor": 16.0,
+                       "armor_toughness": 1.0},
+    "carminite": {"durability": 350.0, "attack_damage": 2.5, "armor": 14.0, "armor_toughness": 0.5},
+    "source_gem": {"durability": 300.0, "armor": 14.0},
+    "andesite_alloy": {"durability": 180.0, "attack_damage": 1.2, "harvest_speed": 5.0, "armor": 10.0},
     "naga_scale": {"armor": 18.0},              # was 24: Twilight naga armor sits between iron and diamond
     "alpha_yeti_fur": {"armor_toughness": 8.0},  # was 12: more than diamond
     "centipede_leg": {"armor": 14.0},           # was 20 for a mob drop

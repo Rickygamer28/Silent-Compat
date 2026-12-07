@@ -23,8 +23,8 @@
   },
   "properties": {
     "silentgear:main": {
-      "durability": 3000.0,
-      "armor_durability": 60.0,
+      "durability": 2810.0,
+      "armor_durability": 57.0,
       "enchantment_value": 30.0,
       "rarity": 95.0,
       "charging_value": 0.8,
@@ -41,12 +41,12 @@
       "draw_speed": 0.0,
       "projectile_speed": 1.0,
       "projectile_accuracy": 1.0,
-      "armor": 24.0,
+      "armor": 23.0,
       "armor/helmet": 4.0,
-      "armor/chestplate": 9.0,
-      "armor/leggings": 7.0,
-      "armor/boots": 4.0,
-      "armor_toughness": 6.0,
+      "armor/chestplate": 8.0,
+      "armor/leggings": 6.0,
+      "armor/boots": 5.0,
+      "armor_toughness": 9.5,
       "magic_armor": 24.0,
       "traits": [
         {
@@ -70,7 +70,7 @@
     "silentgear:tip": {
       "durability": {
         "operation": "ADD",
-        "value": 450.0
+        "value": 422.0
       },
       "harvest_speed": {
         "operation": "ADD",
@@ -109,7 +109,7 @@
       },
       "armor_toughness": {
         "operation": "ADD",
-        "value": 3.0
+        "value": 4.8
       },
       "enchantment_value": {
         "operation": "ADD",

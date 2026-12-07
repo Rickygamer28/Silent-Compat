@@ -24,8 +24,8 @@
   },
   "properties": {
     "silentgear:main": {
-      "durability": 700.0,
-      "armor_durability": 22.0,
+      "durability": 558.0,
+      "armor_durability": 19.0,
       "enchantment_value": 14.0,
       "rarity": 45.0,
       "charging_value": 0.8,
@@ -71,7 +71,7 @@
     "silentgear:tip": {
       "durability": {
         "operation": "ADD",
-        "value": 105.0
+        "value": 84.0
       },
       "harvest_speed": {
         "operation": "ADD",

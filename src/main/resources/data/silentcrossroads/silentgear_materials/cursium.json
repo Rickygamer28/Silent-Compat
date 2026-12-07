@@ -24,8 +24,8 @@
   },
   "properties": {
     "silentgear:main": {
-      "durability": 3000.0,
-      "armor_durability": 60.0,
+      "durability": 2648.0,
+      "armor_durability": 54.0,
       "enchantment_value": 22.0,
       "rarity": 90.0,
       "charging_value": 0.8,
@@ -35,18 +35,18 @@
         "name": "netherite"
       },
       "harvest_speed": 13.0,
-      "attack_damage": 8.0,
-      "magic_damage": 4.8,
+      "attack_damage": 7.0,
+      "magic_damage": 4.2,
       "attack_speed": 0.0,
-      "ranged_damage": 3.9,
+      "ranged_damage": 3.6,
       "draw_speed": 0.0,
       "projectile_speed": 1.0,
       "projectile_accuracy": 1.0,
-      "armor": 25.0,
+      "armor": 24.0,
       "armor/helmet": 4.0,
       "armor/chestplate": 9.0,
       "armor/leggings": 7.0,
-      "armor/boots": 5.0,
+      "armor/boots": 4.0,
       "armor_toughness": 9.0,
       "magic_armor": 10.0,
       "traits": [
@@ -76,7 +76,7 @@
     "silentgear:tip": {
       "durability": {
         "operation": "ADD",
-        "value": 450.0
+        "value": 397.0
       },
       "harvest_speed": {
         "operation": "ADD",
@@ -84,7 +84,7 @@
       },
       "attack_damage": {
         "operation": "ADD",
-        "value": 2.0
+        "value": 1.8
       },
       "rarity": {
         "operation": "ADD",

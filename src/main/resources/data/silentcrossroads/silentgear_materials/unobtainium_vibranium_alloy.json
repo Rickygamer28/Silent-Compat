@@ -34,11 +34,11 @@
         "level_hint": "8",
         "name": "allthemodium_alloy"
       },
-      "harvest_speed": 24.0,
-      "attack_damage": 13.0,
-      "magic_damage": 7.8,
+      "harvest_speed": 25.0,
+      "attack_damage": 13.5,
+      "magic_damage": 8.1,
       "attack_speed": 0.0,
-      "ranged_damage": 5.4,
+      "ranged_damage": 5.5,
       "draw_speed": 0.0,
       "projectile_speed": 1.0,
       "projectile_accuracy": 1.0,
@@ -90,11 +90,11 @@
       },
       "harvest_speed": {
         "operation": "ADD",
-        "value": 3.6
+        "value": 3.8
       },
       "attack_damage": {
         "operation": "ADD",
-        "value": 3.2
+        "value": 3.4
       },
       "rarity": {
         "operation": "ADD",

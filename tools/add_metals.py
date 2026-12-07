@@ -367,6 +367,57 @@ ROD_TAGS = {
 }
 
 
+# One stat ladder for every authored material, built around Silent Gear's own metals and gems
+# (iron 250 durability, diamond 1561, crimson steel 2400, tyrian steel 3652). Within a band, materials keep
+# their order: the strongest of a tier gets the top of the band, the weakest the bottom.
+LADDER = {
+    #            durability     attack      speed        armor        toughness
+    "stone":     ((140, 220),   (1.0, 1.5), (4.0, 6.0),  (9, 12),     (0.0, 0.5)),
+    "iron":      ((250, 650),   (2.0, 3.5), (6.0, 12.0), (13, 18),    (0.0, 2.0)),
+    "diamond":   ((900, 1800),  (3.0, 4.5), (8.0, 13.0), (18, 22),    (4.0, 8.0)),
+    "netherite": ((2000, 3700), (6.0, 8.5), (13.0, 18.0), (22, 25),   (8.0, 12.0)),
+}
+BAND_OF_TIER = {"stone": "stone", "iron": "iron", "diamond": "diamond", "gobber": "diamond",
+                "netherite": "netherite", "gobber_nether": "netherite", "gobber_end": "netherite"}
+# Above netherite each material is set by hand: Allthemodium's ladder, with its alloys on top
+TOP = {  # durability, attack, speed, armor, toughness
+    "allthemodium": (4200, 9.0, 18.0, 26, 13.0),
+    "red_matter": (4400, 9.5, 19.0, 26, 13.0),
+    "awakened_draconium": (4600, 10.0, 19.0, 27, 14.0),
+    "vibranium": (5200, 10.5, 20.0, 28, 14.0),
+    "unobtainium": (6500, 12.0, 22.0, 29, 16.0),
+    "vibranium_allthemodium_alloy": (7000, 12.5, 23.0, 30, 16.0),
+    "unobtainium_allthemodium_alloy": (7500, 13.0, 24.0, 30, 17.0),
+    "unobtainium_vibranium_alloy": (8000, 13.5, 25.0, 31, 17.0),
+}
+STATS = ("dur", "atk", "speed", "armor", "tough")
+
+
+def rebalance(materials):
+    """Puts every authored material on LADDER (or TOP). Changes the specs in place."""
+    bands = {}
+    for mid, s in materials.items():
+        band = BAND_OF_TIER.get(s["tier"])
+        if band:
+            bands.setdefault(band, []).append(mid)
+    for band, mids in bands.items():
+        ranges = LADDER[band]
+        for i, stat in enumerate(STATS):
+            lo, hi = ranges[i]
+            ordered = sorted(mids, key=lambda m: (materials[m][stat], m))
+            n = len(ordered)
+            for rank, mid in enumerate(ordered):
+                # ties share a value: use the rank of the first material with that value
+                first = next(r for r, m in enumerate(ordered) if materials[m][stat] == materials[mid][stat])
+                frac = first / (n - 1) if n > 1 else 0.5
+                value = lo + (hi - lo) * frac
+                materials[mid][stat] = round(value) if stat in ("dur", "armor") else round(value * 2) / 2
+    for mid, values in TOP.items():
+        if mid in materials:
+            for stat, value in zip(STATS, values):
+                materials[mid][stat] = value
+
+
 def material_json(mid, s, ingredient_tag):
     tier_rank = int(TIERS[s["tier"]][1])
     cats = list(s["cats"])
@@ -562,4 +613,5 @@ CAST_RESULTS = {
 import group5  # noqa: E402
 
 group5.add(MATERIALS, FLUIDS, GEM_TAGS, CAST_RESULTS, m)
+rebalance(MATERIALS)
 main()

@@ -36,7 +36,7 @@ Silent Crossroads adds Silent Gear materials for items from other mods. Each one
 | ProjectE / ProjectExpansion / Refined Storage | Dark Matter, Red Matter, Ianthium, Quartz Enriched Iron and Copper |
 | Astral Sorcery, Excessive Utilities, Time Vortex, Twilight Forest | Starmetal, Demon Metal, Enchanted Metal, Evil Infused Iron, Zeiton, Zeiton Steel, Artronic Gold, Dwarf Star Alloy, Wrought Iron |
 
-Their stats sit on a ladder against Silent Gear's own metals: iron-tier metals near iron, diamond-tier near diamond, the endgame ones above tyrian steel, up to the Allthemodium alloys at the top. Netherite-tier and higher materials can also coat other gear. Made with `tools/add_metals.py` and `tools/group5.py`.
+Their stats sit on one ladder built around Silent Gear's own metals (`LADDER` in `tools/add_metals.py`): iron tier 250 to 650 durability, diamond tier 900 to 1800, netherite tier 2000 to 3700 (tyrian steel is 3652), then Allthemodium 4200, Vibranium 5200, Unobtainium 6500 and the Allthemodium alloys up to 8000. Inside a tier, materials keep their order from weakest to strongest. Netherite-tier and higher materials can also coat other gear. Made with `tools/add_metals.py` and `tools/group5.py`.
 
 ### Gems and crystals (crafting table)
 
