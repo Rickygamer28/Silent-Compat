@@ -1,0 +1,22 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.enchanted_weave.desc"
+  },
+  "effects": [
+    {
+      "property_modifiers": {
+        "silentgear:enchantment_value": {
+          "base_multiplier": 0.2,
+          "multiply_damage_ratio": false,
+          "multiply_original_value": true
+        }
+      },
+      "type": "silentgear:number_property_modifier"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.enchanted_weave"
+  }
+}

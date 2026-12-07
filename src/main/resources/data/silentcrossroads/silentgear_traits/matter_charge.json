@@ -1,0 +1,28 @@
+{
+  "conditions": [
+    {
+      "gear_type": "silentgear:harvest_tool",
+      "type": "silentgear:gear_type"
+    }
+  ],
+  "description": {
+    "translate": "trait.silentcrossroads.matter_charge.desc"
+  },
+  "effects": [
+    {
+      "hook": "area_mine",
+      "type": "silentcrossroads:mod_hook",
+      "value_per_level": 1
+    },
+    {
+      "cost": 64,
+      "hook": "emc_repair",
+      "interval_seconds": 5,
+      "type": "silentcrossroads:mod_hook"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.matter_charge"
+  }
+}

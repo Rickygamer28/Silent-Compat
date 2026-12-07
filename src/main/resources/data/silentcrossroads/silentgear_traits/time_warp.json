@@ -1,0 +1,19 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.time_warp.desc"
+  },
+  "effects": [
+    {
+      "amount": 100,
+      "cost": 5,
+      "hook": "time_warp",
+      "interval_seconds": 1,
+      "type": "silentcrossroads:mod_hook"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.time_warp"
+  }
+}

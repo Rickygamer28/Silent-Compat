@@ -115,6 +115,25 @@ def reveal(range_per_level, kind="always"):
     return {"type": f"{NS}:reveal", "range_per_level": range_per_level, "condition": cond(kind)}
 
 
+def hook(name, value=None, amount=None, cost=None, interval=None, effect=None, ids=None):
+    """Our mod_hook effect type (ModHookEffect.java); the hook decides what the numbers mean."""
+    e = {"type": f"{NS}:mod_hook", "hook": name}
+    for k, v in (("value_per_level", value), ("amount", amount), ("cost", cost), ("interval_seconds", interval),
+                 ("effect", effect), ("ids", ids)):
+        if v is not None:
+            e[k] = v
+    return e
+
+
+def energy(capacity, per_durability=0, recharge=None):
+    return hook("energy_storage", value=capacity, cost=per_durability, amount=recharge)
+
+
+def property_mod(prop, multiplier):
+    return {"type": "silentgear:number_property_modifier", "property_modifiers": {prop: {
+        "base_multiplier": multiplier, "multiply_damage_ratio": False, "multiply_original_value": True}}}
+
+
 ARMOR = [{"type": "silentgear:gear_type", "gear_type": "silentgear:armor"}]
 TOOL = [{"type": "silentgear:gear_type", "gear_type": "silentgear:tool"}]
 HARVEST = [{"type": "silentgear:gear_type", "gear_type": "silentgear:harvest_tool"}]
@@ -436,6 +455,88 @@ trait("flock_strike", "Flock Strike", "More knockback", [attr("minecraft:generic
 trait("hungering", "Hungering", "Hits make the target hungry", [target("minecraft:hunger", 3)], conditions=TOOL)
 trait("kinetic", "Kinetic", "Faster mining while sprinting", [ceffect("minecraft:haste", "sprinting")])
 
+# Mod API traits: they call the other mod through ModApis.java and do nothing without it
+trait("aureal_gilding", "Aureal Gilding", "Kills restore Forbidden Arcanus Aureal; +15% XP",
+      [hook("aureal_kill", value=1, amount=0.15)])
+trait("aureal_focus", "Aureal Focus", "Slowly restores Forbidden Arcanus Aureal while held or worn",
+      [hook("aureal_regen", interval=30)])
+trait("aureal_drain", "Aureal Drain", "Each hit spends 1 Aureal for more damage",
+      [hook("aureal_strike", value=0.15, cost=1)], conditions=TOOL)
+trait("vis_attuned", "Vis Attuned", "Repairs by drawing vis from the Thaumaturge aura",
+      [hook("aura_repair", value=1, cost=1, interval=10)])
+trait("void_hunger", "Void Hunger", "Repairs quickly from the aura, but each repair adds flux",
+      [hook("aura_repair", value=2, cost=1, interval=4, amount=0.5)])
+trait("aura_mend", "Aura Mend", "Repairs from the Thaumaturge aura", [hook("aura_repair", value=2, cost=1, interval=6)])
+trait("primal_weave", "Primal Weave", "Repairs slowly from the Thaumaturge aura",
+      [hook("aura_repair", value=1, cost=1, interval=12)])
+trait("ichor_flow", "Ichor Flow", "Repairs from the Thaumaturge aura", [hook("aura_repair", value=1, cost=1, interval=8)])
+trait("primal_aspects", "Primal Aspects", "Each hit applies a random primal aspect: Aer, Terra, Aqua, Ordo or Perditio",
+      [hook("primal_aspects", ids=["minecraft:levitation", "minecraft:slowness", "minecraft:weakness",
+                                   "minecraft:glowing", "minecraft:wither"])], conditions=TOOL)
+trait("overcharge", "Overcharge", "Every 5th hit deals +50% damage per level",
+      [hook("overcharge", value=0.5, amount=5)], conditions=TOOL)
+trait("alienis_cap", "Alienis Cap", "Sneak and jump to blink 4 blocks ahead per level (3 s cooldown)",
+      [hook("blink", value=4, interval=3)])
+trait("spirit_bond", "Spirit Bond", "Your Occultism familiars and summoned spirits deal more damage",
+      [hook("familiar_boost", value=0.15)])
+trait("soul_reaping", "Soul Reaping", "Undead you kill can drop Eidolon soul shards",
+      [hook("soul_shard", value=0.1)], conditions=TOOL)
+trait("constellation", "Constellation", "Your Astral Sorcery attunement grants its effect: Aevitas regeneration, "
+      "Armara resistance, Discidia strength, Evorsio haste, Vicio speed", [hook("constellation")], max_level=2)
+trait("blood_thirst", "Blood Thirst", "Kills fill EvilCraft blood containers you carry (100 mB per level)",
+      [hook("blood_fill", value=100)], conditions=TOOL)
+trait("enchanted_weave", "Enchanted Weave", "More enchantability",
+      [property_mod("silentgear:enchantment_value", 0.2)])
+trait("empowered", "Empowered", "Holds 100k FE per level and spends 100 FE instead of each point of durability",
+      [energy(100000, 100)])
+trait("dark_steel_core", "Dark Steel Core", "Holds 200k FE per level; spends 50 FE instead of durability",
+      [energy(200000, 50)])
+trait("pulse", "Pulse", "Holds 50k FE per level and recharges 20 FE a second per level", [energy(50000, 100, 20)])
+trait("travel_link", "Travel Link", "Right-click a Travel Anchor up to 32 blocks away per level to teleport onto it",
+      [hook("travel_link", value=32, interval=1)])
+trait("soul_binding", "Soul Binding", "Kills can fill an empty Ender IO Soul Vial you carry (25% per level)",
+      [hook("soul_vial", value=0.25)], conditions=TOOL)
+trait("xp_resonance", "XP Resonance", "+25% XP per level from kills, poured into an XP tank you carry if you have one",
+      [hook("xp_bonus", value=0.25, amount=1)], conditions=TOOL)
+trait("ender_pocket", "Ender Pocket", "Mined drops go straight into your inventory", [hook("drops_to_inventory")],
+      conditions=HARVEST, max_level=1)
+trait("static_charge", "Static Charge", "Holds 100k FE per level; each hit spends 400 FE for +10% damage per level",
+      [energy(100000), hook("energy_strike", value=0.1, cost=400)], conditions=TOOL)
+trait("blazing_charge", "Blazing Charge", "Holds 100k FE per level; each hit spends 400 FE to burn the target",
+      [energy(100000), hook("energy_strike", cost=400, amount=3)], conditions=TOOL)
+trait("niotic_charge", "Niotic Charge", "Holds 200k FE per level; spends 50 FE instead of durability",
+      [energy(200000, 50)])
+trait("spirited", "Spirited", "Holds 200k FE per level; Jump Boost and Speed while charged (20 FE a second each)",
+      [energy(200000), hook("energy_effect", cost=20, effect="minecraft:jump_boost"),
+       hook("energy_effect", cost=20, effect="minecraft:speed")])
+trait("nitro", "Nitro", "Holds 300k FE per level; kills spend 500 FE for 10 s of Haste",
+      [energy(300000), hook("kill_effect", cost=500, interval=10, effect="minecraft:haste")], conditions=TOOL)
+trait("energy_core", "Energy Core", "Holds 1M FE per level; spends 250 FE instead of durability", [energy(1000000, 250)])
+trait("shield_capacitor", "Shield Capacitor", "Holds 4M FE per level; armor absorbs 10% of damage per level for "
+      "2,000 FE per point", [energy(4000000, 250), hook("energy_shield", value=0.1, cost=2000)])
+trait("me_link", "ME Link", "Sneak-right-click an ME Interface (or any storage) to bind; mined drops go there",
+      [hook("linked_storage")], conditions=HARVEST, max_level=1)
+trait("rs_link", "RS Link", "Sneak-right-click an RS Interface (or any storage) to bind; mined drops go there",
+      [hook("linked_storage")], conditions=HARVEST, max_level=1)
+trait("matter_charge", "Matter Charge", "Sneak-right-click to switch between 1x1 and 3x3 mining; repairs from "
+      "Klein Stars (64 EMC a point)", [hook("area_mine", value=1), hook("emc_repair", cost=64, interval=5)],
+      conditions=HARVEST)
+trait("matter_collapse", "Matter Collapse", "Sneak-right-click to switch between 1x1, 3x3 and 5x5 mining; repairs "
+      "from Klein Stars", [hook("area_mine", value=2), hook("emc_repair", cost=64, interval=3)], conditions=HARVEST)
+trait("emc_condensing", "EMC Condensing", "Kills add ProjectE EMC (8 per point of the mob's max health per level)",
+      [hook("emc_kill", value=8)], conditions=TOOL)
+trait("temporal", "Temporal", "Mining 8 blocks in quick succession gives 10 s of Haste",
+      [hook("mine_streak", amount=8, interval=10, effect="minecraft:haste")], conditions=HARVEST)
+trait("chronal", "Chronal", "Kills give 8 s of Haste", [hook("kill_effect", interval=8, effect="minecraft:haste")],
+      conditions=TOOL)
+trait("time_warp", "Time Warp", "Sneak-right-click a block to speed it up by 100 ticks per level (crops, furnaces, "
+      "machines); costs 5 durability", [hook("time_warp", amount=100, cost=5, interval=1)])
+trait("essence_harvest", "Essence Harvest", "10% chance per level of an extra essence from mature Mystical "
+      "Agriculture crops", [hook("essence_harvest", value=0.1, amount=6)], conditions=HARVEST, max_level=7)
+trait("soul_siphon", "Soul Siphon", "Kills add half a soul per level to Mystical Agriculture Soul Jars you carry",
+      [hook("soul_jar", value=0.5)], conditions=TOOL)
+trait("mimic", "Mimic", "Repeats the strongest other trait on the gear, up to Mimic's level", [hook("mimic")])
+
 # Silent Gear traits reused where they are exactly the idea
 SG = {"magmatic": "silentgear:magmatic", "fiery": "silentgear:fiery"}
 
@@ -628,62 +729,54 @@ give("conduit", 1, "heart_of_the_sea")
 give("tidecaller", 1, "prismarine_rod", part="rod")
 give("fireproof_core", 1, "netherite_rod", part="rod")
 
-# Ideas that need the other mod's code; listed in the doc, not built yet
-PLANNED = {
-    "deorum": ("Aureal Gilding", "Forbidden Arcanus Aureal", "Kills restore Aureal; +15% XP"),
-    "arcane_crystal": ("Aureal Focus", "Forbidden Arcanus Aureal", "Faster Aureal regeneration"),
-    "corrupted_arcane_crystal": ("Corruption Feed", "Forbidden Arcanus Corruption", "More damage the higher your Corruption"),
-    "thaumium": ("Vis Attuned", "Thaumaturge vis aura", "Repairs by drawing vis from the aura"),
-    "void_metal": ("Void Hunger", "Thaumaturge vis aura and flux", "Fast self-repair that releases flux"),
-    "mithrillium": ("Aura Mend", "Thaumaturge vis aura", "Repairs from the aura"),
-    "primordial_pearl": ("Primal Aspects", "Thaumaturge aspects", "A random primal aspect effect on each hit"),
-    "charged_void_metal": ("Overcharge", "—", "Every 5th hit deals +50% damage"),
-    "rifting": ("Alienis Cap", "—", "Sneak-jump blinks a few blocks"),
-    "spirit_attuned_gem": ("Spirit Bond", "Occultism familiars", "Familiars and summoned spirits are stronger"),
-    "arcane_gold": ("Soul Reaping", "Eidolon soul shards", "Undead drop soul shards"),
-    "celestial_crystal": ("Constellation", "Astral Sorcery attunement", "Effect follows your attuned constellation"),
-    "dark_gem": ("Blood Thirst", "EvilCraft blood", "Kills fill blood containers you carry"),
-    "energetic_alloy": ("Empowered", "Forge Energy", "Holds energy and spends it before durability"),
-    "vibrant_alloy": ("Empowered", "Forge Energy", "Holds energy and spends it before durability"),
-    "dark_steel": ("Dark Steel Core", "Forge Energy", "Holds energy and spends it before durability"),
-    "pulsating_alloy": ("Travel Link", "Ender IO Travel Anchors", "Teleport to a Travel Anchor you look at"),
-    "soularium": ("Soul Binding", "Ender IO Soul Vials", "Kills fill an empty Soul Vial"),
-    "pulsating_crystal": ("Pulse", "Forge Energy", "Recharges energy slowly"),
-    "vibrant_crystal": ("XP Resonance", "Ender IO liquid XP", "More XP, sent to an XP tank you carry"),
-    "ender_crystal": ("Ender Pocket", "—", "Drops go straight into your inventory"),
-    "energized_steel": ("Static Charge", "Powah energy", "Spends energy for extra damage"),
-    "blazing_crystal": ("Blazing Charge", "Powah energy", "Spends energy to set targets on fire"),
-    "niotic_crystal": ("Niotic Charge", "Powah energy", "Spends energy instead of durability"),
-    "spirited_crystal": ("Spirited", "Powah energy", "Jump Boost and speed while charged"),
-    "nitro_crystal": ("Nitro", "Powah energy", "Haste after kills while charged"),
-    "draconium": ("Energy Core", "Draconic Evolution energy", "Holds energy like a Wyvern tool"),
-    "awakened_draconium": ("Shield Capacitor", "Draconic Evolution shield", "A small energy shield absorbs hits"),
-    "fluix": ("ME Link", "AE2 network", "Mined blocks go into your ME network"),
-    "quartz_enriched_iron": ("RS Link", "Refined Storage network", "Mined blocks go into your RS network"),
-    "dark_matter": ("Matter Charge", "ProjectE charge key and EMC", "Charge modes; repairs from Klein Stars"),
-    "red_matter": ("Matter Collapse", "ProjectE charge key and EMC", "Charge modes up to 3x3; repairs from Klein Stars"),
-    "ianthium": ("EMC Condensing", "ProjectE EMC", "Kills add EMC"),
-    "zeiton": ("Temporal", "Time Vortex energy", "Haste after mining a run of blocks"),
-    "artron_crystal": ("Chronal", "Time Vortex artron", "Haste after each kill"),
-    "time_crystal": ("Time Warp", "Just Dire Things time fluid", "Speed up a crop or machine"),
-    "inferium": ("Essence Harvest", "Mystical Agriculture crops", "Extra essence from MA crops of its tier"),
-    "prudentium": ("Essence Harvest", "Mystical Agriculture crops", "Extra essence from MA crops of its tier"),
-    "tertium": ("Essence Harvest", "Mystical Agriculture crops", "Extra essence from MA crops of its tier"),
-    "imperium": ("Essence Harvest", "Mystical Agriculture crops", "Extra essence from MA crops of its tier"),
-    "supremium": ("Essence Harvest", "Mystical Agriculture crops", "Extra essence from MA crops of its tier"),
-    "awakened_supremium": ("Awakened Harvest", "Mystical Agriculture crops", "Essence Harvest 2"),
-    "insanium": ("Insane Harvest", "Mystical Agradditions crops", "Essence Harvest 3"),
-    "soulium": ("Soul Siphon", "Mystical Agriculture Soul Jars", "Kills fill Soul Jars you carry"),
-    "mithminite_handle": ("Primal Weave", "Thaumaturge vis aura", "Repairs from the aura"),
-    "mithminite_fabric": ("Primal Weave", "Thaumaturge vis aura", "Repairs from the aura"),
-    "adaminite_fabric": ("Primal Weave", "Thaumaturge vis aura", "Repairs from the aura"),
-    "ichor_cloth": ("Ichor Flow", "Thaumaturge vis aura", "Repairs from the aura"),
-    "ichorcloth_rod": ("Ichor Flow", "Thaumaturge vis aura", "Repairs from the aura"),
-    "enchanted_string": ("Enchanted Weave", "—", "More enchantability"),
-    "enchanted_fabric": ("Enchanted Weave", "—", "More enchantability"),
-    "enchanted_metal": ("Enchanted Weave", "\u2014", "More enchantability"),
-    "mimicream": ("Mimic", "—", "Copies a trait from the other main material"),
-}
+# Mod API traits
+give("aureal_gilding", 2, "deorum")
+give("aureal_focus", 1, "arcane_crystal")
+give("aureal_drain", 1, "corrupted_arcane_crystal")
+give("vis_attuned", 1, "thaumium")
+give("void_hunger", 2, "void_metal")
+give("aura_mend", 2, "mithrillium")
+give("primal_weave", 1, "mithminite_handle", "mithminite_fabric", "adaminite_fabric")
+give("ichor_flow", 1, "ichor_cloth", "ichorcloth_rod")
+give("primal_aspects", 2, "primordial_pearl")
+give("overcharge", 1, "charged_void_metal")
+give("alienis_cap", 1, "rifting")
+give("spirit_bond", 1, "spirit_attuned_gem")
+give("soul_reaping", 1, "arcane_gold")
+give("constellation", 1, "celestial_crystal")
+give("blood_thirst", 1, "dark_gem")
+give("enchanted_weave", 1, "enchanted_string", "enchanted_fabric", "enchanted_metal")
+give("empowered", 1, "energetic_alloy")
+give("empowered", 2, "vibrant_alloy")
+give("dark_steel_core", 1, "dark_steel")
+give("pulse", 1, "pulsating_crystal")
+give("travel_link", 1, "pulsating_alloy")
+give("soul_binding", 1, "soularium")
+give("xp_resonance", 1, "vibrant_crystal")
+give("ender_pocket", 1, "ender_crystal")
+give("static_charge", 1, "energized_steel")
+give("blazing_charge", 1, "blazing_crystal")
+give("niotic_charge", 1, "niotic_crystal")
+give("spirited", 1, "spirited_crystal")
+give("nitro", 1, "nitro_crystal")
+give("energy_core", 1, "draconium")
+give("shield_capacitor", 1, "awakened_draconium")
+give("me_link", 1, "fluix")
+give("rs_link", 1, "quartz_enriched_iron")
+give("matter_charge", 1, "dark_matter")
+give("matter_collapse", 1, "red_matter")
+give("emc_condensing", 1, "ianthium")
+give("temporal", 1, "zeiton")
+give("chronal", 1, "artron_crystal")
+give("time_warp", 1, "time_crystal")
+for lvl, mat in enumerate(("inferium", "prudentium", "tertium", "imperium", "supremium", "awakened_supremium",
+                           "insanium"), start=1):
+    give("essence_harvest", lvl, mat)
+give("soul_siphon", 1, "soulium")
+give("mimic", 1, "mimicream")
+
+# Ideas not built yet, listed in the doc
+PLANNED = {}
 
 
 def write(path, obj):
@@ -709,6 +802,12 @@ def main():
         })
         lang[f"trait.{NS}.{tid}"] = t["name"]
         lang[f"trait.{NS}.{tid}.desc"] = t["desc"]
+    lang.update({
+        "message.silentcrossroads.link_set": "Mined drops will go to %s at %s",
+        "message.silentcrossroads.link_no_storage": "That block can't hold items",
+        "message.silentcrossroads.area_mine": "Area mining: %sx%s",
+        "tooltip.silentcrossroads.energy": "Energy: %s / %s FE",
+    })
     write(f"assets/{NS}/lang/en_us.json", lang)
     # entity tags
     for name, ids in ENTITY_TAGS.items():

@@ -1,0 +1,17 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.aureal_focus.desc"
+  },
+  "effects": [
+    {
+      "hook": "aureal_regen",
+      "interval_seconds": 30,
+      "type": "silentcrossroads:mod_hook"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.aureal_focus"
+  }
+}

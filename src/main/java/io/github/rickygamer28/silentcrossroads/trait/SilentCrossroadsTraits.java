@@ -38,6 +38,9 @@ public final class SilentCrossroadsTraits {
     public static final Supplier<TraitEffectType<RevealEffect>> REVEAL = register(
             "reveal", RevealEffect.CODEC, RevealEffect.STREAM_CODEC,
             "Makes nearby mobs glow");
+    public static final Supplier<TraitEffectType<ModHookEffect>> MOD_HOOK = register(
+            "mod_hook", ModHookEffect.CODEC, ModHookEffect.STREAM_CODEC,
+            "Hooks into another mod or a game event: energy, kills, mining, vis, Aureal, EMC and more");
 
     private SilentCrossroadsTraits() {}
 

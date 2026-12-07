@@ -1,0 +1,23 @@
+{
+  "conditions": [
+    {
+      "gear_type": "silentgear:harvest_tool",
+      "type": "silentgear:gear_type"
+    }
+  ],
+  "description": {
+    "translate": "trait.silentcrossroads.essence_harvest.desc"
+  },
+  "effects": [
+    {
+      "amount": 6,
+      "hook": "essence_harvest",
+      "type": "silentcrossroads:mod_hook",
+      "value_per_level": 0.1
+    }
+  ],
+  "max_level": 7,
+  "name": {
+    "translate": "trait.silentcrossroads.essence_harvest"
+  }
+}

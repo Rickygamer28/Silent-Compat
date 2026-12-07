@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    {
+      "gear_type": "silentgear:harvest_tool",
+      "type": "silentgear:gear_type"
+    }
+  ],
+  "description": {
+    "translate": "trait.silentcrossroads.me_link.desc"
+  },
+  "effects": [
+    {
+      "hook": "linked_storage",
+      "type": "silentcrossroads:mod_hook"
+    }
+  ],
+  "max_level": 1,
+  "name": {
+    "translate": "trait.silentcrossroads.me_link"
+  }
+}

@@ -1,0 +1,332 @@
+package io.github.rickygamer28.silentcrossroads.trait;
+
+import io.github.rickygamer28.silentcrossroads.compat.ModApis;
+import io.github.rickygamer28.silentcrossroads.trait.ModHookEffect.Hook;
+import io.github.rickygamer28.silentcrossroads.trait.TraitScan.Found;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEvent;
+import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.BlockDropsEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+
+import java.util.Iterator;
+import java.util.List;
+import java.util.Optional;
+
+/** The {@link ModHookEffect} hooks that run on game events: kills, block drops, mining, right-clicks, jumps. */
+public final class TraitEvents {
+    private static final ThreadLocal<Boolean> AREA_MINING = ThreadLocal.withInitial(() -> false);
+    private static final String STREAK_TIME = "silentcrossroads_streak_time";
+    private static final String STREAK_COUNT = "silentcrossroads_streak_count";
+    private static final String BLINK_TIME = "silentcrossroads_blink";
+
+    private TraitEvents() {}
+
+    // ------------------------------------------------------------------ kills
+
+    @SubscribeEvent
+    public static void onDeath(LivingDeathEvent event) {
+        if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
+        LivingEntity killed = event.getEntity();
+        ItemStack weapon = player.getMainHandItem();
+        var random = player.getRandom();
+
+        for (Found f : TraitScan.find(weapon, Hook.KILL_EFFECT)) {
+            if (f.effect().effect().isEmpty() || !GearEnergy.spend(weapon, f.effect().cost())) continue;
+            player.addEffect(new MobEffectInstance(f.effect().effect().get(),
+                    Math.max(20, f.effect().interval() * 20), f.level() - 1));
+        }
+        for (Found f : TraitScan.find(weapon, Hook.AUREAL_KILL)) {
+            ModApis.ForbiddenArcanus.addAureal(player, Math.max(1, Math.round(f.value())));
+        }
+        for (Found f : TraitScan.find(weapon, Hook.SOUL_VIAL)) {
+            if (random.nextFloat() < f.value()) ModApis.EnderIO.fillSoulVial(player, killed);
+        }
+        for (Found f : TraitScan.find(weapon, Hook.SOUL_JAR)) {
+            ModApis.MysticalAgriculture.addSouls(player, killed, f.value());
+        }
+        for (Found f : TraitScan.find(weapon, Hook.SOUL_SHARD)) {
+            if (killed.getType().is(EntityTypeTags.UNDEAD) && random.nextFloat() < f.value()) {
+                ModApis.eidolonSoulShard().ifPresent(item -> killed.spawnAtLocation(new ItemStack(item)));
+            }
+        }
+        for (Found f : TraitScan.find(weapon, Hook.BLOOD_FILL)) {
+            ModApis.fluid("evilcraft:blood").ifPresent(blood -> fill(player, blood, Math.round(f.value())));
+        }
+        for (Found f : TraitScan.find(weapon, Hook.EMC_KILL)) {
+            ModApis.ProjectE.addEmc(player, (long) (f.value() * killed.getMaxHealth()));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onExperience(LivingExperienceDropEvent event) {
+        Player player = event.getAttackingPlayer();
+        if (player == null || player.level().isClientSide) return;
+        ItemStack weapon = player.getMainHandItem();
+        List<Found> xp = TraitScan.find(weapon, Hook.XP_BONUS);
+        float bonus = TraitScan.total(xp);
+        for (Found f : TraitScan.find(weapon, Hook.AUREAL_KILL)) bonus += f.effect().amount();
+        int base = event.getDroppedExperience();
+        int extra = Math.round(base * bonus);
+        if (extra <= 0) return;
+        boolean toTank = xp.stream().anyMatch(f -> f.effect().amount() > 0);
+        if (toTank) {
+            Optional<Fluid> fluid = ModApis.experienceFluid();
+            if (fluid.isPresent()) {
+                int filled = fill(player, fluid.get(), extra * 20);
+                extra -= filled / 20;
+            }
+        }
+        event.setDroppedExperience(base + extra);
+    }
+
+    /** Puts fluid into tanks and containers in the inventory; returns how much went in. */
+    private static int fill(Player player, Fluid fluid, int millibuckets) {
+        if (millibuckets <= 0) return 0;
+        var inv = player.getInventory();
+        int remaining = millibuckets;
+        for (int slot = 0; slot < inv.items.size() && remaining > 0; slot++) {
+            ItemStack stack = inv.items.get(slot);
+            if (stack.isEmpty() || stack.getCount() != 1) continue;
+            IFluidHandlerItem handler = stack.getCapability(Capabilities.FluidHandler.ITEM);
+            if (handler == null) continue;
+            int filled = handler.fill(new FluidStack(fluid, remaining), IFluidHandler.FluidAction.EXECUTE);
+            if (filled > 0) {
+                inv.items.set(slot, handler.getContainer());
+                remaining -= filled;
+            }
+        }
+        return millibuckets - remaining;
+    }
+
+    // ------------------------------------------------------------------ damage dealt by Occultism familiars
+
+    @SubscribeEvent
+    public static void onDamage(LivingIncomingDamageEvent event) {
+        Entity attacker = event.getSource().getEntity();
+        if (attacker == null || attacker instanceof Player || attacker.level().isClientSide) return;
+        Player owner = ModApis.Occultism.owner(attacker);
+        if (owner == null) return;
+        float bonus = TraitScan.total(TraitScan.equipped(owner, Hook.FAMILIAR_BOOST));
+        if (bonus > 0) event.setAmount(event.getAmount() * (1f + bonus));
+    }
+
+    // ------------------------------------------------------------------ block drops
+
+    @SubscribeEvent
+    public static void onBlockDrops(BlockDropsEvent event) {
+        if (!(event.getBreaker() instanceof ServerPlayer player)) return;
+        ItemStack tool = event.getTool();
+        ServerLevel level = event.getLevel();
+        BlockState state = event.getState();
+        BlockPos pos = event.getPos();
+
+        for (Found f : TraitScan.find(tool, Hook.ESSENCE_HARVEST)) {
+            int tier = ModApis.MysticalAgriculture.cropTier(state.getBlock());
+            if (tier <= 0 || tier > Math.round(f.effect().amount())) continue;
+            if (!(state.getBlock() instanceof CropBlock crop) || !crop.isMaxAge(state)) continue;
+            if (level.random.nextFloat() >= f.value()) continue;
+            ItemStack essence = ModApis.MysticalAgriculture.cropEssence(state.getBlock());
+            if (!essence.isEmpty()) {
+                event.getDrops().add(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, essence));
+            }
+        }
+
+        if (!TraitScan.find(tool, Hook.LINKED_STORAGE).isEmpty()) {
+            GlobalPos link = tool.get(ModComponents.STORAGE_LINK.get());
+            if (link != null && link.dimension() == level.dimension() && level.isLoaded(link.pos())) {
+                IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, link.pos(), null);
+                if (handler != null) insertDrops(event.getDrops(), handler);
+            }
+        }
+
+        if (!TraitScan.find(tool, Hook.DROPS_TO_INVENTORY).isEmpty()) {
+            Iterator<ItemEntity> it = event.getDrops().iterator();
+            while (it.hasNext()) {
+                ItemEntity drop = it.next();
+                ItemStack stack = drop.getItem().copy();
+                player.getInventory().add(stack);
+                if (stack.isEmpty()) it.remove();
+                else drop.setItem(stack);
+            }
+        }
+    }
+
+    private static void insertDrops(List<ItemEntity> drops, IItemHandler handler) {
+        Iterator<ItemEntity> it = drops.iterator();
+        while (it.hasNext()) {
+            ItemEntity drop = it.next();
+            ItemStack rest = ItemHandlerHelper.insertItemStacked(handler, drop.getItem().copy(), false);
+            if (rest.isEmpty()) it.remove();
+            else drop.setItem(rest);
+        }
+    }
+
+    // ------------------------------------------------------------------ mining
+
+    @SubscribeEvent
+    public static void onBreak(BlockEvent.BreakEvent event) {
+        if (!(event.getPlayer() instanceof ServerPlayer player) || AREA_MINING.get()) return;
+        ItemStack tool = player.getMainHandItem();
+
+        for (Found f : TraitScan.find(tool, Hook.MINE_STREAK)) {
+            if (f.effect().effect().isEmpty()) continue;
+            CompoundTag data = player.getPersistentData();
+            long now = player.level().getGameTime();
+            int count = now - data.getLong(STREAK_TIME) <= 60 ? data.getInt(STREAK_COUNT) + 1 : 1;
+            data.putLong(STREAK_TIME, now);
+            if (count >= Math.max(2, Math.round(f.effect().amount()))) {
+                player.addEffect(new MobEffectInstance(f.effect().effect().get(),
+                        Math.max(20, f.effect().interval() * 20), f.level() - 1));
+                count = 0;
+            }
+            data.putInt(STREAK_COUNT, count);
+        }
+
+        List<Found> area = TraitScan.find(tool, Hook.AREA_MINE);
+        if (area.isEmpty()) return;
+        int radius = Math.min(tool.getOrDefault(ModComponents.MINE_RADIUS.get(), 0), maxRadius(area));
+        if (radius <= 0) return;
+        HitResult hit = player.pick(player.blockInteractionRange(), 1f, false);
+        Direction face = hit instanceof BlockHitResult b ? b.getDirection() : Direction.UP;
+        BlockPos center = event.getPos();
+        ServerLevel level = player.serverLevel();
+        AREA_MINING.set(true);
+        try {
+            for (int a = -radius; a <= radius; a++) {
+                for (int b = -radius; b <= radius; b++) {
+                    if (a == 0 && b == 0) continue;
+                    BlockPos p = switch (face.getAxis()) {
+                        case X -> center.offset(0, a, b);
+                        case Y -> center.offset(a, 0, b);
+                        case Z -> center.offset(a, b, 0);
+                    };
+                    BlockState s = level.getBlockState(p);
+                    if (s.isAir() || s.getDestroySpeed(level, p) < 0 || !tool.isCorrectToolForDrops(s)) continue;
+                    if (tool.isEmpty()) return;
+                    player.gameMode.destroyBlock(p);
+                }
+            }
+        } finally {
+            AREA_MINING.set(false);
+        }
+    }
+
+    private static int maxRadius(List<Found> area) {
+        int max = 0;
+        for (Found f : area) max = Math.max(max, Math.round(f.effect().value()));
+        return max;
+    }
+
+    // ------------------------------------------------------------------ right-click in the air
+
+    @SubscribeEvent
+    public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
+        Player player = event.getEntity();
+        ItemStack stack = event.getItemStack();
+        Level level = player.level();
+
+        if (player.isShiftKeyDown()) {
+            List<Found> area = TraitScan.find(stack, Hook.AREA_MINE);
+            if (area.isEmpty()) return;
+            if (!level.isClientSide) {
+                int max = maxRadius(area);
+                int radius = (stack.getOrDefault(ModComponents.MINE_RADIUS.get(), 0) + 1) % (max + 1);
+                stack.set(ModComponents.MINE_RADIUS.get(), radius);
+                int size = radius * 2 + 1;
+                player.displayClientMessage(Component.translatable("message.silentcrossroads.area_mine", size, size), true);
+            }
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            return;
+        }
+
+        List<Found> travel = TraitScan.find(stack, Hook.TRAVEL_LINK);
+        if (travel.isEmpty() || player.getCooldowns().isOnCooldown(stack.getItem())) return;
+        float range = TraitScan.total(travel);
+        HitResult hit = player.pick(range, 1f, false);
+        if (!(hit instanceof BlockHitResult blockHit) || hit.getType() != HitResult.Type.BLOCK) return;
+        BlockPos anchor = blockHit.getBlockPos();
+        if (!ModApis.EnderIO.isTravelAnchor(level.getBlockState(anchor).getBlock())) return;
+        BlockPos feet = anchor.above();
+        if (!level.getBlockState(feet).getCollisionShape(level, feet).isEmpty()
+                || !level.getBlockState(feet.above()).getCollisionShape(level, feet.above()).isEmpty()) {
+            return;
+        }
+        if (player instanceof ServerPlayer server) {
+            server.teleportTo(feet.getX() + 0.5, feet.getY(), feet.getZ() + 0.5);
+            server.fallDistance = 0f;
+            level.playSound(null, feet, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1f, 1f);
+            int cooldown = travel.stream().mapToInt(f -> f.effect().interval()).max().orElse(1);
+            player.getCooldowns().addCooldown(stack.getItem(), Math.max(10, cooldown * 20));
+        }
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.SUCCESS);
+    }
+
+    // ------------------------------------------------------------------ sneak-jump blink
+
+    @SubscribeEvent
+    public static void onJump(LivingEvent.LivingJumpEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || !player.isShiftKeyDown()) return;
+        List<Found> blink = TraitScan.equipped(player, Hook.BLINK);
+        if (blink.isEmpty()) return;
+        CompoundTag data = player.getPersistentData();
+        long now = player.level().getGameTime();
+        int cooldown = blink.stream().mapToInt(f -> f.effect().interval()).max().orElse(5);
+        if (data.contains(BLINK_TIME) && now - data.getLong(BLINK_TIME) < cooldown * 20L) return;
+
+        float distance = Math.min(16f, TraitScan.total(blink));
+        Vec3 look = player.getLookAngle();
+        Vec3 dir = new Vec3(look.x, 0, look.z);
+        if (dir.lengthSqr() < 1.0E-4) return;
+        dir = dir.normalize();
+        Vec3 start = player.position();
+        for (float d = distance; d >= 1f; d -= 0.5f) {
+            Vec3 dest = start.add(dir.scale(d));
+            AABB box = player.getBoundingBox().move(dest.subtract(start));
+            if (player.level().noCollision(player, box)) {
+                player.teleportTo(dest.x, dest.y, dest.z);
+                player.fallDistance = 0f;
+                player.level().playSound(null, player.blockPosition(), SoundEvents.ENDERMAN_TELEPORT,
+                        SoundSource.PLAYERS, 0.6f, 1.4f);
+                data.putLong(BLINK_TIME, now);
+                return;
+            }
+        }
+    }
+}

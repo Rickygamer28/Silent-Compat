@@ -1,0 +1,16 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.mimic.desc"
+  },
+  "effects": [
+    {
+      "hook": "mimic",
+      "type": "silentcrossroads:mod_hook"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.mimic"
+  }
+}

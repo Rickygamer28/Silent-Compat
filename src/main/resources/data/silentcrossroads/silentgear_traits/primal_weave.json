@@ -1,0 +1,19 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.primal_weave.desc"
+  },
+  "effects": [
+    {
+      "cost": 1,
+      "hook": "aura_repair",
+      "interval_seconds": 12,
+      "type": "silentcrossroads:mod_hook",
+      "value_per_level": 1
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.primal_weave"
+  }
+}

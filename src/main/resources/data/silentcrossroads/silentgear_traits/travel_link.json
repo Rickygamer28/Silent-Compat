@@ -1,0 +1,18 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.travel_link.desc"
+  },
+  "effects": [
+    {
+      "hook": "travel_link",
+      "interval_seconds": 1,
+      "type": "silentcrossroads:mod_hook",
+      "value_per_level": 32
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.travel_link"
+  }
+}

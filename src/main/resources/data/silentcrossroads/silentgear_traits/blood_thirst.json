@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "gear_type": "silentgear:tool",
+      "type": "silentgear:gear_type"
+    }
+  ],
+  "description": {
+    "translate": "trait.silentcrossroads.blood_thirst.desc"
+  },
+  "effects": [
+    {
+      "hook": "blood_fill",
+      "type": "silentcrossroads:mod_hook",
+      "value_per_level": 100
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.blood_thirst"
+  }
+}

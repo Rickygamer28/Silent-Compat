@@ -1,0 +1,357 @@
+package io.github.rickygamer28.silentcrossroads.trait;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.github.rickygamer28.silentcrossroads.compat.ModApis;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.silentchaos512.gear.api.traits.TraitActionContext;
+import net.silentchaos512.gear.api.traits.TraitEffect;
+import net.silentchaos512.gear.api.traits.TraitEffectType;
+import net.silentchaos512.gear.api.traits.TraitInstance;
+import net.silentchaos512.gear.gear.trait.Trait;
+import net.silentchaos512.gear.util.TraitHelper;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
+
+/**
+ * Traits that hook into another mod or into game events. {@link #hook} picks the behaviour; the other fields are
+ * its numbers. Hooks that need a game event (kills, block drops, jumps...) are handled in {@link TraitEvents}; the
+ * rest happen here. Anything that calls another mod goes through {@link ModApis}, which does nothing when that mod
+ * isn't installed.
+ */
+public class ModHookEffect extends TraitEffect {
+    public static final MapCodec<ModHookEffect> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+            Hook.CODEC.fieldOf("hook").forGetter(ModHookEffect::hook),
+            Codec.FLOAT.optionalFieldOf("value_per_level", 0f).forGetter(ModHookEffect::value),
+            Codec.FLOAT.optionalFieldOf("amount", 0f).forGetter(ModHookEffect::amount),
+            Codec.INT.optionalFieldOf("cost", 0).forGetter(ModHookEffect::cost),
+            Codec.INT.optionalFieldOf("interval_seconds", 0).forGetter(ModHookEffect::interval),
+            BuiltInRegistries.MOB_EFFECT.holderByNameCodec().optionalFieldOf("effect").forGetter(e -> e.effect),
+            Codec.STRING.listOf().optionalFieldOf("ids", List.of()).forGetter(ModHookEffect::ids)
+    ).apply(i, ModHookEffect::new));
+    public static final StreamCodec<RegistryFriendlyByteBuf, ModHookEffect> STREAM_CODEC =
+            ByteBufCodecs.fromCodecWithRegistries(CODEC.codec());
+
+    private static final String OVERCHARGE_KEY = "silentcrossroads_overcharge";
+
+    private final Hook hook;
+    private final float value;
+    private final float amount;
+    private final int cost;
+    private final int interval;
+    private final Optional<Holder<MobEffect>> effect;
+    private final List<String> ids;
+
+    public ModHookEffect(Hook hook, float value, float amount, int cost, int interval,
+                         Optional<Holder<MobEffect>> effect, List<String> ids) {
+        this.hook = hook;
+        this.value = value;
+        this.amount = amount;
+        this.cost = cost;
+        this.interval = interval;
+        this.effect = effect;
+        this.ids = ids;
+    }
+
+    public Hook hook() { return hook; }
+    public float value() { return value; }
+    public float amount() { return amount; }
+    public int cost() { return cost; }
+    public int interval() { return interval; }
+    public Optional<Holder<MobEffect>> effect() { return effect; }
+    public List<String> ids() { return ids; }
+
+    @Override
+    public TraitEffectType<?> type() {
+        return SilentCrossroadsTraits.MOD_HOOK.get();
+    }
+
+    // ------------------------------------------------------------------ every tick while in the inventory
+
+    @Override
+    public void onUpdate(TraitActionContext context, boolean isEquipped) {
+        Player player = context.player();
+        ItemStack gear = context.gear();
+        if (player == null || player.level().isClientSide) return;
+        Level level = player.level();
+        int lvl = Math.max(1, context.traitLevel());
+        boolean second = player.tickCount % 20 == 0;
+        switch (hook) {
+            case ENERGY_STORAGE -> {
+                if (second && amount > 0) GearEnergy.receive(gear, Math.round(amount * lvl));
+            }
+            case ENERGY_EFFECT -> {
+                if (second && isEquipped && effect.isPresent() && GearEnergy.spend(gear, cost)) {
+                    player.addEffect(new MobEffectInstance(effect.get(), 60, lvl - 1, true, false, true));
+                }
+            }
+            case AURA_REPAIR -> {
+                if (!gear.isDamaged() || player.tickCount % every(lvl) != 0) return;
+                BlockPos pos = player.blockPosition();
+                if (ModApis.Thaumaturge.drainVis(level, pos, cost) >= cost * 0.99f) {
+                    repair(gear, Math.max(1, Math.round(value)));
+                    if (amount > 0) ModApis.Thaumaturge.addFlux(level, pos, amount);
+                }
+            }
+            case EMC_REPAIR -> {
+                if (!gear.isDamaged() || player.tickCount % every(1) != 0) return;
+                if (ModApis.ProjectE.drainKleinStars(player, (long) cost * lvl) >= (long) cost * lvl) {
+                    repair(gear, lvl);
+                }
+            }
+            case AUREAL_REGEN -> {
+                if (isEquipped && player.tickCount % every(lvl) == 0) ModApis.ForbiddenArcanus.addAureal(player, 1);
+            }
+            case CONSTELLATION -> {
+                if (!second || !isEquipped) return;
+                ModApis.AstralSorcery.attunedEffect(player).ifPresent(holder ->
+                        player.addEffect(new MobEffectInstance(holder, 60, lvl - 1, true, false, true)));
+            }
+            case MIMIC -> forEachMimicked(context, (other, ctx) -> other.onUpdate(ctx, isEquipped));
+            default -> {
+            }
+        }
+    }
+
+    private int every(int level) {
+        return Math.max(20, interval * 20 / Math.max(1, level));
+    }
+
+    private static void repair(ItemStack gear, int points) {
+        gear.setDamageValue(Math.max(0, gear.getDamageValue() - points));
+    }
+
+    // ------------------------------------------------------------------ hitting
+
+    @Override
+    public float onAttackEntity(TraitActionContext context, LivingEntity target, float baseValue) {
+        Player player = context.player();
+        if (player == null || player.level().isClientSide) return baseValue;
+        int lvl = Math.max(1, context.traitLevel());
+        ItemStack gear = context.gear();
+        return switch (hook) {
+            case ENERGY_STRIKE -> {
+                if (!GearEnergy.spend(gear, cost)) yield baseValue;
+                if (amount > 0) target.igniteForSeconds(amount * lvl);
+                yield baseValue * (1f + value * lvl);
+            }
+            case AUREAL_STRIKE -> ModApis.ForbiddenArcanus.spendAureal(player, cost)
+                    ? baseValue * (1f + value * lvl) : baseValue;
+            case OVERCHARGE -> {
+                CompoundTag data = player.getPersistentData();
+                int hits = data.getInt(OVERCHARGE_KEY) + 1;
+                int every = Math.max(2, Math.round(amount));
+                data.putInt(OVERCHARGE_KEY, hits % every);
+                yield hits >= every ? baseValue * (1f + value * lvl) : baseValue;
+            }
+            case PRIMAL_ASPECTS -> {
+                if (!ids.isEmpty()) {
+                    String id = ids.get(player.getRandom().nextInt(ids.size()));
+                    BuiltInRegistries.MOB_EFFECT.getHolder(ResourceLocation.parse(id)).ifPresent(h ->
+                            target.addEffect(new MobEffectInstance(h, 60 * lvl, 0), player));
+                }
+                yield baseValue;
+            }
+            case MIMIC -> {
+                float[] value = {baseValue};
+                forEachMimicked(context, (other, ctx) -> value[0] = other.onAttackEntity(ctx, target, value[0]));
+                yield value[0];
+            }
+            default -> baseValue;
+        };
+    }
+
+    // ------------------------------------------------------------------ durability
+
+    @Override
+    public int onDurabilityDamage(TraitActionContext context, int damageTaken) {
+        if (hook == Hook.ENERGY_STORAGE && cost > 0 && damageTaken > 0
+                && GearEnergy.spend(context.gear(), cost * damageTaken)) {
+            return 0;
+        }
+        if (hook == Hook.MIMIC) {
+            int[] value = {damageTaken};
+            forEachMimicked(context, (other, ctx) -> value[0] = other.onDurabilityDamage(ctx, value[0]));
+            return value[0];
+        }
+        return damageTaken;
+    }
+
+    // ------------------------------------------------------------------ armor
+
+    @Override
+    public float onEntityIncomingDamage(ItemStack armor, int traitLevel, LivingEntity target, DamageSource source,
+                                        float amountIn, float originalAmount) {
+        if (target.level().isClientSide) return amountIn;
+        if (hook == Hook.ENERGY_SHIELD) {
+            float absorbed = amountIn * Math.min(0.8f, value * traitLevel);
+            int energy = Math.round(absorbed * cost);
+            if (absorbed > 0 && GearEnergy.spend(armor, energy)) return amountIn - absorbed;
+        }
+        if (hook == Hook.MIMIC) {
+            Trait mimic = findMimicTrait(armor);
+            float result = amountIn;
+            for (TraitInstance other : mimicked(armor, mimic)) {
+                int lvl = Math.min(other.getLevel(), traitLevel);
+                for (TraitEffect e : other.getTrait().getEffects()) {
+                    result = e.onEntityIncomingDamage(armor, lvl, target, source, result, originalAmount);
+                }
+            }
+            return result;
+        }
+        return amountIn;
+    }
+
+    @Override
+    public void onGetAttributeModifiers(TraitActionContext context, ItemAttributeModifiers.Builder builder) {
+        if (hook == Hook.MIMIC) {
+            forEachMimicked(context, (other, ctx) -> other.onGetAttributeModifiers(ctx, builder));
+        }
+    }
+
+    // ------------------------------------------------------------------ right-clicking a block
+
+    @Override
+    public InteractionResult onItemUse(UseOnContext context, int traitLevel) {
+        Player player = context.getPlayer();
+        Level level = context.getLevel();
+        if (player == null || !player.isShiftKeyDown()) return InteractionResult.PASS;
+        BlockPos pos = context.getClickedPos();
+        ItemStack gear = context.getItemInHand();
+        switch (hook) {
+            case LINKED_STORAGE -> {
+                if (level.isClientSide) return InteractionResult.SUCCESS;
+                if (level.getCapability(Capabilities.ItemHandler.BLOCK, pos, context.getClickedFace()) == null) {
+                    player.displayClientMessage(Component.translatable("message.silentcrossroads.link_no_storage"), true);
+                    return InteractionResult.FAIL;
+                }
+                gear.set(ModComponents.STORAGE_LINK.get(), GlobalPos.of(level.dimension(), pos));
+                player.displayClientMessage(Component.translatable("message.silentcrossroads.link_set",
+                        level.getBlockState(pos).getBlock().getName(), pos.toShortString()), true);
+                return InteractionResult.SUCCESS;
+            }
+            case TIME_WARP -> {
+                if (player.getCooldowns().isOnCooldown(gear.getItem())) return InteractionResult.PASS;
+                if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
+                int ticks = Math.round(amount) * Math.max(1, traitLevel);
+                accelerate(server, pos, ticks);
+                gear.hurtAndBreak(Math.max(1, cost), player, LivingEntity.getSlotForHand(context.getHand()));
+                player.getCooldowns().addCooldown(gear.getItem(), Math.max(10, interval * 20));
+                return InteractionResult.SUCCESS;
+            }
+            default -> {
+                return InteractionResult.PASS;
+            }
+        }
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static void accelerate(ServerLevel level, BlockPos pos, int ticks) {
+        BlockState state = level.getBlockState(pos);
+        BlockEntity be = level.getBlockEntity(pos);
+        BlockEntityTicker ticker = be == null ? null : state.getTicker(level, (BlockEntityType) be.getType());
+        for (int t = 0; t < ticks; t++) {
+            state = level.getBlockState(pos);
+            if (ticker != null && !be.isRemoved()) ticker.tick(level, pos, state, be);
+            // Random ticks happen about once every 68 game ticks, so one in 68 here too.
+            if (state.isRandomlyTicking() && level.random.nextInt(68) == 0) state.randomTick(level, pos, level.random);
+        }
+    }
+
+    // ------------------------------------------------------------------ Mimic: repeats the strongest other trait
+
+    private interface MimicAction {
+        void run(TraitEffect other, TraitActionContext context);
+    }
+
+    private void forEachMimicked(TraitActionContext context, MimicAction action) {
+        ItemStack gear = context.gear();
+        for (TraitInstance other : mimicked(gear, context.trait())) {
+            int lvl = Math.min(other.getLevel(), Math.max(1, context.traitLevel()));
+            TraitActionContext ctx = new TraitActionContext(context.player(), other.getTrait(), lvl, gear);
+            for (TraitEffect e : other.getTrait().getEffects()) action.run(e, ctx);
+        }
+    }
+
+    /** The one other trait Mimic copies: the highest level trait on the gear that is not a Mimic itself. */
+    private static List<TraitInstance> mimicked(ItemStack gear, Trait mimic) {
+        TraitInstance best = null;
+        for (TraitInstance t : TraitHelper.getTraits(gear)) {
+            if (!t.isValid() || t.getTrait() == mimic || isMimic(t.getTrait())) continue;
+            if (best == null || t.getLevel() > best.getLevel()) best = t;
+        }
+        return best == null ? List.of() : List.of(best);
+    }
+
+    private static boolean isMimic(Trait trait) {
+        for (TraitEffect e : trait.getEffects()) {
+            if (e instanceof ModHookEffect m && m.hook == Hook.MIMIC) return true;
+        }
+        return false;
+    }
+
+    private static Trait findMimicTrait(ItemStack gear) {
+        for (TraitInstance t : TraitHelper.getTraits(gear)) {
+            if (t.isValid() && isMimic(t.getTrait())) return t.getTrait();
+        }
+        return null;
+    }
+
+    @Override
+    public Collection<String> getExtraWikiLines() {
+        return List.of("  - " + hook.getSerializedName() + ": value " + value + " per level, amount " + amount
+                + ", cost " + cost + ", every " + interval + "s");
+    }
+
+    public enum Hook implements StringRepresentable {
+        // energy (Forge Energy stored on the gear, see GearEnergy)
+        ENERGY_STORAGE, ENERGY_STRIKE, ENERGY_EFFECT, ENERGY_SHIELD,
+        // kills (TraitEvents)
+        KILL_EFFECT, AUREAL_KILL, SOUL_VIAL, SOUL_JAR, SOUL_SHARD, BLOOD_FILL, EMC_KILL, XP_BONUS,
+        // mining (TraitEvents)
+        MINE_STREAK, AREA_MINE, ESSENCE_HARVEST, LINKED_STORAGE, DROPS_TO_INVENTORY,
+        // moving (TraitEvents)
+        TRAVEL_LINK, BLINK,
+        // other mods' resources, handled here
+        AURA_REPAIR, EMC_REPAIR, AUREAL_REGEN, AUREAL_STRIKE, CONSTELLATION, FAMILIAR_BOOST,
+        // one-offs
+        TIME_WARP, PRIMAL_ASPECTS, OVERCHARGE, MIMIC;
+
+        public static final Codec<Hook> CODEC = StringRepresentable.fromEnum(Hook::values);
+
+        @Override
+        public String getSerializedName() {
+            return name().toLowerCase(Locale.ROOT);
+        }
+    }
+}

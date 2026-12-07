@@ -1,0 +1,24 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.shield_capacitor.desc"
+  },
+  "effects": [
+    {
+      "cost": 250,
+      "hook": "energy_storage",
+      "type": "silentcrossroads:mod_hook",
+      "value_per_level": 4000000
+    },
+    {
+      "cost": 2000,
+      "hook": "energy_shield",
+      "type": "silentcrossroads:mod_hook",
+      "value_per_level": 0.1
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.shield_capacitor"
+  }
+}

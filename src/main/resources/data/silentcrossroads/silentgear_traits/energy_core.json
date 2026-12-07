@@ -1,0 +1,18 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.energy_core.desc"
+  },
+  "effects": [
+    {
+      "cost": 250,
+      "hook": "energy_storage",
+      "type": "silentcrossroads:mod_hook",
+      "value_per_level": 1000000
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.energy_core"
+  }
+}

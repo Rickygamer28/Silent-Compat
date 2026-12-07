@@ -20,6 +20,10 @@ public class SilentCrossroads {
     public SilentCrossroads(IEventBus modBus, ModContainer container) {
         modBus.addListener(CompatPacks::onAddPackFinders);
         io.github.rickygamer28.silentcrossroads.trait.SilentCrossroadsTraits.register(modBus);
+        io.github.rickygamer28.silentcrossroads.trait.ModComponents.register(modBus);
+        modBus.addListener(io.github.rickygamer28.silentcrossroads.trait.GearEnergy::registerCapabilities);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(io.github.rickygamer28.silentcrossroads.trait.TraitEvents.class);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(io.github.rickygamer28.silentcrossroads.trait.GearEnergy::onTooltip);
         // Everything that touches Productive Metalworks lives in the compat package and is only
         // class-loaded when the mod is present, so Silent Crossroads still runs without it.
         if (ModList.get().isLoaded(MetalworksCompat.METALWORKS_ID)) {

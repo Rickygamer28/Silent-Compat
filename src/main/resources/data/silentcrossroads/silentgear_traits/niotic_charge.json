@@ -1,0 +1,18 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.niotic_charge.desc"
+  },
+  "effects": [
+    {
+      "cost": 50,
+      "hook": "energy_storage",
+      "type": "silentcrossroads:mod_hook",
+      "value_per_level": 200000
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.niotic_charge"
+  }
+}

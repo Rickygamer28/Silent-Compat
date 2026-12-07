@@ -1,0 +1,24 @@
+{
+  "conditions": [
+    {
+      "gear_type": "silentgear:harvest_tool",
+      "type": "silentgear:gear_type"
+    }
+  ],
+  "description": {
+    "translate": "trait.silentcrossroads.temporal.desc"
+  },
+  "effects": [
+    {
+      "amount": 8,
+      "effect": "minecraft:haste",
+      "hook": "mine_streak",
+      "interval_seconds": 10,
+      "type": "silentcrossroads:mod_hook"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.temporal"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    {
+      "gear_type": "silentgear:harvest_tool",
+      "type": "silentgear:gear_type"
+    }
+  ],
+  "description": {
+    "translate": "trait.silentcrossroads.ender_pocket.desc"
+  },
+  "effects": [
+    {
+      "hook": "drops_to_inventory",
+      "type": "silentcrossroads:mod_hook"
+    }
+  ],
+  "max_level": 1,
+  "name": {
+    "translate": "trait.silentcrossroads.ender_pocket"
+  }
+}

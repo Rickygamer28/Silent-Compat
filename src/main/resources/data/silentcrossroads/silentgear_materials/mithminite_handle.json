@@ -44,6 +44,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:stellar"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:primal_weave"
         }
       ]
     }
