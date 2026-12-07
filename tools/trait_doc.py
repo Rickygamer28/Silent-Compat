@@ -94,6 +94,23 @@ def hook(tid):
     if ":" in tid:
         return "Silent Gear's own trait"
     t = TRAITS[tid]
+    hooks = {"energy_storage": "Forge Energy", "energy_strike": "Forge Energy", "energy_effect": "Forge Energy",
+             "energy_shield": "Forge Energy", "aura_repair": "Thaumaturge vis aura",
+             "aureal_kill": "Forbidden Arcanus Aureal", "aureal_regen": "Forbidden Arcanus Aureal",
+             "aureal_strike": "Forbidden Arcanus Aureal", "emc_kill": "ProjectE EMC",
+             "area_mine": "Area mining; ProjectE Klein Stars", "soul_vial": "Ender IO Soul Vials",
+             "travel_link": "Ender IO Travel Anchors", "xp_bonus": "Liquid XP tanks",
+             "soul_jar": "Mystical Agriculture Soul Jars", "essence_harvest": "Mystical Agriculture crops",
+             "blood_fill": "EvilCraft blood", "soul_shard": "Eidolon soul shards",
+             "constellation": "Astral Sorcery attunement", "familiar_boost": "Occultism familiars",
+             "linked_storage": "AE2 / RS interface (any storage)", "time_warp": "Block and machine ticks",
+             "drops_to_inventory": "Block drops", "mine_streak": "Mining", "kill_effect": "Kills",
+             "blink": "Sneak-jump", "primal_aspects": "On hit", "overcharge": "On hit", "mimic": "Other traits"}
+    for e in t["effects"]:
+        if e["type"] == "silentcrossroads:mod_hook":
+            return hooks.get(e["hook"], "\u2014")
+        if e["type"] == "silentgear:number_property_modifier":
+            return "Gear stats"
     if t["mod"]:
         kinds = {"silentgear:attribute": "attribute", "silentgear:cancel_effects": "effects",
                  "silentgear:target_effect": "effect", "silentcrossroads:conditional_wielder_effect": "effect"}

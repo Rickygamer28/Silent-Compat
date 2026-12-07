@@ -54,9 +54,11 @@ Most melt with lava (1500). Hotter metals (Dragonsteel, Cursium, Enderite, Supre
 
 ### Traits
 
-Nearly every material has a signature trait built on what its mod is known for (`tools/traits.py`, 168 traits). Most use Silent Gear's own effect types; seven new effect types add damage, repair and potion effects that depend on a condition (night, moon phase, rain, water, sunlight, sneaking and more), damage reduction against bosses and mob groups, pull-on-hit, Second Wind and Reveal.
+Nearly every material has a signature trait built on what its mod is known for (`tools/traits.py`, 209 traits). Most use Silent Gear's own effect types; seven new effect types add damage, repair and potion effects that depend on a condition (night, moon phase, rain, water, sunlight, sneaking and more), damage reduction against bosses and mob groups, pull-on-hit, Second Wind and Reveal.
 
 Traits that use another mod's potion effects or attributes ship in that mod's compat pack and only load when it is installed: Alex's Mobs, Ars Nouveau, L_Ender's Cataclysm, Ice and Fire, Malum, Occultism, Pastel, Thaumaturge and Twilight Forest. Boss and mob groups are entity tags under `silentcrossroads:` (for example `crimson_cult`, `ignis`, `end_mobs`), so packs can add their own mobs.
+
+A `mod_hook` effect type covers the traits that use another mod's own systems: Forge Energy stored on gear (any FE charger fills it; it can stand in for durability, add damage, give effects or shield armor), Thaumaturge vis aura repair, Forbidden Arcanus Aureal, ProjectE EMC, Klein Stars and area mining, Ender IO Soul Vials, Travel Anchors and liquid XP, Mystical Agriculture essence and Soul Jars, EvilCraft blood, Eidolon soul shards, Astral Sorcery attunement, Occultism familiars, and binding to an ME or RS interface so mined drops go into the network. These call the other mod by reflection, so none of them is needed to build or run; without the mod the trait does nothing.
 
 To change traits, edit `tools/traits.py` and run `tools/generate_all.sh`, which rebuilds every generated material, trait and tag.
 
