@@ -114,12 +114,12 @@
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 3,
           "trait": "silentcrossroads:soul_forged"
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 3,
           "trait": "silentcrossroads:overreach"
         }
       ]

@@ -60,7 +60,13 @@ Traits that use another mod's potion effects or attributes ship in that mod's co
 
 A `mod_hook` effect type covers the traits that use another mod's own systems: Forge Energy stored on gear (any FE charger fills it; it can stand in for durability, add damage, give effects or shield armor), Thaumaturge vis aura repair, Forbidden Arcanus Aureal, ProjectE EMC, Klein Stars and area mining, Ender IO Soul Vials, Travel Anchors and liquid XP, Mystical Agriculture essence and Soul Jars, EvilCraft blood, Eidolon soul shards, Astral Sorcery attunement, Occultism familiars, and binding to an ME or RS interface so mined drops go into the network. These call the other mod by reflection, so none of them is needed to build or run; without the mod the trait does nothing.
 
+Trait levels follow the material's tier: stone and iron 1, diamond 2 (1 for the strongest traits), netherite 2, Allthemodium and up 3; handles, bindings and other parts 1. After the traits are set, `tools/balance.py` puts every material on its tier's stat range and trims stats by up to 12% on materials with strong traits (or lifts them up to 6% on weak ones), so no material is best at everything.
+
 To change traits, edit `tools/traits.py` and run `tools/generate_all.sh`, which rebuilds every generated material, trait and tag.
+
+### Config
+
+`serverconfig/silentcrossroads-server.toml` in each world (also in the Mods list's config screen while in a world): disable any trait by id, multiply energy capacity and costs, damage bonuses, damage reduction, repair speed, kill and harvest rewards and cooldowns, and turn off teleports, area mining, ME/RS links, Ender Pocket or Time Warp. Changes apply without a restart.
 
 Most of these materials are ported from [SilentCompat](https://github.com/dragoni7/Silent-Compat) by dragoni7 (MIT), converted to Silent Gear 1.21 and rebalanced. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 

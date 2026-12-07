@@ -35,7 +35,7 @@
       "attack_speed/axe": 0.0,
       "charging_value": 1.1,
       "draw_speed": 0.15,
-      "durability": 2000.0,
+      "durability": 2036.0,
       "enchantment_value": 16.0,
       "harvest_speed": 13.0,
       "harvest_tier": {
@@ -79,12 +79,12 @@
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:magmatic"
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentcrossroads:fiery_forge"
         }
       ]

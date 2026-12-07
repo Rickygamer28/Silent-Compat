@@ -482,7 +482,7 @@ trait("spirit_bond", "Spirit Bond", "Your Occultism familiars and summoned spiri
 trait("soul_reaping", "Soul Reaping", "Undead you kill can drop Eidolon soul shards",
       [hook("soul_shard", value=0.1)], conditions=TOOL)
 trait("constellation", "Constellation", "Your Astral Sorcery attunement grants its effect: Aevitas regeneration, "
-      "Armara resistance, Discidia strength, Evorsio haste, Vicio speed", [hook("constellation")], max_level=2)
+      "Armara resistance, Discidia strength, Evorsio haste, Vicio speed", [hook("constellation")], max_level=1)
 trait("blood_thirst", "Blood Thirst", "Kills fill EvilCraft blood containers you carry (100 mB per level)",
       [hook("blood_fill", value=100)], conditions=TOOL)
 trait("enchanted_weave", "Enchanted Weave", "More enchantability",
@@ -544,9 +544,10 @@ SG = {"magmatic": "silentgear:magmatic", "fiery": "silentgear:fiery"}
 ASSIGN = {}
 
 
-def give(trait_id, level, *materials, part=None):
+def give(trait_id, level, *materials, part=None, fixed=False):
+    """level is only a hint: auto_level() sets it from the material's tier unless fixed is True."""
     for m in materials:
-        ASSIGN.setdefault(m, []).append((trait_id, level, part))
+        ASSIGN.setdefault(m, []).append((trait_id, level, part, fixed))
 
 
 # Magic
@@ -771,7 +772,7 @@ give("chronal", 1, "artron_crystal")
 give("time_warp", 1, "time_crystal")
 for lvl, mat in enumerate(("inferium", "prudentium", "tertium", "imperium", "supremium", "awakened_supremium",
                            "insanium"), start=1):
-    give("essence_harvest", lvl, mat)
+    give("essence_harvest", lvl, mat, fixed=True)
 give("soul_siphon", 1, "soulium")
 give("mimic", 1, "mimicream")
 
@@ -799,6 +800,47 @@ CONFIG_LANG = {
     C + "enable_drops_to_inventory": "Ender Pocket", C + "enable_time_warp": "Time Warp",
     C + "time_warp_tick_multiplier": "Time Warp tick multiplier",
 }
+
+
+# ---------------------------------------------------------------- levels by tier
+BANDS = {"wood": "stone", "stone": "stone", "iron": "iron", "ironwood": "iron", "diamond": "diamond",
+         "gobber": "diamond", "knightmetal": "diamond", "steeleaf": "diamond", "netherite": "netherite",
+         "fiery": "netherite", "gobber_nether": "netherite", "gobber_end": "netherite", "allthemodium": "top",
+         "vibranium": "top", "unobtainium": "top", "allthemodium_alloy": "top"}
+MAJOR_HOOKS = {"area_mine", "energy_shield", "mimic", "linked_storage", "drops_to_inventory", "travel_link",
+               "blink", "time_warp"}
+
+
+def band_of(mat):
+    main = mat["properties"].get("silentgear:main", {})
+    tier = main.get("harvest_tier")
+    name = tier.get("name") if isinstance(tier, dict) else None
+    return BANDS.get(name)
+
+
+def is_major(tid):
+    """Traits whose effect doesn't grow much with level, or is strong at level 1: they stay low."""
+    if ":" in tid:
+        return False
+    for e in TRAITS[tid]["effects"]:
+        if e["type"] == f"{NS}:mod_hook" and (e["hook"] in MAJOR_HOOKS or
+                                              (e["hook"] == "energy_storage" and e.get("cost", 0) > 0)):
+            return True
+        if e["type"] in (f"{NS}:second_wind",) or (e["type"] == f"{NS}:damage_reduction"
+                                                   and e.get("dodge_chance_per_level", 0) > 0):
+            return True
+    return False
+
+
+def auto_level(tid, level, part, fixed, band):
+    """Stone and iron 1, diamond 2 (1 for major traits), netherite 2, Allthemodium tier and up 3; parts 1."""
+    max_level = TRAITS[tid]["max_level"] if tid in TRAITS else 5
+    if fixed or band is None:
+        return min(level, max_level)
+    if part:
+        return 1
+    wanted = {"stone": 1, "iron": 1, "diamond": 1 if is_major(tid) else 2, "netherite": 2, "top": 3}[band]
+    return max(1, min(wanted, max_level))
 
 
 def write(path, obj):
@@ -850,7 +892,9 @@ def main():
             continue
         mat = json.load(open(path))
         props = mat["properties"]
-        for tid, level, part in entries:
+        band = band_of(mat)
+        for tid, level, part, fixed in entries:
+            level = auto_level(tid, level, part, fixed, band)
             parts = [f"silentgear:{part}"] if part else (["silentgear:main"] if "silentgear:main" in props
                                                           else [next(iter(props))])
             full = tid if ":" in tid else f"{NS}:{tid}"

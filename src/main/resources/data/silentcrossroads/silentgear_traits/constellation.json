@@ -9,7 +9,7 @@
       "type": "silentcrossroads:mod_hook"
     }
   ],
-  "max_level": 2,
+  "max_level": 1,
   "name": {
     "translate": "trait.silentcrossroads.constellation"
   }

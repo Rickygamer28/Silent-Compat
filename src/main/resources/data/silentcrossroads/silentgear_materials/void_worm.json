@@ -24,7 +24,7 @@
     "silentgear:coating": {
       "armor_durability": {
         "operation": "MULTIPLY_TOTAL",
-        "value": 3.2
+        "value": 0.7
       },
       "armor_toughness": {
         "operation": "ADD",
@@ -56,7 +56,7 @@
       ],
       "knockback_resistance": {
         "operation": "ADD",
-        "value": 8.0
+        "value": 2.0
       },
       "magic_damage": {
         "operation": "ADD",
@@ -68,7 +68,7 @@
       },
       "rarity": {
         "operation": "ADD",
-        "value": 80.0
+        "value": 40.0
       },
       "repair_efficiency": {
         "operation": "ADD",

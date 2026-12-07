@@ -28,12 +28,12 @@
       "armor/helmet": 3.0,
       "armor/leggings": 5.0,
       "armor_durability": 26.0,
-      "armor_toughness": 4.5,
+      "armor_toughness": 5.0,
       "attack_damage": 3.5,
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
-      "durability": 986.0,
+      "durability": 990.0,
       "enchantment_value": 26.0,
       "harvest_speed": 11.0,
       "harvest_tier": {
@@ -60,7 +60,7 @@
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentcrossroads:aureal_drain"
         }
       ]

@@ -42,7 +42,7 @@
         "name": "stone"
       },
       "magic_armor": 4.0,
-      "magic_damage": 0.6,
+      "magic_damage": 0.5,
       "projectile_accuracy": 1.0,
       "projectile_speed": 1.0,
       "ranged_damage": 1.8,

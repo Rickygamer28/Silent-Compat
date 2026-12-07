@@ -132,19 +132,24 @@ for f in sorted(glob.glob(os.path.join(R, "data/silentcrossroads/silentgear_mate
     mod = mod_of(mid)
     section = next((s for s, mods in SECTIONS.items() if mod in mods), "Creatures, nature and vanilla")
     name = lang.get(f"material.silentcrossroads.{mid}", mid)
-    for tid, lvl, part in ASSIGN.get(mid, []):
+    mat = json.load(open(f))
+    for tid, _hint, part, _fixed in ASSIGN.get(mid, []):
+        full = tid if ":" in tid else f"silentcrossroads:{tid}"
+        prop = mat["properties"].get(f"silentgear:{part}" if part else "silentgear:main") \
+            or next(iter(mat["properties"].values()))
+        lvl = next((t["level"] for t in prop.get("traits", []) if t["trait"] == full), "?")
         tname = lang.get(f"trait.silentcrossroads.{tid}", tid.split(":")[-1].replace("_", " ").title()) if ":" not in tid \
             else tid.split(":")[1].title()
         desc = TRAITS[tid]["desc"] if tid in TRAITS else {"silentgear:magmatic": "Auto-smelts drops",
                                                           "silentgear:fiery": "Sets targets on fire"}[tid]
         where = f" ({PART_NAMES[part]})" if part else ""
-        rows[section].append(f"| {name}{where} | {MOD_NAMES.get(mod, mod)} | {tname} | {hook(tid)} | {desc} | {lvl} | Built |")
+        rows[section].append(f"| {name}{where} | {MOD_NAMES.get(mod, mod)} | {tname} | {hook(tid)} | {desc} | {lvl} |")
     if mid in PLANNED:
         tname, hk, desc = PLANNED[mid]
         rows[section].append(f"| {name} | {MOD_NAMES.get(mod, mod)} | {tname} | {hk} | {desc} | — | Planned |")
 
 for s, rs in rows.items():
     with open(f"/tmp/doc_{s.split()[0].lower().strip(',')}.md", "w") as out:
-        out.write("| Material | Mod | Trait | Hooks into | What it does | Lv | Status |\n| --- | --- | --- | --- | --- | --- | --- |\n")
+        out.write("| Material | Mod | Trait | Hooks into | What it does | Lv |\n| --- | --- | --- | --- | --- | --- |\n")
         out.write("\n".join(sorted(rs, key=lambda r: (r.split("|")[2], r.split("|")[1]))) + "\n")
     print(s, len(rs))
