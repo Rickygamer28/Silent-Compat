@@ -42,7 +42,17 @@
         },
         {
           "conditions": [],
+          "level": 2,
+          "trait": "silentgear:aquatic"
+        },
+        {
+          "conditions": [],
           "level": 1,
+          "trait": "silentgear:turtle"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:serpent_skin"
         }
       ]

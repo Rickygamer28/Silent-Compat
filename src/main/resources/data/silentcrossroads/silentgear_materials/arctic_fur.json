@@ -63,8 +63,13 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:bastion"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:snow_walker"
         }
       ]
     },
@@ -83,7 +88,7 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
+          "level": 1,
           "trait": "silentgear:soft"
         },
         {
@@ -93,7 +98,12 @@
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
+          "trait": "silentgear:bastion"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:insulated_fur"
         }
       ]

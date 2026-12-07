@@ -59,8 +59,33 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 3,
           "trait": "silentgear:malleable"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:crushing"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:void_ward"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:renew"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:mighty"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:worldbreaker"
         }
       ]
     },
@@ -98,7 +123,7 @@
         },
         {
           "conditions": [],
-          "level": 3,
+          "level": 4,
           "trait": "silentgear:crushing"
         },
         {
@@ -108,7 +133,17 @@
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 3,
+          "trait": "silentgear:renew"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:mighty"
+        },
+        {
+          "conditions": [],
+          "level": 3,
           "trait": "silentcrossroads:worldbreaker"
         }
       ]

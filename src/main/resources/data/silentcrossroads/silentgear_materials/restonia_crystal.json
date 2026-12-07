@@ -56,6 +56,11 @@
         {
           "conditions": [],
           "level": 1,
+          "trait": "silentgear:fiery"
+        },
+        {
+          "conditions": [],
+          "level": 1,
           "trait": "silentcrossroads:restonia"
         }
       ]
@@ -72,6 +77,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:accelerate"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:fiery"
         }
       ]
     },

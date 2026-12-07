@@ -55,12 +55,17 @@
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:lucky"
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
+          "trait": "silentgear:holy"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:spirit_bond"
         }
       ]
@@ -77,6 +82,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:void_ward"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:lucky"
         }
       ]
     },

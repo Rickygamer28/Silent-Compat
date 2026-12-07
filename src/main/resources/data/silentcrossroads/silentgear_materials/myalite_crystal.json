@@ -61,6 +61,11 @@
         {
           "conditions": [],
           "level": 1,
+          "trait": "silentgear:reach"
+        },
+        {
+          "conditions": [],
+          "level": 1,
           "trait": "silentcrossroads:myalite"
         }
       ]
@@ -77,6 +82,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:refractive"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:lustrous"
         }
       ]
     },

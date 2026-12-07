@@ -57,6 +57,16 @@
         {
           "conditions": [],
           "level": 1,
+          "trait": "silentgear:fortunate"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:gold_digger"
+        },
+        {
+          "conditions": [],
+          "level": 1,
           "trait": "silentcrossroads:prosperous"
         }
       ]

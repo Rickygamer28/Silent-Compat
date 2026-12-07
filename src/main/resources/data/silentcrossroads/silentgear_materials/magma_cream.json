@@ -45,6 +45,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:ignite"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:heat_resistant"
         }
       ]
     }

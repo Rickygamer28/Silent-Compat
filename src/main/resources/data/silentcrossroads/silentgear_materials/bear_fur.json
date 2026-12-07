@@ -34,7 +34,7 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:soft"
         }
       ]
@@ -75,6 +75,16 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:rustic"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:bastion"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:soft"
         },
         {
           "conditions": [],

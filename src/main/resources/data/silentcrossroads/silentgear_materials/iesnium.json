@@ -51,7 +51,7 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:accelerate"
         },
         {
@@ -61,7 +61,12 @@
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
+          "trait": "silentgear:lustrous"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:otherworld_sight"
         }
       ]

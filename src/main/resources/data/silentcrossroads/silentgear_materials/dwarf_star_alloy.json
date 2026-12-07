@@ -55,8 +55,23 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:hard"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:bastion"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:crushing"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:collapsing_star"
         }
       ]
     },
@@ -89,7 +104,7 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
+          "level": 3,
           "trait": "silentgear:hard"
         },
         {
@@ -99,7 +114,17 @@
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 3,
+          "trait": "silentgear:bastion"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:crushing"
+        },
+        {
+          "conditions": [],
+          "level": 3,
           "trait": "silentcrossroads:collapsing_star"
         }
       ]

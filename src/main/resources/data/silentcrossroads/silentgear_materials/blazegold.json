@@ -62,6 +62,16 @@
         {
           "conditions": [],
           "level": 1,
+          "trait": "silentgear:heat_resistant"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:brilliant"
+        },
+        {
+          "conditions": [],
+          "level": 1,
           "trait": "silentgear:magmatic"
         }
       ]

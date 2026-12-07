@@ -61,7 +61,17 @@
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 1,
+          "trait": "silentgear:brilliant"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:gold_digger"
+        },
+        {
+          "conditions": [],
+          "level": 1,
           "trait": "silentcrossroads:aureal_gilding"
         }
       ]

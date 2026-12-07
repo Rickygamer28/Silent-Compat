@@ -55,8 +55,28 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:chilled"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:snow_walker"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:malleable"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:venom"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:frostbite"
         }
       ]
     },
@@ -89,7 +109,7 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 3,
           "trait": "silentgear:chilled"
         },
         {
@@ -105,6 +125,11 @@
         {
           "conditions": [],
           "level": 2,
+          "trait": "silentgear:venom"
+        },
+        {
+          "conditions": [],
+          "level": 3,
           "trait": "silentcrossroads:frostbite"
         }
       ]

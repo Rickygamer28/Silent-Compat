@@ -39,6 +39,11 @@
           "conditions": [],
           "level": 2,
           "trait": "silentgear:flexible"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:cure_poison"
         }
       ]
     },
@@ -56,6 +61,11 @@
         {
           "conditions": [],
           "level": 1,
+          "trait": "silentgear:cure_poison"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:disjunction"
         }
       ]

@@ -56,6 +56,11 @@
         {
           "conditions": [],
           "level": 1,
+          "trait": "silentgear:lustrous"
+        },
+        {
+          "conditions": [],
+          "level": 1,
           "trait": "silentcrossroads:fluorescent"
         }
       ]
@@ -72,6 +77,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:refractive"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:lustrous"
         }
       ]
     },

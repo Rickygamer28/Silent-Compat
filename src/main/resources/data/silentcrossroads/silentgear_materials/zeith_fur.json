@@ -40,6 +40,11 @@
           "conditions": [],
           "level": 2,
           "trait": "silentgear:flexible"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:snow_walker"
         }
       ]
     },
@@ -61,7 +66,12 @@
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
+          "trait": "silentgear:bastion"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:frostproof"
         }
       ]

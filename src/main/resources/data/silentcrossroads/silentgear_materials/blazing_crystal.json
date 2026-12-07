@@ -56,6 +56,16 @@
         {
           "conditions": [],
           "level": 1,
+          "trait": "silentgear:heat_resistant"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:fiery"
+        },
+        {
+          "conditions": [],
+          "level": 1,
           "trait": "silentcrossroads:blazing_charge"
         }
       ]
@@ -72,6 +82,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:flame_ward"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:heat_resistant"
         }
       ]
     },

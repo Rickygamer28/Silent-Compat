@@ -42,7 +42,17 @@
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 3,
+          "trait": "silentgear:mighty"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:accelerate"
+        },
+        {
+          "conditions": [],
+          "level": 3,
           "trait": "silentcrossroads:chaos_splinter"
         }
       ]
@@ -59,8 +69,13 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 4,
           "trait": "silentgear:mighty"
+        },
+        {
+          "conditions": [],
+          "level": 4,
+          "trait": "silentgear:jagged"
         }
       ]
     }

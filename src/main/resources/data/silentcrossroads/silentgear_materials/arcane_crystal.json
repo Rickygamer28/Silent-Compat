@@ -61,6 +61,11 @@
         {
           "conditions": [],
           "level": 1,
+          "trait": "silentgear:lucky"
+        },
+        {
+          "conditions": [],
+          "level": 1,
           "trait": "silentcrossroads:aureal_focus"
         }
       ]
@@ -77,6 +82,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:brilliant"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:lustrous"
         }
       ]
     },

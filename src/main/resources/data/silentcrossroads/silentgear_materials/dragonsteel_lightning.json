@@ -55,8 +55,28 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:accelerate"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:light"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:malleable"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:swift_swim"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:stormcaller"
         }
       ]
     },
@@ -89,12 +109,12 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
+          "level": 3,
           "trait": "silentgear:accelerate"
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 3,
           "trait": "silentgear:light"
         },
         {
@@ -105,6 +125,11 @@
         {
           "conditions": [],
           "level": 2,
+          "trait": "silentgear:swift_swim"
+        },
+        {
+          "conditions": [],
+          "level": 3,
           "trait": "silentcrossroads:stormcaller"
         }
       ]

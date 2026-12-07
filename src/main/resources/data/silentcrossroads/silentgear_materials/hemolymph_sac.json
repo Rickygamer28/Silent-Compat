@@ -37,12 +37,17 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:bastion"
         },
         {
           "conditions": [],
           "level": 1,
+          "trait": "silentgear:cure_poison"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:antivenom"
         }
       ]

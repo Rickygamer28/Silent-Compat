@@ -42,12 +42,17 @@
         },
         {
           "conditions": [],
-          "level": 1,
-          "trait": "silentgear:rustic"
+          "level": 2,
+          "trait": "silentgear:reach"
         },
         {
           "conditions": [],
           "level": 1,
+          "trait": "silentgear:kitty_vision"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:farsight"
         }
       ]

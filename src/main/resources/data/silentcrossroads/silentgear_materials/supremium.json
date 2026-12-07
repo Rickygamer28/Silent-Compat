@@ -55,8 +55,23 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:organic"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:fortunate"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:lucky"
+        },
+        {
+          "conditions": [],
+          "level": 4,
+          "trait": "silentcrossroads:essence_harvest"
         }
       ]
     },
@@ -94,8 +109,13 @@
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 3,
           "trait": "silentgear:fortunate"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:lucky"
         },
         {
           "conditions": [],

@@ -55,8 +55,28 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 3,
           "trait": "silentgear:renew"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:stellar"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:mighty"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:void_ward"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:primal_surge"
         }
       ]
     },
@@ -89,17 +109,27 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
+          "level": 4,
           "trait": "silentgear:renew"
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 4,
           "trait": "silentgear:stellar"
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 3,
+          "trait": "silentgear:mighty"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:void_ward"
+        },
+        {
+          "conditions": [],
+          "level": 3,
           "trait": "silentcrossroads:primal_surge"
         }
       ]

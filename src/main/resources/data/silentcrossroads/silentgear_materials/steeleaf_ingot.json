@@ -30,8 +30,13 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:organic"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:light"
         }
       ]
     },
@@ -59,7 +64,7 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:organic"
         },
         {
@@ -69,12 +74,17 @@
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:fortunate"
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
+          "trait": "silentgear:flexible"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:photosynthesis"
         }
       ]

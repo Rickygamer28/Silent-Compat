@@ -56,6 +56,11 @@
         {
           "conditions": [],
           "level": 1,
+          "trait": "silentgear:lustrous"
+        },
+        {
+          "conditions": [],
+          "level": 1,
           "trait": "silentcrossroads:chronal"
         }
       ]
@@ -72,6 +77,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:accelerate"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:lustrous"
         }
       ]
     },

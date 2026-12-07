@@ -94,12 +94,22 @@
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 3,
           "trait": "silentcrossroads:withering"
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 3,
+          "trait": "silentgear:bastion"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:cure_wither"
+        },
+        {
+          "conditions": [],
+          "level": 3,
           "trait": "silentcrossroads:harbingers_bane"
         }
       ]

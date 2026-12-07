@@ -37,12 +37,17 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 4,
           "trait": "silentgear:stellar"
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 3,
+          "trait": "silentgear:renew"
+        },
+        {
+          "conditions": [],
+          "level": 3,
           "trait": "silentcrossroads:primal_weave"
         }
       ]

@@ -35,8 +35,13 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 3,
           "trait": "silentgear:sturdy"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:chilled"
         }
       ]
     },
@@ -56,8 +61,18 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 3,
           "trait": "silentgear:sturdy"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:snow_walker"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:bastion"
         }
       ]
     },
@@ -82,12 +97,22 @@
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 3,
           "trait": "silentgear:chilled"
         },
         {
           "conditions": [],
+          "level": 3,
+          "trait": "silentgear:bastion"
+        },
+        {
+          "conditions": [],
           "level": 2,
+          "trait": "silentgear:mighty"
+        },
+        {
+          "conditions": [],
+          "level": 3,
           "trait": "silentcrossroads:yeti_hide"
         }
       ]

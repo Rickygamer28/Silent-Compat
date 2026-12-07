@@ -41,8 +41,18 @@
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:chipping"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:turtle"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:bastion"
         }
       ]
     },
@@ -50,8 +60,13 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:aquatic"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:swift_swim"
         }
       ]
     }

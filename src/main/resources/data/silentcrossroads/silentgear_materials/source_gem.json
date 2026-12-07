@@ -50,8 +50,18 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:brittle"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:mana_regen"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:lustrous"
         },
         {
           "conditions": [],
@@ -69,12 +79,12 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:brittle"
+          "trait": "silentgear:lustrous"
         },
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:lustrous"
+          "trait": "silentcrossroads:mana_regen"
         }
       ]
     },
@@ -84,6 +94,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentcrossroads:spell_damage"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:mana_boost"
         }
       ]
     },
@@ -118,6 +133,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:holy"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:spell_damage"
         }
       ]
     }

@@ -48,8 +48,13 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:jagged"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:fiery"
         }
       ]
     },
@@ -79,12 +84,22 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:jagged"
         },
         {
           "conditions": [],
+          "level": 2,
+          "trait": "silentgear:fiery"
+        },
+        {
+          "conditions": [],
           "level": 1,
+          "trait": "silentgear:refractive"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:ghast_bane"
         }
       ]
@@ -95,6 +110,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:brilliant"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:fiery"
         }
       ]
     }

@@ -61,6 +61,11 @@
         {
           "conditions": [],
           "level": 1,
+          "trait": "silentgear:accelerate"
+        },
+        {
+          "conditions": [],
+          "level": 1,
           "trait": "silentcrossroads:static_shock"
         }
       ]
@@ -77,6 +82,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:refractive"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:lustrous"
         }
       ]
     },

@@ -42,8 +42,13 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentcrossroads:spell_damage"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:flexible"
         }
       ]
     },
@@ -63,7 +68,14 @@
       "rarity": {
         "operation": "ADD",
         "value": 4.0
-      }
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:flexible"
+        }
+      ]
     },
     "silentgear:grip": {
       "enchantment_value": {
@@ -85,7 +97,7 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentcrossroads:spell_damage"
         }
       ]
@@ -102,7 +114,14 @@
       "magic_armor": {
         "operation": "ADD",
         "value": 4.0
-      }
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:mana_regen"
+        }
+      ]
     },
     "silentgear:main": {
       "armor": 11.0,
@@ -120,12 +139,17 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentcrossroads:mana_boost"
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
+          "trait": "silentgear:organic"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:mana_weave"
         }
       ]

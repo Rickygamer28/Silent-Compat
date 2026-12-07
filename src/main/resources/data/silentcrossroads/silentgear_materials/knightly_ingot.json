@@ -56,6 +56,16 @@
         {
           "conditions": [],
           "level": 2,
+          "trait": "silentgear:sturdy"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:bastion"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:armor_breaker"
         }
       ]

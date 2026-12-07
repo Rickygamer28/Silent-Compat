@@ -1,76 +1,76 @@
-# Silent Gear 4.2.5 trait ids, for checking tools/trait_sets.py
-accelerate
-adamant
-ancient
-aquatic
-bastion
-bending
-bounce
-brilliant
-brittle
-bulky
-chilled
-chipping
-confetti
-crackler
-crude
-crushing
-cure_poison
-cure_wither
-cursed
-dulling
-eroded
-fiery
-fireproof
-flame_ward
-flammable
-flexible
-floatstoner
-flutter
-fortunate
-gold_digger
-greedy
-hard
-heat_resistant
-heavy
-holy
-ignite
-imperial
-indestructible
-jabberwocky
-jagged
-kitty_vision
-light
-lucky
-lustrous
-magmatic
-magnetic
-malleable
-mighty
-moonwalker
-multi_break
-organic
-racker
-reach
-red_card
-refractive
-renew
-road_maker
-rustic
-sharp
-silky
-snow_walker
-soft
-spoon
-stellar
-sturdy
-swift_swim
-synergistic
-terminus
-turtle
-venom
-void_ward
-vulcan
-widen
-wind_blast
-yummy
+# Silent Gear 4.2.5 trait ids and their max levels, for checking tools/trait_sets.py
+accelerate 5
+adamant 5
+ancient 5
+aquatic 5
+bastion 5
+bending 5
+bounce 1
+brilliant 1
+brittle 5
+bulky 5
+chilled 5
+chipping 5
+confetti 5
+crackler 1
+crude 5
+crushing 5
+cure_poison 1
+cure_wither 1
+cursed 7
+dulling 5
+eroded 5
+fiery 2
+fireproof 1
+flame_ward 1
+flammable 1
+flexible 5
+floatstoner 1
+flutter 5
+fortunate 3
+gold_digger 5
+greedy 5
+hard 5
+heat_resistant 5
+heavy 5
+holy 5
+ignite 1
+imperial 5
+indestructible 1
+jabberwocky 1
+jagged 5
+kitty_vision 1
+light 5
+lucky 7
+lustrous 5
+magmatic 1
+magnetic 5
+malleable 5
+mighty 5
+moonwalker 5
+multi_break 5
+organic 5
+racker 1
+reach 5
+red_card 1
+refractive 1
+renew 5
+road_maker 1
+rustic 5
+sharp 5
+silky 1
+snow_walker 1
+soft 5
+spoon 1
+stellar 5
+sturdy 5
+swift_swim 5
+synergistic 5
+terminus 1
+turtle 1
+venom 5
+void_ward 1
+vulcan 1
+widen 3
+wind_blast 1
+yummy 1

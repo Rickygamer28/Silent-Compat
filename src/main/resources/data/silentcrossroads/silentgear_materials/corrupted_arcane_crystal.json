@@ -60,7 +60,12 @@
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
+          "trait": "silentgear:jagged"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:aureal_drain"
         }
       ]
@@ -76,7 +81,12 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:cursed"
+          "trait": "silentgear:brilliant"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:jagged"
         }
       ]
     },

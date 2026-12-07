@@ -55,8 +55,23 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:sturdy"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:void_ward"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:bastion"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:ender_lock"
         }
       ]
     },
@@ -89,7 +104,7 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
+          "level": 3,
           "trait": "silentgear:sturdy"
         },
         {
@@ -99,7 +114,12 @@
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 3,
+          "trait": "silentgear:bastion"
+        },
+        {
+          "conditions": [],
+          "level": 3,
           "trait": "silentcrossroads:ender_lock"
         }
       ]

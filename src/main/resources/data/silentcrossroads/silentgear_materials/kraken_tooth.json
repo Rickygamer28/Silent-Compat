@@ -33,17 +33,22 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:aquatic"
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:jagged"
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
+          "trait": "silentgear:sharp"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:kraken_grip"
         }
       ]

@@ -51,13 +51,18 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:heavy"
         },
         {
           "conditions": [],
           "level": 1,
           "trait": "silentgear:sturdy"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:bastion"
         },
         {
           "conditions": [],

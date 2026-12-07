@@ -28,7 +28,12 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
+          "trait": "silentgear:aquatic"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:echolocation"
         }
       ]
@@ -53,12 +58,12 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:aquatic"
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:chipping"
         }
       ]

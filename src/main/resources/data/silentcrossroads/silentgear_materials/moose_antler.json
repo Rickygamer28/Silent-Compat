@@ -37,13 +37,18 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:crude"
         },
         {
           "conditions": [],
           "level": 1,
           "trait": "silentgear:organic"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:knockback"
         },
         {
           "conditions": [],

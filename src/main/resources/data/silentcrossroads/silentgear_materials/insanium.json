@@ -55,8 +55,33 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 3,
           "trait": "silentgear:organic"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:fortunate"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:lucky"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:accelerate"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:renew"
+        },
+        {
+          "conditions": [],
+          "level": 6,
+          "trait": "silentcrossroads:essence_harvest"
         }
       ]
     },
@@ -89,7 +114,7 @@
       "traits": [
         {
           "conditions": [],
-          "level": 3,
+          "level": 4,
           "trait": "silentgear:organic"
         },
         {
@@ -99,8 +124,18 @@
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 4,
+          "trait": "silentgear:lucky"
+        },
+        {
+          "conditions": [],
+          "level": 4,
           "trait": "silentgear:accelerate"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:renew"
         },
         {
           "conditions": [],

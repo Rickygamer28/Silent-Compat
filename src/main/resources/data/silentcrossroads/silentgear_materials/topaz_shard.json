@@ -56,6 +56,11 @@
         {
           "conditions": [],
           "level": 1,
+          "trait": "silentgear:kitty_vision"
+        },
+        {
+          "conditions": [],
+          "level": 1,
           "trait": "silentcrossroads:topaz_glow"
         }
       ]
@@ -72,6 +77,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:lustrous"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:kitty_vision"
         }
       ]
     },

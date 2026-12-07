@@ -50,8 +50,18 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:brittle"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:venom"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:lustrous"
         },
         {
           "conditions": [],
@@ -68,6 +78,11 @@
     },
     "silentgear:setting": {
       "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:venom"
+        },
         {
           "conditions": [],
           "level": 1,

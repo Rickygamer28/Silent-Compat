@@ -23,7 +23,14 @@
   "properties": {
     "silentgear:fletching": {
       "projectile_accuracy": 1.2,
-      "projectile_speed": 0.9
+      "projectile_speed": 0.9,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:light"
+        }
+      ]
     },
     "silentgear:grip": {
       "durability": {
@@ -54,7 +61,7 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
+          "level": 1,
           "trait": "silentgear:swift_swim"
         }
       ]
@@ -71,7 +78,19 @@
       "durability": 0.0,
       "enchantment_value": 3.0,
       "magic_armor": 2.0,
-      "rarity": 5.0
+      "rarity": 5.0,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:soft"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:swift_swim"
+        }
+      ]
     }
   },
   "type": "silentgear:simple"

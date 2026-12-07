@@ -56,6 +56,16 @@
         {
           "conditions": [],
           "level": 1,
+          "trait": "silentgear:lucky"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:aquatic"
+        },
+        {
+          "conditions": [],
+          "level": 1,
           "trait": "silentcrossroads:palis"
         }
       ]
@@ -72,6 +82,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:brilliant"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:lucky"
         }
       ]
     },

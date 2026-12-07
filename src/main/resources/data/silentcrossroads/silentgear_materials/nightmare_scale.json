@@ -48,6 +48,11 @@
         {
           "conditions": [],
           "level": 1,
+          "trait": "silentgear:kitty_vision"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:dread"
         }
       ]

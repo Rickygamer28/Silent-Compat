@@ -43,7 +43,12 @@
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
+          "trait": "silentcrossroads:knockback"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:ravager"
         }
       ]
@@ -52,7 +57,7 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:bastion"
         },
         {

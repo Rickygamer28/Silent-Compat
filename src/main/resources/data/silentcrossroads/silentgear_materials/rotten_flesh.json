@@ -29,7 +29,14 @@
       "repair_efficiency": {
         "operation": "MULTIPLY_BASE",
         "value": -0.15
-      }
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:soft"
+        }
+      ]
     },
     "silentgear:lining": {
       "magic_armor": {
@@ -43,7 +50,7 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:soft"
         }
       ]
@@ -63,6 +70,11 @@
       "rarity": 5.0,
       "repair_value": 0.1,
       "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:yummy"
+        },
         {
           "conditions": [],
           "level": 1,

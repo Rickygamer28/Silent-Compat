@@ -545,7 +545,8 @@ ASSIGN = {}
 
 
 def give(trait_id, level, *materials, part=None, fixed=False):
-    """Gives the trait at this level; trait_sets.LEVELS can override it per material."""
+    """Gives the trait to the materials. The level comes from the material's stage (trait_sets.py) unless fixed is
+    True, as for Essence Harvest, which climbs one level per Mystical Agriculture tier."""
     for m in materials:
         ASSIGN.setdefault(m, []).append((trait_id, level, part, fixed))
 
@@ -777,7 +778,7 @@ give("soul_siphon", 1, "soulium")
 give("mimic", 1, "mimicream")
 
 sys.path.insert(0, os.path.dirname(__file__))
-from trait_sets import LEVELS as SETS_LEVELS  # noqa: E402
+from trait_sets import SIGNATURE_CAP, STAGE_LEVEL  # noqa: E402
 
 # Ideas not built yet, listed in the doc
 PLANNED = {}
@@ -805,15 +806,62 @@ CONFIG_LANG = {
 }
 
 
+OLD_TRAIT_MAX = {"knockback": 5, "swift_sneak": 2, "swiftness": 5, "thorns": 3, "weakening": 3, "withering": 3,
+                 "mana_boost": 5, "mana_regen": 5, "spell_damage": 5}
+AUTO_COATING = {}  # materials whose coating copies the main traits, so it also gets the signature
+
+
+def sg_max_levels():
+    out = {}
+    for line in open(os.path.join(os.path.dirname(__file__), "silentgear_traits.txt")):
+        if line.strip() and not line.startswith("#"):
+            name, level = line.split()
+            out[name] = int(level)
+    return out
+
+
+def stage_of(mid, mat):
+    import trait_sets
+    if mid in trait_sets.STAGE:
+        return trait_sets.STAGE[mid]
+    tier = mat["properties"].get("silentgear:main", {}).get("harvest_tier")
+    return trait_sets.TIER_STAGE.get(tier.get("name") if isinstance(tier, dict) else None, "E")
+
+
+def max_level(full_id, sg_max):
+    ns_, name = full_id.split(":")
+    if ns_ == "silentgear":
+        return sg_max.get(name, 1)
+    return TRAITS[name]["max_level"] if name in TRAITS else OLD_TRAIT_MAX.get(name, 3)
+
+
 def apply_sets():
-    """Replaces each listed part's traits with the set from trait_sets.py."""
+    """Writes every listed part's traits from trait_sets.py, with levels from the material's stage."""
     sys.path.insert(0, os.path.dirname(__file__))
     import trait_sets
-    known_sg = {line.strip() for line in open(os.path.join(os.path.dirname(__file__), "silentgear_traits.txt"))
-                if line.strip() and not line.startswith("#")}
-    ours = set(TRAITS) | {"knockback", "swift_sneak", "swiftness", "thorns", "weakening", "withering",
-                          "mana_boost", "mana_regen", "spell_damage"}
+    sg_max = sg_max_levels()
     problems = []
+
+    def entry(spec, stage, offset=0):
+        name, level = spec, None
+        delta = 0
+        if "=" in spec:
+            name, level = spec.split("=")[0], int(spec.split("=")[1])
+        elif spec[-2:] in ("+1", "-1", "+2", "-2"):
+            name, delta = spec[:-2], int(spec[-2:])
+        full = f"{NS}:{name[3:]}" if name.startswith("sc:") else f"silentgear:{name}"
+        bare = name[3:] if name.startswith("sc:") else name
+        if name.startswith("sc:"):
+            if bare not in TRAITS and bare not in OLD_TRAIT_MAX:
+                problems.append(spec)
+        elif bare not in sg_max:
+            problems.append(spec)
+        if level is None:
+            base = (trait_sets.DRAWBACK_LEVEL if bare in trait_sets.DRAWBACKS else trait_sets.STAGE_LEVEL)[stage]
+            level = base + delta + offset
+        level = max(1, min(level, max_level(full, sg_max)))
+        return {"conditions": [], "level": level, "trait": full}
+
     for mid, parts in trait_sets.S.items():
         path = os.path.join(MATS, f"{mid}.json")
         if not os.path.exists(path):
@@ -821,29 +869,20 @@ def apply_sets():
             continue
         mat = json.load(open(path))
         props = mat["properties"]
-        for part, traits in parts.items():
+        stage = stage_of(mid, mat)
+        for part, specs in parts.items():
             key = f"silentgear:{part}"
             if key not in props:
                 problems.append(f"{mid}/{part}")
                 continue
-            entries = []
-            for name, level in traits:
-                if name.startswith("sc:"):
-                    if name[3:] not in ours:
-                        problems.append(f"{mid}: {name}")
-                    full = f"{NS}:{name[3:]}"
-                else:
-                    if name not in known_sg:
-                        problems.append(f"{mid}: {name}")
-                    full = f"silentgear:{name}"
-                entries.append({"conditions": [], "level": level, "trait": full})
-            props[key]["traits"] = entries
-        if "main" in parts and parts["main"]:
-            first = parts["main"][0]
-            first_id = f"{NS}:{first[0][3:]}" if first[0].startswith("sc:") else f"silentgear:{first[0]}"
-            for extra in ("coating", "setting"):
-                if extra not in parts and f"silentgear:{extra}" in props:
-                    props[f"silentgear:{extra}"]["traits"] = [{"conditions": [], "level": 1, "trait": first_id}]
+            props[key]["traits"] = [entry(sp, stage) for sp in specs]
+        main_specs = [sp for sp in parts.get("main", [])
+                      if sp.split("=")[0].rstrip("+-12").removeprefix("sc:") not in trait_sets.DRAWBACKS]
+        if main_specs and "coating" not in parts and "silentgear:coating" in props:
+            props["silentgear:coating"]["traits"] = [entry(sp, stage, -1) for sp in main_specs]
+            AUTO_COATING[mid] = True
+        if main_specs and "setting" not in parts and "silentgear:setting" in props:
+            props["silentgear:setting"]["traits"] = [entry(sp, stage, -1) for sp in main_specs[:2]]
         with open(path, "w") as f:
             json.dump(mat, f, indent=2, sort_keys=True)
             f.write("\n")
@@ -899,8 +938,9 @@ def main():
             continue
         mat = json.load(open(path))
         props = mat["properties"]
-        for tid, level, part, _fixed in entries:
-            level = SETS_LEVELS.get((mid, tid), level)
+        for tid, level, part, fixed in entries:
+            if not fixed:
+                level = min(STAGE_LEVEL[stage_of(mid, mat)], SIGNATURE_CAP.get(tid, 99))
             level = min(level, TRAITS[tid]["max_level"] if tid in TRAITS else SG_MAX_LEVEL.get(tid, 1))
             parts = [f"silentgear:{part}"] if part else (["silentgear:main"] if "silentgear:main" in props
                                                           else [next(iter(props))])
@@ -912,6 +952,11 @@ def main():
                 lst = props[p].setdefault("traits", [])
                 lst[:] = [x for x in lst if x["trait"] != full]
                 lst.append({"conditions": [], "level": level, "trait": full})
+            if part is None and AUTO_COATING.get(mid):
+                # a high-tier coating carries the signature too, one level lower
+                coat = props["silentgear:coating"]["traits"]
+                coat[:] = [x for x in coat if x["trait"] != full]
+                coat.append({"conditions": [], "level": max(1, level - 1), "trait": full})
         with open(path, "w") as f:
             json.dump(mat, f, indent=2, sort_keys=True)
             f.write("\n")

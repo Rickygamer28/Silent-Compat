@@ -57,6 +57,11 @@
         {
           "conditions": [],
           "level": 1,
+          "trait": "silentgear:fortunate"
+        },
+        {
+          "conditions": [],
+          "level": 1,
           "trait": "silentgear:lucky"
         },
         {

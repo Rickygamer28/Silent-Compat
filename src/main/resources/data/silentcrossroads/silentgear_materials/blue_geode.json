@@ -55,7 +55,17 @@
         },
         {
           "conditions": [],
+          "level": 2,
+          "trait": "silentgear:aquatic"
+        },
+        {
+          "conditions": [],
           "level": 1,
+          "trait": "silentgear:turtle"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:tidal"
         }
       ]
@@ -68,6 +78,11 @@
     },
     "silentgear:setting": {
       "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:swift_swim"
+        },
         {
           "conditions": [],
           "level": 1,

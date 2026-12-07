@@ -51,13 +51,18 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
+          "level": 1,
           "trait": "silentgear:malleable"
         },
         {
           "conditions": [],
           "level": 1,
           "trait": "silentgear:sturdy"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:magnetic"
         },
         {
           "conditions": [],

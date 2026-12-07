@@ -62,6 +62,16 @@
         {
           "conditions": [],
           "level": 2,
+          "trait": "silentgear:heat_resistant"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:bastion"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:unyielding"
         }
       ]

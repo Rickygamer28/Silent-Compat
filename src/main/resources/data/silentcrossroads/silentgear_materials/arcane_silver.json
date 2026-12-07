@@ -52,6 +52,11 @@
         {
           "conditions": [],
           "level": 1,
+          "trait": "silentgear:holy"
+        },
+        {
+          "conditions": [],
+          "level": 1,
           "trait": "silentgear:lustrous"
         },
         {
@@ -61,7 +66,7 @@
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 1,
           "trait": "silentcrossroads:silver_bane"
         }
       ]

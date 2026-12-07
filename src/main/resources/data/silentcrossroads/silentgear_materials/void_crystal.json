@@ -50,13 +50,18 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:cursed"
         },
         {
           "conditions": [],
           "level": 1,
           "trait": "silentgear:jagged"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:void_ward"
         },
         {
           "conditions": [],
@@ -76,7 +81,12 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:cursed"
+          "trait": "silentgear:jagged"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:void_ward"
         }
       ]
     },

@@ -34,12 +34,17 @@
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 3,
           "trait": "silentcrossroads:mana_regen"
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 3,
+          "trait": "silentgear:aquatic"
+        },
+        {
+          "conditions": [],
+          "level": 3,
           "trait": "silentcrossroads:conduit"
         }
       ]

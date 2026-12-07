@@ -46,12 +46,17 @@
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:bastion"
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
+          "trait": "silentcrossroads:thorns"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:spiked"
         }
       ]

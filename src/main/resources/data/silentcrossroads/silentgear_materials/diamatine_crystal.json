@@ -50,12 +50,22 @@
       "traits": [
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:hard"
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
+          "trait": "silentgear:sturdy"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:imperial"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:diamatine"
         }
       ]
@@ -72,6 +82,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:hard"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:sturdy"
         }
       ]
     },

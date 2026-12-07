@@ -55,12 +55,17 @@
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:hard"
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
+          "trait": "silentgear:bastion"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentcrossroads:gravity_well"
         }
       ]
@@ -76,7 +81,12 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentgear:heavy"
+          "trait": "silentgear:hard"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:bastion"
         }
       ]
     },

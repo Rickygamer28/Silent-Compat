@@ -56,6 +56,11 @@
         {
           "conditions": [],
           "level": 1,
+          "trait": "silentgear:bastion"
+        },
+        {
+          "conditions": [],
+          "level": 1,
           "trait": "silentcrossroads:onyx_guard"
         }
       ]
@@ -72,6 +77,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentgear:hard"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:bastion"
         }
       ]
     },
