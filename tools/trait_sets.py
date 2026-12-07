@@ -100,7 +100,7 @@ t("adaminite", main=["renew", "hard", "adamant", "mighty-1"], stage="X")
 t("charged_void_metal", main=["renew", "void_ward", "accelerate", "jagged"])
 t("cursium", main=["sc:withering", "cursed", "renew-1"])
 t("dark_matter", main=["sc:unbreakable", "hard", "mighty", "malleable"])
-t("draconium", main=["sc:unbreakable", "magnetic", "hard", "sturdy"])
+t("draconium", main=["magnetic", "hard", "sturdy"])
 t("dragonsteel_fire", main=["fiery", "flame_ward", "malleable", "heat_resistant", "chilled-2"])
 t("dragonsteel_ice", main=["chilled", "snow_walker", "malleable", "venom-1"])
 t("dragonsteel_lightning", main=["accelerate", "light", "malleable", "swift_swim-1"])
@@ -123,7 +123,7 @@ t("unobtainium", main=["sc:unbreakable", "malleable", "crushing", "void_ward", "
 t("vibranium_allthemodium_alloy", main=["sc:unbreakable", "malleable", "crushing", "flame_ward", "light", "reach-1"])
 t("unobtainium_allthemodium_alloy", main=["sc:unbreakable", "malleable", "crushing", "void_ward", "flame_ward", "renew-1"])
 t("unobtainium_vibranium_alloy", main=["sc:unbreakable", "malleable", "crushing", "void_ward", "cure_wither", "light", "mighty-1"])
-t("awakened_draconium", main=["sc:unbreakable", "magnetic", "renew", "flame_ward", "sturdy", "void_ward"])
+t("awakened_draconium", main=["magnetic", "renew", "flame_ward", "sturdy", "void_ward"])
 t("red_matter", main=["sc:unbreakable", "mighty", "hard", "malleable", "accelerate-1"])
 
 # ======================================================================= gems and crystals
@@ -185,7 +185,7 @@ t("nitro_crystal", main=["accelerate", "magnetic", "light"])
 t("prescient_crystal", main=["accelerate", "lucky", "reach"])
 t("purple_geode", main=["void_ward", "stellar", "bastion"])
 t("primordial_pearl", main=["renew", "stellar", "lucky", "void_ward"], stage="X")
-t("chaos_heart", main=["sc:unbreakable", "mighty", "void_ward", "accelerate", "jagged"])
+t("chaos_heart", main=["sc:energy_core", "mighty", "void_ward", "accelerate", "jagged"], setting=["mighty-1", "void_ward"])
 
 # ======================================================================= creature drops (main materials)
 t("bear_fur", main=["rustic", "bastion", "soft"], grip=["soft"], lining=["bastion", "organic"], stage="E")
@@ -281,7 +281,7 @@ t("great_naga_scale", coating=["sturdy", "bastion", "aquatic"], stage="M")
 t("ichor_cloth", grip=["sc:unbreakable", "flexible"], lining=["sc:unbreakable", "light", "flexible"], stage="L")
 t("ichorcloth_rod", rod=["sc:unbreakable", "light"], stage="L")
 t("mimicream", coating=["synergistic"], stage="L")
-t("chaos_shard", coating=["sc:unbreakable", "void_ward", "mighty-1", "accelerate-1"], tip=["mighty", "jagged"], stage="X")
+t("chaos_shard", coating=["void_ward", "mighty-1", "accelerate-1"], tip=["mighty", "jagged"], stage="X")
 t("ender_dragon_scale", coating=["void_ward", "fireproof", "bastion", "flame_ward"], stage="L")
 t("ender_dragonbone", rod=["flexible", "fireproof", "sturdy"], stage="L")
 t("heart_of_the_sea", setting=["swift_swim", "sc:mana_regen", "aquatic"], stage="L")
@@ -299,8 +299,10 @@ t("mithminite_handle", rod=["stellar", "renew-1"], stage="X")
 # signature or the trait they were ported with.
 
 # Unbreakable ("sc:unbreakable") goes on materials whose own tools never lose durability in their mod: ProjectE's
-# Dark and Red Matter, Draconic Evolution's draconium and chaos tools, End Gobber, Allthemodium, Vibranium,
+# Dark and Red Matter, End Gobber, Allthemodium, Vibranium,
 # Unobtainium and their alloys, and Thaumaturge Tinkers' ichor (Kami) gear. Coatings of those materials carry it.
+# Draconic Evolution and Draconic Additions materials don't get it: their tools run on energy, so their energy traits
+# (Energy Core, Shield Capacitor; Chaos Heart also gets Energy Core) stand in for durability instead.
 
 # Signature traits that are strong per level: capped below their stage level.
 # Dodge stacks on all four armor pieces, so 2 levels already give a 20% (Foresight) or 16% (Void Rift) chance.

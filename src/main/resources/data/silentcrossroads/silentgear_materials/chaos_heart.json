@@ -55,6 +55,11 @@
         {
           "conditions": [],
           "level": 3,
+          "trait": "silentcrossroads:energy_core"
+        },
+        {
+          "conditions": [],
+          "level": 3,
           "trait": "silentgear:mighty"
         },
         {
@@ -76,11 +81,6 @@
           "conditions": [],
           "level": 2,
           "trait": "silentcrossroads:chaotic_overload"
-        },
-        {
-          "conditions": [],
-          "level": 1,
-          "trait": "silentcrossroads:unbreakable"
         }
       ]
     },
@@ -113,6 +113,11 @@
       "traits": [
         {
           "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:energy_core"
+        },
+        {
+          "conditions": [],
           "level": 4,
           "trait": "silentgear:mighty"
         },
@@ -135,11 +140,6 @@
           "conditions": [],
           "level": 3,
           "trait": "silentcrossroads:chaotic_overload"
-        },
-        {
-          "conditions": [],
-          "level": 1,
-          "trait": "silentcrossroads:unbreakable"
         }
       ]
     },
@@ -159,7 +159,7 @@
         {
           "conditions": [],
           "level": 1,
-          "trait": "silentcrossroads:unbreakable"
+          "trait": "silentgear:void_ward"
         }
       ]
     },
