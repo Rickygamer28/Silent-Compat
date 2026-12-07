@@ -173,10 +173,10 @@ def trait(tid, name, desc, effects, max_level=3, mod=None, conditions=None):
 
 
 # Magic mods
-trait("source_attuned", "Source Attuned", "More maximum mana and mana regeneration (Ars Nouveau)",
+trait("source_attuned", "Source Attuned", "More maximum mana and mana regeneration",
       [attr("ars_nouveau:ars_nouveau.perk.max_mana", [10.0, 20.0, 30.0]),
        attr("ars_nouveau:ars_nouveau.perk.mana_regen", [1.0, 2.0, 3.0])], mod="ars_nouveau")
-trait("mana_weave", "Mana Weave", "More mana regeneration while worn (Ars Nouveau)",
+trait("mana_weave", "Mana Weave", "More mana regeneration while worn",
       [attr("ars_nouveau:ars_nouveau.perk.mana_regen", [1.0, 2.0, 3.0])], mod="ars_nouveau")
 trait("spirit_reaper", "Spirit Reaper", "Mobs drop more Malum spirits (Spirit Spoils)",
       [attr("malum:spirit_spoils", [1.0, 2.0, 3.0])], mod="malum")
@@ -261,10 +261,10 @@ trait("insulated", "Insulated", "Less lightning damage", [negate("minecraft:is_l
 trait("hardy", "Hardy", "Chance to not use durability", [durability(0.05)])
 trait("polished", "Polished", "Chance to not use durability", [durability(0.1)])
 trait("tied_fast", "Tied Fast", "Chance to not use durability", [durability(0.05)])
-trait("budding_growth", "Budding Growth", "Extra drops from amethyst and quartz clusters",
+trait("budding_growth", "Budding Growth", "Chance of extra gem drops when mining",
       [{"type": "silentgear:bonus_drops", "base_chance": 0.5, "bonus_multiplier": 1.0,
         "ingredient": {"tag": "c:gems"}, "matched_items_text_for_wiki": "gems"}], conditions=HARVEST)
-trait("static_shock", "Static Shock", "Chance to slow a target", [target("minecraft:slowness", 1, amplifier=1)],
+trait("static_shock", "Static Shock", "Hits slow the target", [target("minecraft:slowness", 1, amplifier=1)],
       conditions=TOOL)
 trait("dark_edge", "Dark Edge", "More damage to Nether mobs", [cdmg(0.1, target_tag=T_("nether_mobs"))])
 trait("restonia", "Restonia", "Haste while held", [ceffect("minecraft:haste")], conditions=TOOL)
@@ -286,11 +286,11 @@ trait("sky_walker", "Sky Walker", "Slow falling while sneaking", [ceffect("minec
 trait("eclipse", "Eclipse", "Night vision on helmets; more damage at night",
       [wielder("minecraft:night_vision", [1], "silentgear:helmet"), cdmg(0.1, "night")])
 trait("prosperous", "Prosperous", "Fortune on tools", [enchant("minecraft:fortune", [1, 2, 3])], conditions=HARVEST)
-trait("hazmat_grip", "Hazmat Grip", "Less poison and wither", [cancel("minecraft:poison")])
+trait("hazmat_grip", "Hazmat Grip", "Immune to poison", [cancel("minecraft:poison")])
 
 # Adventure and boss mods
 trait("dragonfire", "Dragonfire", "More damage to ice creatures and dragons", [cdmg(0.2, target_tag=T_("ice_creatures"))])
-trait("frostbite", "Frostbite", "Freezes targets in place (Ice and Fire); more damage to fire creatures",
+trait("frostbite", "Frostbite", "Hits freeze the target in place; more damage to fire creatures",
       [target("iceandfire:frozen", 1), cdmg(0.2, target_tag=T_("fire_creatures"))], mod="iceandfire")
 trait("stormcaller", "Stormcaller", "More damage while it storms; immune to lightning",
       [cdmg(0.2, "storming"), negate("minecraft:is_lightning", 0.34)])
@@ -301,7 +301,7 @@ trait("troll_hide", "Troll Hide", "Regeneration in darkness; knockback resistanc
        attr("minecraft:generic.knockback_resistance", [0.1, 0.2, 0.3], key="armor/armor")])
 trait("serpent_skin", "Serpent Skin", "Water breathing; more damage in water",
       [wielder("minecraft:water_breathing", [1]), cdmg(0.1, "in_water")])
-trait("siren_ward", "Siren Ward", "Immune to the siren charm (Ice and Fire)", [cancel("iceandfire:siren_charm")],
+trait("siren_ward", "Siren Ward", "Immune to the siren's charm", [cancel("iceandfire:siren_charm")],
       mod="iceandfire")
 trait("inferno_shell", "Inferno Shell", "Fire resistance; immune to Ignis' Blazing Brand; less damage from Ignis",
       [wielder("minecraft:fire_resistance", [1]), cancel("cataclysm:blazing_brand"),
@@ -318,9 +318,9 @@ trait("second_wind", "Second Wind", "Survive one lethal hit every 10 minutes; im
       [second_wind(600), cancel("cataclysm:ghost_sickness")], mod="cataclysm", max_level=1)
 trait("void_rift", "Void Rift", "Chance to dodge hits; less damage from the Ender Guardian",
       [reduce(dodge=0.02), reduce(0.05, attacker_tag=T_("ender_guardian"))], conditions=ARMOR)
-trait("monstrous_charge", "Monstrous Charge", "Sprint hits knock back hard; less damage from the Netherite Monstrosity",
+trait("monstrous_charge", "Monstrous Charge", "More knockback; less damage from the Netherite Monstrosity",
       [attr("minecraft:generic.attack_knockback", [1.0, 2.0, 3.0]), reduce(0.05, attacker_tag=T_("netherite_monstrosity"))])
-trait("cataclysm_bone", "Ancient Bone", "More damage to Cataclysm's undead", [cdmg(0.1, target_tag=T_("cataclysm_undead"))])
+trait("cataclysm_bone", "Grave Bane", "More damage to Cataclysm's undead", [cdmg(0.1, target_tag=T_("cataclysm_undead"))])
 trait("rooted", "Rooted", "Repairs on grass or dirt; immune to hunger",
       [crepair(10, "on_block", "minecraft:dirt"), cancel("minecraft:hunger")])
 trait("photosynthesis", "Photosynthesis", "Repairs in sunlight", [crepair(10, "sunlight")])

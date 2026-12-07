@@ -316,7 +316,7 @@ def convert(mid, mod, ingredient, lang, tags):
             props["silentgear:" + PART_MAP.get(part, part)] = out
 
     display_name = d.get("name", {}).get("text") or mid.replace("_", " ").title()
-    lang[f"material.{NS}.{mid}"] = display_name
+    lang[f"material.{NS}.{mid}"] = display_name[:1].upper() + display_name[1:]
 
     return {
         "type": "silentgear:simple",

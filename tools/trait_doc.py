@@ -68,7 +68,19 @@ def mod_of(mid):
              "ignitium": "cataclysm", "witherite": "cataclysm", "treated_wood": "immersiveengineering",
              "plastic": "mekanism", "prismarine_rod": "minecraft", "netherite_rod": "minecraft", "rope": "c",
              "pewter": "eidolon_repraised", "arcane_gold": "eidolon_repraised", "fluix": "ae2",
-             "certus_quartz": "ae2", "charged_certus_quartz": "ae2"}
+             "certus_quartz": "ae2", "charged_certus_quartz": "ae2",
+             "allthemodium": "allthemodium", "vibranium": "allthemodium", "unobtainium": "allthemodium",
+             "vibranium_allthemodium_alloy": "allthemodium", "unobtainium_allthemodium_alloy": "allthemodium",
+             "unobtainium_vibranium_alloy": "allthemodium", "arcane_crystal": "forbidden_arcanus",
+             "corrupted_arcane_crystal": "forbidden_arcanus", "deorum": "forbidden_arcanus",
+             "obsidiansteel": "forbidden_arcanus", "arcane_silver": "voidinspire", "crimson_alloy": "voidinspire",
+             "silverleaf": "voidinspire", "black_quartz": "actuallyadditions", "chrome": "immersive_mechanical",
+             "nichrome": "immersive_mechanical", "cinnabar": "alltheores", "fluorite": "alltheores",
+             "iridium": "alltheores", "constantan": "alltheores", "conductive_alloy": "enderio",
+             "end_steel": "enderio", "dark_steel": "enderio", "soularium": "enderio", "pulsating_alloy": "enderio",
+             "vibrant_alloy": "enderio", "energetic_alloy": "enderio", "starmetal": "astralsorcery",
+             "draconium": "draconicevolution", "awakened_draconium": "draconicevolution",
+             "thaumium": "thaumaturge", "void_metal": "thaumaturge"}
     if mid in known:
         return known[mid]
     for key in ("ingots", "gems", "storage_blocks"):
