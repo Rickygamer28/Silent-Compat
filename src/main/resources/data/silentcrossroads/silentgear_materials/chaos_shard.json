@@ -1,0 +1,69 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "gem",
+      "endgame"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/chaos_shard"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF5A0A18",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.chaos_shard"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:coating": {
+      "armor_durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.4
+      },
+      "armor_toughness": {
+        "operation": "ADD",
+        "value": 4.0
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 30.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:void_ward"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:mighty"
+        }
+      ]
+    },
+    "silentgear:tip": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 3.0
+      },
+      "durability": {
+        "operation": "ADD",
+        "value": 400.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:mighty"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

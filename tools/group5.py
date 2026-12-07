@@ -296,6 +296,11 @@ def add(MATERIALS, FLUIDS, GEM_TAGS, CAST_RESULTS, m):
     gem("myalite_crystal", "Myalite Crystal", "quark", 0xFFC080F0, "iron", 450, 2.5, 8.0, 14, 0.0, 22, 40,
         T(("silentgear:refractive", 1), ("silentgear:lustrous", 1)), ["quark:myalite_crystal"])
 
+    # Draconic Additions: the Chaos Heart, made from Draconic Evolution's chaos shards. Top tier, crafting table.
+    gem("chaos_heart", "Chaos Heart", "draconicadditions", 0xFF8A1020, "vibranium", 5800, 11.5, 21.0, 28, 15.0, 30,
+        100, T(("silentgear:mighty", 3), ("silentgear:void_ward", 1), ("silentgear:accelerate", 2)),
+        ["draconicadditions:chaos_heart"], cats=("gem", "endgame"))
+
     # Wyrmroost platinum is untagged; joining it to c:ingots/platinum lets the existing platinum material use it
     GEM_TAGS["c:ingots/platinum"] = ["wyrmroost:platinum_ingot"]
     GEM_TAGS["c:storage_blocks/platinum"] = ["wyrmroost:platinum_block"]

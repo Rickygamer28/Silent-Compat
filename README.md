@@ -24,7 +24,7 @@ Silent Crossroads adds Silent Gear materials for items from other mods. Each one
 | Ice and Fire | Fire, Ice and Lightning Dragonsteel, Ghost Ingot |
 | Malum | Soul Stained Steel, Hallowed Gold, Malignant Pewter |
 | Forbidden Arcanus | Deorum, Obsidiansteel |
-| Draconic Evolution | Draconium, Awakened Draconium |
+| Draconic Evolution / Draconic Additions | Draconium, Awakened Draconium, Chaos Heart (gem, between Vibranium and Unobtainium), Chaos Shard (tip and coating) |
 | Gobber | Gobber, Nether Gobber, End Gobber |
 | Just Dire Things | Ferricore, Blazegold, Eclipse Alloy |
 | Powah | Energized Steel |
@@ -44,7 +44,7 @@ AE2 Certus, Charged Certus and Fluix, the six Ender IO crystals, Malum Cthonic G
 
 ### Handles, bindings, grips, fletchings, coatings and tips
 
-55 part-only materials from mod items (`tools/parts.py`): metal and wood rods, strings, silks, ropes and vines, leathers, furs and magic fabrics, feathers, dragon and serpent scales as coatings, and teeth and claws as tips. Mod-made metal rods (Allthemodium, Gobber, Immersive Mechanical and others) also stand in for a rod part.
+56 part-only materials from mod items (`tools/parts.py`): metal and wood rods, strings, silks, ropes and vines, leathers, furs and magic fabrics, feathers, dragon and serpent scales as coatings, and teeth and claws as tips. Mod-made metal rods (Allthemodium, Gobber, Immersive Mechanical and others) also stand in for a rod part.
 
 ### In the Foundry (with Productive Metalworks)
 

@@ -385,6 +385,7 @@ TOP = {  # durability, attack, speed, armor, toughness
     "red_matter": (4400, 9.5, 19.0, 26, 13.0),
     "awakened_draconium": (4600, 10.0, 19.0, 27, 14.0),
     "vibranium": (5200, 10.5, 20.0, 28, 14.0),
+    "chaos_heart": (5800, 11.5, 21.0, 28, 15.0),
     "unobtainium": (6500, 12.0, 22.0, 29, 16.0),
     "vibranium_allthemodium_alloy": (7000, 12.5, 23.0, 30, 16.0),
     "unobtainium_allthemodium_alloy": (7500, 13.0, 24.0, 30, 17.0),

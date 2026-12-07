@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "draconicadditions:chaos_heart",
+      "required": false
+    }
+  ]
+}

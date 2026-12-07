@@ -209,6 +209,11 @@ PARTS = {
     "soulscale": ("Soulscale", 0xFF5AD0E0, ["organic", "advanced"], ["tide:soulscale"],
                   {"coating": coating(0.2, 1.5, 15, ("holy", 1), ("light", 1))}),
 
+    # ---- Draconic Evolution's chaos shard, the ingredient of Draconic Additions' Chaos Heart
+    "chaos_shard": ("Chaos Shard", 0xFF5A0A18, ["gem", "endgame"], ["draconicevolution:chaos_shard"],
+                    {"tip": tip(400, 3.0, ("mighty", 1)),
+                     "coating": coating(0.4, 4.0, 30, ("void_ward", 1), ("mighty", 1))}),
+
     # ---- tips: teeth, claws and fangs
     "thrasher_tooth": ("Thrasher Tooth", 0xFFE8E0D0, ["organic", "intermediate"], ["upgrade_aquatic:thrasher_tooth"],
                       {"tip": tip(60, 1.0, ("jagged", 1))}),
