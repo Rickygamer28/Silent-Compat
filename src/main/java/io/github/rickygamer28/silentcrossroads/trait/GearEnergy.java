@@ -53,6 +53,8 @@ public final class GearEnergy {
         if (gear.isEmpty()) return;
         event.registerItem(Capabilities.EnergyStorage.ITEM,
                 (stack, ctx) -> capacity(stack) > 0 ? new Storage(stack) : null, gear.toArray(Item[]::new));
+        io.github.rickygamer28.silentcrossroads.compat.ModApis.Mekanism.registerShielding(event,
+                gear.stream().filter(i -> i instanceof net.minecraft.world.item.ArmorItem).toList());
     }
 
     public static void onTooltip(ItemTooltipEvent event) {

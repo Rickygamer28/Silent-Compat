@@ -1,0 +1,16 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.soulbound.desc"
+  },
+  "effects": [
+    {
+      "hook": "soulbound",
+      "type": "silentcrossroads:mod_hook"
+    }
+  ],
+  "max_level": 1,
+  "name": {
+    "translate": "trait.silentcrossroads.soulbound"
+  }
+}

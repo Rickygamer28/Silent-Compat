@@ -55,6 +55,11 @@
       "traits": [
         {
           "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:replant"
+        },
+        {
+          "conditions": [],
           "level": 3,
           "trait": "silentgear:organic"
         },
@@ -107,6 +112,11 @@
       "ranged_damage": 3.9,
       "rarity": 95.0,
       "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:replant"
+        },
         {
           "conditions": [],
           "level": 4,

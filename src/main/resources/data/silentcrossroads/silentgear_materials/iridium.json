@@ -56,6 +56,11 @@
         {
           "conditions": [],
           "level": 2,
+          "trait": "silentcrossroads:radiation_shield"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentgear:hard"
         },
         {

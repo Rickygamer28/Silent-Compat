@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "gear_type": "silentgear:armor",
+      "type": "silentgear:gear_type"
+    }
+  ],
+  "description": {
+    "translate": "trait.silentcrossroads.radiation_shield.desc"
+  },
+  "effects": [
+    {
+      "hook": "radiation_shield",
+      "type": "silentcrossroads:mod_hook",
+      "value_per_level": 0.25
+    }
+  ],
+  "max_level": 4,
+  "name": {
+    "translate": "trait.silentcrossroads.radiation_shield"
+  }
+}

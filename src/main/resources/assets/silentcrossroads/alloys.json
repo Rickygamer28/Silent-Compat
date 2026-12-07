@@ -1,0 +1,58 @@
+[
+  {
+    "id": "spirit_steel",
+    "mods": [
+      "malum",
+      "enderio"
+    ]
+  },
+  {
+    "id": "arcane_conduit",
+    "mods": [
+      "thaumaturge",
+      "powah"
+    ]
+  },
+  {
+    "id": "starlit_fluix",
+    "mods": [
+      "astralsorcery",
+      "ae2"
+    ]
+  },
+  {
+    "id": "sanctified_gold",
+    "mods": [
+      "malum",
+      "forbidden_arcanus"
+    ]
+  },
+  {
+    "id": "frostforged_steel",
+    "mods": [
+      "iceandfire",
+      "twilightforest"
+    ]
+  },
+  {
+    "id": "voidcursed_metal",
+    "mods": [
+      "cataclysm",
+      "thaumaturge"
+    ]
+  },
+  {
+    "id": "draconic_matter",
+    "mods": [
+      "draconicevolution",
+      "projecte"
+    ]
+  },
+  {
+    "id": "awakened_red_matter",
+    "mods": [
+      "draconicevolution",
+      "projecte"
+    ]
+  }
+]

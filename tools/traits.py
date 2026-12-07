@@ -534,6 +534,35 @@ trait("time_warp", "Time Warp", "Sneak-right-click a block to speed it up by 100
 trait("essence_harvest", "Essence Harvest", "10% chance per level of an extra essence from mature crops", [hook("essence_harvest", value=0.1, amount=6)], conditions=HARVEST, max_level=7)
 trait("soul_siphon", "Soul Siphon", "Kills add half a soul per level to Soul Jars you carry",
       [hook("soul_jar", value=0.5)], conditions=TOOL)
+trait("soulbound", "Soulbound", "Stays with you when you die", [hook("soulbound")], max_level=1)
+trait("replant", "Replant", "Harvesting a grown crop replants it from its own seeds", [hook("replant")],
+      conditions=HARVEST, max_level=1)
+trait("radiation_shield", "Radiation Shield", "Armor blocks Mekanism radiation: 25% of a hazmat suit's shielding "
+      "per level, shared over the pieces", [hook("radiation_shield", value=0.25)], conditions=ARMOR, max_level=4)
+trait("wrench", "Wrench", "Sneak-right-click a block to rotate it", [hook("wrench")], max_level=1)
+trait("spellbound", "Spellbound", "Hits cast the spell of the Ars Nouveau spell book or parchment in your offhand, "
+      "using your mana (3 s cooldown, half a second less per level)", [hook("spellbound", interval=3)],
+      conditions=TOOL)
+
+
+def set_bonus(tid, name, desc, effects):
+    """A full set of armor with this trait gives these potion effects ([effect, level], ...)."""
+    trait(tid, name, desc, [wielder(e, [lvl], kind="full_set_only") for e, lvl in effects], conditions=ARMOR,
+          max_level=1)
+
+
+set_bonus("set_dragonfire", "Dragonfire Plate", "Full set: Fire Resistance and Strength",
+          [("minecraft:fire_resistance", 1), ("minecraft:strength", 1)])
+set_bonus("set_frost", "Frost Plate", "Full set: Resistance", [("minecraft:resistance", 1)])
+set_bonus("set_storm", "Storm Plate", "Full set: Speed II", [("minecraft:speed", 2)])
+set_bonus("set_knight", "Knight's Bulwark", "Full set: Resistance", [("minecraft:resistance", 1)])
+set_bonus("set_ender_wings", "Ender Wings", "Full set: Slow Falling, like End Gobber armor's glide",
+          [("minecraft:slow_falling", 1)])
+set_bonus("set_draconic", "Draconic Ward", "Full set: Regeneration", [("minecraft:regeneration", 1)])
+set_bonus("set_red_matter", "Red Matter Plate", "Full set: Resistance and Fire Resistance",
+          [("minecraft:resistance", 1), ("minecraft:fire_resistance", 1)])
+set_bonus("set_frostforged", "Frostforged Plate", "Full set: Resistance and Speed",
+          [("minecraft:resistance", 1), ("minecraft:speed", 1)])
 trait("unbreakable", "Unbreakable", "Never loses durability, like this material's own tools in its mod",
       [hook("unbreakable")], max_level=1)
 trait("mimic", "Mimic", "Repeats the strongest other trait on the gear, up to Mimic's level", [hook("mimic")])
@@ -781,6 +810,15 @@ give("mimic", 1, "mimicream")
 
 sys.path.insert(0, os.path.dirname(__file__))
 from trait_sets import SIGNATURE_CAP, STAGE_LEVEL  # noqa: E402
+
+# Crossroads alloys carry both parents' signature traits (alloy_defs.py), except Unbreakable
+from alloy_defs import ALLOYS as _ALLOYS  # noqa: E402
+
+for _alloy in _ALLOYS:
+    for _parent in _alloy.parents:
+        for _tid, _lvl, _part, _fixed in list(ASSIGN.get(_parent, [])):
+            if _part is None and _tid != "unbreakable" and not _fixed:
+                give(_tid, _lvl, _alloy.id)
 
 # Ideas not built yet, listed in the doc
 PLANNED = {}

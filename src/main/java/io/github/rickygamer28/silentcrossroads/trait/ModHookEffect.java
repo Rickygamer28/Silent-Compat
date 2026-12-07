@@ -64,6 +64,7 @@ public class ModHookEffect extends TraitEffect {
             ByteBufCodecs.fromCodecWithRegistries(CODEC.codec());
 
     private static final String OVERCHARGE_KEY = "silentcrossroads_overcharge";
+    private static final String SPELL_KEY = "silentcrossroads_spellbound";
 
     private final Hook hook;
     private final float value;
@@ -186,6 +187,16 @@ public class ModHookEffect extends TraitEffect {
                 data.putInt(OVERCHARGE_KEY, hits % every);
                 yield hits >= every ? baseValue * (1f + value * lvl * damageBonus()) : baseValue;
             }
+            case SPELLBOUND -> {
+                CompoundTag data = player.getPersistentData();
+                long now = player.level().getGameTime();
+                long cooldown = Math.max(10, interval * 20L - (lvl - 1) * 10L);
+                if (now - data.getLong(SPELL_KEY) >= cooldown
+                        && ModApis.ArsNouveau.castOffhandSpell(player, target)) {
+                    data.putLong(SPELL_KEY, now);
+                }
+                yield baseValue;
+            }
             case PRIMAL_ASPECTS -> {
                 if (!ids.isEmpty()) {
                     String id = ids.get(player.getRandom().nextInt(ids.size()));
@@ -276,6 +287,18 @@ public class ModHookEffect extends TraitEffect {
                         level.getBlockState(pos).getBlock().getName(), pos.toShortString()), true);
                 return InteractionResult.SUCCESS;
             }
+            case WRENCH -> {
+                BlockState state = level.getBlockState(pos);
+                if (state.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF)
+                        || state.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.BED_PART)
+                        || state.getDestroySpeed(level, pos) < 0) {
+                    return InteractionResult.PASS;
+                }
+                BlockState rotated = state.rotate(level, pos, net.minecraft.world.level.block.Rotation.CLOCKWISE_90);
+                if (rotated == state) return InteractionResult.PASS;
+                if (!level.isClientSide) level.setBlock(pos, rotated, 3);
+                return InteractionResult.sidedSuccess(level.isClientSide);
+            }
             case TIME_WARP -> {
                 if (!Config.get(Config.TIME_WARP) || player.getCooldowns().isOnCooldown(gear.getItem())) {
                     return InteractionResult.PASS;
@@ -365,7 +388,10 @@ public class ModHookEffect extends TraitEffect {
         // one-offs
         TIME_WARP, PRIMAL_ASPECTS, OVERCHARGE, MIMIC,
         // never loses durability, like the source mod's own tools
-        UNBREAKABLE;
+        UNBREAKABLE,
+        // kept on death (TraitEvents), crops replanted (TraitEvents), Mekanism radiation (GearEnergy), rotate blocks,
+        // cast the offhand Ars Nouveau spell on hit
+        SOULBOUND, REPLANT, RADIATION_SHIELD, WRENCH, SPELLBOUND;
 
         public static final Codec<Hook> CODEC = StringRepresentable.fromEnum(Hook::values);
 

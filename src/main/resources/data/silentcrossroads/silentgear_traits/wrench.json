@@ -1,0 +1,16 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.wrench.desc"
+  },
+  "effects": [
+    {
+      "hook": "wrench",
+      "type": "silentcrossroads:mod_hook"
+    }
+  ],
+  "max_level": 1,
+  "name": {
+    "translate": "trait.silentcrossroads.wrench"
+  }
+}

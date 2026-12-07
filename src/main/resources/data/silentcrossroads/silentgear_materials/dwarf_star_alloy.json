@@ -56,6 +56,11 @@
         {
           "conditions": [],
           "level": 2,
+          "trait": "silentcrossroads:radiation_shield"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentgear:hard"
         },
         {
@@ -102,6 +107,11 @@
       "ranged_damage": 3.8,
       "rarity": 90.0,
       "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:radiation_shield"
+        },
         {
           "conditions": [],
           "level": 3,

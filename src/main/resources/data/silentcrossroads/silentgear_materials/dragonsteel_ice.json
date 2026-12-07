@@ -55,6 +55,11 @@
       "traits": [
         {
           "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:set_frost"
+        },
+        {
+          "conditions": [],
           "level": 2,
           "trait": "silentgear:chilled"
         },
@@ -107,6 +112,11 @@
       "ranged_damage": 3.9,
       "rarity": 95.0,
       "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:set_frost"
+        },
         {
           "conditions": [],
           "level": 3,

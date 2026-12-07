@@ -54,6 +54,7 @@ public final class TraitEvents {
     private static final String STREAK_TIME = "silentcrossroads_streak_time";
     private static final String STREAK_COUNT = "silentcrossroads_streak_count";
     private static final String BLINK_TIME = "silentcrossroads_blink";
+    private static final String SOULBOUND = "silentcrossroads_soulbound";
 
     private TraitEvents() {}
 
@@ -137,6 +138,38 @@ public final class TraitEvents {
         return millibuckets - remaining;
     }
 
+    // ------------------------------------------------------------------ Soulbound: kept on death
+
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOW)
+    public static void onPlayerDrops(net.neoforged.neoforge.event.entity.living.LivingDropsEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        net.minecraft.nbt.ListTag kept = new net.minecraft.nbt.ListTag();
+        Iterator<ItemEntity> it = event.getDrops().iterator();
+        while (it.hasNext()) {
+            ItemStack stack = it.next().getItem();
+            if (!TraitScan.find(stack, Hook.SOULBOUND).isEmpty()) {
+                kept.add(stack.save(player.registryAccess()));
+                it.remove();
+            }
+        }
+        if (!kept.isEmpty()) player.getPersistentData().put(SOULBOUND, kept);
+    }
+
+    @SubscribeEvent
+    public static void onRespawnClone(net.neoforged.neoforge.event.entity.player.PlayerEvent.Clone event) {
+        if (!event.isWasDeath()) return;
+        CompoundTag old = event.getOriginal().getPersistentData();
+        if (!old.contains(SOULBOUND)) return;
+        Player player = event.getEntity();
+        net.minecraft.nbt.ListTag kept = old.getList(SOULBOUND, net.minecraft.nbt.Tag.TAG_COMPOUND);
+        for (int i = 0; i < kept.size(); i++) {
+            ItemStack.parse(player.registryAccess(), kept.getCompound(i)).ifPresent(stack -> {
+                if (!player.getInventory().add(stack)) player.drop(stack, false);
+            });
+        }
+        old.remove(SOULBOUND);
+    }
+
     // ------------------------------------------------------------------ damage dealt by Occultism familiars
 
     @SubscribeEvent
@@ -168,6 +201,19 @@ public final class TraitEvents {
             if (!essence.isEmpty()) {
                 event.getDrops().add(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, essence));
             }
+        }
+
+        if (!TraitScan.find(tool, Hook.REPLANT).isEmpty() && state.getBlock() instanceof CropBlock crop
+                && crop.isMaxAge(state)) {
+            ItemStack seed = state.getBlock().getCloneItemStack(level, pos, state);
+            for (ItemEntity drop : event.getDrops()) {
+                if (!seed.isEmpty() && drop.getItem().is(seed.getItem())) {
+                    drop.getItem().shrink(1);
+                    if (level.getBlockState(pos).isAir()) level.setBlock(pos, crop.getStateForAge(0), 3);
+                    break;
+                }
+            }
+            event.getDrops().removeIf(drop -> drop.getItem().isEmpty());
         }
 
         if (Config.get(Config.LINKED_STORAGE) && !TraitScan.find(tool, Hook.LINKED_STORAGE).isEmpty()) {

@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    {
+      "gear_type": "silentgear:harvest_tool",
+      "type": "silentgear:gear_type"
+    }
+  ],
+  "description": {
+    "translate": "trait.silentcrossroads.replant.desc"
+  },
+  "effects": [
+    {
+      "hook": "replant",
+      "type": "silentcrossroads:mod_hook"
+    }
+  ],
+  "max_level": 1,
+  "name": {
+    "translate": "trait.silentcrossroads.replant"
+  }
+}

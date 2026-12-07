@@ -51,6 +51,11 @@
         {
           "conditions": [],
           "level": 1,
+          "trait": "silentcrossroads:wrench"
+        },
+        {
+          "conditions": [],
+          "level": 1,
           "trait": "silentgear:malleable"
         },
         {

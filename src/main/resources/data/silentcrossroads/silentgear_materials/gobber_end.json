@@ -60,6 +60,11 @@
         {
           "conditions": [],
           "level": 1,
+          "trait": "silentcrossroads:set_ender_wings"
+        },
+        {
+          "conditions": [],
+          "level": 1,
           "trait": "silentgear:void_ward"
         },
         {
@@ -116,6 +121,11 @@
       "ranged_damage": 3.9,
       "rarity": 80.0,
       "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:set_ender_wings"
+        },
         {
           "conditions": [],
           "level": 1,

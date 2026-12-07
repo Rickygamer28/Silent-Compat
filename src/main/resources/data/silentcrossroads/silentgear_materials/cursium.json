@@ -55,6 +55,11 @@
       "traits": [
         {
           "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:soulbound"
+        },
+        {
+          "conditions": [],
           "level": 2,
           "trait": "silentcrossroads:withering"
         },
@@ -97,6 +102,11 @@
       "ranged_damage": 3.6,
       "rarity": 90.0,
       "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:soulbound"
+        },
         {
           "conditions": [],
           "level": 3,

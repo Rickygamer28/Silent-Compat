@@ -384,6 +384,77 @@ public final class ModApis {
         }
     }
 
+    // ================================================================== Ars Nouveau: Spellbound
+
+    public static final class ArsNouveau {
+        private static final String REGISTRY = "com.hollingsworth.arsnouveau.api.registry.SpellCasterRegistry";
+        private static final String SPELL = "com.hollingsworth.arsnouveau.api.spell.Spell";
+        private static final String CONTEXT = "com.hollingsworth.arsnouveau.api.spell.SpellContext";
+        private static final String RESOLVER = "com.hollingsworth.arsnouveau.api.spell.SpellResolver";
+
+        /** Casts the spell in the player's offhand caster (spell book, parchment...) at the target. */
+        public static boolean castOffhandSpell(Player player, LivingEntity target) {
+            if (!loaded("ars_nouveau")) return false;
+            ItemStack caster = player.getOffhandItem();
+            if (caster.isEmpty()) return false;
+            try {
+                if (!(boolean) method(REGISTRY, "hasCaster", ItemStack.class).invoke(null, caster)) return false;
+                Object abstractCaster = method(REGISTRY, "from", ItemStack.class).invoke(null, caster);
+                Object spell = call(abstractCaster, "getSpell", new Class<?>[0]);
+                if (spell == null || !(boolean) method(SPELL, "isValid").invoke(spell)) return false;
+                Object context = method(CONTEXT, "fromEntity", cls(SPELL), LivingEntity.class, ItemStack.class)
+                        .invoke(null, spell, player, caster);
+                Object resolver = cls(RESOLVER).getConstructor(cls(CONTEXT)).newInstance(context);
+                if (!(boolean) method(RESOLVER, "canCast", LivingEntity.class).invoke(resolver, player)) return false;
+                return (boolean) method(RESOLVER, "onCastOnEntity", ItemStack.class, net.minecraft.world.entity.Entity.class,
+                        net.minecraft.world.InteractionHand.class)
+                        .invoke(resolver, caster, target, net.minecraft.world.InteractionHand.OFF_HAND);
+            } catch (Throwable t) {
+                fail("Ars Nouveau spells", t);
+                return false;
+            }
+        }
+    }
+
+    // ================================================================== Mekanism: radiation shielding
+
+    public static final class Mekanism {
+        private static final String CAPS = "mekanism.common.capabilities.Capabilities";
+        private static final String SHIELDING = "mekanism.api.radiation.capability.IRadiationShielding";
+        private static final java.util.Map<net.minecraft.world.entity.EquipmentSlot, Double> SHARE = java.util.Map.of(
+                net.minecraft.world.entity.EquipmentSlot.HEAD, 0.25, net.minecraft.world.entity.EquipmentSlot.CHEST, 0.4,
+                net.minecraft.world.entity.EquipmentSlot.LEGS, 0.2, net.minecraft.world.entity.EquipmentSlot.FEET, 0.15);
+
+        /** Gear armor with the Radiation Shield trait counts as hazmat gear for Mekanism's radiation. */
+        @SuppressWarnings({"unchecked", "rawtypes"})
+        public static void registerShielding(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event,
+                                             java.util.List<Item> armor) {
+            if (!loaded("mekanism") || armor.isEmpty()) return;
+            try {
+                ItemCapability cap = (ItemCapability) field(CAPS, "RADIATION_SHIELDING");
+                Class<?> iface = cls(SHIELDING);
+                event.registerItem(cap, (stack, ctx) -> {
+                    ItemStack s = (ItemStack) stack;
+                    float value = io.github.rickygamer28.silentcrossroads.trait.TraitScan.total(
+                            io.github.rickygamer28.silentcrossroads.trait.TraitScan.find(s,
+                                    io.github.rickygamer28.silentcrossroads.trait.ModHookEffect.Hook.RADIATION_SHIELD));
+                    if (value <= 0 || !(s.getItem() instanceof net.minecraft.world.item.ArmorItem item)) return null;
+                    double shielding = Math.min(1.0, value) * SHARE.getOrDefault(item.getEquipmentSlot(), 0.0);
+                    return java.lang.reflect.Proxy.newProxyInstance(iface.getClassLoader(), new Class<?>[]{iface},
+                            (proxy, m, args) -> switch (m.getName()) {
+                                case "getRadiationShielding" -> shielding;
+                                case "hashCode" -> System.identityHashCode(proxy);
+                                case "equals" -> proxy == args[0];
+                                case "toString" -> "SilentCrossroadsRadiationShielding";
+                                default -> null;
+                            });
+                }, armor.toArray(Item[]::new));
+            } catch (Throwable t) {
+                fail("Mekanism radiation shielding", t);
+            }
+        }
+    }
+
     // ================================================================== Eidolon and EvilCraft items and fluids
 
     public static Optional<Item> eidolonSoulShard() {
