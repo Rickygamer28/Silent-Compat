@@ -84,7 +84,7 @@ t("starmetal", main=[("stellar", 1), ("lustrous", 1)])
 t("steeleaf_ingot", main=[("organic", 1), ("malleable", 2), ("fortunate", 1)], fletching=[("organic", 1)])
 t("thaumium", main=[("lustrous", 1), ("malleable", 1)])
 t("unobtainium", main=[("malleable", 4), ("crushing", 3), ("void_ward", 1)])
-t("unobtainium_allthemodium_alloy", main=[("malleable", 4), ("crushing", 3), ("void_ward", 1)])
+t("unobtainium_allthemodium_alloy", main=[("malleable", 4), ("crushing", 3)])  # plus two signatures
 t("unobtainium_vibranium_alloy", main=[("malleable", 4), ("crushing", 3), ("cure_wither", 1)])
 t("vibranium", main=[("malleable", 4), ("crushing", 3), ("flame_ward", 1)])
 t("vibranium_allthemodium_alloy", main=[("malleable", 4), ("crushing", 3), ("flame_ward", 1)])
