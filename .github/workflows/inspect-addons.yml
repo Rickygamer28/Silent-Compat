@@ -34,4 +34,15 @@ jobs:
           python3 -I $I shuriken-9930250.jar '.' > ../shuriken.txt
           python3 -I $I dragons-sgear-compat-9499605.jar 'silentgear_materials' > ../dragons.txt
           python3 -I $I thealestsilentaddons-.jar 'silentgear_materials' > ../thealest.txt
-          for f in reverie fixes shuriken dragons thealest; do echo "##### $f"; cat ../$f.txt; done
+          mkdir -p x/rg x/fx x/sg
+          (cd x/rg && unzip -q ../../reveriegear-10104287.jar 'com/*' 'META-INF/*' || true)
+          (cd x/fx && unzip -q ../../reverie-gear-fixes-9884026.jar || true)
+          (cd x/sg && unzip -q ../../silent-gear-4.2.6.jar 'net/*' || true)
+          echo "##### mixins"; find x/fx -name "*.mixins.json" -exec cat {} \;
+          echo "##### geartypes"; javap -p -c -cp x/rg com.drowningfish233.reveriegear.registry.gear.RFGearTypes | grep -E "ldc|getstatic.*GearTypes|invokestatic|putstatic" | head -400
+          echo "##### fixclasses"
+          for c in $(cd x/fx && find com -name "*.class" | sed 's/\.class$//;s#/#.#g'); do echo "=== $c"; javap -p -cp x/fx "$c" 2>/dev/null | head -40; done
+          echo "##### fixstrings"
+          for c in GearAbilities AreaMining GearAvailability MiningSpeed GearBalance GearConfig AbilityCombat; do echo "=== $c"; javap -c -p -cp x/fx com.aylanj123.reveriegearfixes.$c 2>/dev/null | grep -E "ldc|invoke(virtual|static|interface).*(reveriegear|silentgear)" | head -120; done
+          echo "##### mixintargets"
+          for f in $(cd x/fx && find com -path "*mixin*" -name "*.class"); do c=$(echo ${f%.class} | tr / .); echo "=== $c"; javap -v -cp x/fx "$c" 2>/dev/null | grep -E "Mixin|targets|value|Lcom/drowningfish|Lnet/silentchaos|method =|At" | grep -iE "class|net/silent|com/drown|method" | head -12; done
