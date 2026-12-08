@@ -3,46 +3,20 @@ on:
   push:
     branches: [inspect-addons]
 jobs:
-  fetch:
+  inspect:
     runs-on: ubuntu-latest
     steps:
-      - name: Download add-on jars
+      - name: Vanilla ingot shapes
         run: |
-          mkdir jars
-          get() { curl -fsSL -o "jars/$1-$3.jar" "https://www.cursemaven.com/curse/maven/$1-$2/$3/$1-$2-$3.jar" || echo "FAILED $1"; }
-          get reveriegear 1541739 10104287
-          get reverie-gear-fixes 1819379 9884026
-          get shuriken 1565789 9930250
-          get dragons-sgear-compat 1784338 9499605
-          modrinth() {
-            url=$(curl -fsSL "https://api.modrinth.com/v2/project/$1/version?loaders=%5B%22neoforge%22%5D&game_versions=%5B%221.21.1%22%5D" \
-              | python3 -c "import json,sys; v=[x for x in json.load(sys.stdin) if '$2' in x['version_number']]; print(v[0]['files'][0]['url'])")
-            curl -fsSL -o "jars/$1-$2.jar" "$url" || echo "FAILED $1"
-          }
-          modrinth thealestsilentaddons ""
-          modrinth silent-gear 4.2.6
-          ls -la jars
-      - uses: actions/checkout@v4
-        with:
-          path: repo
-      - name: Inspect
-        run: |
-          cd jars
-          I=../repo/tools/ci/inspect_jar.py
-          python3 -I $I reveriegear-10104287.jar 'silentgear_(gear|part)|gear_type|part_type|blueprint|recipe/.*(rod|blade|head|spear|scythe)' > ../reverie.txt
-          python3 -I $I reverie-gear-fixes-9884026.jar '.' > ../fixes.txt
-          python3 -I $I shuriken-9930250.jar '.' > ../shuriken.txt
-          python3 -I $I dragons-sgear-compat-9499605.jar 'silentgear_materials' > ../dragons.txt
-          python3 -I $I thealestsilentaddons-.jar 'silentgear_materials' > ../thealest.txt
-          mkdir -p x/rg x/fx x/sg
-          (cd x/rg && unzip -q ../../reveriegear-10104287.jar 'com/*' 'META-INF/*' || true)
-          (cd x/fx && unzip -q ../../reverie-gear-fixes-9884026.jar || true)
-          (cd x/sg && unzip -q ../../silent-gear-4.2.6.jar 'net/*' || true)
-          echo "##### mixins"; find x/fx -name "*.mixins.json" -exec cat {} \;
-          echo "##### geartypes"; javap -p -c -cp x/rg com.drowningfish233.reveriegear.registry.gear.RFGearTypes | grep -E "ldc|getstatic.*GearTypes|invokestatic|putstatic" | head -400
-          echo "##### fixclasses"
-          for c in $(cd x/fx && find com -name "*.class" | sed 's/\.class$//;s#/#.#g'); do echo "=== $c"; javap -p -cp x/fx "$c" 2>/dev/null | head -40; done
-          echo "##### fixstrings"
-          for c in GearAbilities AreaMining GearAvailability MiningSpeed GearBalance GearConfig AbilityCombat; do echo "=== $c"; javap -c -p -cp x/fx com.aylanj123.reveriegearfixes.$c 2>/dev/null | grep -E "ldc|invoke(virtual|static|interface).*(reveriegear|silentgear)" | head -120; done
-          echo "##### mixintargets"
-          for f in $(cd x/fx && find com -path "*mixin*" -name "*.class"); do c=$(echo ${f%.class} | tr / .); echo "=== $c"; javap -v -cp x/fx "$c" 2>/dev/null | grep -E "Mixin|targets|value|Lcom/drowningfish|Lnet/silentchaos|method =|At" | grep -iE "class|net/silent|com/drown|method" | head -12; done
+          url=$(curl -fsSL https://piston-meta.mojang.com/mc/game/version_manifest_v2.json | python3 -c "import json,sys; print([v['url'] for v in json.load(sys.stdin)['versions'] if v['id']=='1.21.1'][0])")
+          jar=$(curl -fsSL "$url" | python3 -c "import json,sys; print(json.load(sys.stdin)['downloads']['client']['url'])")
+          curl -fsSL -o client.jar "$jar"
+          unzip -q client.jar 'assets/minecraft/textures/item/*_ingot.png'
+          python3 - <<'PY'
+          from PIL import Image
+          for n in ("iron", "gold"):
+              im = Image.open(f"assets/minecraft/textures/item/{n}_ingot.png").convert("RGBA")
+              print("#####", n)
+              for y in range(16):
+                  print(" ".join("...." if im.getpixel((x, y))[3] == 0 else "%02x%02x" % (sum(im.getpixel((x, y))[:3]) // 3, im.getpixel((x, y))[3]) for x in range(16)))
+          PY
