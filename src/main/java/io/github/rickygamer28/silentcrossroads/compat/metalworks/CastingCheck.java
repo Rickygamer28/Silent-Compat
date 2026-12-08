@@ -46,7 +46,7 @@ public final class CastingCheck {
                     CommandSourceStack source = ctx.getSource();
                     Consumer<String> out = line -> source.sendSystemMessage(Component.literal(line));
                     try {
-                        run(source.getLevel(), out);
+                        run(source.getServer().overworld(), out);
                     } catch (Throwable t) {
                         SilentCrossroads.LOGGER.error("Casting check failed", t);
                         out.accept("Casting check failed: " + t);
