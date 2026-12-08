@@ -169,7 +169,7 @@ Each alloy sits at its strongest metal's tier and stage. Every stat is the best 
 | Endbound Alloy | End Gobber + Ender IO End Steel + Cataclysm Enderite | Popped Chorus Fruit |
 | Sovereign Alloy | Mystical Agradditions Insanium + Awakened Draconium + Vibranium | Nether Star |
 
-Each ingot is a fusion of its metals: painted whole in the ingot shape, it runs from one metal into the next along the bar (the main metal takes the most room), their pixels interleaved across a wavy seam. Every part is shaded with that metal's own colors, sampled from its item texture (only the colors; no pixels are copied), and shows its signature: starmetal's stars, enderite's and cursium's veins, the facets of Fluix, Fluxite and Zeiton, the glowing rim of Ignitium, Fiery metal and Red Matter, a sheen on Allthemodium, Vibranium and Terrasteel, Bedrockium's grain. The mod ships no copy of any other mod's or Mojang's texture.
+Each ingot is an iridescent fusion of its metals: painted whole in the ingot shape, its color flows smoothly along the bar through each of its metals in turn, with no seams. Every part is shaded with that metal's own colors, sampled from its item texture (only the colors; no pixels are copied), so the alloy keeps the look of the metals it came from. The mod ships no copy of any other mod's or Mojang's texture.
 
 Mod-made metal rods (Allthemodium, Gobber, Immersive Mechanical and others) also stand in for a rod part.
 

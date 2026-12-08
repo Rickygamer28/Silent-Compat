@@ -1,19 +1,17 @@
-"""Item textures for the Silent Crossroads alloy ingots: each one a fusion of its parent metals.
+"""Item textures for the Silent Crossroads alloy ingots: iridescent fusions of their parent metals.
 
-An alloy ingot is painted whole in the ingot shape (REGIONS). Along the bar, it flows from one parent metal into
-the next (the first, main metal takes the most room), with a wavy fused seam between them. Every pixel is shaded
-with the parents' own color ramps (alloy_palettes.py, sampled from their item textures), so each part keeps the
-hue shifts of the metal it came from: darkest on the outline, darker down the side, a bright ridge along the front
-edge of the top face. Each parent's signature shows in its part of the bar: starmetal's stars, enderite's veins, a
-crystal's facets, ignitium's glowing rim, and so on. The painting is layer 1 of the item model and covers the
-whole ingot; layer 0 is the vanilla iron ingot, tinted, which only shows if a resource pack removes ours.
+An alloy ingot is painted whole in the ingot shape (REGIONS). Its color flows smoothly along the bar through each
+of its parent metals in turn, with no seams, mixed like paint (in OKLab) so the hues stay vivid where they meet.
+Every pixel is shaded with the parents' own color ramps (alloy_palettes.py, sampled from their item textures:
+only the colors), so the alloy keeps the hue shifts of the metals it came from: darkest on the outline, darker
+down the side, a bright ridge along the front edge of the top face. The painting is layer 1 of the item model and
+covers the whole ingot; layer 0 is the vanilla iron ingot, tinted, which only shows if a resource pack removes it.
 
 Run on its own to write the textures:  python3 tools/alloy_art.py
 With a path, it also renders a preview sheet:  python3 tools/alloy_art.py preview.png
 """
 import math
 import os
-import random
 import sys
 
 from PIL import Image
@@ -80,6 +78,55 @@ def side(x):
     return [y for y in column(x) if region(x, y) == "s" and (not t or y > t[-1])]
 
 
+
+# ---- mixing colors like paint, in OKLab, keeping them as vivid as their parents ----
+
+def _lin(c):
+    c = c / 255
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def _srgb(c):
+    c = max(0.0, min(1.0, c))
+    return round(255 * (12.92 * c if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055))
+
+
+def to_lab(rgb):
+    r, g, b = (_lin(v) for v in rgb)
+    l_ = (0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b) ** (1 / 3)
+    m_ = (0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b) ** (1 / 3)
+    s_ = (0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b) ** (1 / 3)
+    return (0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_,
+            1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_,
+            0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_)
+
+
+def from_lab(lab):
+    L, a, b = lab
+    l_ = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3
+    m_ = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3
+    s_ = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3
+    return (_srgb(4.0767416621 * l_ - 3.3077115913 * m_ + 0.2309699292 * s_),
+            _srgb(-1.2684380046 * l_ + 2.6097574011 * m_ - 0.3413193965 * s_),
+            _srgb(-0.0041960863 * l_ - 0.7034186147 * m_ + 1.7076147010 * s_))
+
+
+def mix(colors, weights):
+    """A weighted mix that keeps the chroma: averaging opposite hues would go gray, so the result gets the parents'
+    average saturation back."""
+    labs = [to_lab(c) for c in colors]
+    tot = sum(weights)
+    L = sum(w * l[0] for w, l in zip(weights, labs)) / tot
+    a = sum(w * l[1] for w, l in zip(weights, labs)) / tot
+    b = sum(w * l[2] for w, l in zip(weights, labs)) / tot
+    chroma = sum(w * math.hypot(l[1], l[2]) for w, l in zip(weights, labs)) / tot
+    have = math.hypot(a, b)
+    if have > 1e-6:
+        k = min(chroma / have, 1.6)
+        a, b = a * k, b * k
+    return from_lab((L, a, b))
+
+
 # ---- the parents' ramps ----
 
 def ramp(parent):
@@ -100,7 +147,7 @@ def accent(parent):
     return hexrgb(PARENTS[parent][1])
 
 
-# ---- where each parent sits on the bar ----
+# ---- along the bar ----
 
 _T = {}
 
@@ -114,50 +161,21 @@ def along(x, y):
     return _T[(x, y)]
 
 
-def weights(alloy, x, y):
-    """How much of each parent is at (x, y): one parent inside its part of the bar, two across a fused seam."""
-    n = len(alloy.parents)
-    widths = [1.35] + [1.0] * (n - 1)
-    edges, acc = [], 0.0
-    for w in widths[:-1]:
-        acc += w
-        edges.append(acc / sum(widths))
-    seed = sum(map(ord, alloy.id)) % 11
-    # a wavy, flame-like seam where the metals run into each other, not a straight cut
-    t = along(x, y) + 0.06 * math.sin(y * 1.7 + x * 0.6 + seed) + 0.03 * math.sin(y * 3.1 - x * 0.9 + seed)
-    w = [0.0] * n
-    i = sum(1 for e in edges if t >= e)
-    w[i] = 1.0
-    for j, e in enumerate(edges):                     # soften across each seam
-        d = (t - e) / 0.11
-        if -1 < d < 1:
-            k = (d + 1) / 2
-            # pixel-art fusion: across the seam each pixel is one metal or the other, interleaved in an ordered
-            # pattern (more of the next metal the further along), with a half-blend right at the middle
-            bayer = ((0, 8, 2, 10), (12, 4, 14, 6), (3, 11, 1, 9), (15, 7, 13, 5))[y % 4][x % 4] / 16 + 1 / 32
-            w = [0.0] * n
-            if abs(k - 0.5) < 0.12:
-                w[j], w[j + 1] = 0.5, 0.5
-            elif k > bayer:
-                w[j + 1] = 1.0
-            else:
-                w[j] = 1.0
-    return w
-
-
 def shade_index(x, y):
-    """Which shade of the ramp a pixel takes, from its place on the ingot (0 darkest .. 5 lightest)."""
+    """Which shade of the ramp a pixel takes, from its place on the ingot (0 darkest .. 5 lightest): a bright ridge
+    along the front edge of the top face, the top face a little darker toward the back, the side darker the lower it
+    goes, the outline darkest."""
     r = region(x, y)
     if r == "o":
-        return 0
+        return 0.35 if y < 8 else 0.0
     if r == "t":
         t = top(x)
         if y == t[-1]:
-            return 4.6                                # the front ridge
-        return 3.0 if y == t[0] else 3.4
+            return 4.7
+        return 3.0 if y == t[0] else 3.5
     sd = side(x)
     k = sd.index(y) if y in sd else 0
-    return (2.2, 1.5, 1.1, 0.8)[min(k, 3)]
+    return (2.4, 1.7, 1.2, 0.9)[min(k, 3)]
 
 
 def shade(rmp, i):
@@ -166,92 +184,23 @@ def shade(rmp, i):
     return blend(rmp[lo], rmp[hi], i - lo)
 
 
-# ---- each parent's signature, drawn inside its part of the bar ----
-
-def own_cells(alloy, k, w_min=0.85):
-    return [(x, y) for x, y in CELLS if weights(alloy, x, y)[k] >= w_min]
-
-
-def feature(o, alloy, k, rng):
-    parent = alloy.parents[k]
-    kind = PARENTS[parent][2]
-    cells = own_cells(alloy, k)
-    tops = [c for c in cells if region(*c) == "t"]
-    rmp, acc = ramp(parent), accent(parent)
-    if not cells or not kind:
-        return
-    if kind == "stars":                               # a few bright stars on the top face
-        for x, y in rng.sample(tops, min(3, len(tops))):
-            o[(x, y)] = blend(rmp[5], WHITE, 0.5)
-    elif kind == "sparkle":
-        if tops:
-            x, y = rng.choice(tops)
-            o[(x, y)] = blend(acc, WHITE, 0.7)
-    elif kind == "veins":                             # a glowing crack running down across the bar
-        x = rng.choice(sorted({c[0] for c in tops})) if tops else cells[0][0]
-        y = min(column(x))
-        while region(x, y) != "." and (x, y) in cells:
-            if region(x, y) != "o":
-                o[(x, y)] = acc
-            y += 1
-            x += rng.choice((-1, 0, 0, 1))
-            if region(x, y) == ".":
-                break
-    elif kind == "crystal":                           # a cut facet: a light line with a dark edge under it
-        for x, y in tops:
-            if (x + y) % 4 == 0:
-                o[(x, y)] = blend(acc, WHITE, 0.45)
-                if region(x, y + 1) == "t":
-                    o[(x, y + 1)] = blend(acc, NIGHT, 0.25)
-    elif kind == "glow":                              # the metal's outline glows
-        for x, y in cells:
-            if region(x, y) == "o":
-                o[(x, y)] = blend(acc, rmp[1], 0.5)
-    elif kind == "sheen":                             # a diagonal shine across the top face
-        for x, y in tops:
-            if (x - y) % 7 == 0:
-                o[(x, y)] = blend(o[(x, y)], WHITE, 0.45)
-    elif kind == "frost":
-        for x, y in rng.sample(cells, min(4, len(cells))):
-            if region(x, y) != "o":
-                o[(x, y)] = blend(acc, WHITE, 0.3)
-    elif kind == "spark":                             # a little bolt
-        if tops:
-            x, y = rng.choice(tops)
-            for dx, dy in ((0, 0), (1, -1), (0, 1), (1, 0)):
-                if (x + dx, y + dy) in cells and region(x + dx, y + dy) != "o":
-                    o[(x + dx, y + dy)] = blend(acc, WHITE, 0.4)
-    elif kind == "speckle":                           # grain in the metal
-        for x, y in cells:
-            if region(x, y) != "o" and rng.random() < 0.18:
-                o[(x, y)] = blend(o[(x, y)], rmp[1] if rng.random() < 0.5 else rmp[4], 0.6)
-    elif kind == "orb":                               # a matter orb set into the bar
-        if tops:
-            x, y = tops[len(tops) // 2]
-            o[(x, y)] = blend(acc, WHITE, 0.25)
-            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                if (x + dx, y + dy) in cells and region(x + dx, y + dy) == "t":
-                    o[(x + dx, y + dy)] = blend(acc, NIGHT, 0.2)
-
-
 # ---- the ingot ----
 
 def paint(alloy):
+    """The color at each point of the bar flows from one parent to the next (smoothstep between neighbors)."""
     ramps = [ramp(p) for p in alloy.parents]
+    n = len(ramps)
     o = {}
     for x, y in CELLS:
-        w = weights(alloy, x, y)
-        mixed = [tuple(round(sum(w[k] * ramps[k][i][c] for k in range(len(w)))) for c in range(3)) for i in range(6)]
-        o[(x, y)] = shade(mixed, shade_index(x, y))
-    rng = random.Random(alloy.id)
-    for k in range(len(alloy.parents)):
-        feature(o, alloy, k, rng)
-    # the shine: a glint at the right end of the front ridge and one on the left of the top face
-    for x in range(15, -1, -1):
-        t = top(x)
-        if t:
-            o[(x, t[-1])] = blend(o[(x, t[-1])], WHITE, 0.6)
-            break
+        i = shade_index(x, y)
+        if n == 1:
+            o[(x, y)] = shade(ramps[0], i)
+            continue
+        t = along(x, y) * (n - 1)
+        k = min(int(t), n - 2)
+        f = t - k
+        f = f * f * (3 - 2 * f)
+        o[(x, y)] = mix([shade(ramps[k], i), shade(ramps[k + 1], i)], [1 - f, f])
     return o
 
 
@@ -261,10 +210,9 @@ def alloys():
 
 
 def tint(alloy_id):
-    """The color layer 0 (the vanilla ingot, only seen if our texture is missing) is tinted: the fused top face."""
-    a = alloys()[alloy_id]
-    cs = [ramp(p)[3] for p in a.parents]
-    return "%02X%02X%02X" % tuple(sum(c[i] for c in cs) // len(cs) for i in range(3))
+    """The color layer 0 (the vanilla ingot, only seen if our texture is missing) is tinted: its parents' top faces."""
+    ramps = [ramp(p) for p in alloys()[alloy_id].parents]
+    return "%02X%02X%02X" % mix([r[3] for r in ramps], [1] * len(ramps))
 
 
 def overlay(alloy_id):

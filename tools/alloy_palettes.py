@@ -1,7 +1,7 @@
 """Colors of the alloy parents, for the alloy ingot textures (alloy_art.py).
 
 Each ramp holds six shades from dark to light, sampled from the parent item's own texture (only the colors: no
-pixels or shapes are kept), plus its most vivid color (accent) and the feature the alloy shows of it.
+pixels or shapes are kept), plus its most vivid color (accent) and its signature look (not drawn at the moment).
 """
 
 PARENTS = {
