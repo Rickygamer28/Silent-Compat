@@ -1,0 +1,24 @@
+{
+  "name": "Crossroads Alloys",
+  "icon": "minecraft:gold_ingot",
+  "category": "silentcrossroads:alloys",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Twelve alloys made from two mods' metals. An alloy only exists when both of its mods are installed. It sits at the stronger metal's tier, slightly above it, and carries both metals' signature traits."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Without Productive Metalworks:$() craft 2 of each metal and a catalyst into 2 ingots.$(br2)$(l)With it:$() melt both metals in the Foundry, put equal amounts into the Gear Forge basin and press Mix, then cast the molten alloy into ingots or straight into parts."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Spirit Steel$(): Soul Stained Steel + Dark Steel$(br)$(l)Arcane Conduit$(): Thaumium + Energized Steel$(br)$(l)Starlit Fluix$(): Starmetal + Fluix$(br)$(l)Sanctified Gold$(): Hallowed Gold + Deorum$(br)$(l)Frostforged Steel$(): Dragonsteel Ice + Knightly Ingot$(br)$(l)Voidcursed Metal$(): Cursium + Void Metal"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Draconic Matter$(): Draconium + Dark Matter$(br)$(l)Awakened Red Matter$(): Awakened Draconium + Red Matter$(br)$(l)Hellforged Steel$(): Fiery Ingot + Ignitium$(br)$(l)Stormcharged Steel$(): Dragonsteel Lightning + Energized Steel$(br)$(l)Eclipsed Starmetal$(): Eclipse Alloy + Starmetal$(br)$(l)Abyssal Bedrockium$(): Bedrockium + Ancient Metal"
+    }
+  ]
+}

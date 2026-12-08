@@ -1,0 +1,53 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "silentcrossroads:spirit_steel_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:arcane_conduit_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:starlit_fluix_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:sanctified_gold_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:frostforged_steel_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:voidcursed_metal_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:draconic_matter_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:awakened_red_matter_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:hellforged_steel_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:stormcharged_steel_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:eclipsed_starmetal_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:abyssal_bedrockium_ingot",
+      "required": false
+    }
+  ]
+}

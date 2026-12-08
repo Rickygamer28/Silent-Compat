@@ -1,0 +1,16 @@
+{
+  "name": "Energy Traits",
+  "icon": "minecraft:redstone",
+  "category": "silentcrossroads:basics",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Some materials store Forge Energy on the gear itself. Energy traits show the stored energy in the tooltip, and can be charged in any charger that takes Forge Energy items."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Many spend energy instead of durability, or spend some each hit for bonus damage. $(l)Solar Cell$() (Solar Flux photovoltaic cells) recharges in sunlight under open sky, and $(l)Pulse$() recharges a little every second."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Casting Molten Alloy",
+  "icon": "minecraft:anvil",
+  "category": "silentcrossroads:gear_forge",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Tap molten alloy onto a casting table like any metal: an $(l)ingot cast$() makes an alloy ingot, a $(l)part cast$() from Silent Gear Metalworks makes that part, and a $(l)Silent Gear blueprint$() used as the cast makes that part too (blueprints are kept, templates used up)."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Silent Gear alloy ingots melt back into molten alloy of the same mix. Graded or starcharged ingots lose their grade and charge when melted, so grade and charge the cast part instead."
+    }
+  ],
+  "flag": "mod:productivemetalworks"
+}

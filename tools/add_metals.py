@@ -251,6 +251,16 @@ MATERIALS = {
                     [("silentgear:accelerate", 3)], cats=("metal", "endgame"), casting=False,
                     ingredient="c:ingots/prometheum"),
 
+    # ---- 0.17: Dragons of Berk, Randomium
+    "gronckle_iron": m("Gronckle Iron", "dragonsofberk", 0xFF9DAAB2, "diamond", 1700, 4.0, 9.0, 20, 3.5, 14, 65,
+                       [("silentgear:light", 1), ("silentgear:sturdy", 2)], casting=False,
+                       ingredient="silentcrossroads:materials/gronckle_iron"),
+    "belzium": m("Belzium", "dragonsofberk", 0xFF8A62C8, "netherite", 2500, 7.0, 12.0, 23, 8.5, 16, 80,
+                 [("silentgear:sturdy", 2), ("silentgear:adamant", 1)], cats=("metal", "endgame"), casting=False,
+                 ingredient="silentcrossroads:materials/belzium"),
+    "randomium": m("Randomium", "randomium", 0xFFB966C1, "diamond", 1100, 3.5, 10.0, 18, 2.0, 24, 70,
+                   [("silentgear:lucky", 2)], cats=("gem",), casting=False, ingredient="silentcrossroads:materials/randomium"),
+
     "perfect_buddysteel": m("Perfect Buddysteel", "buddycards", 0xFFE8C860, "diamond", 1300, 3.5, 10.0, 19, 3.0, 26,
                             70, [("silentgear:lucky", 2), ("silentgear:fortunate", 1)], casting=False),
 }
@@ -275,6 +285,9 @@ GEM_TAGS = {
     "silentcrossroads:materials/arcane_ingot": ["irons_spellbooks:arcane_ingot"],
     # Iron's Spells' own metals only, since their traits come from Iron's Spells
     "silentcrossroads:materials/mithril": ["irons_spellbooks:mithril_ingot"],
+    "silentcrossroads:materials/gronckle_iron": ["dragonsofberk:gronckle_iron"],
+    "silentcrossroads:materials/belzium": ["dragonsofberk:belzium"],
+    "silentcrossroads:materials/randomium": ["randomium:randomium"],
     "silentcrossroads:materials/pyrium": ["irons_spellbooks:pyrium_ingot"],
     "ingots/unstable_ingot": ["excessive_utilities:unstable_ingot"],
     "ingots/buddysteel": ["buddycards:buddysteel_ingot"],

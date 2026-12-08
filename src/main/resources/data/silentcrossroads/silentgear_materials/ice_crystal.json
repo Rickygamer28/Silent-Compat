@@ -1,0 +1,53 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "gem",
+      "endgame"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/ice_crystal"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FFA8E8F8",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.ice_crystal"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:tip": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 2.0
+      },
+      "durability": {
+        "operation": "ADD",
+        "value": 160.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:chilled"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:deep_freeze"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:sharp"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

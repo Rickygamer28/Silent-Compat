@@ -1,0 +1,7 @@
+{
+  "name": "The Gear Forge",
+  "description": "Mixing molten metals into alloys, with Productive Metalworks.",
+  "icon": "minecraft:blast_furnace",
+  "sortnum": 2,
+  "flag": "mod:productivemetalworks"
+}

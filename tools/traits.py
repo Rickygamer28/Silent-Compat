@@ -681,6 +681,8 @@ trait("spirited", "Spirited", "Holds 200k FE per level; Jump Boost and Speed whi
        hook("energy_effect", cost=20, effect="minecraft:speed")])
 trait("nitro", "Nitro", "Holds 300k FE per level; kills spend 500 FE for 10 s of Haste",
       [energy(300000), hook("kill_effect", cost=500, interval=10, effect="minecraft:haste")], conditions=TOOL)
+trait("solar_cell", "Solar Cell", "Holds 100k FE per level and recharges 50 FE a second per level in sunlight",
+      [energy(100000, 100), hook("solar_charge", amount=50)])
 trait("energy_core", "Energy Core", "Holds 1M FE per level; spends 250 FE instead of durability", [energy(1000000, 250)])
 trait("shield_capacitor", "Shield Capacitor", "Holds 4M FE per level; armor absorbs 10% of damage per level for "
       "2,000 FE per point", [energy(4000000, 250), hook("energy_shield", value=0.1, cost=2000)])
@@ -1003,7 +1005,10 @@ C = "silentcrossroads.configuration."
 CONFIG_LANG = {
     C + "title": "Silent Crossroads",
     C + "addons": "Silent Gear add-ons", C + "area_tool_time_factor": "Area tool time factor",
-    C + "hide_unavailable_materials": "Hide unavailable materials",
+    C + "hide_unavailable_materials": "Hide unavailable materials", C + "lunge_spear": "Lunge Spear dash",
+    C + "lunge_damage_multiplier": "Lunge damage multiplier",
+    C + "gale_spinner_damage_multiplier": "Gale Spinner damage multiplier",
+    "tooltip.silentcrossroads.lunge_spear": "Hold use to charge, release to lunge forward and strike everything in front",
     C + "section.silentcrossroads.server.toml": "Trait settings",
     C + "section.silentcrossroads.server.toml.title": "Silent Crossroads trait settings",
     C + "disabled_traits": "Disabled traits",

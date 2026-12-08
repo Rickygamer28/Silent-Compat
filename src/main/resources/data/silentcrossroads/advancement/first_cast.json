@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "id": "productivemetalworks:ingot_cast"
+    },
+    "title": "Made to Measure",
+    "description": "Get a cast for an add-on weapon or armor part",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cast": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#silentcrossroads:casts"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cast"
+    ]
+  ],
+  "parent": "silentcrossroads:gear_forge",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivemetalworks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sgearmetalworks"
+    }
+  ]
+}

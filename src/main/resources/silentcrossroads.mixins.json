@@ -12,7 +12,8 @@
   },
   "client": [
     "FoundryControllerScreenMixin",
-    "MaterialBookMixin"
+    "MaterialBookMixin",
+    "CatalogMaterialsMixin"
   ],
   "plugin": "io.github.rickygamer28.silentcrossroads.mixinplugin.SilentCrossroadsMixinPlugin"
 }

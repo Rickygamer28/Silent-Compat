@@ -1,0 +1,17 @@
+{
+  "name": "Casts for Add-on Gear",
+  "icon": "minecraft:iron_ingot",
+  "category": "silentcrossroads:addons",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "With Silent Gear Metalworks, Silent Crossroads adds casts for every main part of $(l)ReverieGear$() (weapon heads and blades, limbs, barrels, spellbook covers, shield plates, armor plates and robe fabrics) and for the $(l)Silent Gear: Shuriken$() blade."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Pour 360 mB of molten steel over a part on a casting table to make its cast (the part is used up). Then pour any castable metal into the cast to make that part from it, molten Crossroads alloys included. It takes as many ingots as the part's crafting recipe takes materials."
+    }
+  ],
+  "flag": "mod:sgearmetalworks"
+}

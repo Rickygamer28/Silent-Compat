@@ -136,6 +136,13 @@ public class ModHookEffect extends TraitEffect {
                     GearEnergy.receive(gear, (int) Math.round(amount * lvl * Config.get(Config.ENERGY_RECHARGE)));
                 }
             }
+            case SOLAR_CHARGE -> {
+                // recharges only under open sky in daylight and dry weather
+                if (second && amount > 0 && level.isDay() && !level.isRaining()
+                        && level.canSeeSky(player.blockPosition().above())) {
+                    GearEnergy.receive(gear, (int) Math.round(amount * lvl * Config.get(Config.ENERGY_RECHARGE)));
+                }
+            }
             case ENERGY_EFFECT -> {
                 if (second && equipped && effect.isPresent() && GearEnergy.spend(gear, energyCost(cost))) {
                     player.addEffect(new MobEffectInstance(effect.get(), 60, lvl - 1, true, false, true));
@@ -480,7 +487,7 @@ public class ModHookEffect extends TraitEffect {
 
     public enum Hook implements StringRepresentable {
         // energy (Forge Energy stored on the gear, see GearEnergy)
-        ENERGY_STORAGE, ENERGY_STRIKE, ENERGY_EFFECT, ENERGY_SHIELD,
+        ENERGY_STORAGE, ENERGY_STRIKE, ENERGY_EFFECT, ENERGY_SHIELD, SOLAR_CHARGE,
         // kills (TraitEvents)
         KILL_EFFECT, AUREAL_KILL, SOUL_VIAL, SOUL_JAR, SOUL_SHARD, BLOOD_FILL, EMC_KILL, XP_BONUS,
         // mining (TraitEvents)

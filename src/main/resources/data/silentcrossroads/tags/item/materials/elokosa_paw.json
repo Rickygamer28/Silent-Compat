@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mowziesmobs:elokosa_paw",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:elokosa_paw_full",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:elokosa_paw_gibbous",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:elokosa_paw_half",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:elokosa_paw_crescent",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:elokosa_paw_new",
+      "required": false
+    }
+  ]
+}

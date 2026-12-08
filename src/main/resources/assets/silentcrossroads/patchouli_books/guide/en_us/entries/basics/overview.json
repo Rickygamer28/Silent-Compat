@@ -1,0 +1,20 @@
+{
+  "name": "Silent Crossroads",
+  "icon": "minecraft:iron_ingot",
+  "category": "silentcrossroads:basics",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Silent Crossroads gives Silent Gear materials for the metals, gems, mob drops and magic items of many other mods, each with traits that fit where it comes from. A material only appears when the mod its item comes from is installed."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Open Silent Gear's $(l)material book$() to see every material's stats and traits, per part. Materials whose items aren't in your pack are left out of the book (and of Silent Gear Catalog), so the list only shows what you can actually make."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Materials follow a stage ladder: early, mid, late and endgame. Traits on a material grow a level with each stage, and the material's stats sit on the same ladder as Silent Gear's own metals."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "silentcrossroads:gear_forge_controller"
+    },
+    "title": "Forged Together",
+    "description": "Get a Gear Forge Controller, to mix molten metals into alloys",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "controller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "silentcrossroads:gear_forge_controller"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "controller"
+    ]
+  ],
+  "parent": "silentcrossroads:root",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivemetalworks"
+    }
+  ]
+}

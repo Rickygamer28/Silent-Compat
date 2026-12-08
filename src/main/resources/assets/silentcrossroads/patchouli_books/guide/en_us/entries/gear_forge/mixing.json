@@ -1,0 +1,17 @@
+{
+  "name": "Mixing Alloys",
+  "icon": "minecraft:lava_bucket",
+  "category": "silentcrossroads:gear_forge",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Open the controller. The left panel lists the Foundry metals Silent Gear can use. Click $(l)+$() to pour an ingot's worth into the basin (shift: as much as fits), $(l)-$() to pour one back."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Press $(l)Mix$(). The metals become $(l)molten alloy$() and go back into the Foundry: 2 iron and 1 copper make 3 ingots of Iron-Copper Alloy. The mix is stored on the fluid, so different alloys stay apart.$(br2)Two Crossroads alloy metals in equal amounts make that Crossroads alloy instead."
+    }
+  ],
+  "flag": "mod:productivemetalworks"
+}

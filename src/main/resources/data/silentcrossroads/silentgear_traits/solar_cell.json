@@ -1,0 +1,23 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.solar_cell.desc"
+  },
+  "effects": [
+    {
+      "cost": 100,
+      "hook": "energy_storage",
+      "type": "silentcrossroads:mod_hook",
+      "value_per_level": 100000
+    },
+    {
+      "amount": 50,
+      "hook": "solar_charge",
+      "type": "silentcrossroads:mod_hook"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.solar_cell"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:gold_ingot"
+    },
+    "title": "Where Two Roads Meet",
+    "description": "Get a Crossroads alloy ingot, made from two mods' metals",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "alloy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#silentcrossroads:alloy_ingots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "alloy"
+    ]
+  ],
+  "parent": "silentcrossroads:root"
+}

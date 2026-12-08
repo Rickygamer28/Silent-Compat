@@ -8,17 +8,20 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 import java.util.List;
 import java.util.Set;
 
-/** Skips the Productive Metalworks mixins when Metalworks isn't installed, instead of logging missing targets. */
+/** Skips mixins into optional mods (Productive Metalworks, Silent Gear Catalog) when they aren't installed. */
 public class SilentCrossroadsMixinPlugin implements IMixinConfigPlugin {
     private boolean metalworks;
+    private boolean catalog;
 
     @Override
     public void onLoad(String mixinPackage) {
         metalworks = LoadingModList.get().getModFileById("productivemetalworks") != null;
+        catalog = LoadingModList.get().getModFileById("silentgearcatalog") != null;
     }
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (targetClassName.startsWith("com.drowningfish233.silentgearcatalog.")) return catalog;
         return metalworks || !targetClassName.startsWith("cy.jdkdigital.");
     }
 

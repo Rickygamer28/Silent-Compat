@@ -1,0 +1,37 @@
+{
+  "name": "Building the Gear Forge",
+  "icon": "silentcrossroads:gear_forge_controller",
+  "category": "silentcrossroads:gear_forge",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A 3x3 structure, two layers high. The bottom layer is all $(l)Gear Forge Bricks$(). The top layer is a ring of bricks around an empty basin, with the $(l)Gear Forge Controller$() in the middle of one side, facing out.$(br2)At least one brick of the top ring has to be a $(l)Gear Forge Link$(), touching a Foundry Drain of a formed Foundry."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Gear Forge",
+      "multiblock": {
+        "pattern": [
+          [
+            "BBB",
+            "B B",
+            "BCB"
+          ],
+          [
+            "BBB",
+            "B0B",
+            "BBB"
+          ]
+        ],
+        "mapping": {
+          "B": "silentcrossroads:gear_forge_bricks",
+          "0": "silentcrossroads:gear_forge_bricks",
+          "C": "silentcrossroads:gear_forge_controller"
+        }
+      },
+      "text": "Swap any top brick for a Gear Forge Link touching a Foundry Drain."
+    }
+  ],
+  "flag": "mod:productivemetalworks"
+}

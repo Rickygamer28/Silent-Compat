@@ -98,11 +98,11 @@
       "armor/leggings": 7.0,
       "armor_durability": 64.0,
       "armor_toughness": 11.0,
-      "attack_damage": 8.0,
+      "attack_damage": 8.5,
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
-      "durability": 3247.0,
+      "durability": 3261.0,
       "enchantment_value": 20.0,
       "harvest_speed": 13.0,
       "harvest_tier": {
@@ -111,10 +111,10 @@
         "name": "netherite"
       },
       "magic_armor": 10.0,
-      "magic_damage": 4.8,
+      "magic_damage": 5.1,
       "projectile_accuracy": 1.0,
       "projectile_speed": 1.0,
-      "ranged_damage": 3.9,
+      "ranged_damage": 4.0,
       "rarity": 95.0,
       "traits": [
         {
@@ -163,11 +163,11 @@
     "silentgear:tip": {
       "attack_damage": {
         "operation": "ADD",
-        "value": 2.0
+        "value": 2.1
       },
       "durability": {
         "operation": "ADD",
-        "value": 487.0
+        "value": 489.0
       },
       "harvest_speed": {
         "operation": "ADD",

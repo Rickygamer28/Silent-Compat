@@ -236,6 +236,26 @@ PARTS = {
     "naga_fang": ("Naga Fang", 0xFF4AB07A, ["organic", "advanced"], ["mowziesmobs:naga_fang"],
                   {"tip": tip(100, 1.5, ("venom", 1))}),
 
+    # ======== 0.17: Mowzie's Mobs, Dragons of Berk, Flux Networks, Solar Flux Reborn
+    "ice_crystal": ("Ice Crystal", 0xFFA8E8F8, ["gem", "endgame"], ["mowziesmobs:ice_crystal"],
+                    {"tip": tip(160, 2.0, ("chilled", 2))}),
+    "luminous_jelly": ("Luminous Jelly", 0xFF8BB748, ["organic", "intermediate"], ["mowziesmobs:glowing_jelly"],
+                       {"binding": binding(0.05, 0.0, ("flexible", 2))}),
+    "elokosa_paw": ("Elokosa Paw", 0xFF5A5A70, ["organic", "advanced"],
+                    ["mowziesmobs:elokosa_paw", "mowziesmobs:elokosa_paw_full", "mowziesmobs:elokosa_paw_gibbous",
+                     "mowziesmobs:elokosa_paw_half", "mowziesmobs:elokosa_paw_crescent", "mowziesmobs:elokosa_paw_new"],
+                    {"tip": tip(120, 2.0, ("jagged", 1))}),
+    "bluff_rod": ("Bluff Rod", 0xFF5F3E30, ["organic", "advanced"], ["mowziesmobs:bluff_rod"],
+                  {"rod": rod(0.2, 0.2, 0.1, ("flexible", 2))}),
+    "deathgripper_venom": ("Deathgripper Venom", 0xFF6A3A84, ["organic", "advanced"], ["dragonsofberk:deathgripper_venom"],
+                           {"tip": tip(60, 1.0, ("venom", 2))}),
+    "flux_dust": ("Flux Dust", 0xFFC83030, ["synthetic", "intermediate"], ["fluxnetworks:flux_dust"],
+                  {"tip": tip(50, 0.5, ("accelerate", 1))}),
+    "photovoltaic_cell": ("Photovoltaic Cell", 0xFF2A4A8A, ["synthetic", "advanced"],
+                          ["solarflux:photovoltaic_cell_3", "solarflux:photovoltaic_cell_4",
+                           "solarflux:photovoltaic_cell_5", "solarflux:photovoltaic_cell_6"],
+                          {"tip": tip(60, 0.5), "coating": coating(0.1, 1.0, 10)}),
+
     # ======== 0.11: Ice and Fire, Cataclysm and Twilight Forest drops, and the pack rescan
     # ---- handles
     "dragonbone": ("Dragon Bone", 0xFFE6D8B8, ["organic", "advanced"], ["iceandfire:dragonbone"],

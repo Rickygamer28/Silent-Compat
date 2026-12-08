@@ -1,0 +1,16 @@
+{
+  "name": "Settings and Checks",
+  "icon": "minecraft:comparator",
+  "category": "silentcrossroads:basics",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The world's $(l)serverconfig/silentcrossroads-server.toml$() (also in the Mods list's config screen) turns any trait off, scales energy, damage bonuses, repair and rewards, and turns off teleports, area mining and the add-on weapon changes."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)/silentcrossroads check_casting$() (operators) asks Productive Metalworks' casting table, for every Crossroads alloy and every add-on cast, whether casting works, and lists anything that doesn't."
+    }
+  ]
+}
