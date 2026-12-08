@@ -1,0 +1,47 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "synthetic",
+      "basic"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/white_matter"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FFF0F0F4",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.white_matter"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:grip": {
+      "attack_speed": {
+        "operation": "ADD",
+        "value": 0.1
+      },
+      "harvest_speed": {
+        "operation": "MULTIPLY_BASE",
+        "value": 0.1
+      },
+      "repair_efficiency": {
+        "operation": "MULTIPLY_BASE",
+        "value": 0.1
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:starlight_lens"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

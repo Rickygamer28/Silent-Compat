@@ -236,6 +236,20 @@ PARTS = {
     "naga_fang": ("Naga Fang", 0xFF4AB07A, ["organic", "advanced"], ["mowziesmobs:naga_fang"],
                   {"tip": tip(100, 1.5, ("venom", 1))}),
 
+    # ======== 0.17: Infinity (the dimension mod) and Supplementaries
+    "black_matter": ("Black Matter", 0xFF161E27, ["synthetic", "basic"], ["infinity:black_matter"],
+                     {"grip": grip(0.1, 0.1)}),
+    "white_matter": ("White Matter", 0xFFF0F0F4, ["synthetic", "basic"], ["infinity:white_matter"],
+                     {"grip": grip(0.1, 0.1)}),
+    "chromatic_matter": ("Chromatic Matter", 0xFFC878E8, ["gem", "advanced"], ["infinity:chromatic_matter"],
+                         {"tip": tip(120, 1.5), "coating": coating(0.2, 2.0, 15)}),
+    "star_of_lang": ("Star of Lang", 0xFFF8F8E8, ["gem", "endgame"], ["infinity:star_of_lang"],
+                     {"tip": tip(330, 2.0)}),
+    "iridescent_star": ("Iridescent Star", 0xFFE65417, ["gem", "endgame"], ["infinity:iridescent_star"],
+                        {"tip": tip(360, 2.2), "setting": setting()}),
+    "supplementaries_flax": ("Flax Fibre", 0xFF477043, ["organic", "fiber", "basic"], ["supplementaries:flax"],
+                             {"binding": binding(0.05, 0.0), "cord": cord(0.1)}),
+
     # ======== 0.17: Avaritia
     "blaze_cube": ("Blaze Cube", 0xFFF0A030, ["organic", "advanced"], ["avaritia:blaze_cube"],
                    {"tip": tip(300, 2.0, ("fiery", 2))}),

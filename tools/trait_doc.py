@@ -25,7 +25,8 @@ MOD_NAMES = {
     "mysticalagriculture": "Mystical Agriculture", "mysticalagradditions": "Mystical Agradditions", "mekanism": "Mekanism",
     "iceandfire": "Ice and Fire", "cataclysm": "L_Ender's Cataclysm", "twilightforest": "Twilight Forest",
     "mowziesmobs": "Mowzie's Mobs", "dragonsofberk": "Dragons of Berk", "randomium": "Randomium",
-    "fluxnetworks": "Flux Networks", "avaritia": "Avaritia", "solarflux": "Solar Flux Reborn", "wyrmroost": "Wyrmroost", "antarchy": "Antarchy", "knightquest": "Knight Quest",
+    "fluxnetworks": "Flux Networks", "avaritia": "Avaritia", "infinity": "Infinity (dimension mod)",
+    "supplementaries": "Supplementaries", "solarflux": "Solar Flux Reborn", "wyrmroost": "Wyrmroost", "antarchy": "Antarchy", "knightquest": "Knight Quest",
     "allthemodium": "Allthemodium", "alltheores": "All the Ores", "gobber2": "Gobber", "alexsmobs": "Alex's Mobs",
     "quark": "Quark", "crittersandcompanions": "Critters and Companions", "companions": "Companions",
     "upgrade_aquatic": "Upgrade Aquatic", "hybrid_aquatic": "Hybrid Aquatic", "starcatcher": "Starcatcher",
@@ -50,11 +51,11 @@ SECTIONS = {
                   "embers", "oritech", "industrialforegoing", "fluxnetworks", "solarflux",
                   "mysticalagradditions", "mekanism", "avaritia"},
     "Adventure and boss mods": {"iceandfire", "cataclysm", "twilightforest", "mowziesmobs", "wyrmroost", "antarchy",
-                                "knightquest", "aether", "undergarden", "deeperdarker", "the_bumblezone",
+                                "knightquest", "aether", "undergarden", "deeperdarker", "the_bumblezone", "infinity",
                                 "dragonsofberk"},
     "Ore mods": {"allthemodium", "alltheores", "gobber2", "randomium"},
     "Creatures, nature and vanilla": {"alexsmobs", "quark", "crittersandcompanions", "companions", "upgrade_aquatic",
-                                      "hybrid_aquatic", "starcatcher", "tide", "minecraft", "c", "silentcrossroads"},
+                                      "hybrid_aquatic", "starcatcher", "tide", "supplementaries", "minecraft", "c", "silentcrossroads"},
 }
 PART_NAMES = {"rod": "handle", "binding": "binding", "grip": "grip", "lining": "lining", "coating": "coating",
               "tip": "tip", "fletching": "fletching", "cord": "bow string"}
