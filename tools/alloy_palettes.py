@@ -2,7 +2,7 @@
 
 Each ramp holds six shades from dark to light, sampled from the parent item's own texture (only the colors: no
 pixels or shapes are kept), plus its most vivid color (accent) and the signature detail its texture has (Fiery's
-glowing outline, starmetal's stars, ...), which the alloy shows in that metal's part of the bar.
+glowing outline, starmetal's stars, ...), which the alloy shows where it sits on that metal's ingot (alloy_art.DETAILS).
 """
 
 PARENTS = {

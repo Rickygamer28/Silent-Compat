@@ -5,7 +5,7 @@ of its parent metals in turn, with no seams, mixed like paint (in OKLab) so the 
 Every pixel is shaded with the parents' own color ramps (alloy_palettes.py, sampled from their item textures:
 only the colors), so the alloy keeps the hue shifts of the metals it came from: darkest on the outline, darker
 down the side, a bright ridge along the front edge of the top face. Where a parent's own texture has a signature
-detail, the alloy shows it in that metal's part of the bar: Fiery metal's and Red Matter's glowing outline, ignitium's
+detail, the alloy shows it where it sits on that metal's own ingot: Fiery metal's and Red Matter's glowing outline, ignitium's
 flame stripes, an ice dragonsteel crystal, lightning dragonsteel's horns, enderite's veins, starmetal's stars. The painting is layer 1 of the item model and
 covers the whole ingot; layer 0 is the vanilla iron ingot, tinted, which only shows if a resource pack removes it.
 
@@ -207,88 +207,122 @@ def paint(alloy):
     return o
 
 
-# ---- each parent's signature detail, in its own part of the bar ----
+# ---- each parent's signature detail, drawn where it sits on that metal's own ingot ----
+# Drawn by hand for this ingot shape (no pixels taken from the other mods): Fiery metal's glow runs round the whole
+# outline, the ice dragonsteel crystal grows over the right end, enderite's crack runs the length of the bar, ...
 
-def zone(alloy, k):
-    """The cells where parent k's color is strongest."""
-    n = len(alloy.parents)
-    return {c for c in CELLS if n == 1 or abs(along(*c) * (n - 1) - k) <= 0.55}
+TOP_EDGE = {x: min(column(x)) for x in range(16) if column(x)}
+UNDER = {(x, y) for x, y in CELLS if region(x, y) == "o" and y >= 9} | {(15, 7), (15, 8), (15, 9)}
+
+
+def _put(o, c, color):
+    if 0 <= c[0] < 16 and 0 <= c[1] < 16:
+        o[c] = color
+
+
+def rim(o, rmp, acc):
+    """The whole outline glows, brightest at the lit corners (top right, left end, middle of the underside)."""
+    hot = {(10, 2), (11, 2), (0, 6), (0, 7), (4, 13), (5, 13)}
+    for x, y in CELLS:
+        if region(x, y) == "o":
+            if (x, y) in hot:
+                o[(x, y)] = blend(acc, WHITE, 0.6)
+            elif y < 8 or x <= 1:
+                o[(x, y)] = blend(acc, WHITE, 0.15)
+            else:
+                o[(x, y)] = blend(acc, rmp[1], 0.25)
+
+
+def underglow(o, rmp, acc):
+    for x, y in UNDER:
+        o[(x, y)] = blend(acc, rmp[0], 0.2)
+    for x in range(16):
+        sd = side(x)
+        if sd and x >= 3:
+            o[(x, sd[-1])] = blend(o[(x, sd[-1])], acc, 0.55)
+
+
+def flame_bands(o, rmp, acc):
+    """A few bands of flame along the top face, following the bar's length."""
+    for x, y in CELLS:
+        if region(x, y) != "t":
+            continue
+        v = y + 0.4 * x
+        if round(v) % 3 == 0 and y != top(x)[-1]:
+            o[(x, y)] = blend(acc, WHITE, 0.35)
+
+
+def ice_crystal(o, rmp, acc):
+    """An ice crystal cluster grown over the bar's right end, rising above it."""
+    light, mid, deep = blend(acc, WHITE, 0.65), blend(acc, WHITE, 0.25), blend(acc, (10, 40, 60), 0.45)
+    for x, y in CELLS:                                   # frost over the right end
+        if x >= 10:
+            if region(x, y) == "t":
+                o[(x, y)] = blend(o[(x, y)], light, 0.55)
+            elif region(x, y) == "s":
+                o[(x, y)] = blend(o[(x, y)], mid, 0.45)
+            else:
+                o[(x, y)] = deep
+    for c, col in (((11, 1), mid), ((11, 0), light), ((12, 1), deep), ((10, 1), deep),          # tall shard
+                   ((13, 3), light), ((13, 2), light), ((13, 1), WHITE), ((14, 3), deep), ((12, 2), mid),
+                   ((14, 4), mid), ((9, 2), mid), ((9, 1), light)):
+        _put(o, c, col)
+
+
+def horns(o, rmp, acc):
+    """Two horns off the top edge, with the bolt's color running down the bar under them."""
+    bright, tip = blend(acc, WHITE, 0.3), blend(acc, WHITE, 0.8)
+    for x, (dx1, dx2) in ((5, (0, 1)), (11, (0, 1))):
+        y0 = TOP_EDGE[x]
+        _put(o, (x, y0 - 1), bright)
+        _put(o, (x, y0 - 2), bright)
+        _put(o, (x + dx2, y0 - 3), tip)
+        for y in top(x):
+            o[(x, y)] = blend(o[(x, y)], acc, 0.6)
+        for y in side(x)[:2]:
+            o[(x, y)] = blend(o[(x, y)], acc, 0.45)
+
+
+def veins(o, rmp, acc):
+    """A glowing crack running the length of the bar, forking twice."""
+    path = [(2, 8), (3, 8), (4, 7), (5, 7), (6, 8), (7, 8), (8, 7), (9, 7), (10, 6), (11, 6), (12, 5), (13, 6)]
+    forks = [(6, 9), (6, 10), (10, 7), (10, 8), (11, 9)]
+    for i, c in enumerate(path):
+        if c in o and region(*c) != "o":
+            o[c] = blend(acc, WHITE, 0.45) if i in (4, 9) else acc
+    for c in forks:
+        if c in o and region(*c) != "o":
+            o[c] = blend(acc, rmp[1], 0.3)
+
+
+def stars(o, rmp, acc):
+    for i, c in enumerate(((3, 7), (6, 6), (9, 5), (12, 6), (8, 9), (4, 10))):
+        if c in o and region(*c) != "o":
+            o[c] = blend(rmp[5], WHITE, 0.6) if i % 2 == 0 else blend(acc, WHITE, 0.35)
+
+
+def sheen(o, rmp, acc):
+    for x, y in CELLS:
+        if region(x, y) == "t" and (x - y) % 5 == 0:
+            o[(x, y)] = blend(o[(x, y)], WHITE, 0.35)
+
+
+def grain(o, rmp, acc):
+    for x, y in CELLS:
+        if region(x, y) != "o" and (x * 5 + y * 3) % 7 == 0:
+            o[(x, y)] = blend(o[(x, y)], rmp[1] if (x + y) % 2 else rmp[4], 0.55)
+
+
+DETAILS = {"rim": rim, "underglow": underglow, "stripes": flame_bands, "ice_crystal": ice_crystal, "horns": horns,
+           "veins": veins, "stars": stars, "sheen": sheen, "grain": grain}
+# drawn in this order, so outlines and crystals go on top of patterns on the face
+ORDER = ["grain", "sheen", "stripes", "stars", "veins", "horns", "underglow", "rim", "ice_crystal"]
 
 
 def details(o, alloy):
-    for k, parent in enumerate(alloy.parents):
-        kind = PARENTS[parent][2]
-        if not kind:
-            continue
-        rmp, acc = ramp(parent), accent(parent)
-        cells = zone(alloy, k)
-        outline = sorted(c for c in cells if region(*c) == "o")
-        ridge = {(x, top(x)[-1]) for x in range(16) if top(x)}
-        tops = sorted(c for c in cells if region(*c) == "t" and c not in ridge)
-        xs = sorted({x for x, _ in cells})
-        mid = xs[len(xs) // 2] if xs else 8
-        if kind == "rim":                          # the outline glows: brighter where the light falls
-            for x, y in outline:
-                lit_side = y < 8 or x <= 1
-                o[(x, y)] = blend(acc, WHITE, 0.35) if lit_side else blend(acc, rmp[1], 0.2)
-        elif kind == "underglow":                  # a glow along the underside
-            for x in xs:
-                col = [y for y in column(x) if (x, y) in cells]
-                if col:
-                    o[(x, max(col))] = blend(acc, rmp[0], 0.25)
-                    sd = side(x)
-                    if sd and (x, sd[-1]) in cells:
-                        o[(x, sd[-1])] = blend(o[(x, sd[-1])], acc, 0.5)
-        elif kind == "stripes":                    # a few diagonal flame stripes across the top face
-            for x, y in cells:
-                if region(x, y) == "t" and (x + y) % 4 == 0:
-                    o[(x, y)] = blend(acc, WHITE, 0.35) if (x, y) in ridge else blend(acc, rmp[3], 0.25)
-        elif kind == "ice_crystal":               # an ice crystal cluster growing out of the top edge
-            x = max(2, min(12, mid))
-            y0 = min(column(x))
-            light, face, edge = blend(acc, WHITE, 0.55), blend(acc, WHITE, 0.2), blend(acc, rmp[1], 0.45)
-            for c, col in (((x, y0 - 1), face), ((x, y0 - 2), light), ((x, y0 - 3), blend(acc, WHITE, 0.8)),
-                           ((x + 1, y0 - 1), edge), ((x + 1, y0 - 2), edge), ((x - 1, y0 - 1), face)):
-                if 0 <= c[0] < 16 and c[1] >= 0 and region(*c) in (".", "o"):
-                    o[c] = col
-            x2 = x + 2
-            if x2 < 16 and column(x2):
-                y2 = min(column(x2))
-                for c, col in (((x2, y2 - 1), light), ((x2, y2 - 2), blend(acc, WHITE, 0.8))):
-                    if region(*c) in (".", "o"):
-                        o[c] = col
-        elif kind == "horns":                      # two thin horns off the top edge
-            for x in (mid - 1, mid + 2):
-                if 0 <= x < 16 and column(x):
-                    y0 = min(column(x))
-                    o[(x, y0 - 1)] = blend(acc, WHITE, 0.4)
-                    o[(x, y0 - 2)] = blend(acc, WHITE, 0.75)
-        elif kind == "veins":                      # a forked glowing crack down from the top face
-            vx = max(3, min(12, mid))
-            path = []
-            x, y = vx, (top(vx)[0] if top(vx) else min(column(vx)) + 1)
-            while (x, y) in o and region(x, y) != "o":
-                path.append((x, y))
-                y += 1
-                x += -1 if y % 3 == 0 else 0
-            for i, c in enumerate(path):
-                o[c] = blend(acc, WHITE, 0.35) if i == len(path) // 2 else blend(acc, rmp[2], 0.15)
-            if len(path) > 2:
-                bx, by = path[len(path) // 2]
-                for c in ((bx + 1, by), (bx + 2, by - 1)):
-                    if c in o and region(*c) != "o":
-                        o[c] = blend(acc, rmp[1], 0.3)
-        elif kind == "stars":
-            for i, c in enumerate(tops[1::max(1, len(tops) // 3)][:3]):
-                o[c] = blend(rmp[5], WHITE, 0.6) if i % 2 == 0 else blend(acc, WHITE, 0.4)
-        elif kind == "sheen":
-            for x, y in tops:
-                if (x - y) % 5 == 0:
-                    o[(x, y)] = blend(o[(x, y)], WHITE, 0.35)
-        elif kind == "grain":
-            for x, y in sorted(cells):
-                if region(x, y) != "o" and (x * 5 + y * 3) % 7 == 0:
-                    o[(x, y)] = blend(o[(x, y)], rmp[1] if (x + y) % 2 else rmp[4], 0.55)
+    found = [(PARENTS[p][2], p) for p in alloy.parents if PARENTS[p][2]]
+    for kind, parent in sorted(found, key=lambda f: ORDER.index(f[0])):
+        DETAILS[kind](o, ramp(parent), accent(parent))
 
 
 def alloys():
