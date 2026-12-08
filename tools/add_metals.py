@@ -186,9 +186,9 @@ MATERIALS = {
                        [("silentgear:accelerate", 3), ("silentgear:magnetic", 1)], cats=("gem", "endgame"), casting=False,
                        ingredient="c:gems/nitro_crystal"),
 
-    # ---- 0.11 pack rescan: metals no material used yet (crafting table, no molten fluid)
+    # ---- 0.11 pack rescan: metals no material used yet (bedrockium got a molten form in 0.13)
     "bedrockium": m("Bedrockium", "excessive_utilities", 0xFF4A4A4A, "netherite", 3600, 8.5, 9.0, 25, 12.0, 8, 85,
-                    [("silentgear:heavy", 1), ("silentgear:adamant", 2)], cats=("metal", "endgame"), casting=False),
+                    [("silentgear:heavy", 1), ("silentgear:adamant", 2)], cats=("metal", "endgame")),
     "unstable_ingot": m("Unstable Ingot", "excessive_utilities", 0xFFE8E8F0, "diamond", 1000, 4.5, 13.0, 18, 3.0, 20,
                         70, [("silentgear:jagged", 2), ("silentgear:brittle", 1)], casting=False),
     "buddysteel": m("Buddysteel", "buddycards", 0xFF8AB0D8, "iron", 400, 2.5, 7.0, 15, 0.5, 22, 40,

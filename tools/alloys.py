@@ -75,7 +75,8 @@ def alloy_material(alloy):
     for prop in mat["properties"].values():
         prop.pop("traits", None)
     mat["crafting"]["ingredient"] = {"tag": f"c:ingots/{alloy.id}"}
-    mat["crafting"]["categories"] = sorted(set(mat["crafting"].get("categories", [])) - {"casting"} | {"metal"})
+    # alloys melt and cast like any other metal, so Silent Gear Metalworks part casts take them too
+    mat["crafting"]["categories"] = sorted(set(mat["crafting"].get("categories", [])) | {"metal", "casting"})
     ca, cb = rgb(a["display"]["color"]), rgb(b["display"]["color"])   # parts show the blend of both metals
     mat["display"]["color"] = "#FF" + "".join(f"{(ca[i] + cb[i]) // 2:02X}" for i in range(3))
     mat["display"]["name"] = {"translate": f"material.{NS}.{alloy.id}"}

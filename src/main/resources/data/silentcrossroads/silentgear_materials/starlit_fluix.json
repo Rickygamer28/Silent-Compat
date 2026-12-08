@@ -3,6 +3,7 @@
     "can_salvage": true,
     "categories": [
       "advanced",
+      "casting",
       "metal"
     ],
     "gear_type_blacklist": [],

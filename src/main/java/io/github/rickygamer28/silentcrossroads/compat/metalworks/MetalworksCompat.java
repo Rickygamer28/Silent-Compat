@@ -116,6 +116,8 @@ public final class MetalworksCompat {
 
         // Rebuild the fluid -> Silent Gear material table whenever recipes/tags reload
         NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> MetalMaterialMap.invalidate());
+        NeoForge.EVENT_BUS.addListener(CastingCheck::onRegisterCommands);
+        NeoForge.EVENT_BUS.addListener(CastingCheck::onServerStarted);
 
         if (FMLEnvironment.dist.isClient()) {
             GearForgeClient.init(modBus);

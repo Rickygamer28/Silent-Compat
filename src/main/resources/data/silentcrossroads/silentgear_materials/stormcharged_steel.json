@@ -2,6 +2,7 @@
   "crafting": {
     "can_salvage": true,
     "categories": [
+      "casting",
       "endgame",
       "metal"
     ],

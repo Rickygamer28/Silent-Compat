@@ -1,0 +1,127 @@
+package io.github.rickygamer28.silentcrossroads.compat.metalworks;
+
+import com.mojang.brigadier.CommandDispatcher;
+import cy.jdkdigital.productivemetalworks.recipe.ItemCastingRecipe;
+import cy.jdkdigital.productivemetalworks.registry.MetalworksRegistrator;
+import cy.jdkdigital.productivemetalworks.util.RecipeHelper;
+import io.github.rickygamer28.silentcrossroads.AlloyItems;
+import io.github.rickygamer28.silentcrossroads.SilentCrossroads;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.level.material.Fluid;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.fluids.FluidStack;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+
+/**
+ * /silentcrossroads check_casting: asks Productive Metalworks' own casting lookup, the one a casting table uses, whether
+ * each Crossroads alloy casts into an ingot and into part casts, whether molten iron fills our add-on part casts, and
+ * whether every one of our casts can be made. Prints what works and what doesn't. Also runs at server start when the
+ * JVM is started with -Dsilentcrossroads.selftest=true (the CI server test does this).
+ */
+public final class CastingCheck {
+    private static final TagKey<Item> PART_CASTS = TagKey.create(net.minecraft.core.registries.Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(CastItems.SGEAR_METALWORKS, "casts"));
+    private static final ResourceLocation INGOT_CAST = ResourceLocation.fromNamespaceAndPath(MetalworksCompat.METALWORKS_ID, "ingot_cast");
+
+    private CastingCheck() {}
+
+    public static void onRegisterCommands(RegisterCommandsEvent event) {
+        CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
+        dispatcher.register(Commands.literal(SilentCrossroads.MOD_ID)
+                .then(Commands.literal("check_casting").requires(s -> s.hasPermission(2)).executes(ctx -> {
+                    CommandSourceStack source = ctx.getSource();
+                    run(source.getLevel(), line -> source.sendSystemMessage(Component.literal(line)));
+                    return 1;
+                })));
+    }
+
+    public static void onServerStarted(ServerStartedEvent event) {
+        if (!Boolean.getBoolean("silentcrossroads.selftest")) return;
+        run(event.getServer().overworld(), line -> SilentCrossroads.LOGGER.info("[casting check] {}", line));
+    }
+
+    public static void run(ServerLevel level, Consumer<String> out) {
+        List<String> problems = new ArrayList<>();
+        Item ingotCast = BuiltInRegistries.ITEM.get(INGOT_CAST);
+        List<Item> partCasts = new ArrayList<>();
+        BuiltInRegistries.ITEM.getTagOrEmpty(PART_CASTS).forEach(h -> partCasts.add(h.value()));
+
+        // the Crossroads alloys: ingot cast and part casts
+        int alloysOk = 0;
+        for (AlloyItems.Recipe alloy : AlloyItems.recipes()) {
+            Fluid fluid = alloy.fluid(alloy.output()).orElse(null);
+            if (fluid == null) {
+                problems.add(alloy.id() + ": no molten fluid registered");
+                continue;
+            }
+            ItemStack ingot = castResult(level, new ItemStack(ingotCast), fluid);
+            int parts = 0;
+            for (Item cast : partCasts) {
+                if (!castResult(level, new ItemStack(cast), fluid).isEmpty()) parts++;
+            }
+            if (ingot.isEmpty()) problems.add(alloy.id() + ": molten alloy doesn't cast into an ingot");
+            if (!partCasts.isEmpty() && parts == 0) problems.add(alloy.id() + ": molten alloy fills no part cast");
+            if (!ingot.isEmpty() && (partCasts.isEmpty() || parts > 0)) alloysOk++;
+            out.accept(alloy.id() + ": ingot cast " + (ingot.isEmpty() ? "NO" : "ok") + ", part casts " + parts + "/" + partCasts.size());
+        }
+        out.accept(alloysOk + " of " + AlloyItems.recipes().size() + " Crossroads alloys cast correctly");
+
+        // our add-on part casts: molten iron into each, and each cast can be made
+        Fluid iron = firstFluid("c:molten_iron");
+        int filled = 0, makeable = 0;
+        List<RecipeHolder<ItemCastingRecipe>> castRecipes = level.getRecipeManager().getAllRecipesFor(MetalworksRegistrator.ITEM_CASTING_TYPE.get());
+        for (var cast : CastItems.casts()) {
+            Item item = cast.get();
+            if (iron != null && !castResult(level, new ItemStack(item), iron).isEmpty()) filled++;
+            else problems.add(BuiltInRegistries.ITEM.getKey(item).getPath() + ": molten iron makes nothing in it");
+            if (castRecipes.stream().anyMatch(r -> r.value().result.is(item))) makeable++;
+            else problems.add(BuiltInRegistries.ITEM.getKey(item).getPath() + ": no recipe makes this cast");
+        }
+        if (!CastItems.casts().isEmpty()) {
+            out.accept("Add-on part casts: " + filled + "/" + CastItems.casts().size() + " take molten iron, "
+                    + makeable + "/" + CastItems.casts().size() + " can be made");
+        }
+        if (problems.isEmpty()) {
+            out.accept("Casting check passed");
+        } else {
+            out.accept(problems.size() + " casting problems:");
+            problems.stream().limit(40).forEach(p -> out.accept("  " + p));
+        }
+    }
+
+    /** What a casting table would make from this cast and 1000 mB of the fluid, or empty. */
+    private static ItemStack castResult(ServerLevel level, ItemStack cast, Fluid fluid) {
+        if (cast.isEmpty() || cast.is(Items.AIR)) return ItemStack.EMPTY;
+        FluidStack stack = new FluidStack(fluid, 1000);
+        try {
+            RecipeHolder<ItemCastingRecipe> recipe = RecipeHelper.getItemCastingRecipe(level, cast, stack);
+            if (recipe != null) return recipe.value().getResultItem(level, stack);
+            ItemCastingRecipe compat = RecipeHelper.getCompatRecipe(level, cast, stack, true);
+            return compat != null ? compat.getResultItem(level, stack) : ItemStack.EMPTY;
+        } catch (RuntimeException e) {
+            SilentCrossroads.LOGGER.warn("Casting check: lookup failed for {} with {}", cast, fluid, e);
+            return ItemStack.EMPTY;
+        }
+    }
+
+    private static Fluid firstFluid(String tag) {
+        for (var h : BuiltInRegistries.FLUID.getTagOrEmpty(TagKey.create(net.minecraft.core.registries.Registries.FLUID, ResourceLocation.parse(tag)))) {
+            if (h.value().isSource(h.value().defaultFluidState())) return h.value();
+        }
+        return null;
+    }
+}
