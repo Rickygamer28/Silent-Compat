@@ -6,5 +6,6 @@ python3 port_materials.py
 python3 add_metals.py
 python3 parts.py
 python3 alloys.py
+python3 casts.py
 python3 traits.py
 python3 balance.py --report > /tmp/balance_report.txt

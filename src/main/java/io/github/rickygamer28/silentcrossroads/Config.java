@@ -114,6 +114,19 @@ public final class Config {
             .defineInRange("time_warp_tick_multiplier", 1.0, 0.0, 100.0);
 
     static {
+        BUILDER.pop().push("addons");
+    }
+
+    public static final ModConfigSpec.DoubleValue AOE_TIME_FACTOR = BUILDER
+            .comment("ReverieGear's Mode Pickaxe and Wide Excavator (and other add-on area tools) break many blocks per swing.",
+                    "Each swing takes this share of the time the extra blocks would take on their own: 0.2 makes the tool",
+                    "five times as efficient as mining them one by one, 0 turns the slowdown off. Sneak to mine one block.")
+            .defineInRange("area_tool_time_factor", 0.2, 0.0, 1.0);
+    public static final ModConfigSpec.BooleanValue HIDE_UNAVAILABLE_MATERIALS = BUILDER
+            .comment("Leave materials whose items don't exist in this pack (their mod isn't installed) out of the material book.")
+            .define("hide_unavailable_materials", true);
+
+    static {
         BUILDER.pop();
     }
 

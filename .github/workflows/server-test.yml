@@ -56,6 +56,9 @@ jobs:
           if [ "${{ matrix.setup }}" = "with-metalworks" ]; then
             get productive-metalworks 1184570 "$(grep '^metalworks_file=' gradle.properties | cut -d= -f2)"
             get silent-gear-metalworks 1199188 "$(grep '^test_sgearmetalworks_file=' gradle.properties | cut -d= -f2)"
+            # add-ons whose parts get Silent Crossroads casts
+            get reveriegear 1541739 10104287
+            get shuriken 1565789 9930250
           fi
           cp build/libs/silentcrossroads-*.jar server/mods/
           rm -f server/mods/*-sources.jar
@@ -69,6 +72,7 @@ jobs:
           # "stop" is queued on the console and runs as soon as the server is up
           (sleep 5; echo stop) | timeout 900 ./run.sh nogui > console.log 2>&1 || true
           grep -q "Done (" logs/latest.log && echo "SERVER STARTED" || (echo "SERVER DID NOT START"; tail -120 console.log)
+          grep -hE "Silent Crossroads|silentcrossroads" logs/latest.log | grep -vE "/DEBUG" | head -40 || true
 
       - name: Report errors
         working-directory: server

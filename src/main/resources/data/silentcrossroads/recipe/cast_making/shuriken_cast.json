@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sg_addon_shuriken"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sgearmetalworks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivemetalworks"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "reverie_gear_fixes"
+      }
+    }
+  ],
+  "type": "productivemetalworks:item_casting",
+  "cast": {
+    "item": "sg_addon_shuriken:shuriken_blade"
+  },
+  "consume_cast": true,
+  "fluid": {
+    "amount": 360,
+    "tag": "c:molten_steel"
+  },
+  "result": {
+    "id": "silentcrossroads:shuriken_cast",
+    "count": 1
+  }
+}

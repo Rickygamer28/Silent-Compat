@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sg_addon_shuriken"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sgearmetalworks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivemetalworks"
+    }
+  ],
+  "type": "sgearmetalworks:sg_gear_casting",
+  "cast": {
+    "item": "silentcrossroads:shuriken_cast"
+  },
+  "consume_cast": false,
+  "material": {
+    "categories": [
+      "casting"
+    ],
+    "not_categories": [
+      "infusing"
+    ],
+    "gear_type": "sg_addon_shuriken:shuriken",
+    "part_type": "silentgear:main"
+  },
+  "material_count": 1,
+  "result": {
+    "id": "sg_addon_shuriken:shuriken_blade",
+    "count": 1
+  }
+}

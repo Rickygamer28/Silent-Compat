@@ -1,0 +1,301 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "silentcrossroads:ancient_spear_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:annihilator_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:astrape_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:autoloader_crossbow_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:boomerang_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:brontes_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:cane_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:ceraunus_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:cursed_bow_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:deliverance_scythe_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:erosion_scepter_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:flamberge_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:flame_bulwark_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:furioso_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:gale_spinner_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:greatsword_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:hex_staff_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:incinerator_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:infernal_forge_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:lightning_spike_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:lunge_spear_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:magic_scythe_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:meat_shredder_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:mode_pickaxe_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:pump_charge_shotgun_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:scythe_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:seeking_bow_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:soul_spear_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:spellbook_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:staff_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:summon_sword_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:sundering_anchor_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:tiansha_star_blade_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:tidal_claws_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:tyrving_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:unwinding_chaos_staff_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:void_assault_shoulder_weapon_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:weight_of_worlds_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:whip_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:wide_excavator_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:yoyos_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:heavy_helmet_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:heavy_chestplate_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:heavy_leggings_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:heavy_boots_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:malignant_stronghold_helmet_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:malignant_stronghold_chestplate_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:malignant_stronghold_leggings_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:malignant_stronghold_boots_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:monk_helmet_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:monk_chestplate_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:monk_leggings_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:monk_boots_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:ranger_helmet_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:ranger_chestplate_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:ranger_leggings_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:ranger_boots_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:soul_hunter_helmet_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:soul_hunter_chestplate_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:soul_hunter_leggings_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:soul_hunter_boots_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:summoner_helmet_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:summoner_chestplate_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:summoner_leggings_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:summoner_boots_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:traveler_helmet_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:traveler_chestplate_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:traveler_leggings_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:traveler_boots_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:robe_helmet_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:robe_chestplate_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:robe_leggings_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:robe_boots_cast",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:shuriken_cast",
+      "required": false
+    }
+  ]
+}

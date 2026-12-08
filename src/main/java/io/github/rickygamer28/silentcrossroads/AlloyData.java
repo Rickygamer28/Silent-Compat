@@ -6,19 +6,20 @@ import java.util.List;
 public final class AlloyData {
     private AlloyData() {}
 
-    public record Entry(String id, List<String> mods, String inputA, String inputB, String output) {}
+    /** tint: the color the vanilla iron ingot is multiplied by for this alloy's ingot (layer 0 of its model) */
+    public record Entry(String id, List<String> mods, String inputA, String inputB, String output, int tint) {}
 
     public static final List<Entry> ALLOYS = List.of(
-            new Entry("spirit_steel", List.of("malum", "enderio"), "c:molten_soul_stained_steel", "c:molten_dark_steel", "silentcrossroads:molten_spirit_steel"),
-            new Entry("arcane_conduit", List.of("thaumaturge", "powah"), "c:molten_thaumium", "c:molten_energized_steel", "silentcrossroads:molten_arcane_conduit"),
-            new Entry("starlit_fluix", List.of("astralsorcery", "ae2"), "c:molten_starmetal", "c:molten_fluix", "silentcrossroads:molten_starlit_fluix"),
-            new Entry("sanctified_gold", List.of("malum", "forbidden_arcanus"), "c:molten_hallowed_gold", "c:molten_deorum", "silentcrossroads:molten_sanctified_gold"),
-            new Entry("frostforged_steel", List.of("iceandfire", "twilightforest"), "c:molten_dragonsteel_ice", "c:molten_knightmetal", "silentcrossroads:molten_frostforged_steel"),
-            new Entry("voidcursed_metal", List.of("cataclysm", "thaumaturge"), "c:molten_cursium", "c:molten_void_metal", "silentcrossroads:molten_voidcursed_metal"),
-            new Entry("draconic_matter", List.of("draconicevolution", "projecte"), "c:molten_draconium", "c:molten_dark_matter", "silentcrossroads:molten_draconic_matter"),
-            new Entry("awakened_red_matter", List.of("draconicevolution", "projecte"), "c:molten_awakened_draconium", "c:molten_red_matter", "silentcrossroads:molten_awakened_red_matter"),
-            new Entry("hellforged_steel", List.of("twilightforest", "cataclysm"), "c:molten_fiery", "c:molten_ignitium", "silentcrossroads:molten_hellforged_steel"),
-            new Entry("stormcharged_steel", List.of("iceandfire", "powah"), "c:molten_dragonsteel_lightning", "c:molten_energized_steel", "silentcrossroads:molten_stormcharged_steel"),
-            new Entry("eclipsed_starmetal", List.of("justdirethings", "astralsorcery"), "c:molten_eclipse_alloy", "c:molten_starmetal", "silentcrossroads:molten_eclipsed_starmetal"),
-            new Entry("abyssal_bedrockium", List.of("excessive_utilities", "cataclysm"), "c:molten_bedrockium", "c:molten_ancient_metal", "silentcrossroads:molten_abyssal_bedrockium"));
+            new Entry("spirit_steel", List.of("malum", "enderio"), "c:molten_soul_stained_steel", "c:molten_dark_steel", "silentcrossroads:molten_spirit_steel", 0x8E84A6),
+            new Entry("arcane_conduit", List.of("thaumaturge", "powah"), "c:molten_thaumium", "c:molten_energized_steel", "silentcrossroads:molten_arcane_conduit", 0xA88EE8),
+            new Entry("starlit_fluix", List.of("astralsorcery", "ae2"), "c:molten_starmetal", "c:molten_fluix", "silentcrossroads:molten_starlit_fluix", 0x5A7CE0),
+            new Entry("sanctified_gold", List.of("malum", "forbidden_arcanus"), "c:molten_hallowed_gold", "c:molten_deorum", "silentcrossroads:molten_sanctified_gold", 0xFFE070),
+            new Entry("frostforged_steel", List.of("iceandfire", "twilightforest"), "c:molten_dragonsteel_ice", "c:molten_knightmetal", "silentcrossroads:molten_frostforged_steel", 0xC4C486),
+            new Entry("voidcursed_metal", List.of("cataclysm", "thaumaturge"), "c:molten_cursium", "c:molten_void_metal", "silentcrossroads:molten_voidcursed_metal", 0x6E4C80),
+            new Entry("draconic_matter", List.of("draconicevolution", "projecte"), "c:molten_draconium", "c:molten_dark_matter", "silentcrossroads:molten_draconic_matter", 0x5C4C74),
+            new Entry("awakened_red_matter", List.of("draconicevolution", "projecte"), "c:molten_awakened_draconium", "c:molten_red_matter", "silentcrossroads:molten_awakened_red_matter", 0xFF5A48),
+            new Entry("hellforged_steel", List.of("twilightforest", "cataclysm"), "c:molten_fiery", "c:molten_ignitium", "silentcrossroads:molten_hellforged_steel", 0x8A5444),
+            new Entry("stormcharged_steel", List.of("iceandfire", "powah"), "c:molten_dragonsteel_lightning", "c:molten_energized_steel", "silentcrossroads:molten_stormcharged_steel", 0xB08AF8),
+            new Entry("eclipsed_starmetal", List.of("justdirethings", "astralsorcery"), "c:molten_eclipse_alloy", "c:molten_starmetal", "silentcrossroads:molten_eclipsed_starmetal", 0x6A5CB0),
+            new Entry("abyssal_bedrockium", List.of("excessive_utilities", "cataclysm"), "c:molten_bedrockium", "c:molten_ancient_metal", "silentcrossroads:molten_abyssal_bedrockium", 0x8E8E9A));
 }

@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "reveriegear"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sgearmetalworks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivemetalworks"
+    }
+  ],
+  "type": "sgearmetalworks:sg_gear_casting",
+  "cast": {
+    "item": "silentcrossroads:tiansha_star_blade_cast"
+  },
+  "consume_cast": false,
+  "material": {
+    "categories": [
+      "casting"
+    ],
+    "not_categories": [
+      "infusing"
+    ],
+    "gear_type": "reveriegear:tiansha_star_blade",
+    "part_type": "silentgear:main"
+  },
+  "material_count": 4,
+  "result": {
+    "id": "reveriegear:tiansha_star_blade_blade",
+    "count": 1
+  }
+}

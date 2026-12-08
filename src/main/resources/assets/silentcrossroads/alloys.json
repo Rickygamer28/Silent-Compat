@@ -10,7 +10,8 @@
       "malum",
       "enderio"
     ],
-    "output": "silentcrossroads:molten_spirit_steel"
+    "output": "silentcrossroads:molten_spirit_steel",
+    "tint": "8E84A6"
   },
   {
     "catalyst": "minecraft:redstone",
@@ -23,7 +24,8 @@
       "thaumaturge",
       "powah"
     ],
-    "output": "silentcrossroads:molten_arcane_conduit"
+    "output": "silentcrossroads:molten_arcane_conduit",
+    "tint": "A88EE8"
   },
   {
     "catalyst": "minecraft:glowstone_dust",
@@ -36,7 +38,8 @@
       "astralsorcery",
       "ae2"
     ],
-    "output": "silentcrossroads:molten_starlit_fluix"
+    "output": "silentcrossroads:molten_starlit_fluix",
+    "tint": "5A7CE0"
   },
   {
     "catalyst": "minecraft:amethyst_shard",
@@ -49,7 +52,8 @@
       "malum",
       "forbidden_arcanus"
     ],
-    "output": "silentcrossroads:molten_sanctified_gold"
+    "output": "silentcrossroads:molten_sanctified_gold",
+    "tint": "FFE070"
   },
   {
     "catalyst": "minecraft:blue_ice",
@@ -62,7 +66,8 @@
       "iceandfire",
       "twilightforest"
     ],
-    "output": "silentcrossroads:molten_frostforged_steel"
+    "output": "silentcrossroads:molten_frostforged_steel",
+    "tint": "C4C486"
   },
   {
     "catalyst": "minecraft:ender_eye",
@@ -75,7 +80,8 @@
       "cataclysm",
       "thaumaturge"
     ],
-    "output": "silentcrossroads:molten_voidcursed_metal"
+    "output": "silentcrossroads:molten_voidcursed_metal",
+    "tint": "6E4C80"
   },
   {
     "catalyst": "minecraft:dragon_breath",
@@ -88,7 +94,8 @@
       "draconicevolution",
       "projecte"
     ],
-    "output": "silentcrossroads:molten_draconic_matter"
+    "output": "silentcrossroads:molten_draconic_matter",
+    "tint": "5C4C74"
   },
   {
     "catalyst": "minecraft:nether_star",
@@ -101,7 +108,8 @@
       "draconicevolution",
       "projecte"
     ],
-    "output": "silentcrossroads:molten_awakened_red_matter"
+    "output": "silentcrossroads:molten_awakened_red_matter",
+    "tint": "FF5A48"
   },
   {
     "catalyst": "minecraft:blaze_powder",
@@ -114,7 +122,8 @@
       "twilightforest",
       "cataclysm"
     ],
-    "output": "silentcrossroads:molten_hellforged_steel"
+    "output": "silentcrossroads:molten_hellforged_steel",
+    "tint": "8A5444"
   },
   {
     "catalyst": "minecraft:lightning_rod",
@@ -127,7 +136,8 @@
       "iceandfire",
       "powah"
     ],
-    "output": "silentcrossroads:molten_stormcharged_steel"
+    "output": "silentcrossroads:molten_stormcharged_steel",
+    "tint": "B08AF8"
   },
   {
     "catalyst": "minecraft:phantom_membrane",
@@ -140,7 +150,8 @@
       "justdirethings",
       "astralsorcery"
     ],
-    "output": "silentcrossroads:molten_eclipsed_starmetal"
+    "output": "silentcrossroads:molten_eclipsed_starmetal",
+    "tint": "6A5CB0"
   },
   {
     "catalyst": "minecraft:crying_obsidian",
@@ -153,6 +164,7 @@
       "excessive_utilities",
       "cataclysm"
     ],
-    "output": "silentcrossroads:molten_abyssal_bedrockium"
+    "output": "silentcrossroads:molten_abyssal_bedrockium",
+    "tint": "8E8E9A"
   }
 ]

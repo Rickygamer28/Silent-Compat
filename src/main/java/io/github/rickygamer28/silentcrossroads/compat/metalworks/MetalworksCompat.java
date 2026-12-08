@@ -93,6 +93,7 @@ public final class MetalworksCompat {
                 output.accept(GEAR_FORGE_CONTROLLER_ITEM.get());
                 output.accept(GEAR_FORGE_BRICKS_ITEM.get());
                 output.accept(GEAR_FORGE_LINK_ITEM.get());
+                for (var cast : CastItems.casts()) output.accept(cast.get());
             })
             .build());
 
@@ -109,6 +110,7 @@ public final class MetalworksCompat {
         FLUIDS.register(modBus);
         COMPONENTS.register(modBus);
         MoltenMetals.register(modBus);
+        CastItems.register(modBus);
 
         // Lets Metalworks casting tables cast molten alloy into parts and alloy ingots
         modBus.addListener(EventPriority.LOWEST, AlloyCasting::onCastingRecipe);

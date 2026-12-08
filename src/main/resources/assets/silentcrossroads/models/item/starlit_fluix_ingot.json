@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "silentcrossroads:item/starlit_fluix_ingot"
+    "layer0": "minecraft:item/iron_ingot",
+    "layer1": "silentcrossroads:item/alloy/starlit_fluix"
   }
 }

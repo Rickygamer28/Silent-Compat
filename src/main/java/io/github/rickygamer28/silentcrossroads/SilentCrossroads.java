@@ -27,6 +27,9 @@ public class SilentCrossroads {
         modBus.addListener(io.github.rickygamer28.silentcrossroads.trait.GearEnergy::registerCapabilities);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(io.github.rickygamer28.silentcrossroads.trait.TraitEvents.class);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(io.github.rickygamer28.silentcrossroads.trait.GearEnergy::onTooltip);
+        if (ModList.get().isLoaded("reveriegear")) {
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(io.github.rickygamer28.silentcrossroads.compat.addons.AreaToolBalance.class);
+        }
         // Everything that touches Productive Metalworks lives in the compat package and is only
         // class-loaded when the mod is present, so Silent Crossroads still runs without it.
         if (ModList.get().isLoaded(MetalworksCompat.METALWORKS_ID)) {

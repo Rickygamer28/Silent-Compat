@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "reveriegear"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sgearmetalworks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivemetalworks"
+    }
+  ],
+  "type": "sgearmetalworks:sg_gear_casting",
+  "cast": {
+    "item": "silentcrossroads:robe_chestplate_cast"
+  },
+  "consume_cast": false,
+  "material": {
+    "categories": [
+      "casting"
+    ],
+    "not_categories": [
+      "infusing"
+    ],
+    "gear_type": "reveriegear:robe_chestplate",
+    "part_type": "silentgear:main"
+  },
+  "material_count": 8,
+  "result": {
+    "id": "reveriegear:robe_chestplate_fabric",
+    "count": 1
+  }
+}

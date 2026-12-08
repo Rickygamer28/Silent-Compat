@@ -1002,6 +1002,8 @@ PLANNED = {}
 C = "silentcrossroads.configuration."
 CONFIG_LANG = {
     C + "title": "Silent Crossroads",
+    C + "addons": "Silent Gear add-ons", C + "area_tool_time_factor": "Area tool time factor",
+    C + "hide_unavailable_materials": "Hide unavailable materials",
     C + "section.silentcrossroads.server.toml": "Trait settings",
     C + "section.silentcrossroads.server.toml.title": "Silent Crossroads trait settings",
     C + "disabled_traits": "Disabled traits",
