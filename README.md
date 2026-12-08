@@ -15,7 +15,6 @@ Silent Crossroads adds Silent Gear materials for items from other mods. Each one
 | Create | Andesite Alloy |
 | Mowzie's Mobs | Naga Fang, Ice Crystal (tip), Luminous Jelly (binding), Elokosa Paw (tip), Bluff Rod (handle) |
 | Dragons of Berk | Deathgripper Venom (tip) |
-| Infinity (dimension mod) | Black Matter and White Matter (grips), Chromatic Matter (tip and coating), Star of Lang and Iridescent Star (tips) |
 | Supplementaries | Flax (binding and bow string) |
 | Flux Networks / Solar Flux Reborn | Flux Dust (tip), Photovoltaic Cell (tip and coating, with Solar Cell energy that recharges in sunlight) |
 | Vanilla | Chains, Ender Pearl, Nether Star, Echo Shard, Heart of the Sea, Nautilus Shell and more |

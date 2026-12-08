@@ -265,12 +265,7 @@ t("magebloom_fiber", main=["sc:spellbound", "sc:mana_boost", "organic"], binding
   grip=["sc:spell_damage"], lining=["sc:mana_regen"], cord=["flexible"], stage="M")
 t("monarch_scale", coating=["bastion", "hard", "brilliant"], stage="M")
 t("naga_fang", tip=["sharp", "venom-1"], stage="M")
-# 0.17: Infinity (dimension mod) and Supplementaries
-t("black_matter", grip=["sc:eclipse"], stage="E")
-t("white_matter", grip=["sc:starlight_lens"], stage="E")
-t("chromatic_matter", tip=["lustrous", "sc:fluorescent"], coating=["brilliant", "lustrous", "sc:fluorescent"], stage="M")
-t("star_of_lang", tip=["lucky", "sc:starborn", "sharp"], stage="L")
-t("iridescent_star", tip=["brilliant", "lucky", "sc:chaos_strike"], setting=["brilliant", "lucky"], stage="L")
+# 0.17: Supplementaries
 t("supplementaries_flax", binding=["flexible"], cord=["flexible"], stage="E")
 # 0.17: Avaritia
 t("crystal_matrix", main=["lustrous", "refractive", "hard", "sc:overreach"], stage="L")

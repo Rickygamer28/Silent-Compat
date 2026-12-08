@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    {
-      "id": "infinity:white_matter",
-      "required": false
-    }
-  ]
-}
