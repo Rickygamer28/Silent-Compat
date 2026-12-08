@@ -13,10 +13,41 @@ jobs:
           curl -fsSL -o client.jar "$jar"
           unzip -q client.jar 'assets/minecraft/textures/item/*_ingot.png'
           python3 - <<'PY'
-          from PIL import Image
+          import struct, zlib
+          def load(path):
+              d = open(path, "rb").read(); i = 8; idat = b""; plte = None; trns = None
+              while i < len(d):
+                  n, t = struct.unpack(">I4s", d[i:i + 8]); c = d[i + 8:i + 8 + n]; i += 12 + n
+                  if t == b"IHDR": w, h, bd, ct = struct.unpack(">IIBB", c[:10])
+                  elif t == b"PLTE": plte = [tuple(c[j:j + 3]) for j in range(0, len(c), 3)]
+                  elif t == b"tRNS": trns = list(c)
+                  elif t == b"IDAT": idat += c
+              print("ihdr", w, h, bd, ct)
+              raw = zlib.decompress(idat); bpp = {6: 4, 2: 3, 3: 1, 4: 2, 0: 1}[ct]; stride = w * bpp
+              rows = []; prev = bytearray(stride); p = 0
+              for y in range(h):
+                  f = raw[p]; line = bytearray(raw[p + 1:p + 1 + stride]); p += 1 + stride
+                  for x in range(stride):
+                      a = line[x - bpp] if x >= bpp else 0; b = prev[x]; cc = prev[x - bpp] if x >= bpp else 0
+                      if f == 1: line[x] = (line[x] + a) & 255
+                      elif f == 2: line[x] = (line[x] + b) & 255
+                      elif f == 3: line[x] = (line[x] + (a + b) // 2) & 255
+                      elif f == 4:
+                          pa, pb, pc = abs(b - cc), abs(a - cc), abs(a + b - 2 * cc)
+                          line[x] = (line[x] + (a if pa <= pb and pa <= pc else b if pb <= pc else cc)) & 255
+                  rows.append(line); prev = line
+              def px(x, y):
+                  r = rows[y]
+                  if ct == 6: return tuple(r[x * 4:x * 4 + 4])
+                  if ct == 2: return tuple(r[x * 3:x * 3 + 3]) + (255,)
+                  if ct == 3: k = r[x]; return plte[k] + ((trns[k] if trns and k < len(trns) else 255),)
+                  if ct == 4: return (r[x * 2],) * 3 + (r[x * 2 + 1],)
+              return px
           for n in ("iron", "gold"):
-              im = Image.open(f"assets/minecraft/textures/item/{n}_ingot.png").convert("RGBA")
+              px = load(f"assets/minecraft/textures/item/{n}_ingot.png")
               print("#####", n)
               for y in range(16):
-                  print(" ".join("...." if im.getpixel((x, y))[3] == 0 else "%02x%02x" % (sum(im.getpixel((x, y))[:3]) // 3, im.getpixel((x, y))[3]) for x in range(16)))
+                  print(" ".join("...." if px(x, y)[3] == 0 else "%02x%02x" % (sum(px(x, y)[:3]) // 3, px(x, y)[3]) for x in range(16)))
+              for y in range(16):
+                  print(" ".join("......" if px(x, y)[3] == 0 else "%02x%02x%02x" % px(x, y)[:3] for x in range(16)))
           PY
