@@ -51,6 +51,7 @@ public final class CastingCheck {
 
     public static void onServerStarted(ServerStartedEvent event) {
         if (!Boolean.getBoolean("silentcrossroads.selftest")) return;
+        SilentCrossroads.LOGGER.info("[casting check] running at server start");
         run(event.getServer().overworld(), line -> SilentCrossroads.LOGGER.info("[casting check] {}", line));
     }
 

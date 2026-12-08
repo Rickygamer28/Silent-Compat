@@ -71,9 +71,9 @@ jobs:
           echo "-Dsilentcrossroads.selftest=true" >> user_jvm_args.txt
           printf "online-mode=false\nlevel-type=minecraft\\:flat\nspawn-protection=0\n" > server.properties
           # "stop" is queued on the console and runs as soon as the server is up
-          (sleep 5; echo stop) | timeout 900 ./run.sh nogui > console.log 2>&1 || true
+          (sleep 5; echo "silentcrossroads check_casting"; sleep 3; echo stop) | timeout 900 ./run.sh nogui > console.log 2>&1 || true
           grep -q "Done (" logs/latest.log && echo "SERVER STARTED" || (echo "SERVER DID NOT START"; tail -120 console.log)
-          grep -hE "Silent Crossroads|silentcrossroads" logs/latest.log | grep -vE "/DEBUG|Decoding" | head -80 || true
+          grep -hE "Silent Crossroads|silentcrossroads|casting|Casting|alloys cast|part casts" logs/latest.log | grep -vE "/DEBUG|Decoding|Found new data pack" | head -120 || true
 
       - name: Report errors
         working-directory: server
