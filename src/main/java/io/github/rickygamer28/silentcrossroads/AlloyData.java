@@ -30,7 +30,7 @@ public final class AlloyData {
             new Entry("ironclad_composite", List.of("twilightforest", "justdirethings", "refinedstorage"), List.of("c:molten_wrought_iron", "c:molten_ferricore", "c:molten_quartz_enriched_iron"), "silentcrossroads:molten_ironclad_composite", 0x899A97),
             new Entry("wraithbound_iesnium", List.of("occultism", "malum", "enderio"), List.of("c:molten_iesnium", "c:molten_malignant_pewter", "c:molten_soularium"), "silentcrossroads:molten_wraithbound_iesnium", 0x9A93A4),
             new Entry("dreamstar_zeiton", List.of("astralsorcery", "voidinspire", "timevortex"), List.of("c:molten_starmetal", "c:molten_dream_metal", "c:molten_zeiton"), "silentcrossroads:molten_dreamstar_zeiton", 0x4A69A5),
-            new Entry("resonant_conductium", List.of("powah", "oritech", "enderio", "ae2"), List.of("c:molten_energized_steel", "c:molten_fluxite", "c:molten_vibrant_alloy", "c:molten_fluix"), "silentcrossroads:molten_resonant_conductium", 0xA38C8E),
+            new Entry("resonant_conductium", List.of("powah", "enderio", "oritech", "ae2"), List.of("c:molten_energized_steel", "c:molten_vibrant_alloy", "c:molten_fluxite", "c:molten_fluix"), "silentcrossroads:molten_resonant_conductium", 0xA38C8E),
             new Entry("endbound_alloy", List.of("gobber2", "enderio", "cataclysm"), List.of("c:molten_gobber_end", "c:molten_end_steel", "c:molten_enderite"), "silentcrossroads:molten_endbound_alloy", 0x649677),
-            new Entry("sovereign_alloy", List.of("mysticalagradditions", "draconicevolution", "allthemodium"), List.of("c:molten_insanium", "c:molten_awakened_draconium", "c:molten_vibranium"), "silentcrossroads:molten_sovereign_alloy", 0xB27685));
+            new Entry("sovereign_alloy", List.of("mysticalagradditions", "allthemodium", "draconicevolution"), List.of("c:molten_insanium", "c:molten_vibranium", "c:molten_awakened_draconium"), "silentcrossroads:molten_sovereign_alloy", 0xB27685));
 }

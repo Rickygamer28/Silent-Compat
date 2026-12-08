@@ -19,7 +19,7 @@ class Alloy:
         self.parents = parents
         self.mods = tuple(dict.fromkeys(mods))  # each mod once
         self.catalyst = catalyst
-        self.colors = colors  # one hex color per parent for the ingot texture; the first is the main metal
+        self.colors = colors  # one hex color per parent; the ingot's color flows through the parents in this order
 
 
 ALLOYS = [
@@ -65,13 +65,13 @@ ALLOYS = [
           ("occultism", "malum", "enderio"), "minecraft:soul_soil", ("5AE0C8", "6A4A8A", "7A5A3A")),
     Alloy("dreamstar_zeiton", "Dreamstar Zeiton", ("starmetal", "dream_metal", "zeiton"),
           ("astralsorcery", "voidinspire", "timevortex"), "minecraft:amethyst_shard", ("2B3F8C", "C88AE8", "3AC8D8")),
-    Alloy("resonant_conductium", "Resonant Conductium", ("energized_steel", "fluxite", "vibrant_alloy", "fluix"),
-          ("powah", "oritech", "enderio", "ae2"), "minecraft:redstone_block", ("E0C84A", "3FD8C8", "8AE04A", "8A4FD8")),
+    Alloy("resonant_conductium", "Resonant Conductium", ("energized_steel", "vibrant_alloy", "fluxite", "fluix"),
+          ("powah", "enderio", "oritech", "ae2"), "minecraft:redstone_block", ("E0C84A", "8AE04A", "3FD8C8", "8A4FD8")),
     Alloy("endbound_alloy", "Endbound Alloy", ("gobber_end", "end_steel", "enderite"),
           ("gobber2", "enderio", "cataclysm"), "minecraft:popped_chorus_fruit", ("B04AE0", "E8E0B0", "3A2A5A")),
-    Alloy("sovereign_alloy", "Sovereign Alloy", ("insanium", "awakened_draconium", "vibranium"),
-          ("mysticalagradditions", "draconicevolution", "allthemodium"), "minecraft:nether_star",
-          ("8A2AC8", "F07A1E", "3AD86A")),
+    Alloy("sovereign_alloy", "Sovereign Alloy", ("insanium", "vibranium", "awakened_draconium"),
+          ("mysticalagradditions", "allthemodium", "draconicevolution"), "minecraft:nether_star",
+          ("8A2AC8", "3AD86A", "F07A1E")),
 ]
 
 # Parents that another mod already melts (Productive Metalworks melts allthemodium into Allthemodium's own fluid):

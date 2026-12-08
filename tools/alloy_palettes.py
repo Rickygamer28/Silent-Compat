@@ -51,3 +51,18 @@ PARENTS = {
     "wrought_iron": (["161616", "252525", "272727", "323232", "454545", "565656"], "636363", None),
     "zeiton": (["10202C", "10202C", "1D4258", "2D6A86", "4FA3BD", "9BE3EE"], "4FA3BD", None),
 }
+
+
+# The colors of each parent's signature detail, sampled from its texture: the alloy draws the detail with these.
+DETAIL_COLORS = {
+    "dragonsteel_ice": {"D": "354058", "N": "44718E", "B": "399FBE", "C": "62D5DF", "M": "3AFFC8", "L": "B3FFE9",
+                        "W": "FFFFFF"},
+    "dragonsteel_lightning": {"P": "EBB9DB", "W": "FFFFFF", "G": "797479"},
+    "enderite": {"E": "E758FF", "F": "E029FF", "V": "D500F9", "U": "9233A2", "K": "640F74"},
+    "malignant_pewter": {"V": "8108E5", "R": "7E195F", "K": "291438"},
+    "fiery_ingot": {"O": "FBAD24", "Q": "FB9624", "Y": "FFFA96", "W": "FEFFFF"},
+    "red_matter": {"O": "FDE940", "Q": "EDDE5E", "Y": "FFF391", "W": "FFF391"},
+    "vibrant_alloy": {"O": "E5FF81", "Q": "98AF58", "Y": "FAF9A9", "W": "FFFDE2"},
+    "ignitium": {"A": "FC9600", "B": "FFF847", "H": "FFFF84"},
+    "starmetal": {"S": "CDD1F2", "T": "3299FF"},
+}

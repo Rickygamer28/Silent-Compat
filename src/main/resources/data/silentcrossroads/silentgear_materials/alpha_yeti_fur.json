@@ -48,7 +48,7 @@
     "silentgear:lining": {
       "armor_durability": {
         "operation": "ADD",
-        "value": 20.0
+        "value": 50.0
       },
       "armor_toughness": {
         "operation": "ADD",

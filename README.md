@@ -165,11 +165,11 @@ Each alloy sits at its strongest metal's tier and stage. Every stat is the best 
 | Ironclad Composite | Twilight Forest Wrought Iron + Just Dire Things Ferricore + Refined Storage Quartz Enriched Iron | Copper Ingot |
 | Wraithbound Iesnium | Occultism Iesnium + Malum Malignant Pewter + Ender IO Soularium | Soul Soil |
 | Dreamstar Zeiton | Astral Sorcery Starmetal + Void Inspire Dream Metal + Time Vortex Zeiton | Amethyst Shard |
-| Resonant Conductium | Powah Energized Steel + Oritech Fluxite + Ender IO Vibrant Alloy + AE2 Fluix | Block of Redstone |
+| Resonant Conductium | Powah Energized Steel + Ender IO Vibrant Alloy + Oritech Fluxite + AE2 Fluix | Block of Redstone |
 | Endbound Alloy | End Gobber + Ender IO End Steel + Cataclysm Enderite | Popped Chorus Fruit |
-| Sovereign Alloy | Mystical Agradditions Insanium + Awakened Draconium + Vibranium | Nether Star |
+| Sovereign Alloy | Mystical Agradditions Insanium + Vibranium + Awakened Draconium | Nether Star |
 
-Each ingot is an iridescent fusion of its metals: painted whole in the ingot shape, its color flows smoothly along the bar through each of its metals in turn, with no seams. Every part is shaded with that metal's own colors, sampled from its item texture (only the colors; no pixels are copied), so the alloy keeps the look of the metals it came from. Where a metal's own texture has a signature detail, the alloy shows it where it sits on that metal's own ingot, drawn anew for the alloy: the glowing outline round the whole bar of Fiery metal, Red Matter and Vibrant Alloy, Ignitium's flame stripes, an Ice Dragonsteel crystal over the right end, Lightning Dragonsteel's horns, Enderite's veins, Malignant Pewter's underglow, Starmetal's stars, Gravitite's shine and Bedrockium's grain. The mod ships no copy of any other mod's or Mojang's texture.
+Each ingot is an iridescent fusion of its metals: painted whole in the ingot shape, its color flows smoothly along the bar through each of its metals in turn, with no seams. Every part is shaded with that metal's own colors, sampled from its item texture (only the colors; no pixels are copied), so the alloy keeps the look of the metals it came from. Where a metal's own texture has a signature detail, the alloy shows it where it sits on that metal's own ingot, hand-drawn for the alloy's shape in that detail's own colors: the glowing outline round the whole bar of Fiery metal, Red Matter and Vibrant Alloy, Ignitium's flame stripes, an Ice Dragonsteel crystal over the right end, Lightning Dragonsteel's horns, Enderite's veins, Malignant Pewter's underglow, Starmetal's stars, Gravitite's shine and Bedrockium's grain. The mod ships no copy of any other mod's or Mojang's texture.
 
 Mod-made metal rods (Allthemodium, Gobber, Immersive Mechanical and others) also stand in for a rod part.
 

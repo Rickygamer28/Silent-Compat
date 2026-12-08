@@ -290,14 +290,14 @@
     "id": "resonant_conductium",
     "inputs": [
       "c:molten_energized_steel",
-      "c:molten_fluxite",
       "c:molten_vibrant_alloy",
+      "c:molten_fluxite",
       "c:molten_fluix"
     ],
     "mods": [
       "powah",
-      "oritech",
       "enderio",
+      "oritech",
       "ae2"
     ],
     "output": "silentcrossroads:molten_resonant_conductium",
@@ -324,13 +324,13 @@
     "id": "sovereign_alloy",
     "inputs": [
       "c:molten_insanium",
-      "c:molten_awakened_draconium",
-      "c:molten_vibranium"
+      "c:molten_vibranium",
+      "c:molten_awakened_draconium"
     ],
     "mods": [
       "mysticalagradditions",
-      "draconicevolution",
-      "allthemodium"
+      "allthemodium",
+      "draconicevolution"
     ],
     "output": "silentcrossroads:molten_sovereign_alloy",
     "tint": "B27685"

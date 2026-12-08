@@ -26,7 +26,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Wraithbound Iesnium$(): Iesnium + Malignant Pewter$(br)$(l)Dreamstar Zeiton$(): Starmetal + Dream Metal$(br)$(l)Resonant Conductium$(): Energized Steel + Fluxite$(br)$(l)Endbound Alloy$(): Gobber End + End Steel$(br)$(l)Sovereign Alloy$(): Insanium + Awakened Draconium"
+      "text": "$(l)Wraithbound Iesnium$(): Iesnium + Malignant Pewter$(br)$(l)Dreamstar Zeiton$(): Starmetal + Dream Metal$(br)$(l)Resonant Conductium$(): Energized Steel + Vibrant Alloy$(br)$(l)Endbound Alloy$(): Gobber End + End Steel$(br)$(l)Sovereign Alloy$(): Insanium + Vibranium"
     }
   ]
 }

@@ -24,7 +24,7 @@
     "silentgear:grip": {
       "durability": {
         "operation": "ADD",
-        "value": -150.0
+        "value": -300.0
       },
       "repair_efficiency": {
         "operation": "MULTIPLY_BASE",

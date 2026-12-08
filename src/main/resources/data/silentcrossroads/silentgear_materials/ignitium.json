@@ -49,7 +49,7 @@
       },
       "attack_damage": {
         "operation": "MULTIPLY_TOTAL",
-        "value": 0.6
+        "value": 1.0
       },
       "attack_speed": {
         "operation": "ADD",
@@ -84,7 +84,7 @@
       },
       "magic_damage": {
         "operation": "MULTIPLY_TOTAL",
-        "value": 0.6
+        "value": 1.0
       },
       "traits": [
         {

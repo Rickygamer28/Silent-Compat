@@ -19,7 +19,7 @@ import sys
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from alloy_palettes import PARENTS  # noqa: E402
+from alloy_palettes import DETAIL_COLORS, PARENTS  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "main", "resources")
 
@@ -220,94 +220,205 @@ def _put(o, c, color):
         o[c] = color
 
 
-def rim(o, rmp, acc):
-    """The whole outline glows, brightest at the lit corners (top right, left end, middle of the underside)."""
-    hot = {(10, 2), (11, 2), (0, 6), (0, 7), (4, 13), (5, 13)}
-    for x, y in CELLS:
-        if region(x, y) == "o":
-            if (x, y) in hot:
-                o[(x, y)] = blend(acc, WHITE, 0.6)
-            elif y < 8 or x <= 1:
-                o[(x, y)] = blend(acc, WHITE, 0.15)
-            else:
-                o[(x, y)] = blend(acc, rmp[1], 0.25)
+def stamp(o, grid, colors):
+    """Paints a hand-drawn 16x16 grid: each letter is one of the detail's own colors, '.' leaves the pixel."""
+    for y, row in enumerate(grid):
+        for x, ch in enumerate(row):
+            if ch != ".":
+                o[(x, y)] = hexrgb(colors[ch])
 
 
-def underglow(o, rmp, acc):
-    for x, y in UNDER:
-        o[(x, y)] = blend(acc, rmp[0], 0.2)
-    for x in range(16):
-        sd = side(x)
-        if sd and x >= 3:
-            o[(x, sd[-1])] = blend(o[(x, sd[-1])], acc, 0.55)
+# Fiery metal's glowing outline: orange all round, pale yellow and white where it burns hottest.
+RIM = [
+    "................",
+    "................",
+    "..........WY....",
+    ".......YYY......",
+    "....OOO.........",
+    ".YYO............",
+    "W...............",
+    "Y..............O",
+    "O..............O",
+    "O..............Q",
+    "O............QQ.",
+    ".O........QQQ...",
+    "..O....QQQ......",
+    "...QYWQ.........",
+    "................",
+    "................",
+]
+
+# An ice dragonsteel crystal cluster grown over the bar's right end: three shards, glowing mint at the roots.
+ICE = [
+    "...........W....",
+    "..........DLN...",
+    ".........LDCBW..",
+    "........DCBCNLD.",
+    ".........NLCBCND",
+    "..........BLCMBD",
+    "...........CLMCD",
+    "............BMND",
+    "............NBD.",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+]
+
+# Lightning dragonsteel's two bent horns, with its pink running down the bar under each.
+HORNS = [
+    "............W...",
+    "...W........P...",
+    "...P.......P....",
+    "....P.......P...",
+    ".....P......P...",
+    ".....P......P...",
+    ".....P......P...",
+    ".....P.....P....",
+    ".....P..........",
+    ".....P..........",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+]
+
+# Enderite's crack: a bright forking line across the bar with darker purple at its edges.
+VEINS = [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "............E...",
+    "..........FF.U..",
+    "...EF...EF.K....",
+    "..F.KFEF..UV....",
+    "....U.VK...V....",
+    "......U.....U...",
+    "......K.........",
+    "................",
+    "................",
+    "................",
+    "................",
+]
+
+# Malignant pewter's violet glow along the underside and the right end.
+GLOW = [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "...............V",
+    "...............V",
+    "..............RV",
+    "...........RRRRV",
+    ".V.....RRRRRRVV.",
+    "..V..RRRRVVV....",
+    "...VRVVV........",
+    "....VV..........",
+    "................",
+    "................",
+]
+
+# Ignitium's flame bands along the top face.
+FLAMES = [
+    "................",
+    "................",
+    "................",
+    "................",
+    ".........BBA....",
+    "......BBA....A..",
+    "..AABH......HB..",
+    "......AABBBA....",
+    "..BBA...........",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+]
+
+STARS = [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "..........S.....",
+    "......T.........",
+    "...S.......T....",
+    ".........S......",
+    "................",
+    ".....S..........",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+]
 
 
-def flame_bands(o, rmp, acc):
-    """A few bands of flame along the top face, following the bar's length."""
-    for x, y in CELLS:
-        if region(x, y) != "t":
-            continue
-        v = y + 0.4 * x
-        if round(v) % 3 == 0 and y != top(x)[-1]:
-            o[(x, y)] = blend(acc, WHITE, 0.35)
+def rim(o, parent):
+    stamp(o, RIM, DETAIL_COLORS[parent])
 
 
-def ice_crystal(o, rmp, acc):
-    """An ice crystal cluster grown over the bar's right end, rising above it."""
-    light, mid, deep = blend(acc, WHITE, 0.65), blend(acc, WHITE, 0.25), blend(acc, (10, 40, 60), 0.45)
-    for x, y in CELLS:                                   # frost over the right end
-        if x >= 10:
-            if region(x, y) == "t":
-                o[(x, y)] = blend(o[(x, y)], light, 0.55)
-            elif region(x, y) == "s":
-                o[(x, y)] = blend(o[(x, y)], mid, 0.45)
-            else:
-                o[(x, y)] = deep
-    for c, col in (((11, 1), mid), ((11, 0), light), ((12, 1), deep), ((10, 1), deep),          # tall shard
-                   ((13, 3), light), ((13, 2), light), ((13, 1), WHITE), ((14, 3), deep), ((12, 2), mid),
-                   ((14, 4), mid), ((9, 2), mid), ((9, 1), light)):
-        _put(o, c, col)
+def underglow(o, parent):
+    stamp(o, GLOW, DETAIL_COLORS[parent])
 
 
-def horns(o, rmp, acc):
-    """Two horns off the top edge, with the bolt's color running down the bar under them."""
-    bright, tip = blend(acc, WHITE, 0.3), blend(acc, WHITE, 0.8)
-    for x, (dx1, dx2) in ((5, (0, 1)), (11, (0, 1))):
-        y0 = TOP_EDGE[x]
-        _put(o, (x, y0 - 1), bright)
-        _put(o, (x, y0 - 2), bright)
-        _put(o, (x + dx2, y0 - 3), tip)
-        for y in top(x):
-            o[(x, y)] = blend(o[(x, y)], acc, 0.6)
-        for y in side(x)[:2]:
-            o[(x, y)] = blend(o[(x, y)], acc, 0.45)
+def flame_bands(o, parent):
+    stamp(o, FLAMES, DETAIL_COLORS[parent])
 
 
-def veins(o, rmp, acc):
-    """A glowing crack running the length of the bar, forking twice."""
-    path = [(2, 8), (3, 8), (4, 7), (5, 7), (6, 8), (7, 8), (8, 7), (9, 7), (10, 6), (11, 6), (12, 5), (13, 6)]
-    forks = [(6, 9), (6, 10), (10, 7), (10, 8), (11, 9)]
-    for i, c in enumerate(path):
-        if c in o and region(*c) != "o":
-            o[c] = blend(acc, WHITE, 0.45) if i in (4, 9) else acc
-    for c in forks:
-        if c in o and region(*c) != "o":
-            o[c] = blend(acc, rmp[1], 0.3)
+def ice_crystal(o, parent):
+    stamp(o, ICE, DETAIL_COLORS[parent])
 
 
-def stars(o, rmp, acc):
-    for i, c in enumerate(((3, 7), (6, 6), (9, 5), (12, 6), (8, 9), (4, 10))):
-        if c in o and region(*c) != "o":
-            o[c] = blend(rmp[5], WHITE, 0.6) if i % 2 == 0 else blend(acc, WHITE, 0.35)
+def horns(o, parent):
+    colors = DETAIL_COLORS[parent]
+    for y, row in enumerate(HORNS):
+        for x, ch in enumerate(row):
+            if ch == ".":
+                continue
+            if region(x, y) == ".":
+                o[(x, y)] = hexrgb(colors[ch])
+            else:                                         # on the bar, the pink is a streak in the metal
+                o[(x, y)] = blend(o[(x, y)], hexrgb(colors[ch]), 0.65)
 
 
-def sheen(o, rmp, acc):
+def veins(o, parent):
+    """The crack glows inside dark metal: the pixels around it darken first, then the crack is drawn."""
+    dark = hexrgb(PARENTS[parent][0][0])
+    lines = {(x, y) for y, row in enumerate(VEINS) for x, ch in enumerate(row) if ch != "."}
+    for x, y in lines:
+        for c in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if c in o and c not in lines and region(*c) != "o":
+                o[c] = blend(o[c], dark, 0.55)
+    stamp(o, VEINS, DETAIL_COLORS[parent])
+
+
+def stars(o, parent):
+    stamp(o, STARS, DETAIL_COLORS[parent])
+
+
+def sheen(o, parent):
     for x, y in CELLS:
         if region(x, y) == "t" and (x - y) % 5 == 0:
             o[(x, y)] = blend(o[(x, y)], WHITE, 0.35)
 
 
-def grain(o, rmp, acc):
+def grain(o, parent):
+    rmp = ramp(parent)
     for x, y in CELLS:
         if region(x, y) != "o" and (x * 5 + y * 3) % 7 == 0:
             o[(x, y)] = blend(o[(x, y)], rmp[1] if (x + y) % 2 else rmp[4], 0.55)
@@ -322,7 +433,7 @@ ORDER = ["grain", "sheen", "stripes", "stars", "veins", "horns", "underglow", "r
 def details(o, alloy):
     found = [(PARENTS[p][2], p) for p in alloy.parents if PARENTS[p][2]]
     for kind, parent in sorted(found, key=lambda f: ORDER.index(f[0])):
-        DETAILS[kind](o, ramp(parent), accent(parent))
+        DETAILS[kind](o, parent)
 
 
 def alloys():

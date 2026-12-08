@@ -4,7 +4,6 @@
     "categories": [
       "advanced",
       "casting",
-      "gem",
       "metal"
     ],
     "gear_type_blacklist": [],
@@ -25,10 +24,10 @@
   "properties": {
     "silentgear:main": {
       "armor": 21.0,
-      "armor/boots": 5.0,
-      "armor/chestplate": 7.0,
-      "armor/helmet": 4.0,
-      "armor/leggings": 5.0,
+      "armor/boots": 4.0,
+      "armor/chestplate": 8.0,
+      "armor/helmet": 3.0,
+      "armor/leggings": 6.0,
       "armor_durability": 35.0,
       "armor_toughness": 8.0,
       "attack_damage": 4.5,
@@ -98,28 +97,14 @@
         "value": 0.2
       }
     },
-    "silentgear:setting": {
-      "traits": [
-        {
-          "conditions": [],
-          "level": 2,
-          "trait": "silentcrossroads:grasp"
-        },
-        {
-          "conditions": [],
-          "level": 2,
-          "trait": "silentgear:magnetic"
-        }
-      ]
-    },
     "silentgear:tip": {
       "attack_damage": {
         "operation": "ADD",
-        "value": 0.8
+        "value": 1.0
       },
       "durability": {
         "operation": "ADD",
-        "value": 135.0
+        "value": 199.0
       },
       "harvest_speed": {
         "operation": "ADD",
@@ -132,7 +117,7 @@
       },
       "rarity": {
         "operation": "ADD",
-        "value": 14.0
+        "value": 16.0
       }
     }
   },

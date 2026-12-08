@@ -8,16 +8,16 @@
       "tag": "c:ingots/energized_steel"
     },
     {
-      "tag": "c:gems/fluxite"
-    },
-    {
-      "tag": "c:gems/fluxite"
-    },
-    {
       "tag": "c:ingots/vibrant_alloy"
     },
     {
       "tag": "c:ingots/vibrant_alloy"
+    },
+    {
+      "tag": "c:gems/fluxite"
+    },
+    {
+      "tag": "c:gems/fluxite"
     },
     {
       "tag": "c:gems/fluix"
@@ -35,11 +35,11 @@
       "type": "neoforge:mod_loaded"
     },
     {
-      "modid": "oritech",
+      "modid": "enderio",
       "type": "neoforge:mod_loaded"
     },
     {
-      "modid": "enderio",
+      "modid": "oritech",
       "type": "neoforge:mod_loaded"
     },
     {
