@@ -251,11 +251,23 @@ MATERIALS = {
                     [("silentgear:accelerate", 3)], cats=("metal", "endgame"), casting=False,
                     ingredient="c:ingots/prometheum"),
 
+    # ---- 0.17: Avaritia (Re:Avaritia). Crystal Matrix tops the netherite band, Neutronium sits between Awakened
+    # Draconium and Vibranium, and Infinity is the strongest material in the mod, above the Allthemodium alloys.
+    "crystal_matrix": m("Crystal Matrix", "avaritia", 0xFF6FE0E8, "netherite", 3500, 8.0, 17.0, 25, 11.5, 24, 90,
+                        [("silentgear:lustrous", 3), ("silentgear:refractive", 1)], cats=("metal", "endgame"),
+                        casting=False, ingredient="silentcrossroads:materials/crystal_matrix"),
+    "neutronium": m("Neutronium", "avaritia", 0xFF5A5A5E, "allthemodium", 4900, 10.5, 19.5, 28, 14.5, 22, 95,
+                    [("silentgear:heavy", 2), ("silentgear:crushing", 3)], cats=("metal", "endgame"), casting=False,
+                    ingredient="c:ingots/neutronium"),
+    "infinity": m("Infinity", "avaritia", 0xFFE8E8F0, "allthemodium_alloy", 9000, 14.0, 26.0, 32, 18.0, 36, 100,
+                  [("silentgear:mighty", 3), ("silentgear:renew", 2)], cats=("metal", "endgame"), casting=False,
+                  ingredient="silentcrossroads:materials/infinity"),
+
     # ---- 0.17: Dragons of Berk, Randomium
-    "gronckle_iron": m("Gronckle Iron", "dragonsofberk", 0xFF9DAAB2, "diamond", 1700, 4.0, 9.0, 20, 3.5, 14, 65,
+    "gronckle_iron": m("Gronckle Iron", "dragonsofberk", 0xFF9DAAB2, "diamond", 1450, 3.5, 9.5, 19, 3.0, 14, 60,
                        [("silentgear:light", 1), ("silentgear:sturdy", 2)], casting=False,
                        ingredient="silentcrossroads:materials/gronckle_iron"),
-    "belzium": m("Belzium", "dragonsofberk", 0xFF8A62C8, "netherite", 2500, 7.0, 12.0, 23, 8.5, 16, 80,
+    "belzium": m("Belzium", "dragonsofberk", 0xFF8A62C8, "netherite", 2850, 7.5, 13.0, 23, 9.0, 16, 85,
                  [("silentgear:sturdy", 2), ("silentgear:adamant", 1)], cats=("metal", "endgame"), casting=False,
                  ingredient="silentcrossroads:materials/belzium"),
     "randomium": m("Randomium", "randomium", 0xFFB966C1, "diamond", 1100, 3.5, 10.0, 18, 2.0, 24, 70,
@@ -286,6 +298,8 @@ GEM_TAGS = {
     # Iron's Spells' own metals only, since their traits come from Iron's Spells
     "silentcrossroads:materials/mithril": ["irons_spellbooks:mithril_ingot"],
     "silentcrossroads:materials/gronckle_iron": ["dragonsofberk:gronckle_iron"],
+    "silentcrossroads:materials/crystal_matrix": ["avaritia:crystal_matrix_ingot"],
+    "silentcrossroads:materials/infinity": ["avaritia:infinity_ingot"],
     "silentcrossroads:materials/belzium": ["dragonsofberk:belzium"],
     "silentcrossroads:materials/randomium": ["randomium:randomium"],
     "silentcrossroads:materials/pyrium": ["irons_spellbooks:pyrium_ingot"],
@@ -481,12 +495,14 @@ TOP = {  # durability, attack, speed, armor, toughness
     "allthemodium": (4200, 9.0, 18.0, 26, 13.0),
     "red_matter": (4400, 9.5, 19.0, 26, 13.0),
     "awakened_draconium": (4600, 10.0, 19.0, 27, 14.0),
+    "neutronium": (4900, 10.5, 19.5, 28, 14.5),
     "vibranium": (5200, 10.5, 20.0, 28, 14.0),
     "chaos_heart": (5800, 11.5, 21.0, 28, 15.0),
     "unobtainium": (6500, 12.0, 22.0, 29, 16.0),
     "vibranium_allthemodium_alloy": (7000, 12.5, 23.0, 30, 16.0),
     "unobtainium_allthemodium_alloy": (7500, 13.0, 24.0, 30, 17.0),
     "unobtainium_vibranium_alloy": (8000, 13.5, 25.0, 31, 17.0),
+    "infinity": (9000, 14.0, 26.0, 32, 18.0),
 }
 STATS = ("dur", "atk", "speed", "armor", "tough")
 

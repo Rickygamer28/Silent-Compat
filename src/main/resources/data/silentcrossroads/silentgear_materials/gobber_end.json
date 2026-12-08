@@ -106,9 +106,9 @@
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
-      "durability": 3426.0,
+      "durability": 3434.0,
       "enchantment_value": 20.0,
-      "harvest_speed": 17.5,
+      "harvest_speed": 17.0,
       "harvest_tier": {
         "incorrect_blocks_for_tool": "silentcrossroads:incorrect_for_end_gobber_tools",
         "level_hint": "4",
@@ -171,11 +171,11 @@
       },
       "durability": {
         "operation": "ADD",
-        "value": 514.0
+        "value": 515.0
       },
       "harvest_speed": {
         "operation": "ADD",
-        "value": 2.6
+        "value": 2.5
       },
       "harvest_tier": {
         "incorrect_blocks_for_tool": "silentcrossroads:incorrect_for_end_gobber_tools",

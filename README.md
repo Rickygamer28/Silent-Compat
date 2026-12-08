@@ -44,6 +44,7 @@ Silent Crossroads adds Silent Gear materials for items from other mods. Each one
 | Embers / Iron's Spells | Dawnstone, Dwarven Mithril; Arcane Ingot, Mithril, Pyrium |
 | Oritech / Industrial Foregoing | Energite, Fluxite, Adamant, Duratium, Prometheum; Pink Slime |
 | Dragons of Berk / Randomium | Gronckle Iron, Belzium; Randomium (gem, with Chaos Strike) |
+| Avaritia (Re:Avaritia) | Crystal Matrix (top of the netherite tier), Neutronium (between Awakened Draconium and Vibranium), Infinity (the strongest material in the mod, Unbreakable); Blaze Cube, Endest Pearl and Diamond Lattice (tips), Infinity Catalyst (coating) |
 
 Their stats sit on one ladder built around Silent Gear's own metals (`LADDER` in `tools/add_metals.py`): iron tier 250 to 650 durability, diamond tier 900 to 1800, netherite tier 2000 to 3700 (tyrian steel is 3652), then Allthemodium 4200, Vibranium 5200, Unobtainium 6500 and the Allthemodium alloys up to 8000. Inside a tier, materials keep their order from weakest to strongest. Netherite-tier and higher materials can also coat other gear. Made with `tools/add_metals.py` and `tools/group5.py`.
 

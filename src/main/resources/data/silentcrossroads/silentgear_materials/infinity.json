@@ -1,0 +1,167 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "metal",
+      "endgame"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/infinity"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FFE8E8F0",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.infinity"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:coating": {
+      "armor_durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.7
+      },
+      "armor_toughness": {
+        "operation": "ADD",
+        "value": 9.0
+      },
+      "attack_damage": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.56
+      },
+      "durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.7
+      },
+      "enchantment_value": {
+        "operation": "ADD",
+        "value": 5.0
+      },
+      "harvest_speed": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.28
+      },
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "c:incorrect_for_allthemodiumalloy_tool",
+        "level_hint": "8",
+        "name": "allthemodium_alloy"
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:unbreakable"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:mighty"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:renew"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:collapsing_star"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:overreach"
+        }
+      ]
+    },
+    "silentgear:main": {
+      "armor": 32.0,
+      "armor/boots": 5.0,
+      "armor/chestplate": 12.0,
+      "armor/helmet": 6.0,
+      "armor/leggings": 9.0,
+      "armor_durability": 160.0,
+      "armor_toughness": 18.0,
+      "attack_damage": 14.0,
+      "attack_speed": 0.0,
+      "charging_value": 0.8,
+      "draw_speed": 0.0,
+      "durability": 9000.0,
+      "enchantment_value": 36.0,
+      "harvest_speed": 26.0,
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "c:incorrect_for_allthemodiumalloy_tool",
+        "level_hint": "8",
+        "name": "allthemodium_alloy"
+      },
+      "magic_armor": 13.0,
+      "magic_damage": 8.4,
+      "projectile_accuracy": 1.0,
+      "projectile_speed": 1.0,
+      "ranged_damage": 5.7,
+      "rarity": 100.0,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:unbreakable"
+        },
+        {
+          "conditions": [],
+          "level": 4,
+          "trait": "silentgear:mighty"
+        },
+        {
+          "conditions": [],
+          "level": 4,
+          "trait": "silentgear:renew"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:collapsing_star"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:overreach"
+        }
+      ]
+    },
+    "silentgear:rod": {
+      "durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.2
+      }
+    },
+    "silentgear:tip": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 3.5
+      },
+      "durability": {
+        "operation": "ADD",
+        "value": 1350.0
+      },
+      "harvest_speed": {
+        "operation": "ADD",
+        "value": 3.9
+      },
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "c:incorrect_for_allthemodiumalloy_tool",
+        "level_hint": "8",
+        "name": "allthemodium_alloy"
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 25.0
+      }
+    }
+  },
+  "type": "silentgear:simple"
+}

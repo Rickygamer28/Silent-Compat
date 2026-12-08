@@ -1,0 +1,57 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "gem",
+      "endgame"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/infinity_catalyst"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FFE8D0F8",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.infinity_catalyst"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:coating": {
+      "armor_durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.5
+      },
+      "armor_toughness": {
+        "operation": "ADD",
+        "value": 5.0
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 40.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 4,
+          "trait": "silentgear:mighty"
+        },
+        {
+          "conditions": [],
+          "level": 4,
+          "trait": "silentgear:renew"
+        },
+        {
+          "conditions": [],
+          "level": 4,
+          "trait": "silentgear:bastion"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

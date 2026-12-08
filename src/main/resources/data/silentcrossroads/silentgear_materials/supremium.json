@@ -86,15 +86,15 @@
       "armor/chestplate": 9.0,
       "armor/helmet": 4.0,
       "armor/leggings": 7.0,
-      "armor_durability": 55.0,
+      "armor_durability": 54.0,
       "armor_toughness": 8.5,
       "attack_damage": 7.0,
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
-      "durability": 2713.0,
+      "durability": 2638.0,
       "enchantment_value": 24.0,
-      "harvest_speed": 14.5,
+      "harvest_speed": 14.0,
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_netherite_tool",
         "level_hint": "4",
@@ -147,11 +147,11 @@
       },
       "durability": {
         "operation": "ADD",
-        "value": 407.0
+        "value": 396.0
       },
       "harvest_speed": {
         "operation": "ADD",
-        "value": 2.2
+        "value": 2.1
       },
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_netherite_tool",

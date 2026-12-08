@@ -265,6 +265,14 @@ t("magebloom_fiber", main=["sc:spellbound", "sc:mana_boost", "organic"], binding
   grip=["sc:spell_damage"], lining=["sc:mana_regen"], cord=["flexible"], stage="M")
 t("monarch_scale", coating=["bastion", "hard", "brilliant"], stage="M")
 t("naga_fang", tip=["sharp", "venom-1"], stage="M")
+# 0.17: Avaritia
+t("crystal_matrix", main=["lustrous", "refractive", "hard", "sc:overreach"], stage="L")
+t("neutronium", main=["heavy", "crushing", "sturdy", "sc:dense"], stage="X")
+t("infinity", main=["sc:unbreakable", "mighty", "renew", "sc:collapsing_star", "sc:overreach"], stage="X")
+t("blaze_cube", tip=["fiery", "heat_resistant", "sc:searing"], stage="L")
+t("endest_pearl", tip=["reach", "sc:warp_strike"], setting=["void_ward", "reach"], stage="L")
+t("diamond_lattice", tip=["lustrous", "hard"], coating=["lustrous", "hard", "bastion"], stage="L")
+t("infinity_catalyst", coating=["mighty", "renew", "bastion"], stage="X")
 # 0.17: Mowzie's Mobs, Dragons of Berk, Randomium, Flux Networks, Solar Flux Reborn
 t("ice_crystal", tip=["chilled", "sc:deep_freeze", "sharp"], stage="L")
 t("luminous_jelly", binding=["flexible", "sc:fluorescent"], stage="M")

@@ -236,25 +236,35 @@ PARTS = {
     "naga_fang": ("Naga Fang", 0xFF4AB07A, ["organic", "advanced"], ["mowziesmobs:naga_fang"],
                   {"tip": tip(100, 1.5, ("venom", 1))}),
 
+    # ======== 0.17: Avaritia
+    "blaze_cube": ("Blaze Cube", 0xFFF0A030, ["organic", "advanced"], ["avaritia:blaze_cube"],
+                   {"tip": tip(300, 2.0, ("fiery", 2))}),
+    "endest_pearl": ("Endest Pearl", 0xFF2A6A5A, ["gem", "endgame"], ["avaritia:endest_pearl"],
+                     {"tip": tip(340, 2.0, ("reach", 1)), "setting": setting(("void_ward", 1))}),
+    "diamond_lattice": ("Diamond Lattice", 0xFF8AF0F0, ["gem", "endgame"], ["avaritia:diamond_lattice"],
+                        {"tip": tip(360, 2.2, ("lustrous", 2)), "coating": coating(0.25, 3.0, 25, ("lustrous", 1))}),
+    "infinity_catalyst": ("Infinity Catalyst", 0xFFE8D0F8, ["gem", "endgame"], ["avaritia:infinity_catalyst"],
+                          {"coating": coating(0.5, 5.0, 60, ("mighty", 1))}),
+
     # ======== 0.17: Mowzie's Mobs, Dragons of Berk, Flux Networks, Solar Flux Reborn
     "ice_crystal": ("Ice Crystal", 0xFFA8E8F8, ["gem", "endgame"], ["mowziesmobs:ice_crystal"],
-                    {"tip": tip(160, 2.0, ("chilled", 2))}),
+                    {"tip": tip(320, 2.0, ("chilled", 2))}),
     "luminous_jelly": ("Luminous Jelly", 0xFF8BB748, ["organic", "intermediate"], ["mowziesmobs:glowing_jelly"],
-                       {"binding": binding(0.05, 0.0, ("flexible", 2))}),
+                       {"binding": binding(0.1, 0.0, ("flexible", 2))}),
     "elokosa_paw": ("Elokosa Paw", 0xFF5A5A70, ["organic", "advanced"],
                     ["mowziesmobs:elokosa_paw", "mowziesmobs:elokosa_paw_full", "mowziesmobs:elokosa_paw_gibbous",
                      "mowziesmobs:elokosa_paw_half", "mowziesmobs:elokosa_paw_crescent", "mowziesmobs:elokosa_paw_new"],
-                    {"tip": tip(120, 2.0, ("jagged", 1))}),
+                    {"tip": tip(120, 1.8, ("jagged", 1))}),
     "bluff_rod": ("Bluff Rod", 0xFF5F3E30, ["organic", "advanced"], ["mowziesmobs:bluff_rod"],
                   {"rod": rod(0.2, 0.2, 0.1, ("flexible", 2))}),
     "deathgripper_venom": ("Deathgripper Venom", 0xFF6A3A84, ["organic", "advanced"], ["dragonsofberk:deathgripper_venom"],
-                           {"tip": tip(60, 1.0, ("venom", 2))}),
+                           {"tip": tip(110, 1.2, ("venom", 2))}),
     "flux_dust": ("Flux Dust", 0xFFC83030, ["synthetic", "intermediate"], ["fluxnetworks:flux_dust"],
-                  {"tip": tip(50, 0.5, ("accelerate", 1))}),
+                  {"tip": tip(90, 0.8, ("accelerate", 1))}),
     "photovoltaic_cell": ("Photovoltaic Cell", 0xFF2A4A8A, ["synthetic", "advanced"],
                           ["solarflux:photovoltaic_cell_3", "solarflux:photovoltaic_cell_4",
                            "solarflux:photovoltaic_cell_5", "solarflux:photovoltaic_cell_6"],
-                          {"tip": tip(60, 0.5), "coating": coating(0.1, 1.0, 10)}),
+                          {"tip": tip(100, 0.8), "coating": coating(0.15, 1.5, 15)}),
 
     # ======== 0.11: Ice and Fire, Cataclysm and Twilight Forest drops, and the pack rescan
     # ---- handles
