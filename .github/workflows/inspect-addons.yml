@@ -22,7 +22,16 @@ jobs:
           modrinth thealestsilentaddons ""
           modrinth silent-gear 4.2.6
           ls -la jars
-      - uses: actions/upload-artifact@v4
+      - uses: actions/checkout@v4
         with:
-          name: addon-jars
-          path: jars
+          path: repo
+      - name: Inspect
+        run: |
+          cd jars
+          I=../repo/tools/ci/inspect_jar.py
+          python3 -I $I reveriegear-10104287.jar 'silentgear_(gear|part)|gear_type|part_type|blueprint|recipe/.*(rod|blade|head|spear|scythe)' > ../reverie.txt
+          python3 -I $I reverie-gear-fixes-9884026.jar '.' > ../fixes.txt
+          python3 -I $I shuriken-9930250.jar '.' > ../shuriken.txt
+          python3 -I $I dragons-sgear-compat-9499605.jar 'silentgear_materials' > ../dragons.txt
+          python3 -I $I thealestsilentaddons-.jar 'silentgear_materials' > ../thealest.txt
+          for f in reverie fixes shuriken dragons thealest; do echo "##### $f"; cat ../$f.txt; done
