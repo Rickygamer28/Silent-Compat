@@ -73,7 +73,8 @@ jobs:
           # "stop" is queued on the console and runs as soon as the server is up
           (sleep 5; echo "silentcrossroads check_casting"; sleep 3; echo stop) | timeout 900 ./run.sh nogui > console.log 2>&1 || true
           grep -q "Done (" logs/latest.log && echo "SERVER STARTED" || (echo "SERVER DID NOT START"; tail -120 console.log)
-          grep -hE "Silent Crossroads|silentcrossroads|casting|Casting|alloys cast|part casts" logs/latest.log | grep -vE "/DEBUG|Decoding|Found new data pack" | head -120 || true
+          grep -hE "Silent Crossroads|silentcrossroads" logs/latest.log | grep -vE "/DEBUG|Decoding|Found new data pack" | head -40 || true
+          echo "----- casting check"; sed -n '/Crossroads alloys cast/,$p' logs/latest.log | grep -v "Saving chunks" | head -80
 
       - name: Report errors
         working-directory: server
