@@ -43,8 +43,17 @@ public class SilentCrossroadsJei implements IModPlugin {
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
+        // every installed alloy gets an info page saying how it is made, with or without Productive Metalworks
+        for (AlloyItems.Recipe recipe : AlloyItems.recipes()) {
+            var item = BuiltInRegistries.ITEM.get(recipe.ingot());
+            if (item != Items.AIR) {
+                registration.addItemStackInfo(new ItemStack(item),
+                        net.minecraft.network.chat.Component.translatable("jei.silentcrossroads.alloy." + recipe.id()));
+            }
+        }
         if (!enabled()) return;
         List<AlloyItems.Recipe> recipes = AlloyItems.recipes().stream().filter(AlloyItems.Recipe::available).toList();
+        SilentCrossroads.LOGGER.info("Silent Crossroads: {} Gear Forge alloy recipes shown in JEI", recipes.size());
         registration.addRecipes(GearForgeAlloyCategory.TYPE, recipes);
     }
 

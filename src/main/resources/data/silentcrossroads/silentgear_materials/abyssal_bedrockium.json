@@ -12,7 +12,7 @@
     "part_substitutes": {}
   },
   "display": {
-    "color": "#FF2A2A30",
+    "color": "#FF89785A",
     "main_texture_type": "HIGH_CONTRAST",
     "name": {
       "translate": "material.silentcrossroads.abyssal_bedrockium"

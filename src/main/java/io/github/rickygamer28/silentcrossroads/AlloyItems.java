@@ -1,9 +1,5 @@
 package io.github.rickygamer28.silentcrossroads;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -13,9 +9,6 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -65,39 +58,22 @@ public final class AlloyItems {
     private AlloyItems() {}
 
     public static void register(IEventBus modBus) {
-        for (JsonElement element : readList()) {
-            JsonObject alloy = element.getAsJsonObject();
-            boolean allLoaded = true;
-            for (JsonElement mod : alloy.getAsJsonArray("mods")) {
-                allLoaded &= ModList.get().isLoaded(mod.getAsString());
-            }
-            if (allLoaded) {
-                String id = alloy.get("id").getAsString();
-                REGISTERED.add(ITEMS.registerSimpleItem(id + "_ingot"));
-                if (alloy.has("inputs")) {
-                    JsonArray in = alloy.getAsJsonArray("inputs");
-                    RECIPES.add(new Recipe(id, fluidTag(in.get(0).getAsString()), fluidTag(in.get(1).getAsString()),
-                            ResourceLocation.parse(alloy.get("output").getAsString()),
-                            ResourceLocation.fromNamespaceAndPath(SilentCrossroads.MOD_ID, id + "_ingot")));
-                }
-            }
+        for (AlloyData.Entry alloy : AlloyData.ALLOYS) {
+            if (!alloy.mods().stream().allMatch(ModList.get()::isLoaded)) continue;
+            String id = alloy.id();
+            REGISTERED.add(ITEMS.registerSimpleItem(id + "_ingot"));
+            RECIPES.add(new Recipe(id, fluidTag(alloy.inputA()), fluidTag(alloy.inputB()),
+                    ResourceLocation.parse(alloy.output()),
+                    ResourceLocation.fromNamespaceAndPath(SilentCrossroads.MOD_ID, id + "_ingot")));
         }
+        SilentCrossroads.LOGGER.info("Silent Crossroads: {} of {} alloys have both their mods installed and are registered",
+                REGISTERED.size(), AlloyData.ALLOYS.size());
         ITEMS.register(modBus);
         modBus.addListener(AlloyItems::onCreativeTab);
     }
 
     private static net.minecraft.tags.TagKey<net.minecraft.world.level.material.Fluid> fluidTag(String id) {
         return net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.FLUID, ResourceLocation.parse(id));
-    }
-
-    private static JsonArray readList() {
-        try (InputStream in = AlloyItems.class.getResourceAsStream("/assets/silentcrossroads/alloys.json")) {
-            if (in == null) return new JsonArray();
-            return JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonArray();
-        } catch (Exception e) {
-            SilentCrossroads.LOGGER.warn("Silent Crossroads could not read its alloy list: {}", e.toString());
-            return new JsonArray();
-        }
     }
 
     private static void onCreativeTab(BuildCreativeModeTabContentsEvent event) {

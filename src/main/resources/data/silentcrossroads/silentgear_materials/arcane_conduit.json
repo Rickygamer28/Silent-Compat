@@ -12,7 +12,7 @@
     "part_substitutes": {}
   },
   "display": {
-    "color": "#FF5E4A8C",
+    "color": "#FFA88F89",
     "main_texture_type": "HIGH_CONTRAST",
     "name": {
       "translate": "material.silentcrossroads.arcane_conduit"
