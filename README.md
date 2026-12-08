@@ -169,7 +169,7 @@ Each alloy sits at its strongest metal's tier and stage. Every stat is the best 
 | Endbound Alloy | End Gobber + Ender IO End Steel + Cataclysm Enderite | Popped Chorus Fruit |
 | Sovereign Alloy | Mystical Agradditions Insanium + Awakened Draconium + Vibranium | Nether Star |
 
-Each ingot is painted in the ingot shape with its own metal shading (a bright front ridge, darker sides). Its metals are folded together in soft bands, like pattern-welded steel, with the main metal strongest, and a detail on top shows its mods and catalyst (soul wisps, a conduit channel, stars and fluix, an amethyst rune, frost and icicles, void cracks, draconium veins, a glowing seam, lava cracks and embers, a lightning bolt, an eclipse, ancient-metal bands, terrasteel vines, gravitite motes, a pyrium sun, a mana stream, a fluxite arc, a riveted copper strap, a wraith, a clock face, circuit traces, an end-portal window, a three-gem crown). The mod ships no copy of the vanilla texture.
+Each ingot is a fusion of its metals: painted whole in the ingot shape, it runs from one metal into the next along the bar (the main metal takes the most room), their pixels interleaved across a wavy seam. Every part is shaded with that metal's own colors, sampled from its item texture (only the colors; no pixels are copied), and shows its signature: starmetal's stars, enderite's and cursium's veins, the facets of Fluix, Fluxite and Zeiton, the glowing rim of Ignitium, Fiery metal and Red Matter, a sheen on Allthemodium, Vibranium and Terrasteel, Bedrockium's grain. The mod ships no copy of any other mod's or Mojang's texture.
 
 Mod-made metal rods (Allthemodium, Gobber, Immersive Mechanical and others) also stand in for a rod part.
 

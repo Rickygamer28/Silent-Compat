@@ -1,18 +1,25 @@
-"""Item textures for the Silent Crossroads alloy ingots.
+"""Item textures for the Silent Crossroads alloy ingots: each one a fusion of its parent metals.
 
-Each alloy ingot is painted whole here, in the ingot shape (REGIONS) with our own metal shading: a bright ridge
-along the front edge of the top face, the top face, a side that darkens downward and a dark outline. Its parent
-metals are folded together in wavy bands like pattern-welded steel (the first parent most), and the alloy's
-theme (its mods and catalyst) is drawn on top. The painting is layer 1 of the item model and covers the whole
-ingot; layer 0 is the vanilla iron ingot, tinted, and only shows if a resource pack replaces our texture.
+An alloy ingot is painted whole in the ingot shape (REGIONS). Along the bar, it flows from one parent metal into
+the next (the first, main metal takes the most room), with a wavy fused seam between them. Every pixel is shaded
+with the parents' own color ramps (alloy_palettes.py, sampled from their item textures), so each part keeps the
+hue shifts of the metal it came from: darkest on the outline, darker down the side, a bright ridge along the front
+edge of the top face. Each parent's signature shows in its part of the bar: starmetal's stars, enderite's veins, a
+crystal's facets, ignitium's glowing rim, and so on. The painting is layer 1 of the item model and covers the
+whole ingot; layer 0 is the vanilla iron ingot, tinted, which only shows if a resource pack removes ours.
 
-Run on its own to write the overlays:  python3 tools/alloy_art.py
+Run on its own to write the textures:  python3 tools/alloy_art.py
 With a path, it also renders a preview sheet:  python3 tools/alloy_art.py preview.png
 """
+import math
 import os
+import random
 import sys
 
 from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from alloy_palettes import PARENTS  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "main", "resources")
 
@@ -46,11 +53,17 @@ def hexrgb(h):
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
 
-def scale(c, f):
-    return tuple(max(0, min(255, round(v * f))) for v in c)
+def blend(a, b, t):
+    return tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
 
-# ---- helpers: the ingot's columns, and shading that follows the vanilla light ----
+def lum(c):
+    return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
+
+
+WHITE, NIGHT = (255, 255, 255), (8, 6, 18)
+CELLS = [(x, y) for y in range(16) for x in range(16) if region(x, y) != "."]
+
 
 def column(x):
     return [y for y in range(16) if region(x, y) != "."]
@@ -67,468 +80,196 @@ def side(x):
     return [y for y in column(x) if region(x, y) == "s" and (not t or y > t[-1])]
 
 
-WHITE = (255, 255, 255)
+# ---- the parents' ramps ----
+
+def ramp(parent):
+    """Six shades, dark to light, spread out enough to shade an ingot even when the metal itself is flat."""
+    shades = [hexrgb(c) for c in PARENTS[parent][0]]
+    out = [shades[0]]
+    for c in shades[1:]:
+        prev = out[-1]
+        if lum(c) < lum(prev) + 14:                  # too close to the shade below: lift it
+            c = blend(c, WHITE, min(0.5, (lum(prev) + 14 - lum(c)) / 255 + 0.06))
+        out.append(c)
+    if lum(out[0]) > 70:                             # an outline needs to be dark
+        out[0] = blend(out[0], NIGHT, 0.55)
+    return out
 
 
-def lit(color, x, y):
-    """A color as it would look at (x, y) on the ingot: a bright ridge along the front edge of the top face, a flat
-    top face a little darker at the back, the side darker the lower it goes, the outline darkest. Shadows lean
-    cooler and highlights warmer, the way polished metal reads."""
+def accent(parent):
+    return hexrgb(PARENTS[parent][1])
+
+
+# ---- where each parent sits on the bar ----
+
+_T = {}
+
+
+def along(x, y):
+    """0 at the bar's left end, 1 at its right end (the bar runs up and to the right)."""
+    if not _T:
+        raw = {(cx, cy): cx - 0.4 * cy for cx, cy in CELLS}
+        lo, hi = min(raw.values()), max(raw.values())
+        _T.update({k: (v - lo) / (hi - lo) for k, v in raw.items()})
+    return _T[(x, y)]
+
+
+def weights(alloy, x, y):
+    """How much of each parent is at (x, y): one parent inside its part of the bar, two across a fused seam."""
+    n = len(alloy.parents)
+    widths = [1.35] + [1.0] * (n - 1)
+    edges, acc = [], 0.0
+    for w in widths[:-1]:
+        acc += w
+        edges.append(acc / sum(widths))
+    seed = sum(map(ord, alloy.id)) % 11
+    # a wavy, flame-like seam where the metals run into each other, not a straight cut
+    t = along(x, y) + 0.06 * math.sin(y * 1.7 + x * 0.6 + seed) + 0.03 * math.sin(y * 3.1 - x * 0.9 + seed)
+    w = [0.0] * n
+    i = sum(1 for e in edges if t >= e)
+    w[i] = 1.0
+    for j, e in enumerate(edges):                     # soften across each seam
+        d = (t - e) / 0.11
+        if -1 < d < 1:
+            k = (d + 1) / 2
+            # pixel-art fusion: across the seam each pixel is one metal or the other, interleaved in an ordered
+            # pattern (more of the next metal the further along), with a half-blend right at the middle
+            bayer = ((0, 8, 2, 10), (12, 4, 14, 6), (3, 11, 1, 9), (15, 7, 13, 5))[y % 4][x % 4] / 16 + 1 / 32
+            w = [0.0] * n
+            if abs(k - 0.5) < 0.12:
+                w[j], w[j + 1] = 0.5, 0.5
+            elif k > bayer:
+                w[j + 1] = 1.0
+            else:
+                w[j] = 1.0
+    return w
+
+
+def shade_index(x, y):
+    """Which shade of the ramp a pixel takes, from its place on the ingot (0 darkest .. 5 lightest)."""
     r = region(x, y)
+    if r == "o":
+        return 0
     if r == "t":
         t = top(x)
         if y == t[-1]:
-            return blend(scale(color, 1.15), (255, 250, 236), 0.42)   # the front ridge catches the light
-        return scale(color, 0.9 if y != t[0] else 0.78)
-    if r == "s":
-        sd = side(x)
-        k = sd.index(y) if y in sd else 0
-        return blend(scale(color, (0.66, 0.54, 0.46, 0.4)[min(k, 3)]), (18, 22, 40), 0.1 * k)
-    return blend(scale(color, 0.3), (12, 10, 22), 0.3)
+            return 4.6                                # the front ridge
+        return 3.0 if y == t[0] else 3.4
+    sd = side(x)
+    k = sd.index(y) if y in sd else 0
+    return (2.2, 1.5, 1.1, 0.8)[min(k, 3)]
 
 
-def paint(o, color, *pixels, shaded=True):
-    for x, y in pixels:
-        if 0 <= x < 16 and 0 <= y < 16:
-            o[(x, y)] = lit(color, x, y) if shaded and region(x, y) != "." else color
+def shade(rmp, i):
+    lo = min(int(i), 5)
+    hi = min(lo + 1, 5)
+    return blend(rmp[lo], rmp[hi], i - lo)
 
 
-def blend(a, b, t):
-    return tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
+# ---- each parent's signature, drawn inside its part of the bar ----
+
+def own_cells(alloy, k, w_min=0.85):
+    return [(x, y) for x, y in CELLS if weights(alloy, x, y)[k] >= w_min]
 
 
-def sparkle(o, x, y, core=(255, 255, 255), arm=(200, 220, 255)):
-    """A four-point twinkle: a bright center with dimmer arms."""
-    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-        if region(x + dx, y + dy) != ".":
-            o[(x + dx, y + dy)] = arm
-    o[(x, y)] = core
-
-
-# ---- themes: each returns {(x, y): color} for the overlay ----
-
-def spirit_steel():
-    """Malum soul stained steel folded into Ender IO dark steel: a soul vein glows along the bar, brightest in the
-    middle where the two steels meet."""
-    o = {}
-    soul, glow = hexrgb("9A5CE0"), hexrgb("B8F4F8")
-    for x in range(2, 14):
-        t = top(x)
-        if not t:
-            continue
-        y = t[len(t) // 2]
-        d = abs(x - 7.5) / 6
-        paint(o, blend(glow, soul, min(1, d * 1.6)), (x, y))
-    for x in range(4, 12):            # the vein's faint echo on the side
-        sd = side(x)
-        if sd:
-            paint(o, hexrgb("6A3AA8"), (x, sd[0]))
-    return o
-
-
-def arcane_conduit():
-    """Thaumium bar with a Powah energized-steel conduit inlaid along its front edge, one redstone node lit."""
-    o = {}
-    gold = hexrgb("F0C848")
-    for x in range(1, 15):
-        sd = side(x)
-        if sd:
-            paint(o, gold, (x, sd[0]))
-    for x in range(1, 15):
-        sd = side(x)
-        if len(sd) > 1:
-            paint(o, hexrgb("8A6A20"), (x, sd[1]))
-    paint(o, hexrgb("FF4A30"), (7, side(7)[0]), shaded=False)
-    paint(o, hexrgb("FFA090"), (7, top(7)[-1]), shaded=False)
-    return o
-
-
-def starlit_fluix():
-    """Astral Sorcery starmetal holding a night sky, its end grown over with an Applied Energistics fluix crystal."""
-    o = {}
-    fluix = (hexrgb("6A30C0"), hexrgb("9A60E8"), hexrgb("D8B8FF"))
-    for x in range(11, 16):
-        for y in column(x):
-            if region(x, y) == "o":
-                continue
-            facet = (x + y) % 3
-            paint(o, fluix[2] if facet == 0 and region(x, y) == "t" else fluix[1] if facet == 1 else fluix[0],
-                  (x, y), shaded=region(x, y) == "s")
-    sparkle(o, 5, 6)
-    o[(9, 5)] = hexrgb("FFF0A0")
-    o[(3, 8)] = hexrgb("C8D8FF")
-    return o
-
-
-def sanctified_gold():
-    """Malum hallowed gold, a cut amethyst set in the middle of the bar, and a Forbidden Arcanus deorum band."""
-    o = {}
-    gem = {(7, 5): hexrgb("C898FF"), (6, 6): hexrgb("A870F0"), (7, 6): hexrgb("F0E0FF"), (8, 6): hexrgb("8A50D8"),
-           (7, 7): hexrgb("6A38B0")}
-    o.update(gem)
-    for x, y in ((6, 5), (8, 5), (6, 7), (8, 7)):
-        o[(x, y)] = hexrgb("B8902A")      # gold bezel around the stone
-    for x in range(2, 14):
-        sd = side(x)
-        if len(sd) >= 2:
-            paint(o, hexrgb("E89A3A"), (x, sd[-1]))
-    return o
-
-
-def frostforged_steel():
-    """Twilight Forest knightmetal, Ice and Fire ice dragonsteel frosting over its left end, one icicle hanging."""
-    o = {}
-    frost, ice, deep = hexrgb("F0FCFF"), hexrgb("A8DCF4"), hexrgb("5A9AC8")
-    for x in range(0, 7):
-        reach = {0: 9, 1: 9, 2: 8, 3: 6, 4: 4, 5: 2, 6: 1}[x]   # how far down each column the frost runs
-        for k, y in enumerate(column(x)):
-            if k >= reach:
-                break
-            r = region(x, y)
-            paint(o, deep if r == "o" else frost if r == "t" and k < 3 else ice, (x, y), shaded=r == "s")
-    o[(2, 13)] = ice
-    o[(2, 14)] = frost
-    return o
-
-
-def voidcursed_metal():
-    """Cataclysm cursium split open by one Thaumaturge void-metal crack, glowing at its heart."""
-    o = {}
-    crack = [(2, 8), (3, 7), (4, 7), (5, 6), (6, 7), (7, 7), (8, 6), (9, 5), (10, 6), (11, 5), (12, 5)]
-    for i, (x, y) in enumerate(crack):
-        heat = 1 - abs(i - 5) / 6
-        o[(x, y)] = blend(hexrgb("7A2080"), hexrgb("F08AF8"), heat)
-    for x, y in ((7, 8), (7, 9), (6, 10)):        # it runs down the side
-        paint(o, hexrgb("9A30A0"), (x, y))
-    o[(6, 7)] = hexrgb("FFD0FF")
-    return o
-
-
-def draconic_matter():
-    """ProjectE dark matter with a Draconic Evolution draconium core showing through the side, a breath glow on top."""
-    o = {}
-    for x in range(2, 14):
-        sd = side(x)
-        if len(sd) >= 2:
-            mid = sd[len(sd) // 2]
-            paint(o, blend(hexrgb("6A2AC0"), hexrgb("C070FF"), 1 - abs(x - 8) / 7), (x, mid), shaded=False)
-    for x in range(4, 11):
-        t = top(x)
-        if t:
-            paint(o, hexrgb("F088E0") if x == 7 else hexrgb("8A5AC8"), (x, t[0]))
-    return o
-
-
-def awakened_red_matter():
-    """Red matter with a molten seam of awakened draconium along its front edge, hottest in the middle."""
-    o = {}
-    for x in range(1, 15):
-        sd = side(x)
-        if sd:
-            heat = 1 - abs(x - 7.5) / 7
-            paint(o, blend(hexrgb("D05A18"), hexrgb("FFE080"), heat), (x, sd[0]), shaded=False)
-    sparkle(o, 4, 6, arm=(255, 200, 190))
-    return o
-
-
-def hellforged_steel():
-    """Charred ignitium shell with Twilight Forest fiery metal glowing through its cracks, embers rising off it."""
-    o = {}
-    cracks = [[(3, 6), (4, 7), (4, 8), (5, 9)], [(8, 4), (8, 5), (9, 6), (9, 7), (10, 8), (10, 9)], [(12, 6), (12, 7)]]
-    for crack in cracks:
-        for i, (x, y) in enumerate(crack):
-            o[(x, y)] = hexrgb("FFD050") if i == len(crack) // 2 else hexrgb("FF6A18")
-    o[(6, 2)] = hexrgb("FF9A30")
-    o[(10, 0)] = hexrgb("FFD050")
-    return o
-
-
-def stormcharged_steel():
-    """Ice and Fire lightning dragonsteel with a Powah energized-steel bolt striking across it."""
-    o = {}
-    bolt = [(10, 3), (9, 4), (9, 5), (8, 6), (7, 7), (8, 7), (9, 7), (8, 8), (7, 9), (7, 10), (6, 11)]
-    for x, y in bolt:
-        o[(x, y)] = (255, 250, 210) if (x, y) in ((8, 6), (8, 7), (8, 8)) else hexrgb("FFD838")
-    for x, y in ((10, 4), (9, 6), (6, 9)):        # a dim afterglow beside the bolt
-        paint(o, hexrgb("C8A8FF"), (x, y))
-    return o
-
-
-def eclipsed_starmetal():
-    """Just Dire Things eclipse alloy, an eclipse on its face (dark disc, bright corona), Astral starmetal stars."""
-    o = {}
-    for x, y in ((6, 4), (7, 4), (5, 5), (8, 5), (5, 6), (8, 6), (6, 7), (7, 7)):
-        o[(x, y)] = hexrgb("FFF4D8") if y <= 5 else hexrgb("C8D0F0")
-    for x, y in ((6, 5), (7, 5), (6, 6), (7, 6)):
-        o[(x, y)] = hexrgb("120C24")
-    o[(11, 6)] = hexrgb("A8C0FF")
-    o[(3, 8)] = hexrgb("A8C0FF")
-    return o
-
-
-def abyssal_bedrockium():
-    """Excessive Utilities bedrockium bound at both ends with Cataclysm ancient-metal bands, a crying-obsidian tear
-    set between them."""
-    o = {}
-    for x in (3, 4, 11, 12):
-        light = x in (3, 11)
-        for y in column(x):
-            r = region(x, y)
-            if r == "o":
-                o[(x, y)] = hexrgb("4A3820")
-            else:
-                paint(o, hexrgb("F0D090") if light else hexrgb("C8A060"), (x, y))
-    for x, y in ((7, 6), (7, 7), (8, 7)):
-        o[(x, y)] = hexrgb("8A40E0")
-    o[(7, 6)] = hexrgb("D8B0FF")
-    return o
-
-
-def elvenguard_steel():
-    """Twilight Forest knightmetal plate with Botania terrasteel leaf veins grown across it, one leaf bud on top."""
-    o = {}
-    vine = [(2, 8), (3, 8), (4, 7), (5, 7), (6, 6), (7, 6), (8, 5), (9, 5), (10, 4), (11, 4)]
-    for i, (x, y) in enumerate(vine):
-        if region(x, y) != ".":
-            paint(o, hexrgb("7CF07C") if i % 3 == 1 else hexrgb("38A838"), (x, y))
-    for x, y in ((5, 6), (9, 4)):      # leaves off the vine
-        if region(x, y) != ".":
-            paint(o, hexrgb("A8FF98"), (x, y))
-    for x in range(3, 13):             # a knight's riveted band along the side
-        sd = side(x)
-        if sd and x % 3 == 0:
-            paint(o, hexrgb("F4F8E0"), (x, sd[0]))
-    return o
-
-
-def skyborne_mithril():
-    """Iron's Spells mithril with an Aether gravitite glow lifting off its top face, a pale rune at its center."""
-    o = {}
-    for x in range(2, 15):
-        t = top(x)
-        if t:
-            paint(o, blend(hexrgb("F0A8F0"), hexrgb("D8ECFF"), abs(x - 8) / 7), (x, t[0]))
-    for x, y in ((7, 6), (8, 6), (7, 7)):
-        if region(x, y) != ".":
-            o[(x, y)] = hexrgb("E8F4FF")
-    for x, y in ((5, 2), (11, 1), (8, 0)):    # motes floating up
-        o[(x, y)] = hexrgb("F0B8F0")
-    return o
-
-
-def sunforged_pyrium():
-    """Embers dawnstone bar with a pyrium sun on its face, rays reaching toward both ends."""
-    o = {}
-    for x, y in ((7, 6), (8, 6), (7, 7), (8, 7)):
-        o[(x, y)] = hexrgb("FFF0A0")
-    for x, y in ((6, 5), (9, 5), (6, 8), (9, 8)):
-        o[(x, y)] = hexrgb("FF8A2A")
-    for x, y in ((4, 7), (11, 6), (5, 9), (10, 4)):    # rays
-        if region(x, y) != ".":
-            paint(o, hexrgb("FFB040"), (x, y))
-    for x in range(2, 14):
-        sd = side(x)
-        if sd:
-            paint(o, hexrgb("C83A14"), (x, sd[-1]))
-    return o
-
-
-def manaforged_draconium():
-    """Draconic Evolution draconium with a Botania mana stream running through it, a mana pearl at its heart."""
-    o = {}
-    for x in range(1, 15):
-        t = top(x)
-        if len(t) > 1:
-            y = t[(x // 2) % len(t)]
-            paint(o, hexrgb("6AC8FF") if x % 4 else hexrgb("B8ECFF"), (x, y))
-    for x, y in ((8, 6), (8, 7)):
-        if region(x, y) != ".":
-            o[(x, y)] = hexrgb("E0F8FF")
-    sparkle(o, 4, 8, core=(200, 240, 255), arm=(110, 150, 230))
-    return o
-
-
-def overcharged_allthemodium():
-    """Allthemodium bar humming with Oritech fluxite charge: a cyan arc along the top edge and a spark on each end."""
-    o = {}
-    for x in range(1, 15):
-        t = top(x)
-        if t:
-            paint(o, hexrgb("5AF8E8") if x % 2 else hexrgb("2AB8B0"), (x, t[-1]))
-    for x, y in ((6, 5), (7, 6), (8, 5), (9, 6)):       # the arc's zigzag across the face
-        if region(x, y) != ".":
-            o[(x, y)] = hexrgb("C8FFF8")
-    sparkle(o, 2, 9, core=(220, 255, 250), arm=(70, 220, 210))
-    sparkle(o, 13, 5, core=(220, 255, 250), arm=(70, 220, 210))
-    return o
-
-
-def ironclad_composite():
-    """Twilight wrought iron, Just Dire Things ferricore and Refined Storage quartz iron riveted into one plate: a
-    copper strap across the middle (the catalyst) held by rivets."""
-    o = {}
-    for x in (7, 8):
-        for y in column(x):
+def feature(o, alloy, k, rng):
+    parent = alloy.parents[k]
+    kind = PARENTS[parent][2]
+    cells = own_cells(alloy, k)
+    tops = [c for c in cells if region(*c) == "t"]
+    rmp, acc = ramp(parent), accent(parent)
+    if not cells or not kind:
+        return
+    if kind == "stars":                               # a few bright stars on the top face
+        for x, y in rng.sample(tops, min(3, len(tops))):
+            o[(x, y)] = blend(rmp[5], WHITE, 0.5)
+    elif kind == "sparkle":
+        if tops:
+            x, y = rng.choice(tops)
+            o[(x, y)] = blend(acc, WHITE, 0.7)
+    elif kind == "veins":                             # a glowing crack running down across the bar
+        x = rng.choice(sorted({c[0] for c in tops})) if tops else cells[0][0]
+        y = min(column(x))
+        while region(x, y) != "." and (x, y) in cells:
             if region(x, y) != "o":
-                paint(o, hexrgb("D8803A") if x == 7 else hexrgb("B0602A"), (x, y))
-    for x in (3, 12):
-        t = top(x)
-        if len(t) > 1:
-            o[(x, t[1])] = hexrgb("F0F0F8")
-            o[(x + 1, t[1])] = hexrgb("707078")
-    return o
-
-
-def wraithbound_iesnium():
-    """Occultism iesnium haunted by a Malum soul: a teal wraith wisp curling over the top face, two hollow eyes."""
-    o = {}
-    wisp = [(3, 7), (4, 6), (5, 6), (6, 5), (7, 5), (8, 5), (9, 6), (10, 6), (11, 5), (12, 5)]
-    for i, (x, y) in enumerate(wisp):
-        if region(x, y) == "t":
-            o[(x, y)] = blend(hexrgb("A8FFF0"), hexrgb("3AC8B0"), i / len(wisp))
-    for x, y in ((7, 7), (9, 7)):
-        o[(x, y)] = hexrgb("1A0F24")
-    return o
-
-
-def dreamstar_zeiton():
-    """Astral starmetal and Void Inspire dream metal around a Time Vortex zeiton clock face: a ring with one hand
-    and a star at its heart."""
-    o = {}
-    ring = [(6, 5), (7, 5), (8, 5), (9, 6), (9, 7), (8, 8), (7, 8), (6, 8), (5, 7), (5, 6)]
-    for x, y in ring:
-        if region(x, y) != ".":
-            o[(x, y)] = hexrgb("7AE8F0")
-    o[(7, 6)] = hexrgb("FFF8D0")
-    o[(8, 7)] = hexrgb("C8F0FF")
-    sparkle(o, 12, 6, core=(255, 240, 255), arm=(200, 150, 240))
-    o[(3, 8)] = hexrgb("E0C0FF")
-    return o
-
-
-def resonant_conductium():
-    """Four energy metals (Powah, Oritech, Ender IO, Applied Energistics) wired together: circuit traces in their
-    colors meeting at a lit redstone node."""
-    o = {}
-    node = (8, 6)
-    traces = {"E0C84A": [(2, 7), (3, 7), (4, 7), (5, 7), (6, 6), (7, 6)],
-              "3FD8C8": [(9, 6), (10, 6), (11, 5), (12, 5)],
-              "8AE04A": [(8, 7), (8, 8)],
-              "B07AF8": [(8, 5), (9, 4)]}
-    for color, path in traces.items():
-        for x, y in path:
-            if region(x, y) != ".":
-                paint(o, hexrgb(color), (x, y))
-    o[node] = hexrgb("FF5040")
-    for x in range(2, 14):
-        sd = side(x)
-        if sd and x % 2 == 0:
-            paint(o, hexrgb("2A2A34"), (x, sd[0]))
-    return o
-
-
-def endbound_alloy():
-    """End Gobber, End Steel and Cataclysm enderite: an end-portal window set in the bar, chorus veins around it."""
-    o = {}
-    for x, y in ((6, 6), (7, 6), (8, 6), (9, 6), (6, 7), (7, 7), (8, 7), (9, 7)):
-        if region(x, y) == "t":
-            o[(x, y)] = hexrgb("0C1420")
-    for x, y in ((6, 6), (9, 7), (8, 6)):
-        if region(x, y) == "t":
-            o[(x, y)] = hexrgb("6AF0D8") if x != 8 else hexrgb("C8F8A8")
-    for x, y in ((3, 7), (4, 8), (11, 5), (12, 6), (10, 8)):
-        if region(x, y) != ".":
-            paint(o, hexrgb("C878F0"), (x, y))
-    return o
-
-
-def sovereign_alloy():
-    """Mystical Agradditions insanium, awakened draconium and vibranium crowned: three gems in a gold setting."""
-    o = {}
-    for x in range(2, 14):            # the gold band along the top face
-        t = top(x)
-        if len(t) > 2:
-            paint(o, hexrgb("F0C848"), (x, t[len(t) // 2]))
-    for (x, y), color in (((4, 7), "C84AF0"), ((7, 6), "FF8A2A"), ((10, 5), "4AF08A")):
-        if region(x, y) == "t":
-            o[(x, y)] = hexrgb(color)
-            if region(x, y - 1) == "t":
-                o[(x, y - 1)] = blend(hexrgb(color), WHITE, 0.55)
-    return o
-
-
-# tint for the vanilla ingot (its brightest pixel becomes this color), and the overlay
-ART = {
-    "spirit_steel": ("8A8498", spirit_steel),
-    "arcane_conduit": ("A88EE8", arcane_conduit),
-    "starlit_fluix": ("5A7CE0", starlit_fluix),
-    "sanctified_gold": ("FFE070", sanctified_gold),
-    "frostforged_steel": ("C4C486", frostforged_steel),
-    "voidcursed_metal": ("6E4C80", voidcursed_metal),
-    "draconic_matter": ("4A4258", draconic_matter),
-    "awakened_red_matter": ("FF5A48", awakened_red_matter),
-    "hellforged_steel": ("6E4038", hellforged_steel),
-    "stormcharged_steel": ("B08AF8", stormcharged_steel),
-    "eclipsed_starmetal": ("6A5CB0", eclipsed_starmetal),
-    "abyssal_bedrockium": ("6E6E78", abyssal_bedrockium),
-    "elvenguard_steel": ("A8C890", elvenguard_steel),
-    "skyborne_mithril": ("B8B0E8", skyborne_mithril),
-    "sunforged_pyrium": ("F0A040", sunforged_pyrium),
-    "manaforged_draconium": ("7A6AD8", manaforged_draconium),
-    "overcharged_allthemodium": ("F0B848", overcharged_allthemodium),
-    "ironclad_composite": ("A8A8B0", ironclad_composite),
-    "wraithbound_iesnium": ("6AB8B0", wraithbound_iesnium),
-    "dreamstar_zeiton": ("6A7AD8", dreamstar_zeiton),
-    "resonant_conductium": ("C8B84A", resonant_conductium),
-    "endbound_alloy": ("A86AD0", endbound_alloy),
-    "sovereign_alloy": ("9A5AD8", sovereign_alloy),
-}
-
-
-def tint(alloy_id):
-    return ART[alloy_id][0]
-
-
-def parent_colors(alloy_id):
-    from alloy_defs import BY_ID
-    return [hexrgb(c) for c in BY_ID[alloy_id].colors]
-
-
-def base(alloy_id):
-    """The ingot itself: the parent metals folded into soft bands across the bar (pattern-welded), shaded."""
-    import math
-    cols = parent_colors(alloy_id)
-    # the first parent takes two bands of every cycle, each other parent one
-    cycle = [0, 0] + list(range(1, len(cols)))
-    seed = sum(map(ord, alloy_id)) % 7
-    o = {}
-    for y in range(16):
-        for x in range(16):
+                o[(x, y)] = acc
+            y += 1
+            x += rng.choice((-1, 0, 0, 1))
             if region(x, y) == ".":
-                continue
-            # along the bar's length (it runs up and to the right), with a gentle wobble across it
-            u = (x * 0.9 - y * 0.45) + 0.8 * math.sin(y * 1.1 + x * 0.25 + seed) + seed
-            pos = u / 2.3
-            band = cycle[int(math.floor(pos)) % len(cycle)]
-            frac = pos % 1
-            edge = min(frac, 1 - frac) < 0.22
-            strength = {2: 0.8, 3: 0.7, 4: 0.6}[len(cols)]   # the more metals, the softer each fold
-            c = blend(cols[0], cols[band], strength * (0.55 if edge else 1)) if band else cols[0]
-            o[(x, y)] = lit(c, x, y)
-    # a glint at the right end of the ridge
+                break
+    elif kind == "crystal":                           # a cut facet: a light line with a dark edge under it
+        for x, y in tops:
+            if (x + y) % 4 == 0:
+                o[(x, y)] = blend(acc, WHITE, 0.45)
+                if region(x, y + 1) == "t":
+                    o[(x, y + 1)] = blend(acc, NIGHT, 0.25)
+    elif kind == "glow":                              # the metal's outline glows
+        for x, y in cells:
+            if region(x, y) == "o":
+                o[(x, y)] = blend(acc, rmp[1], 0.5)
+    elif kind == "sheen":                             # a diagonal shine across the top face
+        for x, y in tops:
+            if (x - y) % 7 == 0:
+                o[(x, y)] = blend(o[(x, y)], WHITE, 0.45)
+    elif kind == "frost":
+        for x, y in rng.sample(cells, min(4, len(cells))):
+            if region(x, y) != "o":
+                o[(x, y)] = blend(acc, WHITE, 0.3)
+    elif kind == "spark":                             # a little bolt
+        if tops:
+            x, y = rng.choice(tops)
+            for dx, dy in ((0, 0), (1, -1), (0, 1), (1, 0)):
+                if (x + dx, y + dy) in cells and region(x + dx, y + dy) != "o":
+                    o[(x + dx, y + dy)] = blend(acc, WHITE, 0.4)
+    elif kind == "speckle":                           # grain in the metal
+        for x, y in cells:
+            if region(x, y) != "o" and rng.random() < 0.18:
+                o[(x, y)] = blend(o[(x, y)], rmp[1] if rng.random() < 0.5 else rmp[4], 0.6)
+    elif kind == "orb":                               # a matter orb set into the bar
+        if tops:
+            x, y = tops[len(tops) // 2]
+            o[(x, y)] = blend(acc, WHITE, 0.25)
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if (x + dx, y + dy) in cells and region(x + dx, y + dy) == "t":
+                    o[(x + dx, y + dy)] = blend(acc, NIGHT, 0.2)
+
+
+# ---- the ingot ----
+
+def paint(alloy):
+    ramps = [ramp(p) for p in alloy.parents]
+    o = {}
+    for x, y in CELLS:
+        w = weights(alloy, x, y)
+        mixed = [tuple(round(sum(w[k] * ramps[k][i][c] for k in range(len(w)))) for c in range(3)) for i in range(6)]
+        o[(x, y)] = shade(mixed, shade_index(x, y))
+    rng = random.Random(alloy.id)
+    for k in range(len(alloy.parents)):
+        feature(o, alloy, k, rng)
+    # the shine: a glint at the right end of the front ridge and one on the left of the top face
     for x in range(15, -1, -1):
         t = top(x)
         if t:
-            o[(x, t[-1])] = blend(lit(cols[0], x, t[-1]), WHITE, 0.55)
+            o[(x, t[-1])] = blend(o[(x, t[-1])], WHITE, 0.6)
             break
     return o
 
 
+def alloys():
+    from alloy_defs import ALLOYS
+    return {a.id: a for a in ALLOYS}
+
+
+def tint(alloy_id):
+    """The color layer 0 (the vanilla ingot, only seen if our texture is missing) is tinted: the fused top face."""
+    a = alloys()[alloy_id]
+    cs = [ramp(p)[3] for p in a.parents]
+    return "%02X%02X%02X" % tuple(sum(c[i] for c in cs) // len(cs) for i in range(3))
+
+
 def overlay(alloy_id):
     img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    pixels = base(alloy_id)
-    pixels.update(ART[alloy_id][1]())
-    for (x, y), c in pixels.items():
+    for (x, y), c in paint(alloys()[alloy_id]).items():
         img.putpixel((x, y), tuple(c) + (255,))
     return img
 
@@ -536,13 +277,13 @@ def overlay(alloy_id):
 def write_all(ns="silentcrossroads"):
     out = os.path.join(ROOT, f"assets/{ns}/textures/item/alloy")
     os.makedirs(out, exist_ok=True)
-    for alloy_id in ART:
+    for alloy_id in alloys():
         overlay(alloy_id).save(os.path.join(out, f"{alloy_id}.png"))
 
 
 def preview(path, ids=None, scale_=10, cols=6):
     """A sheet of the ingots as they look in game, enlarged, on the inventory gray."""
-    ids = ids or list(ART)
+    ids = ids or list(alloys())
     cols = min(cols, len(ids))
     sheet = Image.new("RGBA", (cols * 18 * scale_, ((len(ids) + cols - 1) // cols) * 18 * scale_), (139, 139, 139, 255))
     for n, alloy_id in enumerate(ids):

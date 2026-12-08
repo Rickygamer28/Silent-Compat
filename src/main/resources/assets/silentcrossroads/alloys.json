@@ -11,7 +11,7 @@
       "enderio"
     ],
     "output": "silentcrossroads:molten_spirit_steel",
-    "tint": "8A8498"
+    "tint": "9469A5"
   },
   {
     "catalyst": "minecraft:redstone",
@@ -25,7 +25,7 @@
       "powah"
     ],
     "output": "silentcrossroads:molten_arcane_conduit",
-    "tint": "A88EE8"
+    "tint": "8D7478"
   },
   {
     "catalyst": "minecraft:glowstone_dust",
@@ -39,7 +39,7 @@
       "ae2"
     ],
     "output": "silentcrossroads:molten_starlit_fluix",
-    "tint": "5A7CE0"
+    "tint": "45548B"
   },
   {
     "catalyst": "minecraft:amethyst_shard",
@@ -53,7 +53,7 @@
       "forbidden_arcanus"
     ],
     "output": "silentcrossroads:molten_sanctified_gold",
-    "tint": "FFE070"
+    "tint": "E6B63E"
   },
   {
     "catalyst": "minecraft:blue_ice",
@@ -67,7 +67,7 @@
       "twilightforest"
     ],
     "output": "silentcrossroads:molten_frostforged_steel",
-    "tint": "C4C486"
+    "tint": "9EA79C"
   },
   {
     "catalyst": "minecraft:ender_eye",
@@ -81,7 +81,7 @@
       "thaumaturge"
     ],
     "output": "silentcrossroads:molten_voidcursed_metal",
-    "tint": "6E4C80"
+    "tint": "367975"
   },
   {
     "catalyst": "minecraft:dragon_breath",
@@ -95,7 +95,7 @@
       "projecte"
     ],
     "output": "silentcrossroads:molten_draconic_matter",
-    "tint": "4A4258"
+    "tint": "6F488C"
   },
   {
     "catalyst": "minecraft:nether_star",
@@ -109,7 +109,7 @@
       "projecte"
     ],
     "output": "silentcrossroads:molten_awakened_red_matter",
-    "tint": "FF5A48"
+    "tint": "DB5722"
   },
   {
     "catalyst": "minecraft:blaze_powder",
@@ -123,7 +123,7 @@
       "cataclysm"
     ],
     "output": "silentcrossroads:molten_hellforged_steel",
-    "tint": "6E4038"
+    "tint": "8C5320"
   },
   {
     "catalyst": "minecraft:lightning_rod",
@@ -137,7 +137,7 @@
       "powah"
     ],
     "output": "silentcrossroads:molten_stormcharged_steel",
-    "tint": "B08AF8"
+    "tint": "C5A398"
   },
   {
     "catalyst": "minecraft:phantom_membrane",
@@ -151,7 +151,7 @@
       "astralsorcery"
     ],
     "output": "silentcrossroads:molten_eclipsed_starmetal",
-    "tint": "6A5CB0"
+    "tint": "40527F"
   },
   {
     "catalyst": "minecraft:crying_obsidian",
@@ -165,7 +165,7 @@
       "cataclysm"
     ],
     "output": "silentcrossroads:molten_abyssal_bedrockium",
-    "tint": "6E6E78"
+    "tint": "8C754E"
   },
   {
     "catalyst": "minecraft:emerald",
@@ -179,7 +179,7 @@
       "twilightforest"
     ],
     "output": "silentcrossroads:molten_elvenguard_steel",
-    "tint": "A8C890"
+    "tint": "86CD79"
   },
   {
     "catalyst": "minecraft:feather",
@@ -193,7 +193,7 @@
       "irons_spellbooks"
     ],
     "output": "silentcrossroads:molten_skyborne_mithril",
-    "tint": "B8B0E8"
+    "tint": "B396CD"
   },
   {
     "catalyst": "minecraft:magma_cream",
@@ -207,7 +207,7 @@
       "irons_spellbooks"
     ],
     "output": "silentcrossroads:molten_sunforged_pyrium",
-    "tint": "F0A040"
+    "tint": "D59034"
   },
   {
     "catalyst": "minecraft:ender_pearl",
@@ -221,7 +221,7 @@
       "draconicevolution"
     ],
     "output": "silentcrossroads:molten_manaforged_draconium",
-    "tint": "7A6AD8"
+    "tint": "707ECE"
   },
   {
     "catalyst": "minecraft:echo_shard",
@@ -235,7 +235,7 @@
       "oritech"
     ],
     "output": "silentcrossroads:molten_overcharged_allthemodium",
-    "tint": "F0B848"
+    "tint": "C0885C"
   },
   {
     "catalyst": "minecraft:copper_ingot",
@@ -251,7 +251,7 @@
       "refinedstorage"
     ],
     "output": "silentcrossroads:molten_ironclad_composite",
-    "tint": "A8A8B0"
+    "tint": "8A9B98"
   },
   {
     "catalyst": "minecraft:soul_soil",
@@ -267,7 +267,7 @@
       "enderio"
     ],
     "output": "silentcrossroads:molten_wraithbound_iesnium",
-    "tint": "6AB8B0"
+    "tint": "97939F"
   },
   {
     "catalyst": "minecraft:amethyst_shard",
@@ -283,7 +283,7 @@
       "timevortex"
     ],
     "output": "silentcrossroads:molten_dreamstar_zeiton",
-    "tint": "6A7AD8"
+    "tint": "4B68A1"
   },
   {
     "catalyst": "minecraft:redstone_block",
@@ -301,7 +301,7 @@
       "ae2"
     ],
     "output": "silentcrossroads:molten_resonant_conductium",
-    "tint": "C8B84A"
+    "tint": "9F8D88"
   },
   {
     "catalyst": "minecraft:popped_chorus_fruit",
@@ -317,7 +317,7 @@
       "cataclysm"
     ],
     "output": "silentcrossroads:molten_endbound_alloy",
-    "tint": "A86AD0"
+    "tint": "62937B"
   },
   {
     "catalyst": "minecraft:nether_star",
@@ -333,6 +333,6 @@
       "allthemodium"
     ],
     "output": "silentcrossroads:molten_sovereign_alloy",
-    "tint": "9A5AD8"
+    "tint": "8C6F6D"
   }
 ]
