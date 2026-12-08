@@ -75,7 +75,11 @@ Each alloy sits at the stronger metal's tier with stats 5% above it (always belo
 | Hellforged Steel | Twilight Forest Fiery + Cataclysm Ignitium | Blaze Powder |
 | Stormcharged Steel | Ice and Fire Lightning Dragonsteel + Powah Energized Steel | Lightning Rod |
 | Eclipsed Starmetal | Just Dire Things Eclipse Alloy + Astral Sorcery Starmetal | Phantom Membrane |
-| Abyssal Bedrockium | Excessive Utilities Bedrockium + Cataclysm Ancient Metal | Crying Obsidian | Mod-made metal rods (Allthemodium, Gobber, Immersive Mechanical and others) also stand in for a rod part.
+| Abyssal Bedrockium | Excessive Utilities Bedrockium + Cataclysm Ancient Metal | Crying Obsidian |
+
+The ingots are the vanilla iron ingot recolored for each alloy, with a detail layer on top that shows its metals and catalyst (soul wisps, a conduit channel, stars and fluix, an amethyst rune, frost and icicles, void cracks, draconium veins, a glowing seam, lava cracks and embers, a lightning bolt, an eclipse, ancient-metal bands). The mod ships no copy of the vanilla texture; the model points at the game's own.
+
+Mod-made metal rods (Allthemodium, Gobber, Immersive Mechanical and others) also stand in for a rod part.
 
 ### In the Foundry (with Productive Metalworks)
 
@@ -105,7 +109,7 @@ To change traits, edit `tools/traits.py` and run `tools/generate_all.sh`, which 
 
 ### Config
 
-`serverconfig/silentcrossroads-server.toml` in each world (also in the Mods list's config screen while in a world): disable any trait by id, multiply energy capacity and costs, damage bonuses, damage reduction, repair speed, kill and harvest rewards and cooldowns, and turn off teleports, area mining, ME/RS links, Ender Pocket or Time Warp. Changes apply without a restart.
+`serverconfig/silentcrossroads-server.toml` in each world (also in the Mods list's config screen while in a world): disable any trait by id, multiply energy capacity and costs, damage bonuses, damage reduction, repair speed, kill and harvest rewards and cooldowns, turn off teleports, area mining, ME/RS links, Ender Pocket or Time Warp, set how fast add-on area tools mine, and show or hide unavailable materials in the material book. Changes apply without a restart.
 
 Most of these materials are ported from [SilentCompat](https://github.com/dragoni7/Silent-Compat) by dragoni7 (MIT), converted to Silent Gear 1.21 and rebalanced. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
@@ -156,6 +160,21 @@ Molten alloy sits in the Foundry like any other metal, so you can tap it onto a 
 The line above your inventory always says what's missing.
 
 With **Silent Gear Metalworks** installed, its crafting-table recipes for parts made from alloy items are turned off, so alloy parts are cast from molten alloy.
+
+### Casts for add-on weapons and armor
+
+With **Silent Gear Metalworks** installed, Silent Crossroads adds its own casts for the main parts of other Silent Gear add-ons, so you don't need a separate fix mod for them:
+
+- **ReverieGear:** 73 casts, one for each weapon head or blade, bow and crossbow limb, shotgun barrel, spellbook cover, shield plate, and every armor plate and robe fabric.
+- **Silent Gear: Shuriken:** a Shuriken Cast for the shuriken blade.
+
+Make a cast by pouring 360 mB of molten steel over the part on a casting table (the part is used up). Then pour any castable metal into the cast to make that part from it; it takes as many ingots as the part's crafting recipe takes materials, and molten Crossroads alloy works too. If the Reverie Gear Fixes mod is also installed, its casts are made instead of ours (both cast the same parts).
+
+### Other Silent Gear add-ons
+
+- **ReverieGear:** its weapons and armor are built on Silent Gear's own gear types, so every Silent Crossroads material and trait works on them. Its Mode Pickaxe and Wide Excavator break a whole tunnel or plane per swing; each swing now takes a share of the time the extra blocks would take (`area_tool_time_factor`, 0.2 by default: five times as efficient as mining them one by one). Sneak to mine one block at full speed.
+- **Dragons SGear Compat** and **TheAlest's SilentGear Addons** add materials for some of the same items Silent Crossroads covers (Ice and Fire dragon bone and scales; Iron's Spells frozen bone and arcane essence). When they're installed, their versions of those materials are switched off so each item has one material; Silent Gear logs that it skipped those files. Their other materials are untouched.
+- **Material book:** materials whose items don't exist in your pack (their mod isn't installed) are left out of Silent Gear's material book (`hide_unavailable_materials`).
 
 ## Building the mod
 
