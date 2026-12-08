@@ -55,6 +55,11 @@
         {
           "conditions": [],
           "level": 2,
+          "trait": "silentcrossroads:belzium_plating"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentgear:sturdy"
         },
         {
@@ -101,6 +106,11 @@
       "ranged_damage": 3.8,
       "rarity": 85.0,
       "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:belzium_plating"
+        },
         {
           "conditions": [],
           "level": 3,

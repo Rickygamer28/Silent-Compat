@@ -38,6 +38,11 @@
         {
           "conditions": [],
           "level": 3,
+          "trait": "silentcrossroads:piglich_greed"
+        },
+        {
+          "conditions": [],
+          "level": 3,
           "trait": "silentcrossroads:worldbreaker"
         },
         {

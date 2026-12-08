@@ -34,12 +34,12 @@
         {
           "conditions": [],
           "level": 3,
-          "trait": "silentgear:venom"
+          "trait": "silentcrossroads:emperors_venom"
         },
         {
           "conditions": [],
           "level": 3,
-          "trait": "silentcrossroads:venomous"
+          "trait": "silentgear:venom"
         },
         {
           "conditions": [],

@@ -34,6 +34,11 @@
         {
           "conditions": [],
           "level": 2,
+          "trait": "silentcrossroads:elokosa_hunt"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentgear:jagged"
         },
         {

@@ -38,6 +38,11 @@
         {
           "conditions": [],
           "level": 3,
+          "trait": "silentcrossroads:dragons_vigor"
+        },
+        {
+          "conditions": [],
+          "level": 3,
           "trait": "silentcrossroads:stormcaller"
         },
         {
@@ -56,8 +61,8 @@
       "traits": [
         {
           "conditions": [],
-          "level": 4,
-          "trait": "silentgear:mighty"
+          "level": 3,
+          "trait": "silentcrossroads:dragons_vigor"
         },
         {
           "conditions": [],

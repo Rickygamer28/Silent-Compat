@@ -34,12 +34,12 @@
         {
           "conditions": [],
           "level": 2,
-          "trait": "silentgear:venom"
+          "trait": "silentcrossroads:deathgrip_venom"
         },
         {
           "conditions": [],
           "level": 2,
-          "trait": "silentcrossroads:grievous_wounds"
+          "trait": "silentgear:venom"
         }
       ]
     }

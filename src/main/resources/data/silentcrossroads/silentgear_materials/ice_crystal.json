@@ -34,7 +34,7 @@
         {
           "conditions": [],
           "level": 3,
-          "trait": "silentgear:chilled"
+          "trait": "silentcrossroads:frostmaws_wrath"
         },
         {
           "conditions": [],
@@ -44,7 +44,7 @@
         {
           "conditions": [],
           "level": 3,
-          "trait": "silentgear:sharp"
+          "trait": "silentgear:chilled"
         }
       ]
     }

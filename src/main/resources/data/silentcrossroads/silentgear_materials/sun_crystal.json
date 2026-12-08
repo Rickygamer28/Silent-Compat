@@ -26,12 +26,12 @@
         {
           "conditions": [],
           "level": 2,
-          "trait": "silentcrossroads:starlight_lens"
+          "trait": "silentcrossroads:solar_flare"
         },
         {
           "conditions": [],
           "level": 2,
-          "trait": "silentcrossroads:fiery_forge"
+          "trait": "silentcrossroads:starlight_lens"
         }
       ]
     },
@@ -48,7 +48,7 @@
         {
           "conditions": [],
           "level": 2,
-          "trait": "silentcrossroads:starlight_lens"
+          "trait": "silentcrossroads:solar_flare"
         },
         {
           "conditions": [],

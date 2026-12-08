@@ -43,6 +43,11 @@
         {
           "conditions": [],
           "level": 3,
+          "trait": "silentcrossroads:endest_warp"
+        },
+        {
+          "conditions": [],
+          "level": 3,
           "trait": "silentgear:reach"
         },
         {

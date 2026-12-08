@@ -38,6 +38,11 @@
         {
           "conditions": [],
           "level": 3,
+          "trait": "silentcrossroads:dragons_vigor"
+        },
+        {
+          "conditions": [],
+          "level": 3,
           "trait": "silentcrossroads:disjunction"
         },
         {
@@ -52,7 +57,7 @@
         {
           "conditions": [],
           "level": 3,
-          "trait": "silentcrossroads:ward_shell"
+          "trait": "silentcrossroads:dragons_vigor"
         },
         {
           "conditions": [],

@@ -1,0 +1,37 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.matter_mastery.desc"
+  },
+  "effects": [
+    {
+      "amplifier": 0,
+      "condition": {
+        "kind": "always"
+      },
+      "effect": "minecraft:haste",
+      "scale_amplifier": false,
+      "type": "silentcrossroads:conditional_wielder_effect"
+    },
+    {
+      "attribute_modifiers": {
+        "all/any": [
+          {
+            "attribute": "minecraft:player.block_interaction_range",
+            "operation": "add_value",
+            "values": [
+              0.5,
+              1.0,
+              1.5
+            ]
+          }
+        ]
+      },
+      "type": "silentgear:attribute"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.matter_mastery"
+  }
+}

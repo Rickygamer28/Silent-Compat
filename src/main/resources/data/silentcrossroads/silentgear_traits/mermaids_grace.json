@@ -1,0 +1,21 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.mermaids_grace.desc"
+  },
+  "effects": [
+    {
+      "amplifier": 0,
+      "condition": {
+        "kind": "in_water"
+      },
+      "effect": "minecraft:dolphins_grace",
+      "scale_amplifier": false,
+      "type": "silentcrossroads:conditional_wielder_effect"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.mermaids_grace"
+  }
+}

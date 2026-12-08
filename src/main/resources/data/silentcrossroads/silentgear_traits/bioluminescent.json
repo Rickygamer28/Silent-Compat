@@ -1,0 +1,21 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.bioluminescent.desc"
+  },
+  "effects": [
+    {
+      "amplifier": 0,
+      "condition": {
+        "kind": "dark"
+      },
+      "effect": "minecraft:night_vision",
+      "scale_amplifier": false,
+      "type": "silentcrossroads:conditional_wielder_effect"
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.bioluminescent"
+  }
+}

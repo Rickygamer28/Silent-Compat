@@ -681,6 +681,35 @@ trait("spirited", "Spirited", "Holds 200k FE per level; Jump Boost and Speed whi
        hook("energy_effect", cost=20, effect="minecraft:speed")])
 trait("nitro", "Nitro", "Holds 300k FE per level; kills spend 500 FE for 10 s of Haste",
       [energy(300000), hook("kill_effect", cost=500, interval=10, effect="minecraft:haste")], conditions=TOOL)
+# ---- 0.19: signature traits for the 0.17 and 0.18 mods
+trait("frostmaws_wrath", "Frostmaw's Wrath", "Hits slow the target hard and give Mining Fatigue, like Frostmaw's ice",
+      [target("minecraft:slowness", 3, amplifier=1), target("minecraft:mining_fatigue", 3)], conditions=TOOL)
+trait("elokosa_hunt", "Elokosa Hunt", "More damage at night, and Speed at night while held or worn",
+      [cdmg(0.1, "night"), ceffect("minecraft:speed", "night")])
+trait("bioluminescent", "Bioluminescent", "Night vision in the dark", [ceffect("minecraft:night_vision", "dark")])
+trait("gronckle_forged", "Gronckle Forged", "Light and tough like Gronckle iron: faster movement and a chance not "
+      "to use durability", [attr("minecraft:generic.movement_speed", [0.02, 0.04, 0.06], op="add_multiplied_base"),
+                            durability(0.05)])
+trait("belzium_plating", "Belzium Plating", "Armor: more toughness and knockback resistance",
+      [attr("minecraft:generic.armor_toughness", [1.0, 2.0, 3.0], key="armor/armor"),
+       attr("minecraft:generic.knockback_resistance", [0.05, 0.1, 0.15], key="armor/armor")])
+trait("deathgrip_venom", "Deathgrip Venom", "Hits poison the target and nearly paralyse it",
+      [target("minecraft:poison", 3), target("minecraft:slowness", 2, amplifier=2)], conditions=TOOL)
+trait("infinity_edge", "Infinity Edge", "20% more damage per level to bosses", [cdmg(0.2, target_tag="c:bosses")],
+      conditions=TOOL)
+trait("endest_warp", "Endest Warp", "Sneak and jump to blink 5 blocks ahead per level (2 s cooldown)",
+      [hook("blink", value=5, interval=2)])
+trait("dragons_vigor", "Dragon's Vigor", "Regeneration while your health is low", [ceffect("minecraft:regeneration",
+      "low_health", scale=True)])
+trait("emperors_venom", "Emperor's Venom", "Hits give strong poison and Weakness",
+      [target("minecraft:poison", 3, amplifier=1), target("minecraft:weakness", 3)], conditions=TOOL)
+trait("piglich_greed", "Piglich's Greed", "Looting on weapons and a little luck",
+      [enchant("minecraft:looting", [1, 2, 3]), attr("minecraft:generic.luck", [0.5, 1.0, 1.5])])
+trait("solar_flare", "Solar Flare", "More damage in daylight; fire resistance in sunlight",
+      [cdmg(0.1, "day"), ceffect("minecraft:fire_resistance", "sunlight")])
+trait("mermaids_grace", "Mermaid's Grace", "Dolphin's Grace in water", [ceffect("minecraft:dolphins_grace", "in_water")])
+trait("matter_mastery", "Matter Mastery", "Haste while held or worn, and more block reach",
+      [ceffect("minecraft:haste"), attr("minecraft:player.block_interaction_range", [0.5, 1.0, 1.5])])
 trait("solar_cell", "Solar Cell", "Holds 100k FE per level and recharges 50 FE a second per level in sunlight",
       [energy(100000, 100), hook("solar_charge", amount=50)])
 trait("energy_core", "Energy Core", "Holds 1M FE per level; spends 250 FE instead of durability", [energy(1000000, 250)])

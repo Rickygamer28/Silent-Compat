@@ -30,6 +30,11 @@
         {
           "conditions": [],
           "level": 2,
+          "trait": "silentcrossroads:bioluminescent"
+        },
+        {
+          "conditions": [],
+          "level": 2,
           "trait": "silentgear:flexible"
         },
         {

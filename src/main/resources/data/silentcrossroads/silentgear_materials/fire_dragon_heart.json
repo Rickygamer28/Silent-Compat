@@ -38,6 +38,11 @@
         {
           "conditions": [],
           "level": 3,
+          "trait": "silentcrossroads:dragons_vigor"
+        },
+        {
+          "conditions": [],
+          "level": 3,
           "trait": "silentcrossroads:magma_heart"
         },
         {
@@ -57,12 +62,12 @@
         {
           "conditions": [],
           "level": 3,
-          "trait": "silentcrossroads:magma_heart"
+          "trait": "silentcrossroads:dragons_vigor"
         },
         {
           "conditions": [],
-          "level": 4,
-          "trait": "silentgear:mighty"
+          "level": 3,
+          "trait": "silentcrossroads:magma_heart"
         }
       ]
     }

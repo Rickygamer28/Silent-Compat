@@ -76,6 +76,11 @@
           "conditions": [],
           "level": 3,
           "trait": "silentcrossroads:emc_condensing"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:matter_mastery"
         }
       ]
     },
@@ -130,6 +135,11 @@
           "conditions": [],
           "level": 3,
           "trait": "silentcrossroads:emc_condensing"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:matter_mastery"
         }
       ]
     },

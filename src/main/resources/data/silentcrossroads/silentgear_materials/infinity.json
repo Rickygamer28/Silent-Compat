@@ -60,6 +60,11 @@
         {
           "conditions": [],
           "level": 3,
+          "trait": "silentcrossroads:infinity_edge"
+        },
+        {
+          "conditions": [],
+          "level": 3,
           "trait": "silentgear:mighty"
         },
         {
@@ -110,6 +115,11 @@
           "conditions": [],
           "level": 1,
           "trait": "silentcrossroads:unbreakable"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:infinity_edge"
         },
         {
           "conditions": [],

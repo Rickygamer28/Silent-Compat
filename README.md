@@ -49,6 +49,25 @@ A check of every supported mod for items that make sense as materials added thes
 | Critters and Companions / Companions | Dragonfly Wing, Pearl; Crystallized Blood, Old Cloth |
 | Quark | Heart of Diamond, Soul Bead |
 | Apotheosis | Godforged Pearl |
+
+### 0.19: signature traits for the newer mods
+
+| Trait | What it does | On |
+|---|---|---|
+| Frostmaw's Wrath | Hits give Slowness II and Mining Fatigue | Ice Crystal (Mowzie's Mobs) |
+| Elokosa Hunt | More damage at night; Speed at night | Elokosa Paw (Mowzie's Mobs) |
+| Bioluminescent | Night vision in the dark | Luminous Jelly (Mowzie's Mobs) |
+| Gronckle Forged | Faster movement; chance not to use durability | Gronckle Iron (Dragons of Berk) |
+| Belzium Plating | Armor toughness and knockback resistance | Belzium (Dragons of Berk) |
+| Deathgrip Venom | Poison and near-paralysis | Deathgripper Venom (Dragons of Berk) |
+| Infinity Edge | +20% damage per level to bosses | Infinity (Avaritia) |
+| Endest Warp | Sneak and jump to blink 5 blocks per level | Endest Pearl (Avaritia) |
+| Dragon's Vigor | Regeneration while health is low | Fire, Ice and Lightning Dragon Hearts, Hydra Heart (Ice and Fire) |
+| Emperor's Venom | Strong poison and Weakness | Emperor Scorpion Stinger (Antarchy) |
+| Piglich's Greed | Looting and a little luck | Piglich Heart (Allthemodium) |
+| Solar Flare | More damage by day; fire resistance in sunlight | Sun Crystal (Excessive Utilities) |
+| Mermaid's Grace | Dolphin's Grace in water | Mermaid's Gem (Pastel) |
+| Matter Mastery | Haste and more block reach | ProjectExpansion's matters |
 | Flux Networks / Solar Flux Reborn | Flux Dust (tip), Photovoltaic Cell (tip and coating, with Solar Cell energy that recharges in sunlight) |
 | Vanilla | Chains, Ender Pearl, Nether Star, Echo Shard, Heart of the Sea, Nautilus Shell and more |
 

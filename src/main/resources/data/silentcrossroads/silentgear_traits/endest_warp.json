@@ -1,0 +1,18 @@
+{
+  "conditions": [],
+  "description": {
+    "translate": "trait.silentcrossroads.endest_warp.desc"
+  },
+  "effects": [
+    {
+      "hook": "blink",
+      "interval_seconds": 2,
+      "type": "silentcrossroads:mod_hook",
+      "value_per_level": 5
+    }
+  ],
+  "max_level": 3,
+  "name": {
+    "translate": "trait.silentcrossroads.endest_warp"
+  }
+}
