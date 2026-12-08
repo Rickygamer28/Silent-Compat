@@ -159,7 +159,11 @@ Molten alloy sits in the Foundry like any other metal, so you can tap it onto a 
 
 The line above your inventory always says what's missing.
 
-With **Silent Gear Metalworks** installed, its crafting-table recipes for parts made from alloy items are turned off, so alloy parts are cast from molten alloy.
+With **Silent Gear Metalworks** installed, its crafting-table recipes for parts made from alloy items are turned off, so alloy parts are cast from molten alloy. The twelve Crossroads alloys (and Bedrockium) are castable metals too: their molten forms fill ingot casts and every part cast.
+
+`/silentcrossroads check_casting` (operators) asks Productive Metalworks' own casting lookup whether each Crossroads alloy casts into an ingot and into part casts, whether molten iron fills every add-on part cast, and whether each of those casts can be made, and lists anything that doesn't work.
+
+All of the mod's items (the alloy ingots, the Gear Forge blocks and the casts) are in the **Silent Crossroads** creative tab; the alloy ingots are also in Ingredients.
 
 ### Casts for add-on weapons and armor
 
