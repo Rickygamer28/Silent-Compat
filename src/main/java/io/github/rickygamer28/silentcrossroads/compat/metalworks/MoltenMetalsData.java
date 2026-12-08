@@ -90,6 +90,13 @@ final class MoltenMetalsData {
             new Spec("wrought_iron", 0xFF6A6460, 8, 1000),
             new Spec("bedrockium", 0xFF4A4A4A, 4, 3000),
             new Spec("fluix", 0xFF8A4FD8, 10, 1200),
+            new Spec("terrasteel", 0xFF4CB84C, 9, 1300),
+            new Spec("manasteel", 0xFF4A8CE0, 8, 900),
+            new Spec("gravitite", 0xFFD05AC8, 9, 1000),
+            new Spec("mithril", 0xFFA9C7E0, 6, 1100),
+            new Spec("pyrium", 0xFFD84A1A, 12, 1400),
+            new Spec("dawnstone", 0xFFE8B04A, 10, 1000),
+            new Spec("fluxite", 0xFF3FD8C8, 11, 1200),
             new Spec("spirit_steel", 0xFF7B4FA8, 10, 1300),
             new Spec("arcane_conduit", 0xFF5E4A8C, 10, 1100),
             new Spec("starlit_fluix", 0xFF2B3F8C, 10, 1500),
@@ -101,7 +108,12 @@ final class MoltenMetalsData {
             new Spec("hellforged_steel", 0xFFE04A1A, 10, 1500),
             new Spec("stormcharged_steel", 0xFF8A5AE0, 10, 2000),
             new Spec("eclipsed_starmetal", 0xFF2A2050, 10, 1500),
-            new Spec("abyssal_bedrockium", 0xFF2A2A30, 10, 3000)
+            new Spec("abyssal_bedrockium", 0xFF2A2A30, 10, 3000),
+            new Spec("elvenguard_steel", 0xFF4CB84C, 10, 1300),
+            new Spec("skyborne_mithril", 0xFFD05AC8, 10, 1100),
+            new Spec("sunforged_pyrium", 0xFFE8B04A, 10, 1400),
+            new Spec("manaforged_draconium", 0xFF4A8CE0, 10, 1500),
+            new Spec("overcharged_allthemodium", 0xFFE8A83A, 10, 3000)
     );
 
     private MoltenMetalsData() {}

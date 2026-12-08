@@ -29,7 +29,7 @@
       },
       "armor_toughness": {
         "operation": "ADD",
-        "value": 8.0
+        "value": 16.8
       },
       "attack_damage": {
         "operation": "MULTIPLY_TOTAL",
@@ -91,30 +91,30 @@
       ]
     },
     "silentgear:main": {
-      "armor": 30.0,
-      "armor/boots": 6.0,
-      "armor/chestplate": 11.0,
-      "armor/helmet": 5.0,
-      "armor/leggings": 8.0,
-      "armor_durability": 127.0,
-      "armor_toughness": 16.0,
-      "attack_damage": 12.5,
+      "armor": 48.0,
+      "armor/boots": 9.0,
+      "armor/chestplate": 17.0,
+      "armor/helmet": 9.0,
+      "armor/leggings": 13.0,
+      "armor_durability": 160.0,
+      "armor_toughness": 33.5,
+      "attack_damage": 55.0,
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
-      "durability": 7000.0,
+      "durability": 9001.0,
       "enchantment_value": 30.0,
-      "harvest_speed": 23.0,
+      "harvest_speed": 33.0,
       "harvest_tier": {
         "incorrect_blocks_for_tool": "c:incorrect_for_allthemodiumalloy_tool",
         "level_hint": "8",
         "name": "allthemodium_alloy"
       },
-      "magic_armor": 12.0,
-      "magic_damage": 7.5,
+      "magic_armor": 19.0,
+      "magic_damage": 33.0,
       "projectile_accuracy": 1.0,
       "projectile_speed": 1.0,
-      "ranged_damage": 5.2,
+      "ranged_damage": 18.0,
       "rarity": 100.0,
       "traits": [
         {
@@ -163,15 +163,15 @@
     "silentgear:tip": {
       "attack_damage": {
         "operation": "ADD",
-        "value": 3.1
+        "value": 13.8
       },
       "durability": {
         "operation": "ADD",
-        "value": 1050.0
+        "value": 1350.0
       },
       "harvest_speed": {
         "operation": "ADD",
-        "value": 3.4
+        "value": 5.0
       },
       "harvest_tier": {
         "incorrect_blocks_for_tool": "c:incorrect_for_allthemodiumalloy_tool",

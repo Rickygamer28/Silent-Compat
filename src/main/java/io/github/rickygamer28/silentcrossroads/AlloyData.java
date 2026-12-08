@@ -21,5 +21,10 @@ public final class AlloyData {
             new Entry("hellforged_steel", List.of("twilightforest", "cataclysm"), "c:molten_fiery", "c:molten_ignitium", "silentcrossroads:molten_hellforged_steel", 0x6E4038),
             new Entry("stormcharged_steel", List.of("iceandfire", "powah"), "c:molten_dragonsteel_lightning", "c:molten_energized_steel", "silentcrossroads:molten_stormcharged_steel", 0xB08AF8),
             new Entry("eclipsed_starmetal", List.of("justdirethings", "astralsorcery"), "c:molten_eclipse_alloy", "c:molten_starmetal", "silentcrossroads:molten_eclipsed_starmetal", 0x6A5CB0),
-            new Entry("abyssal_bedrockium", List.of("excessive_utilities", "cataclysm"), "c:molten_bedrockium", "c:molten_ancient_metal", "silentcrossroads:molten_abyssal_bedrockium", 0x6E6E78));
+            new Entry("abyssal_bedrockium", List.of("excessive_utilities", "cataclysm"), "c:molten_bedrockium", "c:molten_ancient_metal", "silentcrossroads:molten_abyssal_bedrockium", 0x6E6E78),
+            new Entry("elvenguard_steel", List.of("botania", "twilightforest"), "c:molten_terrasteel", "c:molten_knightmetal", "silentcrossroads:molten_elvenguard_steel", 0xA8C890),
+            new Entry("skyborne_mithril", List.of("aether", "irons_spellbooks"), "c:molten_gravitite", "c:molten_mithril", "silentcrossroads:molten_skyborne_mithril", 0xB8B0E8),
+            new Entry("sunforged_pyrium", List.of("embers", "irons_spellbooks"), "c:molten_dawnstone", "c:molten_pyrium", "silentcrossroads:molten_sunforged_pyrium", 0xF0A040),
+            new Entry("manaforged_draconium", List.of("botania", "draconicevolution"), "c:molten_manasteel", "c:molten_draconium", "silentcrossroads:molten_manaforged_draconium", 0x7A6AD8),
+            new Entry("overcharged_allthemodium", List.of("allthemodium", "oritech"), "c:molten_allthemodium", "c:molten_fluxite", "silentcrossroads:molten_overcharged_allthemodium", 0xF0B848));
 }

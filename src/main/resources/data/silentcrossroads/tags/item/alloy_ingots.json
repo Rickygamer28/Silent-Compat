@@ -48,6 +48,26 @@
     {
       "id": "silentcrossroads:abyssal_bedrockium_ingot",
       "required": false
+    },
+    {
+      "id": "silentcrossroads:elvenguard_steel_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:skyborne_mithril_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:sunforged_pyrium_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:manaforged_draconium_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:overcharged_allthemodium_ingot",
+      "required": false
     }
   ]
 }

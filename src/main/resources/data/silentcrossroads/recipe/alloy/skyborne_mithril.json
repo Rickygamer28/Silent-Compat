@@ -1,0 +1,42 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/gravitite"
+    },
+    {
+      "tag": "c:ingots/gravitite"
+    },
+    {
+      "tag": "silentcrossroads:materials/mithril"
+    },
+    {
+      "tag": "silentcrossroads:materials/mithril"
+    },
+    {
+      "item": "minecraft:feather"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "aether",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "modid": "irons_spellbooks",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "modid": "productivemetalworks",
+        "type": "neoforge:mod_loaded"
+      }
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "silentcrossroads:skyborne_mithril_ingot"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

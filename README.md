@@ -97,9 +97,32 @@ A check of every supported mod for items that make sense as materials added thes
 | Embers / Iron's Spells | Dawnstone, Dwarven Mithril; Arcane Ingot, Mithril, Pyrium |
 | Oritech / Industrial Foregoing | Energite, Fluxite, Adamant, Duratium, Prometheum; Pink Slime |
 | Dragons of Berk / Randomium | Gronckle Iron, Belzium; Randomium (gem, with Chaos Strike) |
-| Avaritia (Re:Avaritia) | Crystal Matrix (top of the netherite tier), Neutronium (between Awakened Draconium and Vibranium), Infinity (the strongest material in the mod, Unbreakable); Blaze Cube, Endest Pearl and Diamond Lattice (tips), Infinity Catalyst (coating) |
+| Avaritia (Re:Avaritia) | Crystal Matrix, Neutronium and Infinity (as strong as Avaritia's own tools: Infinity has +100 attack and 100 mining speed, Unbreakable); Blaze Cube, Endest Pearl and Diamond Lattice (tips), Infinity Catalyst (coating) |
 
-Their stats sit on one ladder built around Silent Gear's own metals (`LADDER` in `tools/add_metals.py`): iron tier 250 to 650 durability, diamond tier 900 to 1800, netherite tier 2000 to 3700 (tyrian steel is 3652), then Allthemodium 4200, Vibranium 5200, Unobtainium 6500 and the Allthemodium alloys up to 8000. Inside a tier, materials keep their order from weakest to strongest. Netherite-tier and higher materials can also coat other gear. Made with `tools/add_metals.py` and `tools/group5.py`.
+Up to the netherite tier, their stats sit on one ladder built around Silent Gear's own metals (`LADDER` in `tools/add_metals.py`): iron tier 250 to 650 durability, diamond tier 900 to 1800, netherite tier 2000 to 3700 (tyrian steel is 3652). Inside a tier, materials keep their order from weakest to strongest. Mystical Agriculture's essence metals sit at the top of their tiers, as their own tools are strong for their tier.
+
+Endgame materials (`ENDGAME` in `tools/add_metals.py`) are as strong as their own mod's gear, with the numbers read from each mod's tool tiers. Mining speed is never below 18, the top of the netherite tier.
+
+| Material | Durability | Attack | Mining speed | From their own gear |
+|---|---|---|---|---|
+| Dark Matter | 7500 | 9 | 18 | ProjectE: unbreakable, +9 sword |
+| Allthemodium | 9001 | 12 | 18 | Allthemodium: 9001 uses, +12 |
+| Red Matter | 9001 | 12 | 19 | ProjectE: unbreakable, +12 sword, speed 16 |
+| Awakened Draconium | 9001 | 16 | 25 | Draconic Evolution's draconic tier, speed 25 |
+| Supremium | 9001 | 20 | 25 | Mystical Agriculture: +20, speed 25 |
+| Dragonsteel (fire, ice, lightning) | 8000 | 21 | 18 | Ice and Fire: 8000 uses, 25 damage |
+| Insanium | 9001 | 22.5 | 27.5 | between Supremium and Awakened Supremium |
+| Chaos Heart | 9001 | 24 | 50 | Draconic Evolution's chaotic tier, speed 50 |
+| Vibranium | 9001 | 25 | 20 | Allthemodium: +25 |
+| Awakened Supremium | 9001 | 25 | 30 | Mystical Agriculture: +25, speed 30 |
+| Unobtainium | 9001 | 35 | 22 | Allthemodium: +35 |
+| ProjectExpansion matters | 9001 | 13.5 to 45 | 20.5 to 45 | no tools of their own: they climb from Red Matter to just under Crystal Matrix |
+| Crystal Matrix | 8888 | 50 | 50 | Avaritia: 8888 uses, +50, speed 50 |
+| Allthemodium alloys | 9001 | 55, 60, 65 | 33 to 35 | Allthemodium: +65, speed 35 |
+| Neutronium | 9500 | 75 | 75 | between Crystal Matrix and Infinity |
+| Infinity | 9999 | 100 | 100 | Avaritia: 9999 uses, +100, speed 100 |
+
+Their armor grows with attack, from 26 armor and 13 toughness at Dark Matter up to Infinity's 55 and 40 (Avaritia's set). Dark Matter, Supremium, the Dragonsteels and Crystal Matrix count as endgame for their trait levels. Netherite-tier and higher materials can also coat other gear. Made with `tools/add_metals.py` and `tools/group5.py`.
 
 ### Gems and crystals (crafting table)
 
@@ -113,10 +136,10 @@ Boss and creature drops include Ice and Fire's Dragon Bone and Witherbone handle
 
 ### Crossroads alloys
 
-Twelve alloy ingots made from two mods' metals, which only exist when both mods are installed.
+Seventeen alloy ingots made from two mods' metals, which only exist when both mods are installed.
 
 - **Without Productive Metalworks:** crafting table, 2 of each metal and a catalyst make 2 ingots.
-- **With Productive Metalworks:** the crafting recipe is off and the **Gear Forge** makes them. Melt both metals in the Foundry, pull equal amounts of each into the Gear Forge basin and press Mix; the Foundry gets half as much molten alloy, which casts into alloy ingots on an ingot cast (and the ingots melt back). Every input metal melts, including Fluix and Bedrockium. With JEI installed, a "Gear Forge: Crossroads Alloys" page shows every recipe.
+- **With Productive Metalworks:** the crafting recipe is off and the **Gear Forge** makes them. Melt both metals in the Foundry, pull equal amounts of each into the Gear Forge basin and press Mix; the Foundry gets half as much molten alloy, which casts into alloy ingots on an ingot cast (and the ingots melt back). Every input metal melts, including Fluix, Bedrockium, Terrasteel, Manasteel, Gravitite, Mithril, Pyrium, Dawnstone and Fluxite (Allthemodium melts into Allthemodium's own fluid). With JEI installed, a "Gear Forge: Crossroads Alloys" page shows every recipe.
 
 Each alloy sits at the stronger metal's tier with stats 5% above it (always below the top Allthemodium alloy), and carries both metals' signature traits.
 
@@ -134,8 +157,13 @@ Each alloy sits at the stronger metal's tier with stats 5% above it (always belo
 | Stormcharged Steel | Ice and Fire Lightning Dragonsteel + Powah Energized Steel | Lightning Rod |
 | Eclipsed Starmetal | Just Dire Things Eclipse Alloy + Astral Sorcery Starmetal | Phantom Membrane |
 | Abyssal Bedrockium | Excessive Utilities Bedrockium + Cataclysm Ancient Metal | Crying Obsidian |
+| Elvenguard Steel | Botania Terrasteel + Twilight Forest Knightmetal | Emerald |
+| Skyborne Mithril | Aether Gravitite + Iron's Spells Mithril | Feather |
+| Sunforged Pyrium | Embers Dawnstone + Iron's Spells Pyrium | Magma Cream |
+| Manaforged Draconium | Botania Manasteel + Draconic Evolution Draconium | Ender Pearl |
+| Overcharged Allthemodium | Allthemodium + Oritech Fluxite | Echo Shard |
 
-The ingots are the vanilla iron ingot recolored for each alloy, with a detail layer on top that shows its metals and catalyst (soul wisps, a conduit channel, stars and fluix, an amethyst rune, frost and icicles, void cracks, draconium veins, a glowing seam, lava cracks and embers, a lightning bolt, an eclipse, ancient-metal bands). The mod ships no copy of the vanilla texture; the model points at the game's own.
+The ingots are the vanilla iron ingot recolored for each alloy, with a detail layer on top that shows its metals and catalyst (soul wisps, a conduit channel, stars and fluix, an amethyst rune, frost and icicles, void cracks, draconium veins, a glowing seam, lava cracks and embers, a lightning bolt, an eclipse, ancient-metal bands, terrasteel vines, gravitite motes, a pyrium sun, a mana stream, a fluxite arc). The mod ships no copy of the vanilla texture; the model points at the game's own.
 
 Mod-made metal rods (Allthemodium, Gobber, Immersive Mechanical and others) also stand in for a rod part.
 
@@ -217,7 +245,7 @@ Molten alloy sits in the Foundry like any other metal, so you can tap it onto a 
 
 The line above your inventory always says what's missing.
 
-With **Silent Gear Metalworks** installed, its crafting-table recipes for parts made from alloy items are turned off, so alloy parts are cast from molten alloy. The twelve Crossroads alloys (and Bedrockium) are castable metals too: their molten forms fill ingot casts and every part cast.
+With **Silent Gear Metalworks** installed, its crafting-table recipes for parts made from alloy items are turned off, so alloy parts are cast from molten alloy. The seventeen Crossroads alloys (and Bedrockium) are castable metals too: their molten forms fill ingot casts and every part cast.
 
 `/silentcrossroads check_casting` (operators) asks Productive Metalworks' own casting lookup whether each Crossroads alloy casts into an ingot and into part casts, whether molten iron fills every add-on part cast, and whether each of those casts can be made, and lists anything that doesn't work.
 

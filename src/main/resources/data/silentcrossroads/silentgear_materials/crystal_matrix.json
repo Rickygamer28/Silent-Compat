@@ -28,7 +28,7 @@
       },
       "armor_toughness": {
         "operation": "ADD",
-        "value": 6.0
+        "value": 16.0
       },
       "attack_damage": {
         "operation": "MULTIPLY_TOTAL",
@@ -54,7 +54,7 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
+          "level": 3,
           "trait": "silentgear:lustrous"
         },
         {
@@ -64,46 +64,46 @@
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 3,
           "trait": "silentgear:hard"
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 3,
           "trait": "silentcrossroads:overreach"
         }
       ]
     },
     "silentgear:main": {
-      "armor": 24.0,
-      "armor/boots": 4.0,
-      "armor/chestplate": 9.0,
-      "armor/helmet": 4.0,
-      "armor/leggings": 7.0,
-      "armor_durability": 66.0,
-      "armor_toughness": 12.0,
-      "attack_damage": 7.5,
+      "armor": 47.0,
+      "armor/boots": 9.0,
+      "armor/chestplate": 17.0,
+      "armor/helmet": 8.0,
+      "armor/leggings": 13.0,
+      "armor_durability": 158.0,
+      "armor_toughness": 32.0,
+      "attack_damage": 50.0,
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
-      "durability": 3378.0,
+      "durability": 8888.0,
       "enchantment_value": 24.0,
-      "harvest_speed": 17.0,
+      "harvest_speed": 50.0,
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_netherite_tool",
         "level_hint": "4",
         "name": "netherite"
       },
-      "magic_armor": 10.0,
-      "magic_damage": 4.5,
+      "magic_armor": 19.0,
+      "magic_damage": 30.0,
       "projectile_accuracy": 1.0,
       "projectile_speed": 1.0,
-      "ranged_damage": 3.8,
+      "ranged_damage": 16.5,
       "rarity": 90.0,
       "traits": [
         {
           "conditions": [],
-          "level": 3,
+          "level": 4,
           "trait": "silentgear:lustrous"
         },
         {
@@ -113,7 +113,7 @@
         },
         {
           "conditions": [],
-          "level": 3,
+          "level": 4,
           "trait": "silentgear:hard"
         },
         {
@@ -132,15 +132,15 @@
     "silentgear:tip": {
       "attack_damage": {
         "operation": "ADD",
-        "value": 1.9
+        "value": 12.5
       },
       "durability": {
         "operation": "ADD",
-        "value": 507.0
+        "value": 1333.0
       },
       "harvest_speed": {
         "operation": "ADD",
-        "value": 2.5
+        "value": 7.5
       },
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_netherite_tool",

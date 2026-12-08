@@ -29,14 +29,14 @@
       "armor/helmet": 3.0,
       "armor/leggings": 5.0,
       "armor_durability": 32.0,
-      "armor_toughness": 5.5,
+      "armor_toughness": 4.5,
       "attack_damage": 4.0,
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
-      "durability": 1329.0,
+      "durability": 1328.0,
       "enchantment_value": 24.0,
-      "harvest_speed": 10.0,
+      "harvest_speed": 10.5,
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_diamond_tool",
         "level_hint": "3",
@@ -88,7 +88,7 @@
       },
       "harvest_speed": {
         "operation": "ADD",
-        "value": 1.5
+        "value": 1.6
       },
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_diamond_tool",

@@ -69,7 +69,7 @@ def entries():
             "$(l)/silentcrossroads check_casting$() (operators) asks Productive Metalworks' casting table, for every "
             "Crossroads alloy and every add-on cast, whether casting works, and lists anything that doesn't.")),
         "alloys/overview": ("Crossroads Alloys", "minecraft:gold_ingot", None, text(
-            "Twelve alloys made from two mods' metals. An alloy only exists when both of its mods are installed. "
+            "Seventeen alloys made from two mods' metals. An alloy only exists when both of its mods are installed. "
             "It sits at the stronger metal's tier, slightly above it, and carries both metals' signature traits.",
             "$(l)Without Productive Metalworks:$() craft 2 of each metal and a catalyst into 2 ingots.$(br2)"
             "$(l)With it:$() melt both metals in the Foundry, put equal amounts into the Gear Forge basin and press "

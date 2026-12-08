@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "silentcrossroads:molten_manaforged_draconium",
+      "required": false
+    }
+  ]
+}

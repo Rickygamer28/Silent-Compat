@@ -1,0 +1,42 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/dawnstone"
+    },
+    {
+      "tag": "c:ingots/dawnstone"
+    },
+    {
+      "tag": "silentcrossroads:materials/pyrium"
+    },
+    {
+      "tag": "silentcrossroads:materials/pyrium"
+    },
+    {
+      "item": "minecraft:magma_cream"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "embers",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "modid": "irons_spellbooks",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "modid": "productivemetalworks",
+        "type": "neoforge:mod_loaded"
+      }
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "silentcrossroads:sunforged_pyrium_ingot"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

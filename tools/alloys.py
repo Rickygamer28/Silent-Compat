@@ -95,6 +95,9 @@ def molten_of(ingredient):
         r = json.load(open(os.path.join(ROOT, f"data/{NS}/recipe/melting", f)))
         if r["ingredient"].get("tag") == tag:
             return "c:" + r["result"][0]["id"].split(":", 1)[1]  # its common fluid tag, c:molten_<metal>
+    from alloy_defs import EXTERNAL_MOLTEN
+    if tag in EXTERNAL_MOLTEN:
+        return "c:molten_" + tag.split("/")[-1]
     raise SystemExit(f"no molten metal for {tag}")
 
 

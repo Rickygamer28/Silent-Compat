@@ -29,7 +29,7 @@
       },
       "armor_toughness": {
         "operation": "ADD",
-        "value": 5.5
+        "value": 11.2
       },
       "attack_damage": {
         "operation": "MULTIPLY_TOTAL",
@@ -55,7 +55,7 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
+          "level": 3,
           "trait": "silentcrossroads:dragon_strike_fire"
         },
         {
@@ -75,12 +75,12 @@
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 3,
           "trait": "silentgear:malleable"
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 3,
           "trait": "silentgear:heat_resistant"
         },
         {
@@ -96,30 +96,30 @@
       ]
     },
     "silentgear:main": {
-      "armor": 25.0,
-      "armor/boots": 5.0,
-      "armor/chestplate": 9.0,
-      "armor/helmet": 4.0,
-      "armor/leggings": 7.0,
-      "armor_durability": 63.0,
-      "armor_toughness": 11.0,
-      "attack_damage": 8.0,
+      "armor": 36.0,
+      "armor/boots": 7.0,
+      "armor/chestplate": 13.0,
+      "armor/helmet": 6.0,
+      "armor/leggings": 10.0,
+      "armor_durability": 143.0,
+      "armor_toughness": 22.5,
+      "attack_damage": 21.0,
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
-      "durability": 3195.0,
+      "durability": 8000.0,
       "enchantment_value": 20.0,
-      "harvest_speed": 13.0,
+      "harvest_speed": 18.0,
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_netherite_tool",
         "level_hint": "4",
         "name": "netherite"
       },
-      "magic_armor": 10.0,
-      "magic_damage": 4.8,
+      "magic_armor": 14.0,
+      "magic_damage": 12.6,
       "projectile_accuracy": 1.0,
       "projectile_speed": 1.0,
-      "ranged_damage": 3.9,
+      "ranged_damage": 7.8,
       "rarity": 95.0,
       "traits": [
         {
@@ -144,17 +144,17 @@
         },
         {
           "conditions": [],
-          "level": 3,
+          "level": 4,
           "trait": "silentgear:malleable"
         },
         {
           "conditions": [],
-          "level": 3,
+          "level": 4,
           "trait": "silentgear:heat_resistant"
         },
         {
           "conditions": [],
-          "level": 1,
+          "level": 2,
           "trait": "silentgear:chilled"
         },
         {
@@ -173,15 +173,15 @@
     "silentgear:tip": {
       "attack_damage": {
         "operation": "ADD",
-        "value": 2.0
+        "value": 5.2
       },
       "durability": {
         "operation": "ADD",
-        "value": 479.0
+        "value": 1200.0
       },
       "harvest_speed": {
         "operation": "ADD",
-        "value": 1.9
+        "value": 2.7
       },
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_netherite_tool",

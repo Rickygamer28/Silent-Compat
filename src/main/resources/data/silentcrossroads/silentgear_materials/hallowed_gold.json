@@ -34,9 +34,9 @@
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
-      "durability": 257.0,
+      "durability": 258.0,
       "enchantment_value": 26.0,
-      "harvest_speed": 12.0,
+      "harvest_speed": 11.5,
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_iron_tool",
         "level_hint": "2",
@@ -88,7 +88,7 @@
       },
       "harvest_speed": {
         "operation": "ADD",
-        "value": 1.8
+        "value": 1.7
       },
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_iron_tool",

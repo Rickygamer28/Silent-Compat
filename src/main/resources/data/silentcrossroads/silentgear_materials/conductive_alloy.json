@@ -36,7 +36,7 @@
       "draw_speed": 0.0,
       "durability": 140.0,
       "enchantment_value": 14.0,
-      "harvest_speed": 5.0,
+      "harvest_speed": 4.0,
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_stone_tool",
         "level_hint": "1",
@@ -83,7 +83,7 @@
       },
       "harvest_speed": {
         "operation": "ADD",
-        "value": 0.8
+        "value": 0.6
       },
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_stone_tool",

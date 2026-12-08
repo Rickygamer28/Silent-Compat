@@ -30,7 +30,7 @@
       "armor/leggings": 3.0,
       "armor_durability": 14.0,
       "armor_toughness": 0.0,
-      "attack_damage": 1.5,
+      "attack_damage": 1.0,
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
@@ -43,10 +43,10 @@
         "name": "stone"
       },
       "magic_armor": 5.0,
-      "magic_damage": 0.9,
+      "magic_damage": 0.6,
       "projectile_accuracy": 1.0,
       "projectile_speed": 1.0,
-      "ranged_damage": 1.9,
+      "ranged_damage": 1.8,
       "rarity": 25.0,
       "traits": [
         {
@@ -75,7 +75,7 @@
     "silentgear:tip": {
       "attack_damage": {
         "operation": "ADD",
-        "value": 0.4
+        "value": 0.2
       },
       "durability": {
         "operation": "ADD",

@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Twelve alloys made from two mods' metals. An alloy only exists when both of its mods are installed. It sits at the stronger metal's tier, slightly above it, and carries both metals' signature traits."
+      "text": "Seventeen alloys made from two mods' metals. An alloy only exists when both of its mods are installed. It sits at the stronger metal's tier, slightly above it, and carries both metals' signature traits."
     },
     {
       "type": "patchouli:text",
@@ -19,6 +19,10 @@
     {
       "type": "patchouli:text",
       "text": "$(l)Draconic Matter$(): Draconium + Dark Matter$(br)$(l)Awakened Red Matter$(): Awakened Draconium + Red Matter$(br)$(l)Hellforged Steel$(): Fiery Ingot + Ignitium$(br)$(l)Stormcharged Steel$(): Dragonsteel Lightning + Energized Steel$(br)$(l)Eclipsed Starmetal$(): Eclipse Alloy + Starmetal$(br)$(l)Abyssal Bedrockium$(): Bedrockium + Ancient Metal"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Elvenguard Steel$(): Terrasteel + Knightly Ingot$(br)$(l)Skyborne Mithril$(): Gravitite + Mithril$(br)$(l)Sunforged Pyrium$(): Dawnstone + Pyrium$(br)$(l)Manaforged Draconium$(): Manasteel + Draconium$(br)$(l)Overcharged Allthemodium$(): Allthemodium + Fluxite"
     }
   ]
 }

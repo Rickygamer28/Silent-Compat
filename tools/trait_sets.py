@@ -99,11 +99,11 @@ t("tertium", main=["sc:replant", "organic", "fortunate", "lucky"])
 t("adaminite", main=["renew", "hard", "adamant", "mighty-1"], stage="X")
 t("charged_void_metal", main=["renew", "void_ward", "accelerate", "jagged"])
 t("cursium", main=["sc:soulbound", "sc:withering", "cursed", "renew-1"])
-t("dark_matter", main=["sc:unbreakable", "hard", "mighty", "malleable"])
+t("dark_matter", main=["sc:unbreakable", "hard", "mighty", "malleable"], stage="X")
 t("draconium", main=["magnetic", "hard", "sturdy"])
-t("dragonsteel_fire", main=["sc:dragon_strike_fire", "sc:set_dragonfire", "fiery", "flame_ward", "malleable", "heat_resistant", "chilled-2"])
-t("dragonsteel_ice", main=["sc:dragon_strike_ice", "sc:set_frost", "chilled", "snow_walker", "malleable", "venom-1"])
-t("dragonsteel_lightning", main=["sc:dragon_strike_lightning", "sc:set_storm", "accelerate", "light", "malleable", "swift_swim-1"])
+t("dragonsteel_fire", main=["sc:dragon_strike_fire", "sc:set_dragonfire", "fiery", "flame_ward", "malleable", "heat_resistant", "chilled-2"], stage="X")
+t("dragonsteel_ice", main=["sc:dragon_strike_ice", "sc:set_frost", "chilled", "snow_walker", "malleable", "venom-1"], stage="X")
+t("dragonsteel_lightning", main=["sc:dragon_strike_lightning", "sc:set_storm", "accelerate", "light", "malleable", "swift_swim-1"], stage="X")
 t("dwarf_star_alloy", main=["sc:radiation_shield", "hard", "heavy", "bastion", "crushing"])
 t("eclipse_alloy", main=["renew", "void_ward", "kitty_vision", "moonwalker"])
 t("end_steel", main=["sturdy", "void_ward", "bastion", "sc:recall"])
@@ -112,7 +112,7 @@ t("fiery_ingot", main=["fiery", "flame_ward", "heat_resistant"])
 t("gobber_end", main=["sc:set_ender_wings", "sc:unbreakable", "void_ward", "renew", "lucky", "flexible"])
 t("gobber_nether", main=["heat_resistant", "flexible", "flame_ward", "lucky"])
 t("mithminite", main=["renew", "stellar", "mighty-1", "void_ward"], stage="X")
-t("supremium", main=["sc:replant", "organic", "fortunate", "lucky"])
+t("supremium", main=["sc:replant", "organic", "fortunate", "lucky"], stage="X")
 t("awakened_supremium", main=["sc:replant", "organic", "fortunate", "lucky", "renew-1"], stage="X")
 t("insanium", main=["sc:replant", "organic", "fortunate", "lucky", "accelerate", "renew-1"], stage="X")
 
@@ -268,7 +268,7 @@ t("naga_fang", tip=["sharp", "venom-1"], stage="M")
 # 0.17: Supplementaries
 t("supplementaries_flax", binding=["flexible"], cord=["flexible"], stage="E")
 # 0.17: Avaritia
-t("crystal_matrix", main=["lustrous", "refractive", "hard", "sc:overreach"], stage="L")
+t("crystal_matrix", main=["lustrous", "refractive", "hard", "sc:overreach"], stage="X")
 t("neutronium", main=["heavy", "crushing", "sturdy", "sc:dense"], stage="X")
 t("infinity", main=["sc:unbreakable", "sc:infinity_edge", "mighty", "renew", "sc:collapsing_star", "sc:overreach"],
   stage="X")
@@ -465,6 +465,13 @@ t("stormcharged_steel", main=["sc:dragon_strike_lightning", "sc:stormcaller", "a
 t("eclipsed_starmetal", main=["stellar", "renew", "accelerate", "sc:eclipse", "void_ward"], stage="L")
 t("abyssal_bedrockium", main=["heavy", "adamant", "ancient", "bastion", "crushing"], stage="L")
 t("awakened_red_matter", main=["sc:set_draconic", "mighty", "magnetic", "renew", "hard", "flame_ward"], stage="X")
+t("elvenguard_steel", main=["sc:mana_mend", "sc:set_knight", "adamant", "renew", "mighty", "bastion"], stage="L")
+t("skyborne_mithril", main=["sc:skyborn", "sc:swift_casting", "sc:mana_well", "light", "moonwalker"], stage="M")
+t("sunforged_pyrium", main=["sc:emberforged", "sc:pyromancy", "fiery", "flame_ward", "heat_resistant", "malleable"],
+  stage="L")
+t("manaforged_draconium", main=["sc:mana_mend", "magnetic", "hard", "lustrous", "malleable"], stage="L")
+t("overcharged_allthemodium", main=["sc:unbreakable", "sc:flux_capacitor", "accelerate", "crushing", "malleable",
+                                    "flame_ward"], stage="X")
 
 # Not listed: the feathers (amphithere, emu, roadrunner, stymphalian) and twisting and weeping vines keep their
 # signature or the trait they were ported with.

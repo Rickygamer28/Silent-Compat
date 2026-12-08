@@ -34,8 +34,9 @@ public final class CrossroadsTab {
     }
 
     private static ItemStack icon() {
-        if (!AlloyItems.ingots().isEmpty()) return new ItemStack(AlloyItems.ingots().getFirst().get());
+        // the Gear Forge Controller when Productive Metalworks is installed, otherwise the first alloy ingot
         if (SilentCrossroads.metalworksLoaded) return MetalworksCompat.icon();
+        if (!AlloyItems.ingots().isEmpty()) return new ItemStack(AlloyItems.ingots().getFirst().get());
         return new ItemStack(Items.IRON_INGOT);
     }
 }

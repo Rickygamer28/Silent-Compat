@@ -13,6 +13,7 @@ Stats are balanced against Silent Gear 1.21's own metals:
   crimson steel 2400 / 6 / 15 / 22+10, tyrian steel 3652 / 8 / 18 / 25+12 (Silent Gear's best).
 """
 import json
+import math
 import os
 
 HERE = os.path.dirname(__file__)
@@ -505,6 +506,7 @@ TOP = {  # durability, attack, speed, armor, toughness
     "infinity": (9000, 14.0, 26.0, 32, 18.0),
 }
 STATS = ("dur", "atk", "speed", "armor", "tough")
+PINNED = {}  # material -> (band, place in it), filled in below
 
 
 def rebalance(materials):
@@ -512,20 +514,28 @@ def rebalance(materials):
     bands = {}
     for mid, s in materials.items():
         band = BAND_OF_TIER.get(s["tier"])
-        if band:
+        if band and mid not in TOP and mid not in PINNED:
             bands.setdefault(band, []).append(mid)
     for band, mids in bands.items():
         ranges = LADDER[band]
         for i, stat in enumerate(STATS):
             lo, hi = ranges[i]
-            ordered = sorted(mids, key=lambda m: (materials[m][stat], m))
+            original = {m: materials[m][stat] for m in mids}
+            ordered = sorted(mids, key=lambda m: (original[m], m))
             n = len(ordered)
             for rank, mid in enumerate(ordered):
-                # ties share a value: use the rank of the first material with that value
-                first = next(r for r, m in enumerate(ordered) if materials[m][stat] == materials[mid][stat])
+                # ties share a value: use the rank of the first material with that value (read from the values
+                # before this pass, so a material already moved doesn't break the tie)
+                first = next(r for r, m in enumerate(ordered) if original[m] == original[mid])
                 frac = first / (n - 1) if n > 1 else 0.5
                 value = lo + (hi - lo) * frac
                 materials[mid][stat] = round(value) if stat in ("dur", "armor") else round(value * 2) / 2
+    for mid, (band, frac) in PINNED.items():
+        for i, stat in enumerate(STATS):
+            lo, hi = LADDER[band][i]
+            materials[mid][stat] = round(lo + (hi - lo) * frac) if stat in ("dur", "armor") else round((lo + (hi - lo) * frac) * 2) / 2
+    if "true_perfect_buddysteel" in materials:
+        materials["true_perfect_buddysteel"]["dur"] = LADDER["netherite"][0][1]  # Buddycards: 6144 uses, the band's most
     for mid, values in TOP.items():
         if mid in materials:
             for stat, value in zip(STATS, values):
@@ -677,7 +687,12 @@ def main():
     import sys
     sys.path.insert(0, HERE)
     from alloy_defs import ALLOYS
+    from alloy_defs import EXTERNAL_MOLTEN
     tag_temp = {forms["ingot"][1:]: spec[4] for spec in FLUIDS.values() for forms in [spec[5]] if "ingot" in forms}
+    for tag, (mod, fluid, temp) in EXTERNAL_MOLTEN.items():
+        tag_temp[tag] = temp
+        write(f"data/c/tags/fluid/molten_{tag.split('/')[-1]}.json",
+              {"replace": False, "values": [{"id": fluid, "required": False}]})
     mats = os.path.join(ROOT, f"data/{NS}/silentgear_materials")
     for a in ALLOYS:
         temps = []
@@ -767,11 +782,72 @@ MATERIALS.update(_mats)
 GEM_TAGS.update(_tags)
 TOP.update(_top)
 
+# ----------------------------------------------------------------------------------------------- endgame
+# Endgame materials take the numbers of their own mod's gear, read from each mod's tool tier (uses / attack bonus /
+# mining speed), so a Silent Gear tool of Infinity hits like Avaritia's Infinity sword. Mining speed never drops
+# below the top of the netherite band (Silent Gear's own Tyrian Steel mines at 18), since Silent Gear's netherite
+# tier already sits above vanilla's. Gear that never breaks in its own mod (ProjectE, Mystical Agriculture,
+# Draconic Evolution's energy tools) gets 9001, Allthemodium's number.
+ENDGAME = {  # durability, attack, speed          source mod's own tier
+    "dark_matter": (7500, 9.0, 18.0),             # ProjectE dark matter: unbreakable, sword +9, efficiency 14
+    "allthemodium": (9001, 12.0, 18.0),           # Allthemodium: 9001 uses, +12, speed 15
+    "red_matter": (9001, 12.0, 19.0),             # ProjectE red matter: unbreakable, sword +12, efficiency 16
+    "awakened_draconium": (9001, 16.0, 25.0),     # Draconic Evolution draconic tier: speed 25, 12.25 base + modules
+    "supremium": (9001, 20.0, 25.0),              # Mystical Agriculture supremium: unbreakable, +20, speed 25
+    "dragonsteel_fire": (8000, 21.0, 18.0),       # Ice and Fire dragonsteel: 8000 uses, 25 damage, speed 10
+    "dragonsteel_ice": (8000, 21.0, 18.0),
+    "dragonsteel_lightning": (8000, 21.0, 18.0),
+    "insanium": (9001, 22.5, 27.5),               # Mystical Agradditions: between supremium and awakened
+    "chaos_heart": (9001, 24.0, 50.0),            # Draconic Evolution chaotic tier: speed 50, 17.5 base + modules
+    "vibranium": (9001, 25.0, 20.0),              # Allthemodium: 9001, +25, speed 16
+    "awakened_supremium": (9001, 25.0, 30.0),     # Mystical Agriculture: unbreakable, +25, speed 30
+    "unobtainium": (9001, 35.0, 22.0),            # Allthemodium: 9001, +35, speed 18
+    "crystal_matrix": (8888, 50.0, 50.0),         # Avaritia crystal: 8888, +50, speed 50
+    "vibranium_allthemodium_alloy": (9001, 55.0, 33.0),    # Allthemodium alloys: 9001, +65, speed 35
+    "unobtainium_allthemodium_alloy": (9001, 60.0, 34.0),
+    "unobtainium_vibranium_alloy": (9001, 65.0, 35.0),
+    "neutronium": (9500, 75.0, 75.0),             # Avaritia: between crystal matrix and infinity
+    "infinity": (9999, 100.0, 100.0),             # Avaritia infinity: 9999, +100, speed 100
+}
+# ProjectExpansion's matters have no tools of their own: they climb from red matter to just under crystal matrix
+for _i, _mid in enumerate(row[0] for row in compat_018.MATTERS):
+    _f = (_i + 1) / len(compat_018.MATTERS)
+    ENDGAME[_mid] = (9001, round(12 * (45 / 12) ** _f * 2) / 2, round(19 * (45 / 19) ** _f * 2) / 2)
+
+
+def _armor(atk):
+    """Armor and toughness grow with attack: 26 / 13 at dark matter up to 55 / 40 at infinity (Avaritia's set)."""
+    f = max(0.0, (math.log(atk) - math.log(9)) / (math.log(100) - math.log(9)))
+    return round(26 + 29 * f), round((13 + 27 * f) * 2) / 2
+
+
+for _mid, (_dur, _atk, _speed) in ENDGAME.items():
+    TOP[_mid] = (_dur, _atk, _speed, *_armor(_atk))
+
+# Mystical Agriculture's tools are strong for their tier (inferium 2000 uses, imperium 6000): each essence metal sits
+# at the top of its band, set after the band is laid out so the other materials keep their places
+PINNED = {"inferium": ("iron", 0.9), "prudentium": ("iron", 1.0), "tertium": ("diamond", 1.0),
+          "imperium": ("netherite", 0.95)}
+MATERIALS["imperium"]["tier"] = "netherite"  # Imperium tools mine what netherite does
+
 # Crossroads alloy parents that had no molten form, so the Gear Forge can mix every alloy
 FLUIDS["bedrockium"] = ("excessive_utilities", "Molten Bedrockium", 0xFF4A4A4A, 4, 3000,
                         {"ingot": "#c:ingots/bedrockium"}, {"ingots/bedrockium": "excessive_utilities:bedrockium_ingot"})
 FLUIDS["fluix"] = ("ae2", "Molten Fluix", 0xFF8A4FD8, 10, 1200, {"ingot": "#c:gems/fluix"},
                    {"gems/fluix": "ae2:fluix_crystal"})
+for _fid, (_mod, _name, _color, _light, _temp, _tag, _item) in {
+    "terrasteel": ("botania", "Terrasteel", 0xFF4CB84C, 9, 1300, "c:ingots/terrasteel", "botania:terrasteel_ingot"),
+    "manasteel": ("botania", "Manasteel", 0xFF4A8CE0, 8, 900, "c:ingots/manasteel", "botania:manasteel_ingot"),
+    "gravitite": ("aether", "Gravitite", 0xFFD05AC8, 9, 1000, "c:ingots/gravitite", "aether:enchanted_gravitite"),
+    "mithril": ("irons_spellbooks", "Mithril", 0xFFA9C7E0, 6, 1100, "silentcrossroads:materials/mithril",
+                "irons_spellbooks:mithril_ingot"),
+    "pyrium": ("irons_spellbooks", "Pyrium", 0xFFD84A1A, 12, 1400, "silentcrossroads:materials/pyrium",
+               "irons_spellbooks:pyrium_ingot"),
+    "dawnstone": ("embers", "Dawnstone", 0xFFE8B04A, 10, 1000, "c:ingots/dawnstone", "embers:dawnstone_ingot"),
+    "fluxite": ("oritech", "Fluxite", 0xFF3FD8C8, 11, 1200, "c:gems/fluxite", "oritech:fluxite"),
+}.items():  # more Crossroads alloy parents (elvenguard steel and the rest)
+    FLUIDS[_fid] = (_mod, f"Molten {_name}", _color, _light, _temp, {"ingot": "#" + _tag}, {})
+    CAST_RESULTS[(_fid, "ingot")] = _item
 
 rebalance(MATERIALS)
 main()

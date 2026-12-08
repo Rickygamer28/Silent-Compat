@@ -276,6 +276,85 @@ def abyssal_bedrockium():
     return o
 
 
+def elvenguard_steel():
+    """Twilight Forest knightmetal plate with Botania terrasteel leaf veins grown across it, one leaf bud on top."""
+    o = {}
+    vine = [(2, 8), (3, 8), (4, 7), (5, 7), (6, 6), (7, 6), (8, 5), (9, 5), (10, 4), (11, 4)]
+    for i, (x, y) in enumerate(vine):
+        if region(x, y) != ".":
+            paint(o, hexrgb("7CF07C") if i % 3 == 1 else hexrgb("38A838"), (x, y))
+    for x, y in ((5, 6), (9, 4)):      # leaves off the vine
+        if region(x, y) != ".":
+            paint(o, hexrgb("A8FF98"), (x, y))
+    for x in range(3, 13):             # a knight's riveted band along the side
+        sd = side(x)
+        if sd and x % 3 == 0:
+            paint(o, hexrgb("F4F8E0"), (x, sd[0]))
+    return o
+
+
+def skyborne_mithril():
+    """Iron's Spells mithril with an Aether gravitite glow lifting off its top face, a pale rune at its center."""
+    o = {}
+    for x in range(2, 15):
+        t = top(x)
+        if t:
+            paint(o, blend(hexrgb("F0A8F0"), hexrgb("D8ECFF"), abs(x - 8) / 7), (x, t[0]))
+    for x, y in ((7, 6), (8, 6), (7, 7)):
+        if region(x, y) != ".":
+            o[(x, y)] = hexrgb("E8F4FF")
+    for x, y in ((5, 2), (11, 1), (8, 0)):    # motes floating up
+        o[(x, y)] = hexrgb("F0B8F0")
+    return o
+
+
+def sunforged_pyrium():
+    """Embers dawnstone bar with a pyrium sun on its face, rays reaching toward both ends."""
+    o = {}
+    for x, y in ((7, 6), (8, 6), (7, 7), (8, 7)):
+        o[(x, y)] = hexrgb("FFF0A0")
+    for x, y in ((6, 5), (9, 5), (6, 8), (9, 8)):
+        o[(x, y)] = hexrgb("FF8A2A")
+    for x, y in ((4, 7), (11, 6), (5, 9), (10, 4)):    # rays
+        if region(x, y) != ".":
+            paint(o, hexrgb("FFB040"), (x, y))
+    for x in range(2, 14):
+        sd = side(x)
+        if sd:
+            paint(o, hexrgb("C83A14"), (x, sd[-1]))
+    return o
+
+
+def manaforged_draconium():
+    """Draconic Evolution draconium with a Botania mana stream running through it, a mana pearl at its heart."""
+    o = {}
+    for x in range(1, 15):
+        t = top(x)
+        if len(t) > 1:
+            y = t[(x // 2) % len(t)]
+            paint(o, hexrgb("6AC8FF") if x % 4 else hexrgb("B8ECFF"), (x, y))
+    for x, y in ((8, 6), (8, 7)):
+        if region(x, y) != ".":
+            o[(x, y)] = hexrgb("E0F8FF")
+    sparkle(o, 4, 8, core=(200, 240, 255), arm=(110, 150, 230))
+    return o
+
+
+def overcharged_allthemodium():
+    """Allthemodium bar humming with Oritech fluxite charge: a cyan arc along the top edge and a spark on each end."""
+    o = {}
+    for x in range(1, 15):
+        t = top(x)
+        if t:
+            paint(o, hexrgb("5AF8E8") if x % 2 else hexrgb("2AB8B0"), (x, t[-1]))
+    for x, y in ((6, 5), (7, 6), (8, 5), (9, 6)):       # the arc's zigzag across the face
+        if region(x, y) != ".":
+            o[(x, y)] = hexrgb("C8FFF8")
+    sparkle(o, 2, 9, core=(220, 255, 250), arm=(70, 220, 210))
+    sparkle(o, 13, 5, core=(220, 255, 250), arm=(70, 220, 210))
+    return o
+
+
 # tint for the vanilla ingot (its brightest pixel becomes this color), and the overlay
 ART = {
     "spirit_steel": ("8A8498", spirit_steel),
@@ -290,6 +369,11 @@ ART = {
     "stormcharged_steel": ("B08AF8", stormcharged_steel),
     "eclipsed_starmetal": ("6A5CB0", eclipsed_starmetal),
     "abyssal_bedrockium": ("6E6E78", abyssal_bedrockium),
+    "elvenguard_steel": ("A8C890", elvenguard_steel),
+    "skyborne_mithril": ("B8B0E8", skyborne_mithril),
+    "sunforged_pyrium": ("F0A040", sunforged_pyrium),
+    "manaforged_draconium": ("7A6AD8", manaforged_draconium),
+    "overcharged_allthemodium": ("F0B848", overcharged_allthemodium),
 }
 
 

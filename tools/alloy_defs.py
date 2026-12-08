@@ -45,6 +45,22 @@ ALLOYS = [
           ("justdirethings", "astralsorcery"), "minecraft:phantom_membrane", "L", ("2A2050", "6A8AE0")),
     Alloy("abyssal_bedrockium", "Abyssal Bedrockium", ("bedrockium", "ancient_metal"),
           ("excessive_utilities", "cataclysm"), "minecraft:crying_obsidian", "L", ("2A2A30", "C9A66B")),
+    Alloy("elvenguard_steel", "Elvenguard Steel", ("terrasteel", "knightly_ingot"), ("botania", "twilightforest"),
+          "minecraft:emerald", "L", ("4CB84C", "C9D6A3")),
+    Alloy("skyborne_mithril", "Skyborne Mithril", ("gravitite", "mithril"), ("aether", "irons_spellbooks"),
+          "minecraft:feather", "M", ("D05AC8", "A9C7E0")),
+    Alloy("sunforged_pyrium", "Sunforged Pyrium", ("dawnstone", "pyrium"), ("embers", "irons_spellbooks"),
+          "minecraft:magma_cream", "L", ("E8B04A", "D84A1A")),
+    Alloy("manaforged_draconium", "Manaforged Draconium", ("manasteel", "draconium"),
+          ("botania", "draconicevolution"), "minecraft:ender_pearl", "L", ("4A8CE0", "7A4ABF")),
+    Alloy("overcharged_allthemodium", "Overcharged Allthemodium", ("allthemodium", "fluxite"),
+          ("allthemodium", "oritech"), "minecraft:echo_shard", "X", ("E8A83A", "3FD8C8")),
 ]
+
+# Parents that another mod already melts (Productive Metalworks melts allthemodium into Allthemodium's own fluid):
+# ingredient tag -> (mod, fluid, Foundry temperature). The fluid goes into c:molten_<metal> for the Gear Forge.
+EXTERNAL_MOLTEN = {
+    "c:ingots/allthemodium": ("allthemodium", "allthemodium:molten_allthemodium", 3000),
+}
 
 BY_ID = {a.id: a for a in ALLOYS}

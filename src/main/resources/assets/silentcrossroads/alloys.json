@@ -166,5 +166,75 @@
     ],
     "output": "silentcrossroads:molten_abyssal_bedrockium",
     "tint": "6E6E78"
+  },
+  {
+    "catalyst": "minecraft:emerald",
+    "id": "elvenguard_steel",
+    "inputs": [
+      "c:molten_terrasteel",
+      "c:molten_knightmetal"
+    ],
+    "mods": [
+      "botania",
+      "twilightforest"
+    ],
+    "output": "silentcrossroads:molten_elvenguard_steel",
+    "tint": "A8C890"
+  },
+  {
+    "catalyst": "minecraft:feather",
+    "id": "skyborne_mithril",
+    "inputs": [
+      "c:molten_gravitite",
+      "c:molten_mithril"
+    ],
+    "mods": [
+      "aether",
+      "irons_spellbooks"
+    ],
+    "output": "silentcrossroads:molten_skyborne_mithril",
+    "tint": "B8B0E8"
+  },
+  {
+    "catalyst": "minecraft:magma_cream",
+    "id": "sunforged_pyrium",
+    "inputs": [
+      "c:molten_dawnstone",
+      "c:molten_pyrium"
+    ],
+    "mods": [
+      "embers",
+      "irons_spellbooks"
+    ],
+    "output": "silentcrossroads:molten_sunforged_pyrium",
+    "tint": "F0A040"
+  },
+  {
+    "catalyst": "minecraft:ender_pearl",
+    "id": "manaforged_draconium",
+    "inputs": [
+      "c:molten_manasteel",
+      "c:molten_draconium"
+    ],
+    "mods": [
+      "botania",
+      "draconicevolution"
+    ],
+    "output": "silentcrossroads:molten_manaforged_draconium",
+    "tint": "7A6AD8"
+  },
+  {
+    "catalyst": "minecraft:echo_shard",
+    "id": "overcharged_allthemodium",
+    "inputs": [
+      "c:molten_allthemodium",
+      "c:molten_fluxite"
+    ],
+    "mods": [
+      "allthemodium",
+      "oritech"
+    ],
+    "output": "silentcrossroads:molten_overcharged_allthemodium",
+    "tint": "F0B848"
   }
 ]
