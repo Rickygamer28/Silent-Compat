@@ -849,5 +849,6 @@ for _fid, (_mod, _name, _color, _light, _temp, _tag, _item) in {
     FLUIDS[_fid] = (_mod, f"Molten {_name}", _color, _light, _temp, {"ingot": "#" + _tag}, {})
     CAST_RESULTS[(_fid, "ingot")] = _item
 
-rebalance(MATERIALS)
-main()
+if __name__ == "__main__":
+    rebalance(MATERIALS)
+    main()

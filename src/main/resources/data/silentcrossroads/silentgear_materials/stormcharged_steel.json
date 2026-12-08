@@ -55,22 +55,22 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
+          "level": 3,
           "trait": "silentcrossroads:dragon_strike_lightning"
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 3,
           "trait": "silentgear:accelerate"
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 3,
           "trait": "silentcrossroads:insulated"
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 3,
           "trait": "silentgear:jagged"
         },
         {
@@ -119,7 +119,7 @@
         },
         {
           "conditions": [],
-          "level": 3,
+          "level": 4,
           "trait": "silentgear:accelerate"
         },
         {
@@ -129,7 +129,7 @@
         },
         {
           "conditions": [],
-          "level": 3,
+          "level": 4,
           "trait": "silentgear:jagged"
         },
         {

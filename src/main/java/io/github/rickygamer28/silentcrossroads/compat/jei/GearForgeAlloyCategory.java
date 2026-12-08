@@ -27,7 +27,7 @@ public class GearForgeAlloyCategory implements IRecipeCategory<AlloyItems.Recipe
     public static final RecipeType<AlloyItems.Recipe> TYPE =
             RecipeType.create(SilentCrossroads.MOD_ID, "gear_forge_alloys", AlloyItems.Recipe.class);
     private static final int AMOUNT = 180;
-    private static final int WIDTH = 150;
+    private static final int WIDTH = 166;
     private static final int HEIGHT = 58;
 
     private final IDrawable icon;
@@ -71,12 +71,24 @@ public class GearForgeAlloyCategory implements IRecipeCategory<AlloyItems.Recipe
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, AlloyItems.Recipe recipe, IFocusGroup focuses) {
-        tagSlot(builder, 4, recipe, recipe.inputA());
-        tagSlot(builder, 28, recipe, recipe.inputB());
-        fluidSlot(builder, RecipeIngredientRole.OUTPUT, 86, recipe, recipe.output());
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 126, 21)
+        // two to four metals in a row, then the molten alloy, then the ingots it casts into
+        int n = recipe.inputs().size();
+        for (int i = 0; i < n; i++) tagSlot(builder, inputX(i), recipe, recipe.inputs().get(i));
+        int outX = outputX(n);
+        recipe.fluid(recipe.output()).ifPresent(fluid -> builder.addSlot(RecipeIngredientRole.OUTPUT, outX, 4)
+                .setFluidRenderer(AMOUNT * n, false, 16, 40)
+                .addIngredient(NeoForgeTypes.FLUID_STACK, new FluidStack(fluid, AMOUNT * n / 2)));
+        builder.addSlot(RecipeIngredientRole.OUTPUT, outX + 38, 21)
                 .setBackground(slot, -1, -1)
-                .addItemStack(new ItemStack(BuiltInRegistries.ITEM.get(recipe.ingot()), 2));
+                .addItemStack(new ItemStack(BuiltInRegistries.ITEM.get(recipe.ingot()), n));
+    }
+
+    private static int inputX(int i) {
+        return 4 + i * 22;
+    }
+
+    private static int outputX(int n) {
+        return inputX(n - 1) + 36;
     }
 
     private void tagSlot(IRecipeLayoutBuilder builder, int x, AlloyItems.Recipe recipe,
@@ -87,19 +99,15 @@ public class GearForgeAlloyCategory implements IRecipeCategory<AlloyItems.Recipe
                         recipe.fluids(tag).stream().map(f -> new FluidStack(f, AMOUNT)).toList());
     }
 
-    private void fluidSlot(IRecipeLayoutBuilder builder, RecipeIngredientRole role, int x, AlloyItems.Recipe recipe,
-                           net.minecraft.resources.ResourceLocation id) {
-        recipe.fluid(id).ifPresent(fluid -> builder.addSlot(role, x, 4)
-                .setFluidRenderer(AMOUNT, false, 16, 40)
-                .addIngredient(NeoForgeTypes.FLUID_STACK, new FluidStack(fluid, AMOUNT)));
-    }
-
     @Override
     public void draw(AlloyItems.Recipe recipe, IRecipeSlotsView slots, GuiGraphics g, double mouseX, double mouseY) {
         Font font = Minecraft.getInstance().font;
-        g.drawString(font, "+", 22, 20, 0xFF404040, false);
-        g.drawString(font, "→", 56, 20, 0xFF404040, false);
-        g.drawString(font, "→", 110, 20, 0xFF404040, false);
-        g.drawString(font, Component.literal("1 : 1").withStyle(ChatFormatting.DARK_GRAY), 50, 34, 0xFF404040, false);
+        int n = recipe.inputs().size();
+        for (int i = 0; i + 1 < n; i++) g.drawString(font, "+", inputX(i) + 18, 20, 0xFF404040, false);
+        int outX = outputX(n);
+        g.drawString(font, "→", outX - 13, 20, 0xFF404040, false);
+        g.drawString(font, "→", outX + 22, 20, 0xFF404040, false);
+        String ratio = String.join(" : ", java.util.Collections.nCopies(n, "1"));
+        g.drawString(font, Component.literal(ratio).withStyle(ChatFormatting.DARK_GRAY), 4, 47, 0xFF404040, false);
     }
 }

@@ -55,17 +55,17 @@
       "traits": [
         {
           "conditions": [],
-          "level": 2,
+          "level": 3,
           "trait": "silentgear:magnetic"
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 3,
           "trait": "silentgear:hard"
         },
         {
           "conditions": [],
-          "level": 2,
+          "level": 3,
           "trait": "silentgear:mighty"
         },
         {
@@ -105,21 +105,21 @@
       "projectile_accuracy": 1.0,
       "projectile_speed": 1.0,
       "ranged_damage": 4.5,
-      "rarity": 90.0,
+      "rarity": 95.0,
       "traits": [
         {
           "conditions": [],
-          "level": 3,
+          "level": 4,
           "trait": "silentgear:magnetic"
         },
         {
           "conditions": [],
-          "level": 3,
+          "level": 4,
           "trait": "silentgear:hard"
         },
         {
           "conditions": [],
-          "level": 3,
+          "level": 4,
           "trait": "silentgear:mighty"
         },
         {

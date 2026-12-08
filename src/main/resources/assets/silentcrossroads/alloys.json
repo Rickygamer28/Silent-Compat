@@ -236,5 +236,103 @@
     ],
     "output": "silentcrossroads:molten_overcharged_allthemodium",
     "tint": "F0B848"
+  },
+  {
+    "catalyst": "minecraft:copper_ingot",
+    "id": "ironclad_composite",
+    "inputs": [
+      "c:molten_wrought_iron",
+      "c:molten_ferricore",
+      "c:molten_quartz_enriched_iron"
+    ],
+    "mods": [
+      "twilightforest",
+      "justdirethings",
+      "refinedstorage"
+    ],
+    "output": "silentcrossroads:molten_ironclad_composite",
+    "tint": "A8A8B0"
+  },
+  {
+    "catalyst": "minecraft:soul_soil",
+    "id": "wraithbound_iesnium",
+    "inputs": [
+      "c:molten_iesnium",
+      "c:molten_malignant_pewter",
+      "c:molten_soularium"
+    ],
+    "mods": [
+      "occultism",
+      "malum",
+      "enderio"
+    ],
+    "output": "silentcrossroads:molten_wraithbound_iesnium",
+    "tint": "6AB8B0"
+  },
+  {
+    "catalyst": "minecraft:amethyst_shard",
+    "id": "dreamstar_zeiton",
+    "inputs": [
+      "c:molten_starmetal",
+      "c:molten_dream_metal",
+      "c:molten_zeiton"
+    ],
+    "mods": [
+      "astralsorcery",
+      "voidinspire",
+      "timevortex"
+    ],
+    "output": "silentcrossroads:molten_dreamstar_zeiton",
+    "tint": "6A7AD8"
+  },
+  {
+    "catalyst": "minecraft:redstone_block",
+    "id": "resonant_conductium",
+    "inputs": [
+      "c:molten_energized_steel",
+      "c:molten_fluxite",
+      "c:molten_vibrant_alloy",
+      "c:molten_fluix"
+    ],
+    "mods": [
+      "powah",
+      "oritech",
+      "enderio",
+      "ae2"
+    ],
+    "output": "silentcrossroads:molten_resonant_conductium",
+    "tint": "C8B84A"
+  },
+  {
+    "catalyst": "minecraft:popped_chorus_fruit",
+    "id": "endbound_alloy",
+    "inputs": [
+      "c:molten_gobber_end",
+      "c:molten_end_steel",
+      "c:molten_enderite"
+    ],
+    "mods": [
+      "gobber2",
+      "enderio",
+      "cataclysm"
+    ],
+    "output": "silentcrossroads:molten_endbound_alloy",
+    "tint": "A86AD0"
+  },
+  {
+    "catalyst": "minecraft:nether_star",
+    "id": "sovereign_alloy",
+    "inputs": [
+      "c:molten_insanium",
+      "c:molten_awakened_draconium",
+      "c:molten_vibranium"
+    ],
+    "mods": [
+      "mysticalagradditions",
+      "draconicevolution",
+      "allthemodium"
+    ],
+    "output": "silentcrossroads:molten_sovereign_alloy",
+    "tint": "9A5AD8"
   }
 ]

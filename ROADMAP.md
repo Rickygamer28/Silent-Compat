@@ -9,4 +9,4 @@ Wearing a full armor set of one Crossroads alloy gives a bonus that mixes both o
 - **Spirit Steel:** a soul shield that soaks the first hit every 30 seconds.
 - **Hellforged Steel:** attackers catch fire.
 
-Each of the seventeen alloys gets its own bonus, balanced against the alloy's stage.
+Each Crossroads alloy gets its own bonus, balanced against the alloy's stage.

@@ -42,26 +42,48 @@ def num(v):
     return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
 
 
+BONUS = {2: 1.05, 3: 1.08, 4: 1.10}  # more metals, more work: a bigger step over the best parent
+BAND_SLACK = 1.05  # an alloy may pass the top of its tier band by this much, never more
+
+
+def band_tops(tier_name):
+    """The top of the add_metals.py ladder band for a harvest tier: {stat key: value}, or {} above netherite."""
+    import add_metals
+    band = add_metals.BAND_OF_TIER.get(tier_name)
+    if not band:
+        return {}
+    dur, atk, speed, armor, tough = (hi for lo, hi in add_metals.LADDER[band])
+    return {"durability": dur, "attack_damage": atk, "harvest_speed": speed, "armor": armor, "armor_toughness": tough}
+
+
 def alloy_material(alloy):
-    a, b = (load(p) for p in alloy.parents)
+    parents = [load(p) for p in alloy.parents]
     top = load(TOP)["properties"]["silentgear:main"]
-    strong, weak = (a, b) if tier_rank(a) >= tier_rank(b) else (b, a)
+    strong = max(parents, key=tier_rank)  # the first of the highest tier
     mat = copy.deepcopy(strong)
     main = mat["properties"]["silentgear:main"]
-    sm, wm = strong["properties"]["silentgear:main"], weak["properties"].get("silentgear:main", {})
+    mains = [p["properties"].get("silentgear:main", {}) for p in parents]
+    import add_metals
+    # parents on the endgame table (add_metals.TOP) are past every band, whatever their harvest tier
+    endgame = any(p in add_metals.TOP for p in alloy.parents)
+    caps = {} if endgame else band_tops(main.get("harvest_tier", {}).get("name"))
+    bonus = BONUS[len(parents)]
     old_armor = num(main.get("armor")) or 0
     for key in SCALED:
-        x, y = num(sm.get(key)), num(wm.get(key))
-        if x is None:
+        values = [num(m.get(key)) for m in mains]
+        values = [v for v in values if v is not None]
+        if num(main.get(key)) is None or not values:
             continue
-        best = max(x, y if y is not None else x) * 1.05
+        best = max(values) * bonus
+        if key in caps:
+            best = min(best, max(max(values), caps[key] * BAND_SLACK))
         cap = num(top.get(key))
         if cap:
             best = min(best, cap * 0.97)
         main[key] = float(round(best)) if key in ("durability", "armor", "armor_durability", "magic_armor") \
             else round(best * 2) / 2
-    main["enchantment_value"] = max(num(sm.get("enchantment_value")) or 0, num(wm.get("enchantment_value")) or 0)
-    main["rarity"] = float((num(sm.get("rarity")) or 0) + 5)
+    main["enchantment_value"] = max(num(m.get("enchantment_value")) or 0 for m in mains)
+    main["rarity"] = float(max(num(m.get("rarity")) or 0 for m in mains) + 5 * (len(parents) - 1))
     pieces = [k for k in ("armor/helmet", "armor/chestplate", "armor/leggings", "armor/boots") if k in main]
     if pieces and old_armor:
         total = sum(main[k] for k in pieces) or 1
@@ -77,10 +99,10 @@ def alloy_material(alloy):
     mat["crafting"]["ingredient"] = {"tag": f"c:ingots/{alloy.id}"}
     # alloys melt and cast like any other metal, so Silent Gear Metalworks part casts take them too
     mat["crafting"]["categories"] = sorted(set(mat["crafting"].get("categories", [])) | {"metal", "casting"})
-    ca, cb = rgb(a["display"]["color"]), rgb(b["display"]["color"])   # parts show the blend of both metals
-    mat["display"]["color"] = "#FF" + "".join(f"{(ca[i] + cb[i]) // 2:02X}" for i in range(3))
+    cs = [rgb(p["display"]["color"]) for p in parents]   # parts show the blend of all its metals
+    mat["display"]["color"] = "#FF" + "".join(f"{sum(c[i] for c in cs) // len(cs):02X}" for i in range(3))
     mat["display"]["name"] = {"translate": f"material.{NS}.{alloy.id}"}
-    return mat, a, b
+    return mat, parents
 
 
 def rgb(hexcolor):
@@ -106,18 +128,18 @@ def main():
     lang = json.load(open(lang_path))
     listing = []
     for alloy in ALLOYS:
-        mat, a, b = alloy_material(alloy)
+        mat, parents = alloy_material(alloy)
         write(f"data/{NS}/silentgear_materials/{alloy.id}.json", mat)
         item = f"{NS}:{alloy.id}_ingot"
         write(f"data/c/tags/item/ingots/{alloy.id}.json", {"replace": False, "values": [{"id": item, "required": False}]})
         conditions = [{"type": "neoforge:mod_loaded", "modid": m} for m in alloy.mods]
         # with Productive Metalworks the Gear Forge makes it instead (add_metals.py writes those recipes)
         conditions.append({"type": "neoforge:not", "value": {"type": "neoforge:mod_loaded", "modid": "productivemetalworks"}})
-        ing_a, ing_b = a["crafting"]["ingredient"], b["crafting"]["ingredient"]
+        ings = [p["crafting"]["ingredient"] for p in parents]
         write(f"data/{NS}/recipe/alloy/{alloy.id}.json", {
             "neoforge:conditions": conditions, "type": "minecraft:crafting_shapeless", "category": "misc",
-            "ingredients": [ing_a, ing_a, ing_b, ing_b, {"item": alloy.catalyst}],
-            "result": {"id": item, "count": 2}})
+            "ingredients": [ing for ing in ings for _ in range(2)] + [{"item": alloy.catalyst}],
+            "result": {"id": item, "count": len(parents)}})
         # the vanilla iron ingot, tinted in game (AlloyItems), with the alloy's themed details on top
         write(f"assets/{NS}/models/item/{alloy.id}_ingot.json",
               {"parent": "minecraft:item/generated",
@@ -127,14 +149,17 @@ def main():
             os.remove(old)
         lang[f"material.{NS}.{alloy.id}"] = alloy.name
         lang[f"item.{NS}.{alloy.id}_ingot"] = f"{alloy.name} Ingot"
-        pa, pb = (lang.get(f"material.{NS}.{p}", p.replace("_", " ").title()) for p in alloy.parents)
+        names = [lang.get(f"material.{NS}.{p}", p.replace("_", " ").title()) for p in alloy.parents]
+        listed = ", ".join(names[:-1]) + " and " + names[-1]
         catalyst = alloy.catalyst.split(":")[1].replace("_", " ").title()
+        n = len(names)
         lang[f"jei.{NS}.alloy.{alloy.id}"] = (
-            f"A Crossroads alloy of {pa} and {pb}. Without Productive Metalworks: craft 2 {pa} + 2 {pb} + 1 "
-            f"{catalyst} into 2 ingots. With it: melt both in the Foundry, pull equal amounts into the Gear Forge "
+            f"A Crossroads alloy of {listed}. Without Productive Metalworks: craft "
+            f"{' + '.join('2 ' + x for x in names)} + 1 {catalyst} into {n} ingots. With it: melt "
+            f"{'both' if n == 2 else 'all ' + str(n)} in the Foundry, pull equal amounts of each into the Gear Forge "
             f"basin and Mix, then cast the molten {alloy.name} on an ingot cast.")
         listing.append({"id": alloy.id, "mods": list(alloy.mods), "catalyst": alloy.catalyst,
-                        "inputs": [molten_of(ing_a), molten_of(ing_b)], "output": f"{NS}:molten_{alloy.id}",
+                        "inputs": [molten_of(ing) for ing in ings], "output": f"{NS}:molten_{alloy.id}",
                         "tint": alloy_art.tint(alloy.id)})
     alloy_art.write_all(NS)
     write(f"assets/{NS}/lang/en_us.json", lang)
@@ -142,7 +167,8 @@ def main():
     # the same list compiled in, so registering the ingots never depends on reading a resource at startup
     rows = ",\n".join(
         f'            new Entry("{e["id"]}", List.of({", ".join(chr(34) + m + chr(34) for m in e["mods"])}), '
-        f'"{e["inputs"][0]}", "{e["inputs"][1]}", "{e["output"]}", 0x{e["tint"]})' for e in listing)
+        f'List.of({", ".join(chr(34) + x + chr(34) for x in e["inputs"])}), "{e["output"]}", 0x{e["tint"]})'
+        for e in listing)
     java = f"""package io.github.rickygamer28.silentcrossroads;
 
 import java.util.List;
@@ -152,7 +178,7 @@ public final class AlloyData {{
     private AlloyData() {{}}
 
     /** tint: the color the vanilla iron ingot is multiplied by for this alloy's ingot (layer 0 of its model) */
-    public record Entry(String id, List<String> mods, String inputA, String inputB, String output, int tint) {{}}
+    public record Entry(String id, List<String> mods, List<String> inputs, String output, int tint) {{}}
 
     public static final List<Entry> ALLOYS = List.of(
 {rows});

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "silentcrossroads:molten_resonant_conductium",
+      "required": false
+    }
+  ]
+}

@@ -11,7 +11,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * The Silent Crossroads creative tab: every item the mod adds. The Crossroads alloy ingots (those whose two mods are
+ * The Silent Crossroads creative tab: every item the mod adds. The Crossroads alloy ingots (those whose mods are all
  * installed), then with Productive Metalworks the Gear Forge blocks and the casts for add-on gear parts. The tab
  * hides itself when none of these exist in the pack.
  */

@@ -1079,6 +1079,10 @@ def sg_max_levels():
 
 def stage_of(mid, mat):
     import trait_sets
+    from alloy_defs import BY_ID
+    if mid in BY_ID:  # a Crossroads alloy: its strongest parent's stage
+        parents = [json.load(open(os.path.join(MATS, f"{p}.json"))) for p in BY_ID[mid].parents]
+        return max((stage_of(p, m) for p, m in zip(BY_ID[mid].parents, parents)), key="EMLX".index)
     if mid in trait_sets.STAGE:
         return trait_sets.STAGE[mid]
     tier = mat["properties"].get("silentgear:main", {}).get("harvest_tier")
@@ -1218,7 +1222,7 @@ def main():
         "tooltip.silentcrossroads.bond": "Bond: %s / %s (+%s%%)",
         "jei.silentcrossroads.gear_forge_alloys": "Gear Forge: Crossroads Alloys",
         "jei.silentcrossroads.gear_forge_alloys.tip": "Pour both metals into the Gear Forge basin in equal amounts and Mix; cast the molten alloy on an ingot cast",
-        "message.silentcrossroads.gear_forge.crossroads_ratio": "%s needs equal amounts of both metals",
+        "message.silentcrossroads.gear_forge.crossroads_ratio": "%s needs equal amounts of each of its metals",
         **CONFIG_LANG,
     })
     write(f"assets/{NS}/lang/en_us.json", lang)

@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Press $(l)Mix$(). The metals become $(l)molten alloy$() and go back into the Foundry: 2 iron and 1 copper make 3 ingots of Iron-Copper Alloy. The mix is stored on the fluid, so different alloys stay apart.$(br2)Two Crossroads alloy metals in equal amounts make that Crossroads alloy instead."
+      "text": "Press $(l)Mix$(). The metals become $(l)molten alloy$() and go back into the Foundry: 2 iron and 1 copper make 3 ingots of Iron-Copper Alloy. The mix is stored on the fluid, so different alloys stay apart.$(br2)A Crossroads alloy's metals (two to four), in equal amounts and nothing else, make that Crossroads alloy instead: two metal ingots for each alloy ingot."
     }
   ],
   "flag": "mod:productivemetalworks"

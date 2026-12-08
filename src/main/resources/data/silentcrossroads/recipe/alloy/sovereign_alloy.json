@@ -1,0 +1,52 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/insanium"
+    },
+    {
+      "tag": "c:ingots/insanium"
+    },
+    {
+      "tag": "c:ingots/draconium_awakened"
+    },
+    {
+      "tag": "c:ingots/draconium_awakened"
+    },
+    {
+      "tag": "c:ingots/vibranium"
+    },
+    {
+      "tag": "c:ingots/vibranium"
+    },
+    {
+      "item": "minecraft:nether_star"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "mysticalagradditions",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "modid": "draconicevolution",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "modid": "allthemodium",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "modid": "productivemetalworks",
+        "type": "neoforge:mod_loaded"
+      }
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "silentcrossroads:sovereign_alloy_ingot"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

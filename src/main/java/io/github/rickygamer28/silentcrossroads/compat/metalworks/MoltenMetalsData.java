@@ -97,13 +97,13 @@ final class MoltenMetalsData {
             new Spec("pyrium", 0xFFD84A1A, 12, 1400),
             new Spec("dawnstone", 0xFFE8B04A, 10, 1000),
             new Spec("fluxite", 0xFF3FD8C8, 11, 1200),
-            new Spec("spirit_steel", 0xFF7B4FA8, 10, 1300),
+            new Spec("spirit_steel", 0xFF4E525E, 10, 1300),
             new Spec("arcane_conduit", 0xFF5E4A8C, 10, 1100),
             new Spec("starlit_fluix", 0xFF2B3F8C, 10, 1500),
             new Spec("sanctified_gold", 0xFFF2D27A, 10, 1100),
             new Spec("frostforged_steel", 0xFF9FD8F0, 10, 2000),
             new Spec("voidcursed_metal", 0xFF2A1F33, 10, 1800),
-            new Spec("draconic_matter", 0xFF4B2A7A, 10, 2500),
+            new Spec("draconic_matter", 0xFF1C1826, 10, 2500),
             new Spec("awakened_red_matter", 0xFFE0702A, 10, 3000),
             new Spec("hellforged_steel", 0xFFE04A1A, 10, 1500),
             new Spec("stormcharged_steel", 0xFF8A5AE0, 10, 2000),
@@ -113,7 +113,13 @@ final class MoltenMetalsData {
             new Spec("skyborne_mithril", 0xFFD05AC8, 10, 1100),
             new Spec("sunforged_pyrium", 0xFFE8B04A, 10, 1400),
             new Spec("manaforged_draconium", 0xFF4A8CE0, 10, 1500),
-            new Spec("overcharged_allthemodium", 0xFFE8A83A, 10, 3000)
+            new Spec("overcharged_allthemodium", 0xFFE8A83A, 10, 3000),
+            new Spec("ironclad_composite", 0xFF8A8A92, 10, 1000),
+            new Spec("wraithbound_iesnium", 0xFF5AE0C8, 10, 1600),
+            new Spec("dreamstar_zeiton", 0xFF2B3F8C, 10, 1500),
+            new Spec("resonant_conductium", 0xFFE0C84A, 10, 1300),
+            new Spec("endbound_alloy", 0xFFB04AE0, 10, 1800),
+            new Spec("sovereign_alloy", 0xFF8A2AC8, 10, 3000)
     );
 
     private MoltenMetalsData() {}

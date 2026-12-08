@@ -68,6 +68,30 @@
     {
       "id": "silentcrossroads:overcharged_allthemodium_ingot",
       "required": false
+    },
+    {
+      "id": "silentcrossroads:ironclad_composite_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:wraithbound_iesnium_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:dreamstar_zeiton_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:resonant_conductium_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:endbound_alloy_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:sovereign_alloy_ingot",
+      "required": false
     }
   ]
 }

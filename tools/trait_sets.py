@@ -451,27 +451,33 @@ t("manipulation_essence", setting=["reach", "sc:frenzy"], stage="M")
 
 
 # ======================================================================= Crossroads alloys (alloy_defs.py)
-t("spirit_steel", main=["sc:soulbound", "sturdy", "cursed", "bastion"], stage="M")
-t("arcane_conduit", main=["lustrous", "accelerate", "renew"], stage="M")
-t("starlit_fluix", main=["stellar", "refractive", "lustrous"], stage="M")
-t("sanctified_gold", main=["sc:trophy_hunter", "holy", "brilliant", "lucky", "gold_digger"], stage="M")
-t("frostforged_steel", main=["sc:set_frostforged", "chilled", "adamant", "bastion", "snow_walker", "sc:dragon_strike_ice"], stage="L")
-t("voidcursed_metal", main=["sc:soulbound", "void_ward", "cursed", "jagged"], stage="L")
-t("draconic_matter", main=["magnetic", "hard", "mighty"], stage="L")
-t("hellforged_steel", main=["sc:dragon_strike_fire", "fiery", "flame_ward", "heat_resistant", "magmatic", "sc:inferno_shell"],
-  stage="L")
-t("stormcharged_steel", main=["sc:dragon_strike_lightning", "sc:stormcaller", "accelerate", "sc:insulated", "jagged"],
-  stage="L")
-t("eclipsed_starmetal", main=["stellar", "renew", "accelerate", "sc:eclipse", "void_ward"], stage="L")
-t("abyssal_bedrockium", main=["heavy", "adamant", "ancient", "bastion", "crushing"], stage="L")
-t("awakened_red_matter", main=["sc:set_draconic", "mighty", "magnetic", "renew", "hard", "flame_ward"], stage="X")
-t("elvenguard_steel", main=["sc:mana_mend", "sc:set_knight", "adamant", "renew", "mighty", "bastion"], stage="L")
-t("skyborne_mithril", main=["sc:skyborn", "sc:swift_casting", "sc:mana_well", "light", "moonwalker"], stage="M")
-t("sunforged_pyrium", main=["sc:emberforged", "sc:pyromancy", "fiery", "flame_ward", "heat_resistant", "malleable"],
-  stage="L")
-t("manaforged_draconium", main=["sc:mana_mend", "magnetic", "hard", "lustrous", "malleable"], stage="L")
+# An alloy's stage is its strongest parent's (traits.stage_of), so none is set here
+t("spirit_steel", main=["sc:soulbound", "sturdy", "cursed", "bastion"])
+t("arcane_conduit", main=["lustrous", "accelerate", "renew"])
+t("starlit_fluix", main=["stellar", "refractive", "lustrous"])
+t("sanctified_gold", main=["sc:trophy_hunter", "holy", "brilliant", "lucky", "gold_digger"])
+t("frostforged_steel", main=["sc:set_frostforged", "chilled", "adamant", "bastion", "snow_walker", "sc:dragon_strike_ice"])
+t("voidcursed_metal", main=["sc:soulbound", "void_ward", "cursed", "jagged"])
+t("draconic_matter", main=["magnetic", "hard", "mighty"])
+t("hellforged_steel", main=["sc:dragon_strike_fire", "fiery", "flame_ward", "heat_resistant", "magmatic", "sc:inferno_shell"])
+t("stormcharged_steel", main=["sc:dragon_strike_lightning", "sc:stormcaller", "accelerate", "sc:insulated", "jagged"])
+t("eclipsed_starmetal", main=["stellar", "renew", "accelerate", "sc:eclipse", "void_ward"])
+t("abyssal_bedrockium", main=["heavy", "adamant", "ancient", "bastion", "crushing"])
+t("awakened_red_matter", main=["sc:set_draconic", "mighty", "magnetic", "renew", "hard", "flame_ward"])
+t("elvenguard_steel", main=["sc:mana_mend", "sc:set_knight", "adamant", "renew", "mighty", "bastion"])
+t("skyborne_mithril", main=["sc:skyborn", "sc:swift_casting", "sc:mana_well", "light", "moonwalker"])
+t("sunforged_pyrium", main=["sc:emberforged", "sc:pyromancy", "fiery", "flame_ward", "heat_resistant", "malleable"])
+t("manaforged_draconium", main=["sc:mana_mend", "magnetic", "hard", "lustrous", "malleable"])
 t("overcharged_allthemodium", main=["sc:unbreakable", "sc:flux_capacitor", "accelerate", "crushing", "malleable",
-                                    "flame_ward"], stage="X")
+                                    "flame_ward"])
+t("ironclad_composite", main=["sc:bonded", "sturdy", "malleable", "magnetic", "refractive", "bastion"])
+t("wraithbound_iesnium", main=["sc:soulbound", "sc:weakening", "void_ward", "accelerate", "lustrous", "cursed"])
+t("dreamstar_zeiton", main=["stellar", "moonwalker", "kitty_vision", "accelerate", "lustrous", "refractive"])
+t("resonant_conductium", main=["sc:flux_capacitor", "accelerate", "light", "lustrous", "refractive", "magnetic"],
+  setting=["sc:grasp", "magnetic"])
+t("endbound_alloy", main=["sc:set_ender_wings", "sc:recall", "void_ward", "reach", "sturdy", "renew", "accelerate"])
+t("sovereign_alloy", main=["sc:unbreakable", "sc:set_draconic", "sc:replant", "fortunate", "malleable", "crushing",
+                           "renew", "flame_ward"])
 
 # Not listed: the feathers (amphithere, emu, roadrunner, stymphalian) and twisting and weeping vines keep their
 # signature or the trait they were ported with.

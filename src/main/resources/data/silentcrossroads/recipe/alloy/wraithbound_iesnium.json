@@ -1,0 +1,52 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/iesnium"
+    },
+    {
+      "tag": "c:ingots/iesnium"
+    },
+    {
+      "tag": "c:ingots/malignant_pewter"
+    },
+    {
+      "tag": "c:ingots/malignant_pewter"
+    },
+    {
+      "tag": "c:ingots/soularium"
+    },
+    {
+      "tag": "c:ingots/soularium"
+    },
+    {
+      "item": "minecraft:soul_soil"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "occultism",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "modid": "malum",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "modid": "enderio",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "modid": "productivemetalworks",
+        "type": "neoforge:mod_loaded"
+      }
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "silentcrossroads:wraithbound_iesnium_ingot"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

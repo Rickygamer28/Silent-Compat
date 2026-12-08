@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Seventeen alloys made from two mods' metals. An alloy only exists when both of its mods are installed. It sits at the stronger metal's tier, slightly above it, and carries both metals' signature traits."
+      "text": "Twenty-three alloys made from two to four mods' metals. An alloy only exists when all of its mods are installed. It sits at its strongest metal's tier, a step above it (a bigger step from three or four metals), and carries its metals' signature traits."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Without Productive Metalworks:$() craft 2 of each metal and a catalyst into 2 ingots.$(br2)$(l)With it:$() melt both metals in the Foundry, put equal amounts into the Gear Forge basin and press Mix, then cast the molten alloy into ingots or straight into parts."
+      "text": "$(l)Without Productive Metalworks:$() craft 2 of each metal and a catalyst into one ingot per metal.$(br2)$(l)With it:$() melt its metals in the Foundry, put equal amounts of each into the Gear Forge basin and press Mix, then cast the molten alloy into ingots or straight into parts."
     },
     {
       "type": "patchouli:text",
@@ -22,7 +22,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Elvenguard Steel$(): Terrasteel + Knightly Ingot$(br)$(l)Skyborne Mithril$(): Gravitite + Mithril$(br)$(l)Sunforged Pyrium$(): Dawnstone + Pyrium$(br)$(l)Manaforged Draconium$(): Manasteel + Draconium$(br)$(l)Overcharged Allthemodium$(): Allthemodium + Fluxite"
+      "text": "$(l)Elvenguard Steel$(): Terrasteel + Knightly Ingot$(br)$(l)Skyborne Mithril$(): Gravitite + Mithril$(br)$(l)Sunforged Pyrium$(): Dawnstone + Pyrium$(br)$(l)Manaforged Draconium$(): Manasteel + Draconium$(br)$(l)Overcharged Allthemodium$(): Allthemodium + Fluxite$(br)$(l)Ironclad Composite$(): Wrought Iron + Ferricore"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Wraithbound Iesnium$(): Iesnium + Malignant Pewter$(br)$(l)Dreamstar Zeiton$(): Starmetal + Dream Metal$(br)$(l)Resonant Conductium$(): Energized Steel + Fluxite$(br)$(l)Endbound Alloy$(): Gobber End + End Steel$(br)$(l)Sovereign Alloy$(): Insanium + Awakened Draconium"
     }
   ]
 }

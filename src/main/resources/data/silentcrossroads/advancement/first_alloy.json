@@ -4,7 +4,7 @@
       "id": "minecraft:gold_ingot"
     },
     "title": "Where Two Roads Meet",
-    "description": "Get a Crossroads alloy ingot, made from two mods' metals",
+    "description": "Get a Crossroads alloy ingot, made from several mods' metals",
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": true,

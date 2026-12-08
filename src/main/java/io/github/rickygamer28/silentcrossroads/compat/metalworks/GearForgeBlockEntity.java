@@ -380,30 +380,32 @@ public class GearForgeBlockEntity extends BlockEntity implements MenuProvider {
             return;
         }
 
-        // A Crossroads alloy: its two metals, nothing else
-        if (basin.size() == 2) {
-            for (io.github.rickygamer28.silentcrossroads.AlloyItems.Recipe recipe
-                    : io.github.rickygamer28.silentcrossroads.AlloyItems.recipes()) {
-                if (!recipe.available() || !matches(recipe)) continue;
-                int a = basin.get(0).ingots(), b = basin.get(1).ingots();
-                var outFluid = recipe.fluid(recipe.output()).orElseThrow();
-                FluidStack out = new FluidStack(outFluid, MoltenAlloy.INGOT);
-                if (a != b) {
+        // A Crossroads alloy: its metals (two to four), nothing else, in equal amounts
+        for (io.github.rickygamer28.silentcrossroads.AlloyItems.Recipe recipe
+                : io.github.rickygamer28.silentcrossroads.AlloyItems.recipes()) {
+            if (!recipe.available() || !matches(recipe)) continue;
+            var outFluid = recipe.fluid(recipe.output()).orElseThrow();
+            FluidStack out = new FluidStack(outFluid, MoltenAlloy.INGOT);
+            int each = basin.get(0).ingots();
+            for (MetalStack metal : basin) {
+                if (metal.ingots() != each) {
                     error("crossroads_ratio", out.getHoverName());
                     return;
                 }
-                out.setAmount(a * MoltenAlloy.INGOT);
-                if (foundry.fill(out.copy(), IFluidHandler.FluidAction.SIMULATE) < out.getAmount()) {
-                    error("foundry_full");
-                    return;
-                }
-                foundry.fill(out.copy(), IFluidHandler.FluidAction.EXECUTE);
-                basin.clear();
-                success("mixed", a, out.getHoverName());
-                setChanged();
-                refreshFoundryView();
+            }
+            // two metal ingots make one alloy ingot, however many metals go in
+            int total = each * basin.size();
+            out.setAmount(total * MoltenAlloy.INGOT / 2);
+            if (foundry.fill(out.copy(), IFluidHandler.FluidAction.SIMULATE) < out.getAmount()) {
+                error("foundry_full");
                 return;
             }
+            foundry.fill(out.copy(), IFluidHandler.FluidAction.EXECUTE);
+            basin.clear();
+            success("mixed", total % 2 == 0 ? String.valueOf(total / 2) : (total / 2) + ".5", out.getHoverName());
+            setChanged();
+            refreshFoundryView();
+            return;
         }
 
         List<MaterialInstance> list = alloyMaterialList();
@@ -460,15 +462,31 @@ public class GearForgeBlockEntity extends BlockEntity implements MenuProvider {
         return list;
     }
 
+    /** Whether the basin holds exactly the recipe's metals, one each, in any order. */
     private boolean matches(io.github.rickygamer28.silentcrossroads.AlloyItems.Recipe recipe) {
-        FluidStack x = basin.get(0).fluid, y = basin.get(1).fluid;
-        return (x.is(recipe.inputA()) && y.is(recipe.inputB())) || (x.is(recipe.inputB()) && y.is(recipe.inputA()));
+        var inputs = recipe.inputs();
+        if (basin.size() != inputs.size()) return false;
+        return assign(0, new boolean[inputs.size()], inputs);
+    }
+
+    private boolean assign(int i, boolean[] used,
+                           List<net.minecraft.tags.TagKey<net.minecraft.world.level.material.Fluid>> inputs) {
+        if (i == basin.size()) return true;
+        for (int j = 0; j < inputs.size(); j++) {
+            if (used[j] || !basin.get(i).fluid.is(inputs.get(j))) continue;
+            used[j] = true;
+            if (assign(i + 1, used, inputs)) return true;
+            used[j] = false;
+        }
+        return false;
     }
 
     private static boolean isAlloyInput(FluidStack fluid) {
         for (io.github.rickygamer28.silentcrossroads.AlloyItems.Recipe recipe
                 : io.github.rickygamer28.silentcrossroads.AlloyItems.recipes()) {
-            if (fluid.is(recipe.inputA()) || fluid.is(recipe.inputB())) return true;
+            for (var tag : recipe.inputs()) {
+                if (fluid.is(tag)) return true;
+            }
         }
         return false;
     }

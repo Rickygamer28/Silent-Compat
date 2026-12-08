@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "silentcrossroads:resonant_conductium_ingot",
+      "required": false
+    }
+  ]
+}

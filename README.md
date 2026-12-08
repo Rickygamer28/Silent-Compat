@@ -136,12 +136,12 @@ Boss and creature drops include Ice and Fire's Dragon Bone and Witherbone handle
 
 ### Crossroads alloys
 
-Seventeen alloy ingots made from two mods' metals, which only exist when both mods are installed.
+Twenty-three alloy ingots made from two, three or four mods' metals, which only exist when all of their mods are installed.
 
-- **Without Productive Metalworks:** crafting table, 2 of each metal and a catalyst make 2 ingots.
-- **With Productive Metalworks:** the crafting recipe is off and the **Gear Forge** makes them. Melt both metals in the Foundry, pull equal amounts of each into the Gear Forge basin and press Mix; the Foundry gets half as much molten alloy, which casts into alloy ingots on an ingot cast (and the ingots melt back). Every input metal melts, including Fluix, Bedrockium, Terrasteel, Manasteel, Gravitite, Mithril, Pyrium, Dawnstone and Fluxite (Allthemodium melts into Allthemodium's own fluid). With JEI installed, a "Gear Forge: Crossroads Alloys" page shows every recipe.
+- **Without Productive Metalworks:** crafting table, 2 of each metal and a catalyst make one ingot per metal (2, 3 or 4).
+- **With Productive Metalworks:** the crafting recipe is off and the **Gear Forge** makes them. Melt its metals in the Foundry, pull equal amounts of each into the Gear Forge basin (in any order) and press Mix; the Foundry gets half as much molten alloy as went in, which casts into alloy ingots on an ingot cast (and the ingots melt back). Every input metal melts, including Fluix, Bedrockium, Terrasteel, Manasteel, Gravitite, Mithril, Pyrium, Dawnstone and Fluxite (Allthemodium and Vibranium melt into Allthemodium's own fluids). With JEI installed, a "Gear Forge: Crossroads Alloys" page shows every recipe.
 
-Each alloy sits at the stronger metal's tier with stats 5% above it (always below the top Allthemodium alloy), and carries both metals' signature traits.
+Each alloy sits at its strongest metal's tier and stage. Every stat is the best of its metals' plus 5% (two metals), 8% (three) or 10% (four), but never more than 5% past the top of that tier on the ladder, so an alloy doesn't skip a tier; endgame alloys stay under the top Allthemodium alloy. It carries its metals' signature traits.
 
 | Alloy | Made from | Catalyst |
 |---|---|---|
@@ -162,8 +162,14 @@ Each alloy sits at the stronger metal's tier with stats 5% above it (always belo
 | Sunforged Pyrium | Embers Dawnstone + Iron's Spells Pyrium | Magma Cream |
 | Manaforged Draconium | Botania Manasteel + Draconic Evolution Draconium | Ender Pearl |
 | Overcharged Allthemodium | Allthemodium + Oritech Fluxite | Echo Shard |
+| Ironclad Composite | Twilight Forest Wrought Iron + Just Dire Things Ferricore + Refined Storage Quartz Enriched Iron | Copper Ingot |
+| Wraithbound Iesnium | Occultism Iesnium + Malum Malignant Pewter + Ender IO Soularium | Soul Soil |
+| Dreamstar Zeiton | Astral Sorcery Starmetal + Void Inspire Dream Metal + Time Vortex Zeiton | Amethyst Shard |
+| Resonant Conductium | Powah Energized Steel + Oritech Fluxite + Ender IO Vibrant Alloy + AE2 Fluix | Block of Redstone |
+| Endbound Alloy | End Gobber + Ender IO End Steel + Cataclysm Enderite | Popped Chorus Fruit |
+| Sovereign Alloy | Mystical Agradditions Insanium + Awakened Draconium + Vibranium | Nether Star |
 
-The ingots are the vanilla iron ingot recolored for each alloy, with a detail layer on top that shows its metals and catalyst (soul wisps, a conduit channel, stars and fluix, an amethyst rune, frost and icicles, void cracks, draconium veins, a glowing seam, lava cracks and embers, a lightning bolt, an eclipse, ancient-metal bands, terrasteel vines, gravitite motes, a pyrium sun, a mana stream, a fluxite arc). The mod ships no copy of the vanilla texture; the model points at the game's own.
+Each ingot is painted in the ingot shape with its own metal shading (a bright front ridge, darker sides). Its metals are folded together in soft bands, like pattern-welded steel, with the main metal strongest, and a detail on top shows its mods and catalyst (soul wisps, a conduit channel, stars and fluix, an amethyst rune, frost and icicles, void cracks, draconium veins, a glowing seam, lava cracks and embers, a lightning bolt, an eclipse, ancient-metal bands, terrasteel vines, gravitite motes, a pyrium sun, a mana stream, a fluxite arc, a riveted copper strap, a wraith, a clock face, circuit traces, an end-portal window, a three-gem crown). The mod ships no copy of the vanilla texture.
 
 Mod-made metal rods (Allthemodium, Gobber, Immersive Mechanical and others) also stand in for a rod part.
 
@@ -245,7 +251,7 @@ Molten alloy sits in the Foundry like any other metal, so you can tap it onto a 
 
 The line above your inventory always says what's missing.
 
-With **Silent Gear Metalworks** installed, its crafting-table recipes for parts made from alloy items are turned off, so alloy parts are cast from molten alloy. The seventeen Crossroads alloys (and Bedrockium) are castable metals too: their molten forms fill ingot casts and every part cast.
+With **Silent Gear Metalworks** installed, its crafting-table recipes for parts made from alloy items are turned off, so alloy parts are cast from molten alloy. The twenty-three Crossroads alloys (and Bedrockium) are castable metals too: their molten forms fill ingot casts and every part cast.
 
 `/silentcrossroads check_casting` (operators) asks Productive Metalworks' own casting lookup whether each Crossroads alloy casts into an ingot and into part casts, whether molten iron fills every add-on part cast, and whether each of those casts can be made, and lists anything that doesn't work.
 

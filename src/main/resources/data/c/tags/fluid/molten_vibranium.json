@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "allthemodium:molten_vibranium",
+      "required": false
+    }
+  ]
+}

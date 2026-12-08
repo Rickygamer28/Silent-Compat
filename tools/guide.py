@@ -35,7 +35,7 @@ def text(*pages):
 
 CATEGORIES = {
     "basics": ("Getting Started", "What Silent Crossroads adds to Silent Gear.", "minecraft:iron_ingot", 0, None),
-    "alloys": ("Crossroads Alloys", "Metals made from two mods at once.", "minecraft:gold_ingot", 1, None),
+    "alloys": ("Crossroads Alloys", "Metals made from two to four mods at once.", "minecraft:gold_ingot", 1, None),
     "gear_forge": ("The Gear Forge", "Mixing molten metals into alloys, with Productive Metalworks.",
                    "minecraft:blast_furnace", 2, "mod:productivemetalworks"),
     "addons": ("Add-on Gear", "Casts and fixes for other Silent Gear add-ons.", "minecraft:trident", 3, None),
@@ -69,10 +69,11 @@ def entries():
             "$(l)/silentcrossroads check_casting$() (operators) asks Productive Metalworks' casting table, for every "
             "Crossroads alloy and every add-on cast, whether casting works, and lists anything that doesn't.")),
         "alloys/overview": ("Crossroads Alloys", "minecraft:gold_ingot", None, text(
-            "Seventeen alloys made from two mods' metals. An alloy only exists when both of its mods are installed. "
-            "It sits at the stronger metal's tier, slightly above it, and carries both metals' signature traits.",
-            "$(l)Without Productive Metalworks:$() craft 2 of each metal and a catalyst into 2 ingots.$(br2)"
-            "$(l)With it:$() melt both metals in the Foundry, put equal amounts into the Gear Forge basin and press "
+            "Twenty-three alloys made from two to four mods' metals. An alloy only exists when all of its mods are "
+            "installed. It sits at its strongest metal's tier, a step above it (a bigger step from three or four "
+            "metals), and carries its metals' signature traits.",
+            "$(l)Without Productive Metalworks:$() craft 2 of each metal and a catalyst into one ingot per metal.$(br2)"
+            "$(l)With it:$() melt its metals in the Foundry, put equal amounts of each into the Gear Forge basin and press "
             "Mix, then cast the molten alloy into ingots or straight into parts.",
             *alloy_pages)),
         "gear_forge/building": ("Building the Gear Forge", "silentcrossroads:gear_forge_controller", "mod:productivemetalworks", [
@@ -91,7 +92,8 @@ def entries():
             "pour an ingot's worth into the basin (shift: as much as fits), $(l)-$() to pour one back.",
             "Press $(l)Mix$(). The metals become $(l)molten alloy$() and go back into the Foundry: 2 iron and 1 copper "
             "make 3 ingots of Iron-Copper Alloy. The mix is stored on the fluid, so different alloys stay apart.$(br2)"
-            "Two Crossroads alloy metals in equal amounts make that Crossroads alloy instead.")),
+            "A Crossroads alloy's metals (two to four), in equal amounts and nothing else, make that Crossroads alloy "
+            "instead: two metal ingots for each alloy ingot.")),
         "gear_forge/casting": ("Casting Molten Alloy", "minecraft:anvil", "mod:productivemetalworks", text(
             "Tap molten alloy onto a casting table like any metal: an $(l)ingot cast$() makes an alloy ingot, a "
             "$(l)part cast$() from Silent Gear Metalworks makes that part, and a $(l)Silent Gear blueprint$() used as "
@@ -172,7 +174,7 @@ def advancements():
     advancement("root", None, "minecraft:iron_ingot", "Silent Crossroads",
                 "Silent Gear materials from the mods in your pack", {"tick": {"trigger": "minecraft:tick"}})
     advancement("first_alloy", "root", "minecraft:gold_ingot", "Where Two Roads Meet",
-                "Get a Crossroads alloy ingot, made from two mods' metals", {"alloy": has(f"#{NS}:alloy_ingots")})
+                "Get a Crossroads alloy ingot, made from several mods' metals", {"alloy": has(f"#{NS}:alloy_ingots")})
     advancement("gear_forge", "root", f"{NS}:gear_forge_controller", "Forged Together",
                 "Get a Gear Forge Controller, to mix molten metals into alloys",
                 {"controller": has(f"{NS}:gear_forge_controller")}, conditions=loaded(PMW))

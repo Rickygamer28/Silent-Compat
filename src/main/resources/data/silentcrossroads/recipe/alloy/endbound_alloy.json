@@ -1,0 +1,52 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/gobber_end"
+    },
+    {
+      "tag": "c:ingots/gobber_end"
+    },
+    {
+      "tag": "c:ingots/end_steel"
+    },
+    {
+      "tag": "c:ingots/end_steel"
+    },
+    {
+      "tag": "c:ingots/enderite"
+    },
+    {
+      "tag": "c:ingots/enderite"
+    },
+    {
+      "item": "minecraft:popped_chorus_fruit"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "gobber2",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "modid": "enderio",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "modid": "cataclysm",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "modid": "productivemetalworks",
+        "type": "neoforge:mod_loaded"
+      }
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "silentcrossroads:endbound_alloy_ingot"
+  },
+  "type": "minecraft:crafting_shapeless"
+}
