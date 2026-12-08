@@ -44,7 +44,18 @@ public final class CastingCheck {
         dispatcher.register(Commands.literal(SilentCrossroads.MOD_ID)
                 .then(Commands.literal("check_casting").requires(s -> s.hasPermission(2)).executes(ctx -> {
                     CommandSourceStack source = ctx.getSource();
-                    run(source.getLevel(), line -> source.sendSystemMessage(Component.literal(line)));
+                    Consumer<String> out = line -> source.sendSystemMessage(Component.literal(line));
+                    try {
+                        run(source.getLevel(), out);
+                    } catch (Throwable t) {
+                        SilentCrossroads.LOGGER.error("Casting check failed", t);
+                        out.accept("Casting check failed: " + t);
+                        for (StackTraceElement e : t.getStackTrace()) {
+                            if (e.getClassName().contains("silentcrossroads") || e.getClassName().contains("metalworks")) {
+                                out.accept("  at " + e);
+                            }
+                        }
+                    }
                     return 1;
                 })));
     }
@@ -113,7 +124,7 @@ public final class CastingCheck {
             if (recipe != null) return recipe.value().getResultItem(level, stack);
             ItemCastingRecipe compat = RecipeHelper.getCompatRecipe(level, cast, stack, true);
             return compat != null ? compat.getResultItem(level, stack) : ItemStack.EMPTY;
-        } catch (RuntimeException e) {
+        } catch (Exception | LinkageError e) {
             SilentCrossroads.LOGGER.warn("Casting check: lookup failed for {} with {}", cast, fluid, e);
             return ItemStack.EMPTY;
         }
