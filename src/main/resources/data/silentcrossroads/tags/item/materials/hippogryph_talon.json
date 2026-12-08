@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:hippogryph_talon",
+      "required": false
+    }
+  ]
+}

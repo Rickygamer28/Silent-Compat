@@ -1,0 +1,53 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "endgame"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/emperor_scorpion_stinger"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF2D3244",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.emperor_scorpion_stinger"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:tip": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 2.0
+      },
+      "durability": {
+        "operation": "ADD",
+        "value": 330.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:venom"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:venomous"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:grievous_wounds"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

@@ -759,6 +759,14 @@ import group5  # noqa: E402
 
 group5.add(MATERIALS, FLUIDS, GEM_TAGS, CAST_RESULTS, m)
 
+import compat_018  # noqa: E402
+
+_mats, _tags, _top = compat_018.metals(m)
+assert not set(_mats) & set(MATERIALS), set(_mats) & set(MATERIALS)
+MATERIALS.update(_mats)
+GEM_TAGS.update(_tags)
+TOP.update(_top)
+
 # Crossroads alloy parents that had no molten form, so the Gear Forge can mix every alloy
 FLUIDS["bedrockium"] = ("excessive_utilities", "Molten Bedrockium", 0xFF4A4A4A, 4, 3000,
                         {"ingot": "#c:ingots/bedrockium"}, {"ingots/bedrockium": "excessive_utilities:bedrockium_ingot"})

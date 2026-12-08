@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "deeperdarker:heart_of_the_deep",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "gem",
+      "advanced"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/diamond_heart"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF6AC8D0",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.diamond_heart"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:coating": {
+      "armor_durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.2
+      },
+      "armor_toughness": {
+        "operation": "ADD",
+        "value": 2.0
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 15.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:hard"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:bastion"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:onyx_guard"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

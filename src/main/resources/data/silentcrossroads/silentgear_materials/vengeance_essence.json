@@ -1,0 +1,48 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "advanced"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/vengeance_essence"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF834877",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.vengeance_essence"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:tip": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 1.5
+      },
+      "durability": {
+        "operation": "ADD",
+        "value": 120.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:vengeance_bane"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:wicked"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

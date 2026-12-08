@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "voidinspire:void_core",
+      "required": false
+    }
+  ]
+}

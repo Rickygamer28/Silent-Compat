@@ -1,0 +1,71 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "endgame"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/ice_dragon_heart"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF365676",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.ice_dragon_heart"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:coating": {
+      "armor_durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.5
+      },
+      "armor_toughness": {
+        "operation": "ADD",
+        "value": 6.0
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 40.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:frostproof"
+        },
+        {
+          "conditions": [],
+          "level": 4,
+          "trait": "silentgear:chilled"
+        },
+        {
+          "conditions": [],
+          "level": 4,
+          "trait": "silentgear:mighty"
+        }
+      ]
+    },
+    "silentgear:setting": {
+      "traits": [
+        {
+          "conditions": [],
+          "level": 4,
+          "trait": "silentgear:mighty"
+        },
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:steadfast"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

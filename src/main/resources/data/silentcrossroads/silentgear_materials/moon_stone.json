@@ -1,0 +1,57 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "gem",
+      "advanced"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/moon_stone"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF9E92AF",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.moon_stone"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:setting": {
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:lunar"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:moonlit"
+        }
+      ]
+    },
+    "silentgear:tip": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 1.5
+      },
+      "durability": {
+        "operation": "ADD",
+        "value": 120.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:lunar_fury"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

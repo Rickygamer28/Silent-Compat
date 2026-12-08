@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "wyrmroost:drake_backplate",
+      "required": false
+    }
+  ]
+}

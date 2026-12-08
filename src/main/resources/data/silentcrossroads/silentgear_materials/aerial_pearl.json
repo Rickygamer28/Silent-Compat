@@ -1,0 +1,40 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "gem",
+      "advanced"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/aerial_pearl"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF8A9A88",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.aerial_pearl"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:setting": {
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:sky_walker"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentcrossroads:aer_cap"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

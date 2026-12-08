@@ -34,9 +34,9 @@
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
-      "durability": 1563.0,
+      "durability": 1586.0,
       "enchantment_value": 26.0,
-      "harvest_speed": 11.0,
+      "harvest_speed": 12.5,
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_diamond_tool",
         "level_hint": "3",
@@ -84,11 +84,11 @@
       },
       "durability": {
         "operation": "ADD",
-        "value": 234.0
+        "value": 238.0
       },
       "harvest_speed": {
         "operation": "ADD",
-        "value": 1.6
+        "value": 1.9
       },
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_diamond_tool",

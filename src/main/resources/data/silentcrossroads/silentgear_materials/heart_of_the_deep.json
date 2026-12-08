@@ -1,0 +1,71 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "endgame"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/heart_of_the_deep"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF2A4C51",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.heart_of_the_deep"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:coating": {
+      "armor_durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.3
+      },
+      "armor_toughness": {
+        "operation": "ADD",
+        "value": 4.0
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 25.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:wardens_resolve"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:sculk_silence"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:bastion"
+        }
+      ]
+    },
+    "silentgear:setting": {
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:echo_sense"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:wardens_resolve"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

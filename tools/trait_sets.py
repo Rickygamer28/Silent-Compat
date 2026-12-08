@@ -474,6 +474,16 @@ t("awakened_red_matter", main=["sc:set_draconic", "mighty", "magnetic", "renew",
 # Draconic Evolution and Draconic Additions materials don't get it: their tools run on energy, so their energy traits
 # (Energy Core, Shield Capacitor; Chaos Heart also gets Energy Core) stand in for durability instead.
 
+# 0.18: materials from the supported-mod check (tools/compat_018.py)
+import compat_018  # noqa: E402
+
+for _mid, _stage, _parts in compat_018.sets():
+    t(_mid, stage=_stage, **_parts)
+for _mid, _stage, _parts in compat_018.MAIN_SETS:
+    t(_mid, stage=_stage, **_parts) if _stage else t(_mid, **_parts)
+for _mid, _name, _color, _tier, _base in compat_018.EMPOWERED:
+    t(_mid, **S[_base])
+
 # Signature traits that are strong per level: capped below their stage level.
 # Dodge stacks on all four armor pieces, so 2 levels already give a 20% (Foresight) or 16% (Void Rift) chance.
 SIGNATURE_CAP = {"foresight": 2, "void_rift": 2}

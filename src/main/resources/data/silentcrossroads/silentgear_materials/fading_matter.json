@@ -1,0 +1,177 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "metal",
+      "endgame"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/fading_matter"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF5D5D5D",
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.fading_matter"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:coating": {
+      "armor_durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.7
+      },
+      "armor_toughness": {
+        "operation": "ADD",
+        "value": 8.8
+      },
+      "attack_damage": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.56
+      },
+      "durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.7
+      },
+      "enchantment_value": {
+        "operation": "ADD",
+        "value": 5.0
+      },
+      "harvest_speed": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.28
+      },
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "c:incorrect_for_allthemodiumalloy_tool",
+        "level_hint": "8",
+        "name": "allthemodium_alloy"
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:unbreakable"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:mighty"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:hard"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:malleable"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:emc_condensing"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:renew"
+        }
+      ]
+    },
+    "silentgear:main": {
+      "armor": 31.0,
+      "armor/boots": 5.0,
+      "armor/chestplate": 11.0,
+      "armor/helmet": 6.0,
+      "armor/leggings": 9.0,
+      "armor_durability": 152.0,
+      "armor_toughness": 17.5,
+      "attack_damage": 13.8,
+      "attack_speed": 0.0,
+      "charging_value": 0.8,
+      "draw_speed": 0.0,
+      "durability": 8500.0,
+      "enchantment_value": 30.0,
+      "harvest_speed": 25.5,
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "c:incorrect_for_allthemodiumalloy_tool",
+        "level_hint": "8",
+        "name": "allthemodium_alloy"
+      },
+      "magic_armor": 12.0,
+      "magic_damage": 8.3,
+      "projectile_accuracy": 1.0,
+      "projectile_speed": 1.0,
+      "ranged_damage": 5.6,
+      "rarity": 100.0,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentcrossroads:unbreakable"
+        },
+        {
+          "conditions": [],
+          "level": 4,
+          "trait": "silentgear:mighty"
+        },
+        {
+          "conditions": [],
+          "level": 4,
+          "trait": "silentgear:hard"
+        },
+        {
+          "conditions": [],
+          "level": 4,
+          "trait": "silentgear:malleable"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:emc_condensing"
+        },
+        {
+          "conditions": [],
+          "level": 4,
+          "trait": "silentgear:renew"
+        }
+      ]
+    },
+    "silentgear:rod": {
+      "durability": {
+        "operation": "MULTIPLY_TOTAL",
+        "value": 0.2
+      }
+    },
+    "silentgear:tip": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 3.5
+      },
+      "durability": {
+        "operation": "ADD",
+        "value": 1275.0
+      },
+      "harvest_speed": {
+        "operation": "ADD",
+        "value": 3.8
+      },
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "c:incorrect_for_allthemodiumalloy_tool",
+        "level_hint": "8",
+        "name": "allthemodium_alloy"
+      },
+      "rarity": {
+        "operation": "ADD",
+        "value": 25.0
+      }
+    }
+  },
+  "type": "silentgear:simple"
+}

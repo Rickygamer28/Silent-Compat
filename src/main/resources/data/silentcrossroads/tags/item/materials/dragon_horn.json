@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:dragon_horn",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragon_horn_fire",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragon_horn_ice",
+      "required": false
+    }
+  ]
+}

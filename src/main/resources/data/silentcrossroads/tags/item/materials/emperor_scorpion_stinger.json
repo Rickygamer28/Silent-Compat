@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "antarchy:emperor_scorpion_stinger",
+      "required": false
+    }
+  ]
+}

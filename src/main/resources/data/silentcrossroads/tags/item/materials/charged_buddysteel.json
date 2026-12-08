@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "buddycards:charged_buddysteel_ingot",
+      "required": false
+    }
+  ]
+}

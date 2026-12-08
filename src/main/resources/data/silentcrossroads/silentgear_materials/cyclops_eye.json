@@ -1,0 +1,62 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "endgame"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/cyclops_eye"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF803D41",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.cyclops_eye"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:setting": {
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:farsight"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:lucid"
+        }
+      ]
+    },
+    "silentgear:tip": {
+      "attack_damage": {
+        "operation": "ADD",
+        "value": 2.0
+      },
+      "durability": {
+        "operation": "ADD",
+        "value": 330.0
+      },
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:dread"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:sharp"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

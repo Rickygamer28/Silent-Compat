@@ -449,6 +449,15 @@ PARTS = {
                     ("abjuration", 0xFFE8A0D8), ("conjuration", 0xFF5AD8E8), ("manipulation", 0xFFE8A03A))},
 }
 
+# 0.18: materials found in a check of every supported mod (tools/compat_018.py)
+import compat_018  # noqa: E402
+
+_new = compat_018.parts(tip, coating, setting, binding, cord, grip, lining, fletching)
+assert not set(_new) & set(PARTS), set(_new) & set(PARTS)
+_ported = set(__import__("re").findall(r'^\s*"([a-z0-9_]+)": \("', open(os.path.join(os.path.dirname(__file__), "port_materials.py")).read(), __import__("re").M))
+assert not set(_new) & _ported, set(_new) & _ported
+PARTS.update(_new)
+
 
 def main():
     lang_path = os.path.join(ROOT, f"assets/{NS}/lang/en_us.json")

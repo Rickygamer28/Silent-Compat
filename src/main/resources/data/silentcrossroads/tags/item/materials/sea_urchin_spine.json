@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "hybrid_aquatic:sea_urchin_spine",
+      "required": false
+    }
+  ]
+}

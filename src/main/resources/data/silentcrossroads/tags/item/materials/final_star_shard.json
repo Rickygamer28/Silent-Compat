@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "projectexpansion:final_star_shard",
+      "required": false
+    }
+  ]
+}

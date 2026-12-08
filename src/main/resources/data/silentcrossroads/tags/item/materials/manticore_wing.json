@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "antarchy:manticore_wing",
+      "required": false
+    },
+    {
+      "id": "antarchy:manticore_wings",
+      "required": false
+    }
+  ]
+}

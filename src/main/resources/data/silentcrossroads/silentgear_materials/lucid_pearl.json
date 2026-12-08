@@ -1,0 +1,40 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "gem",
+      "endgame"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/lucid_pearl"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF9C2D31",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.lucid_pearl"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:setting": {
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentcrossroads:lucid"
+        },
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:lucky"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "thaumictwilight:twilight_heart",
+      "required": false
+    },
+    {
+      "id": "thaumictwilight:greater_twilight_heart",
+      "required": false
+    }
+  ]
+}

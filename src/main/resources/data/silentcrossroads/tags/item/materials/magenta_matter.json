@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "projectexpansion:magenta_matter",
+      "required": false
+    }
+  ]
+}

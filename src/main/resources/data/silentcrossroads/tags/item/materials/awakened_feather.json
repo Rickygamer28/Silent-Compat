@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "occultism:awakened_feather",
+      "required": false
+    }
+  ]
+}

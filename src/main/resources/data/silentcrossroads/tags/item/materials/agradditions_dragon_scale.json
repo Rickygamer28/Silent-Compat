@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mysticalagradditions:dragon_scale",
+      "required": false
+    }
+  ]
+}

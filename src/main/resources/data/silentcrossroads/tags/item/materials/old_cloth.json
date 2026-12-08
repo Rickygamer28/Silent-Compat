@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "companions:old_cloth",
+      "required": false
+    }
+  ]
+}

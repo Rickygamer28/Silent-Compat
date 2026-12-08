@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "buddycards:true_perfect_buddysteel_ingot",
+      "required": false
+    }
+  ]
+}

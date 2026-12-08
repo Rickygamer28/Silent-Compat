@@ -1,0 +1,30 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "organic",
+      "endgame"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "tag": "silentcrossroads:materials/whole_tarantula_hawk_wing"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FFB14A30",
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.silentcrossroads.whole_tarantula_hawk_wing"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:fletching": {
+      "projectile_accuracy": 1.2,
+      "projectile_speed": 1.2
+    }
+  },
+  "type": "silentgear:simple"
+}

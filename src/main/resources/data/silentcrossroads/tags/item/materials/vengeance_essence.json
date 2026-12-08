@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "evilcraft:vengeance_essence",
+      "required": false
+    },
+    {
+      "id": "evilcraft:vengeance_essence_materialized",
+      "required": false
+    }
+  ]
+}

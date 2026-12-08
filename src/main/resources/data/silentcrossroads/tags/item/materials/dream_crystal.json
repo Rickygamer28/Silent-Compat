@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "voidinspire:dream_crystal",
+      "required": false
+    }
+  ]
+}

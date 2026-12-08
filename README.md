@@ -16,6 +16,39 @@ Silent Crossroads adds Silent Gear materials for items from other mods. Each one
 | Mowzie's Mobs | Naga Fang, Ice Crystal (tip), Luminous Jelly (binding), Elokosa Paw (tip), Bluff Rod (handle) |
 | Dragons of Berk | Deathgripper Venom (tip) |
 | Supplementaries | Flax (binding and bow string) |
+
+### 0.18: everything else the supported mods had
+
+A check of every supported mod for items that make sense as materials added these (all balanced to the middle of their stage):
+
+| Mod | Materials |
+|---|---|
+| ProjectExpansion | Magenta, Pink, Purple, Violet, Blue, Cyan, Green, Lime, Yellow, Orange, White and Fading Matter (metals continuing ProjectE's ladder above Red Matter, Unbreakable), Final Star Shard (coating, setting) |
+| Actually Additions | the six Empowered Crystals, a tier above the plain crystals |
+| Botania | Mana Pearl, Red String, Spellbinding Cloth |
+| Forbidden Arcanus | Arcanus Dark Matter (gem), Enchanted Soul, Xpetrified Orb |
+| EvilCraft | Dark Power Gem, Hardened Blood Shard, Corrupted Tear, Vengeance Essence, Poison Sac |
+| Thaumaturge Tinkers / Thaumic Twilight | Ichorium (metal), Ichor, Celestial Pearl; Twilight Crystal, Crepusculum Shard |
+| Void Inspire | Dream Crystal, Inspired Void Core, Crimson Eye |
+| Occultism | Awakened Feather (fletching) |
+| Pastel | Dragon Talon, Mermaid's Gem, Shimmerstone, Storm Stone, Star Fragment, Resonance Shard |
+| AE2 | Quartz Fiber, Fluix Pearl |
+| Draconic Evolution | Dragon Heart |
+| Excessive Utilities | Moon Stone, Sun Crystal |
+| Powah | Aerial Pearl |
+| Buddycards | Charged Buddysteel, True Perfect Buddysteel |
+| Ice and Fire | Dragon Horn, Fire, Ice and Lightning Dragon Hearts, Hydra Heart, Troll Tusk, Hippogryph Talon, Cyclops Eye, Pixie Wings |
+| Alex's Mobs | Bison Fur Strand, Spiked Turtle Shell, Whole Tarantula Hawk Wing, Void Worm Eye, Soul Heart |
+| Antarchy | Blood Crystal Shard, Tiger's Eye, Lucid Pearl, Primordial Scute, Typhonite Spike, Emperor Scorpion Stinger, Manticore Wing |
+| Allthemodium | Piglich Heart |
+| Deeper and Darker | Heart of the Deep |
+| Wyrmroost | Drake Backplate, Dragon Soul Crystal |
+| The Undergarden | Brute Tusk |
+| Mystical Agradditions | Dragon Scale, Withering Soul |
+| Hybrid Aquatic | Black Pearl, Sea Urchin Spine |
+| Critters and Companions / Companions | Dragonfly Wing, Pearl; Crystallized Blood, Old Cloth |
+| Quark | Heart of Diamond, Soul Bead |
+| Apotheosis | Godforged Pearl |
 | Flux Networks / Solar Flux Reborn | Flux Dust (tip), Photovoltaic Cell (tip and coating, with Solar Cell energy that recharges in sunlight) |
 | Vanilla | Chains, Ender Pearl, Nether Star, Echo Shard, Heart of the Sea, Nautilus Shell and more |
 
