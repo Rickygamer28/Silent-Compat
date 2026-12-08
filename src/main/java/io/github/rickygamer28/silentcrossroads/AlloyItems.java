@@ -51,6 +51,11 @@ public final class AlloyItems {
         }
     }
 
+    /** The alloy ingot items that are registered (both of their mods are installed). */
+    public static List<DeferredItem<Item>> ingots() {
+        return REGISTERED;
+    }
+
     /** The alloys whose mods are all installed. */
     public static List<Recipe> recipes() {
         return RECIPES;

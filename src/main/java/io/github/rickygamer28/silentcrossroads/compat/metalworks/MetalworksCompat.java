@@ -44,7 +44,6 @@ public final class MetalworksCompat {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(SilentCrossroads.MOD_ID);
     private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, SilentCrossroads.MOD_ID);
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, SilentCrossroads.MOD_ID);
-    private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, SilentCrossroads.MOD_ID);
     private static final DeferredRegister<FluidType> FLUID_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, SilentCrossroads.MOD_ID);
     private static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, SilentCrossroads.MOD_ID);
     private static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister.createDataComponents(SilentCrossroads.MOD_ID);
@@ -86,16 +85,17 @@ public final class MetalworksCompat {
     public static final DeferredHolder<MenuType<?>, MenuType<GearForgeMenu>> GEAR_FORGE_MENU = MENUS.register("gear_forge",
             () -> IMenuTypeExtension.create(GearForgeMenu::fromNetwork));
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.silentcrossroads"))
-            .icon(() -> new ItemStack(GEAR_FORGE_CONTROLLER_ITEM.get()))
-            .displayItems((params, output) -> {
-                output.accept(GEAR_FORGE_CONTROLLER_ITEM.get());
-                output.accept(GEAR_FORGE_BRICKS_ITEM.get());
-                output.accept(GEAR_FORGE_LINK_ITEM.get());
-                for (var cast : CastItems.casts()) output.accept(cast.get());
-            })
-            .build());
+    /** The Gear Forge blocks and the casts, for the Silent Crossroads creative tab. */
+    public static void addCreativeItems(CreativeModeTab.Output output) {
+        output.accept(GEAR_FORGE_CONTROLLER_ITEM.get());
+        output.accept(GEAR_FORGE_BRICKS_ITEM.get());
+        output.accept(GEAR_FORGE_LINK_ITEM.get());
+        for (var cast : CastItems.casts()) output.accept(cast.get());
+    }
+
+    public static ItemStack icon() {
+        return new ItemStack(GEAR_FORGE_CONTROLLER_ITEM.get());
+    }
 
     private MetalworksCompat() {}
 
@@ -105,7 +105,6 @@ public final class MetalworksCompat {
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         MENUS.register(modBus);
-        TABS.register(modBus);
         FLUID_TYPES.register(modBus);
         FLUIDS.register(modBus);
         COMPONENTS.register(modBus);
