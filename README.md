@@ -13,6 +13,9 @@ Silent Crossroads adds Silent Gear materials for items from other mods. Each one
 | Ars Nouveau | Source Gem, Magebloom Fiber |
 | L_Ender's Cataclysm | Ignitium, Witherite, Monstrous Horn |
 | Create | Andesite Alloy |
+| Mowzie's Mobs | Naga Fang, Ice Crystal (tip), Luminous Jelly (binding), Elokosa Paw (tip), Bluff Rod (handle) |
+| Dragons of Berk | Deathgripper Venom (tip) |
+| Flux Networks / Solar Flux Reborn | Flux Dust (tip), Photovoltaic Cell (tip and coating, with Solar Cell energy that recharges in sunlight) |
 | Vanilla | Chains, Ender Pearl, Nether Star, Echo Shard, Heart of the Sea, Nautilus Shell and more |
 
 ### More metals
@@ -40,6 +43,7 @@ Silent Crossroads adds Silent Gear materials for items from other mods. Each one
 | Botania (Revived) | Manasteel, Elementium, Terrasteel, Gaia Spirit Ingot, Mana Diamond, Dragonstone |
 | Embers / Iron's Spells | Dawnstone, Dwarven Mithril; Arcane Ingot, Mithril, Pyrium |
 | Oritech / Industrial Foregoing | Energite, Fluxite, Adamant, Duratium, Prometheum; Pink Slime |
+| Dragons of Berk / Randomium | Gronckle Iron, Belzium; Randomium (gem, with Chaos Strike) |
 
 Their stats sit on one ladder built around Silent Gear's own metals (`LADDER` in `tools/add_metals.py`): iron tier 250 to 650 durability, diamond tier 900 to 1800, netherite tier 2000 to 3700 (tyrian steel is 3652), then Allthemodium 4200, Vibranium 5200, Unobtainium 6500 and the Allthemodium alloys up to 8000. Inside a tier, materials keep their order from weakest to strongest. Netherite-tier and higher materials can also coat other gear. Made with `tools/add_metals.py` and `tools/group5.py`.
 
@@ -176,9 +180,15 @@ Make a cast by pouring 360 mB of molten steel over the part on a casting table (
 
 ### Other Silent Gear add-ons
 
-- **ReverieGear:** its weapons and armor are built on Silent Gear's own gear types, so every Silent Crossroads material and trait works on them. Its Mode Pickaxe and Wide Excavator break a whole tunnel or plane per swing; each swing now takes a share of the time the extra blocks would take (`area_tool_time_factor`, 0.2 by default: five times as efficient as mining them one by one). Sneak to mine one block at full speed.
+- **ReverieGear:** its weapons and armor are built on Silent Gear's own gear types, so every Silent Crossroads material and trait works on them. The **Lunge Spear** now does what it promises: hold use to charge, release to dash forward and strike everything in front (`lunge_spear`, `lunge_damage_multiplier`). The **Gale Spinner**'s whirl hits harder and every hit lands instead of being lost to the target's hurt cooldown (`gale_spinner_damage_multiplier`, 2.5 by default). Both are off when Reverie Gear Fixes is installed. Its Mode Pickaxe and Wide Excavator break a whole tunnel or plane per swing; each swing now takes a share of the time the extra blocks would take (`area_tool_time_factor`, 0.2 by default: five times as efficient as mining them one by one). Sneak to mine one block at full speed.
 - **Dragons SGear Compat** and **TheAlest's SilentGear Addons** add materials for some of the same items Silent Crossroads covers (Ice and Fire dragon bone and scales; Iron's Spells frozen bone and arcane essence). When they're installed, their versions of those materials are switched off so each item has one material; Silent Gear logs that it skipped those files. Their other materials are untouched.
-- **Material book:** materials whose items don't exist in your pack (their mod isn't installed) are left out of Silent Gear's material book (`hide_unavailable_materials`).
+- **Material book and Silent Gear Catalog:** materials whose items don't exist in your pack (their mod isn't installed) are left out of both (`hide_unavailable_materials`).
+
+### Guide and advancements
+
+With **Patchouli** installed, craft a book with an iron ingot to get the **Silent Crossroads Guide** (it's also in the creative tab). It covers the materials, energy traits, settings, the Crossroads alloys, building and using the Gear Forge, and the add-on casts and weapons; pages for mods you don't have stay hidden. A Silent Crossroads advancement tab tracks your first alloy ingot, your Gear Forge controller and your first add-on cast.
+
+Planned ideas for later versions are in [ROADMAP.md](ROADMAP.md).
 
 ## Building the mod
 
