@@ -140,10 +140,10 @@ def main():
             "neoforge:conditions": conditions, "type": "minecraft:crafting_shapeless", "category": "misc",
             "ingredients": [ing for ing in ings for _ in range(2)] + [{"item": alloy.catalyst}],
             "result": {"id": item, "count": len(parents)}})
-        # the vanilla iron ingot, tinted in game (AlloyItems), with the alloy's themed details on top
+        # one layer: the alloy's texture, which the game builds from its metals' own textures at load time
+        # (AlloyFusionSource); the PNG alloy_art.py writes is the fallback
         write(f"assets/{NS}/models/item/{alloy.id}_ingot.json",
-              {"parent": "minecraft:item/generated",
-               "textures": {"layer0": "minecraft:item/iron_ingot", "layer1": f"{NS}:item/alloy/{alloy.id}"}})
+              {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/alloy/{alloy.id}"}})
         old = os.path.join(ROOT, f"assets/{NS}/textures/item/{alloy.id}_ingot.png")
         if os.path.exists(old):
             os.remove(old)
@@ -162,6 +162,11 @@ def main():
                         "inputs": [molten_of(ing) for ing in ings], "output": f"{NS}:molten_{alloy.id}",
                         "tint": alloy_art.tint(alloy.id)})
     alloy_art.write_all(NS)
+    from alloy_palettes import FUSION_DETAILS, NON_INGOT, TEXTURES
+    write(f"assets/{NS}/alloy_fusion.json", {"alloys": [
+        {"id": a.id, "parents": [{"texture": TEXTURES[p], "ingot": p not in NON_INGOT, "detail": FUSION_DETAILS.get(p)}
+                                 for p in a.parents]} for a in ALLOYS]})
+    write(f"assets/minecraft/atlases/blocks.json", {"sources": [{"type": f"{NS}:alloy_fusion"}]})
     write(f"assets/{NS}/lang/en_us.json", lang)
     write(f"assets/{NS}/alloys.json", listing)
     # the same list compiled in, so registering the ingots never depends on reading a resource at startup

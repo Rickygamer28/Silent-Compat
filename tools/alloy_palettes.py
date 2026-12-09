@@ -66,3 +66,54 @@ DETAIL_COLORS = {
     "ignitium": {"A": "FC9600", "B": "FFF847", "H": "FFFF84"},
     "starmetal": {"S": "CDD1F2", "T": "3299FF"},
 }
+
+# ---- runtime fusion (AlloyFusionSource.java): built in game from the parents' own textures ----
+
+# Where each parent's item texture is (read from the installed mod at load time; nothing is copied into this mod).
+TEXTURES = {
+    "allthemodium": "allthemodium:item/allthemodium_ingot", "ancient_metal": "cataclysm:item/ancient_metal_ingot",
+    "awakened_draconium": "draconicevolution:item/components/awakened_draconium_ingot",
+    "bedrockium": "excessive_utilities:item/bedrockium_ingot", "cursium": "cataclysm:item/cursium_ingot",
+    "dark_matter": "projecte:item/matter/dark", "dark_steel": "enderio:item/dark_steel_ingot",
+    "dawnstone": "embers:item/ingot_dawnstone", "deorum": "forbidden_arcanus:item/deorum_ingot",
+    "draconium": "draconicevolution:item/components/draconium_ingot",
+    "dragonsteel_ice": "iceandfire:item/dragonsteel_ice_ingot",
+    "dragonsteel_lightning": "iceandfire:item/dragonsteel_lightning_ingot",
+    "dream_metal": "voidinspire:item/dream_ingot", "eclipse_alloy": "justdirethings:item/eclipsealloy_ingot",
+    "end_steel": "enderio:item/end_steel_ingot", "enderite": "cataclysm:item/enderite_ingot",
+    "energized_steel": "powah:item/steel_energized", "ferricore": "justdirethings:item/ferricore_ingot",
+    "fiery_ingot": "twilightforest:item/fiery_ingot", "fluix": "ae2:item/fluix_crystal", "fluxite": "oritech:item/fluxite",
+    "gobber_end": "gobber2:item/gobber2_ingot_end", "gravitite": "aether:block/construction/enchanted_gravitite",
+    "hallowed_gold": "malum:item/hallowed_gold_ingot", "iesnium": "occultism:item/iesnium_ingot",
+    "ignitium": "cataclysm:item/ignitium_ingot", "insanium": "mysticalagradditions:item/insanium_ingot",
+    "knightly_ingot": "twilightforest:item/knightmetal_ingot", "malignant_pewter": "malum:item/malignant_pewter_ingot",
+    "manasteel": "botania:item/manasteel_ingot", "mithril": "irons_spellbooks:item/mithril_ingot",
+    "pyrium": "irons_spellbooks:item/pyrium_ingot", "quartz_enriched_iron": "refinedstorage:item/quartz_enriched_iron",
+    "red_matter": "projecte:item/matter/red", "soul_stained_steel": "malum:item/soul_stained_steel_ingot",
+    "soularium": "enderio:item/soularium_ingot", "starmetal": "astralsorcery:item/starmetal_ingot",
+    "terrasteel": "botania:item/terrasteel_ingot", "thaumium": "thaumaturge:item/ingot_thaumium",
+    "vibranium": "allthemodium:item/vibranium_ingot", "vibrant_alloy": "enderio:item/vibrant_alloy_ingot",
+    "void_metal": "thaumaturge:item/ingot_void", "wrought_iron": "twilightforest:item/wrought_iron_bar",
+    "zeiton": "timevortex:item/zeiton_ingot",
+}
+
+# Parents whose item isn't an ingot (a crystal, an orb, a block): another parent gives the alloy its ingot shape.
+NON_INGOT = {"fluix", "fluxite", "red_matter", "dark_matter", "gravitite"}
+
+# Each signature extra: how to find its pixels on the metal's own texture (any rule matches: an optional box
+# [x0, y0, x1, y1] in 16-pixel units, and minimum saturation, value and luminance), and what the alloy does with
+# them: "copy" puts them on the alloy where they are on the metal (inside the alloy's shape, or also outside it for
+# extras that stick out); "rim" colors the alloy's outline with them.
+FUSION_DETAILS = {
+    "dragonsteel_ice": {"mode": "copy", "protrude": True,
+                        "rules": [{"box": [7, 0, 15, 11], "min_sat": 0.2, "min_lum": 60}]},
+    "dragonsteel_lightning": {"mode": "copy", "protrude": True,
+                              "rules": [{"min_lum": 175, "min_sat": 0.1}, {"min_lum": 245, "box": [0, 0, 15, 4]}]},
+    "enderite": {"mode": "copy", "rules": [{"min_sat": 0.5, "min_val": 0.3}]},
+    "malignant_pewter": {"mode": "copy", "rules": [{"min_sat": 0.6, "min_val": 0.35}]},
+    "starmetal": {"mode": "copy", "rules": [{"min_lum": 150}]},
+    "ignitium": {"mode": "copy", "rules": [{"min_lum": 175}]},
+    "fiery_ingot": {"mode": "rim", "rules": [{"min_sat": 0.5, "min_val": 0.6}, {"min_lum": 225}]},
+    "red_matter": {"mode": "rim", "rules": [{"min_lum": 140}]},
+    "vibrant_alloy": {"mode": "rim", "rules": [{"min_lum": 215}]},
+}

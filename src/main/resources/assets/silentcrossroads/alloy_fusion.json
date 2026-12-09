@@ -1,0 +1,486 @@
+{
+  "alloys": [
+    {
+      "id": "spirit_steel",
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "malum:item/soul_stained_steel_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "enderio:item/dark_steel_ingot"
+        }
+      ]
+    },
+    {
+      "id": "arcane_conduit",
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "thaumaturge:item/ingot_thaumium"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "powah:item/steel_energized"
+        }
+      ]
+    },
+    {
+      "id": "starlit_fluix",
+      "parents": [
+        {
+          "detail": {
+            "mode": "copy",
+            "rules": [
+              {
+                "min_lum": 150
+              }
+            ]
+          },
+          "ingot": true,
+          "texture": "astralsorcery:item/starmetal_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": false,
+          "texture": "ae2:item/fluix_crystal"
+        }
+      ]
+    },
+    {
+      "id": "sanctified_gold",
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "malum:item/hallowed_gold_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "forbidden_arcanus:item/deorum_ingot"
+        }
+      ]
+    },
+    {
+      "id": "frostforged_steel",
+      "parents": [
+        {
+          "detail": {
+            "mode": "copy",
+            "protrude": true,
+            "rules": [
+              {
+                "box": [
+                  7,
+                  0,
+                  15,
+                  11
+                ],
+                "min_lum": 60,
+                "min_sat": 0.2
+              }
+            ]
+          },
+          "ingot": true,
+          "texture": "iceandfire:item/dragonsteel_ice_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "twilightforest:item/knightmetal_ingot"
+        }
+      ]
+    },
+    {
+      "id": "voidcursed_metal",
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "cataclysm:item/cursium_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "thaumaturge:item/ingot_void"
+        }
+      ]
+    },
+    {
+      "id": "draconic_matter",
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "draconicevolution:item/components/draconium_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": false,
+          "texture": "projecte:item/matter/dark"
+        }
+      ]
+    },
+    {
+      "id": "awakened_red_matter",
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "draconicevolution:item/components/awakened_draconium_ingot"
+        },
+        {
+          "detail": {
+            "mode": "rim",
+            "rules": [
+              {
+                "min_lum": 140
+              }
+            ]
+          },
+          "ingot": false,
+          "texture": "projecte:item/matter/red"
+        }
+      ]
+    },
+    {
+      "id": "hellforged_steel",
+      "parents": [
+        {
+          "detail": {
+            "mode": "rim",
+            "rules": [
+              {
+                "min_sat": 0.5,
+                "min_val": 0.6
+              },
+              {
+                "min_lum": 225
+              }
+            ]
+          },
+          "ingot": true,
+          "texture": "twilightforest:item/fiery_ingot"
+        },
+        {
+          "detail": {
+            "mode": "copy",
+            "rules": [
+              {
+                "min_lum": 175
+              }
+            ]
+          },
+          "ingot": true,
+          "texture": "cataclysm:item/ignitium_ingot"
+        }
+      ]
+    },
+    {
+      "id": "stormcharged_steel",
+      "parents": [
+        {
+          "detail": {
+            "mode": "copy",
+            "protrude": true,
+            "rules": [
+              {
+                "min_lum": 175,
+                "min_sat": 0.1
+              },
+              {
+                "box": [
+                  0,
+                  0,
+                  15,
+                  4
+                ],
+                "min_lum": 245
+              }
+            ]
+          },
+          "ingot": true,
+          "texture": "iceandfire:item/dragonsteel_lightning_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "powah:item/steel_energized"
+        }
+      ]
+    },
+    {
+      "id": "eclipsed_starmetal",
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "justdirethings:item/eclipsealloy_ingot"
+        },
+        {
+          "detail": {
+            "mode": "copy",
+            "rules": [
+              {
+                "min_lum": 150
+              }
+            ]
+          },
+          "ingot": true,
+          "texture": "astralsorcery:item/starmetal_ingot"
+        }
+      ]
+    },
+    {
+      "id": "abyssal_bedrockium",
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "excessive_utilities:item/bedrockium_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "cataclysm:item/ancient_metal_ingot"
+        }
+      ]
+    },
+    {
+      "id": "elvenguard_steel",
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "botania:item/terrasteel_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "twilightforest:item/knightmetal_ingot"
+        }
+      ]
+    },
+    {
+      "id": "skyborne_mithril",
+      "parents": [
+        {
+          "detail": null,
+          "ingot": false,
+          "texture": "aether:block/construction/enchanted_gravitite"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "irons_spellbooks:item/mithril_ingot"
+        }
+      ]
+    },
+    {
+      "id": "sunforged_pyrium",
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "embers:item/ingot_dawnstone"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "irons_spellbooks:item/pyrium_ingot"
+        }
+      ]
+    },
+    {
+      "id": "manaforged_draconium",
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "botania:item/manasteel_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "draconicevolution:item/components/draconium_ingot"
+        }
+      ]
+    },
+    {
+      "id": "overcharged_allthemodium",
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "allthemodium:item/allthemodium_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": false,
+          "texture": "oritech:item/fluxite"
+        }
+      ]
+    },
+    {
+      "id": "ironclad_composite",
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "twilightforest:item/wrought_iron_bar"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "justdirethings:item/ferricore_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "refinedstorage:item/quartz_enriched_iron"
+        }
+      ]
+    },
+    {
+      "id": "wraithbound_iesnium",
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "occultism:item/iesnium_ingot"
+        },
+        {
+          "detail": {
+            "mode": "copy",
+            "rules": [
+              {
+                "min_sat": 0.6,
+                "min_val": 0.35
+              }
+            ]
+          },
+          "ingot": true,
+          "texture": "malum:item/malignant_pewter_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "enderio:item/soularium_ingot"
+        }
+      ]
+    },
+    {
+      "id": "dreamstar_zeiton",
+      "parents": [
+        {
+          "detail": {
+            "mode": "copy",
+            "rules": [
+              {
+                "min_lum": 150
+              }
+            ]
+          },
+          "ingot": true,
+          "texture": "astralsorcery:item/starmetal_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "voidinspire:item/dream_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "timevortex:item/zeiton_ingot"
+        }
+      ]
+    },
+    {
+      "id": "resonant_conductium",
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "powah:item/steel_energized"
+        },
+        {
+          "detail": {
+            "mode": "rim",
+            "rules": [
+              {
+                "min_lum": 215
+              }
+            ]
+          },
+          "ingot": true,
+          "texture": "enderio:item/vibrant_alloy_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": false,
+          "texture": "oritech:item/fluxite"
+        },
+        {
+          "detail": null,
+          "ingot": false,
+          "texture": "ae2:item/fluix_crystal"
+        }
+      ]
+    },
+    {
+      "id": "endbound_alloy",
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "gobber2:item/gobber2_ingot_end"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "enderio:item/end_steel_ingot"
+        },
+        {
+          "detail": {
+            "mode": "copy",
+            "rules": [
+              {
+                "min_sat": 0.5,
+                "min_val": 0.3
+              }
+            ]
+          },
+          "ingot": true,
+          "texture": "cataclysm:item/enderite_ingot"
+        }
+      ]
+    },
+    {
+      "id": "sovereign_alloy",
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "mysticalagradditions:item/insanium_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "allthemodium:item/vibranium_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "draconicevolution:item/components/awakened_draconium_ingot"
+        }
+      ]
+    }
+  ]
+}

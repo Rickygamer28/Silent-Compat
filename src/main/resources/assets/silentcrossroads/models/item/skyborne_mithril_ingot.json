@@ -1,7 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/iron_ingot",
-    "layer1": "silentcrossroads:item/alloy/skyborne_mithril"
+    "layer0": "silentcrossroads:item/alloy/skyborne_mithril"
   }
 }

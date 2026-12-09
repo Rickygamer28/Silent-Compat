@@ -21,7 +21,6 @@ public final class AlloyItems {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(SilentCrossroads.MOD_ID);
     private static final List<DeferredItem<Item>> REGISTERED = new ArrayList<>();
     private static final List<Recipe> RECIPES = new ArrayList<>();
-    private static final java.util.Map<DeferredItem<Item>, Integer> TINTS = new java.util.LinkedHashMap<>();
 
     /**
      * How the Gear Forge makes an alloy: equal amounts of each of its two to four input fluids (Productive Metalworks
@@ -68,7 +67,6 @@ public final class AlloyItems {
             String id = alloy.id();
             DeferredItem<Item> ingot = ITEMS.registerSimpleItem(id + "_ingot");
             REGISTERED.add(ingot);
-            TINTS.put(ingot, alloy.tint());
             RECIPES.add(new Recipe(id, alloy.inputs().stream().map(AlloyItems::fluidTag).toList(),
                     ResourceLocation.parse(alloy.output()),
                     ResourceLocation.fromNamespaceAndPath(SilentCrossroads.MOD_ID, id + "_ingot")));
@@ -78,13 +76,9 @@ public final class AlloyItems {
         ITEMS.register(modBus);
         modBus.addListener(AlloyItems::onCreativeTab);
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
-            modBus.addListener(AlloyItems::onItemColors);
+            // the ingot textures are built in game from the alloy's metals' own textures
+            io.github.rickygamer28.silentcrossroads.client.AlloyTextures.register(modBus);
         }
-    }
-
-    /** The ingot model is the vanilla iron ingot (layer 0, tinted to the alloy) under the alloy's details (layer 1). */
-    private static void onItemColors(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item event) {
-        TINTS.forEach((item, tint) -> event.register((stack, layer) -> layer == 0 ? 0xFF000000 | tint : -1, item.get()));
     }
 
     private static net.minecraft.tags.TagKey<net.minecraft.world.level.material.Fluid> fluidTag(String id) {

@@ -1,0 +1,19 @@
+package io.github.rickygamer28.silentcrossroads.client;
+
+import io.github.rickygamer28.silentcrossroads.SilentCrossroads;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.event.RegisterSpriteSourceTypesEvent;
+
+/** Client only: registers the sprite source that builds the alloy ingot textures (AlloyFusionSource). */
+public final class AlloyTextures {
+    private AlloyTextures() {}
+
+    public static void register(IEventBus modBus) {
+        modBus.addListener(AlloyTextures::onSpriteSourceTypes);
+    }
+
+    private static void onSpriteSourceTypes(RegisterSpriteSourceTypesEvent event) {
+        event.register(ResourceLocation.fromNamespaceAndPath(SilentCrossroads.MOD_ID, "alloy_fusion"), AlloyFusionSource.TYPE);
+    }
+}
