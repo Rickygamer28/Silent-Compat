@@ -71,6 +71,12 @@ public final class AlloyItems {
                     ResourceLocation.parse(alloy.output()),
                     ResourceLocation.fromNamespaceAndPath(SilentCrossroads.MOD_ID, id + "_ingot")));
         }
+        // other mods' alloys with no recipe of their own, made in the Gear Forge (their ingots are the mod's own)
+        for (AlloyData.Mix mix : AlloyData.MIXES) {
+            if (!mix.mods().stream().allMatch(ModList.get()::isLoaded)) continue;
+            RECIPES.add(new Recipe(mix.id(), mix.inputs().stream().map(AlloyItems::fluidTag).toList(),
+                    ResourceLocation.parse(mix.output()), ResourceLocation.parse(mix.ingot())));
+        }
         SilentCrossroads.LOGGER.info("Silent Crossroads: {} of {} alloys have all their mods installed and are registered",
                 REGISTERED.size(), AlloyData.ALLOYS.size());
         ITEMS.register(modBus);

@@ -161,6 +161,16 @@ def main():
         listing.append({"id": alloy.id, "mods": list(alloy.mods), "catalyst": alloy.catalyst,
                         "inputs": [molten_of(ing) for ing in ings], "output": f"{NS}:molten_{alloy.id}",
                         "tint": alloy_art.tint(alloy.id)})
+    from alloy_defs import GEAR_FORGE_MIXES
+    mixes = []
+    for mid, metals, mods, ingot in GEAR_FORGE_MIXES:
+        names = [lang.get(f"material.{NS}.{m}", m.replace("_", " ").title()) for m in metals]
+        lang[f"jei.{NS}.alloy.{mid}"] = (
+            f"{lang.get(f'material.{NS}.{mid}', mid)} has no recipe of its own. With Productive Metalworks, melt "
+            f"{' and '.join(names)} in the Foundry, pull equal amounts of each into the Gear Forge basin and Mix, then "
+            f"cast it on an ingot cast.")
+        mixes.append({"id": mid, "mods": list(mods), "inputs": [molten_of(load(m)["crafting"]["ingredient"]) for m in metals],
+                      "output": f"{NS}:molten_{mid}", "ingot": ingot})
     alloy_art.write_all(NS)
     from alloy_palettes import FUSION_DETAILS, NON_INGOT, TEXTURES
     from alloy_defs import DRAWN, FUSION_STYLE
@@ -184,6 +194,10 @@ def main():
         f'            new Entry("{e["id"]}", List.of({", ".join(chr(34) + m + chr(34) for m in e["mods"])}), '
         f'List.of({", ".join(chr(34) + x + chr(34) for x in e["inputs"])}), "{e["output"]}", 0x{e["tint"]})'
         for e in listing)
+    q = chr(34)
+    mix_rows = ",\n".join(
+        f'            new Mix("{e["id"]}", List.of({", ".join(q + m + q for m in e["mods"])}), '
+        f'List.of({", ".join(q + x + q for x in e["inputs"])}), "{e["output"]}", "{e["ingot"]}")' for e in mixes)
     java = f"""package io.github.rickygamer28.silentcrossroads;
 
 import java.util.List;
@@ -197,6 +211,12 @@ public final class AlloyData {{
 
     public static final List<Entry> ALLOYS = List.of(
 {rows});
+
+    /** Other mods' alloys with no recipe of their own, which the Gear Forge mixes: ingot is the item it casts into */
+    public record Mix(String id, List<String> mods, List<String> inputs, String output, String ingot) {{}}
+
+    public static final List<Mix> MIXES = List.of(
+{mix_rows});
 }}
 """
     jpath = os.path.join(ROOT, "..", "java", "io", "github", "rickygamer28", "silentcrossroads", "AlloyData.java")

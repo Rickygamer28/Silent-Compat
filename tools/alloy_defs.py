@@ -124,6 +124,21 @@ FUSION_STYLE = {
 EXTERNAL_MOLTEN = {
     "c:ingots/allthemodium": ("allthemodium", "allthemodium:molten_allthemodium", 3000),
     "c:ingots/vibranium": ("allthemodium", "allthemodium:molten_vibranium", 3000),
+    "c:ingots/unobtainium": ("allthemodium", "allthemodium:molten_unobtainium", 3000),
 }
 
 BY_ID = {a.id: a for a in ALLOYS}
+
+
+# Other mods' alloys that have no recipe of their own: the Gear Forge mixes them from their metals (equal amounts,
+# two metal ingots per alloy ingot) into the molten metal add_metals.py adds for them, which casts into the mod's own
+# ingot. Allthemodium's three alloys can only be turned into blocks and back, so this is the way to make them.
+# (alloy id, its metals, the mods it needs, the ingot it casts into)
+GEAR_FORGE_MIXES = [
+    ("vibranium_allthemodium_alloy", ("vibranium", "allthemodium"), ("allthemodium",),
+     "allthemodium:vibranium_allthemodium_alloy_ingot"),
+    ("unobtainium_allthemodium_alloy", ("unobtainium", "allthemodium"), ("allthemodium",),
+     "allthemodium:unobtainium_allthemodium_alloy_ingot"),
+    ("unobtainium_vibranium_alloy", ("unobtainium", "vibranium"), ("allthemodium",),
+     "allthemodium:unobtainium_vibranium_alloy_ingot"),
+]

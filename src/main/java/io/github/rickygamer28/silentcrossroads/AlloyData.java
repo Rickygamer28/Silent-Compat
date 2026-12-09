@@ -39,4 +39,12 @@ public final class AlloyData {
             new Entry("phantom_voidmetal", List.of("voidinspire", "thaumaturge", "iceandfire"), List.of("c:molten_charged_void_metal", "c:molten_void_metal", "c:molten_ghost"), "silentcrossroads:molten_phantom_voidmetal", 0x505C75),
             new Entry("neutronic_draconium", List.of("avaritia", "draconicevolution", "projecte"), List.of("c:molten_neutronium", "c:molten_awakened_draconium", "c:molten_red_matter"), "silentcrossroads:molten_neutronic_draconium", 0xAD5741),
             new Entry("eternium", List.of("avaritia", "allthemodium", "mysticalagriculture"), List.of("c:molten_infinity", "c:molten_unobtainium_vibranium_alloy", "c:molten_awakened_supremium"), "silentcrossroads:molten_eternium", 0xE068A9));
+
+    /** Other mods' alloys with no recipe of their own, which the Gear Forge mixes: ingot is the item it casts into */
+    public record Mix(String id, List<String> mods, List<String> inputs, String output, String ingot) {}
+
+    public static final List<Mix> MIXES = List.of(
+            new Mix("vibranium_allthemodium_alloy", List.of("allthemodium"), List.of("c:molten_vibranium", "c:molten_allthemodium"), "silentcrossroads:molten_vibranium_allthemodium_alloy", "allthemodium:vibranium_allthemodium_alloy_ingot"),
+            new Mix("unobtainium_allthemodium_alloy", List.of("allthemodium"), List.of("c:molten_unobtainium", "c:molten_allthemodium"), "silentcrossroads:molten_unobtainium_allthemodium_alloy", "allthemodium:unobtainium_allthemodium_alloy_ingot"),
+            new Mix("unobtainium_vibranium_alloy", List.of("allthemodium"), List.of("c:molten_unobtainium", "c:molten_vibranium"), "silentcrossroads:molten_unobtainium_vibranium_alloy", "allthemodium:unobtainium_vibranium_alloy_ingot"));
 }
