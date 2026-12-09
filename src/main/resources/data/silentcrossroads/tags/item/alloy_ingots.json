@@ -92,6 +92,30 @@
     {
       "id": "silentcrossroads:sovereign_alloy_ingot",
       "required": false
+    },
+    {
+      "id": "silentcrossroads:bloomsteel_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:aurelian_thaumium_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:cinderforged_steel_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:phantom_voidmetal_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:neutronic_draconium_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:eternium_ingot",
+      "required": false
     }
   ]
 }

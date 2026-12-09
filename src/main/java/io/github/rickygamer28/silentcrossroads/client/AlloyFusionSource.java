@@ -81,9 +81,19 @@ public final class AlloyFusionSource implements SpriteSource {
             }
             if (colors.isEmpty()) colors = parents;
             double maxShade = alloy.has("max_shade") ? alloy.get("max_shade").getAsDouble() : 1.0;
+            Set<Parent> details = new HashSet<>(parents);
+            if (alloy.has("details")) {
+                details.clear();
+                for (JsonElement d : alloy.getAsJsonArray("details")) details.add(parents.get(d.getAsInt()));
+            }
+            Set<Parent> rainbow = new HashSet<>();
+            if (alloy.has("rainbow_rim")) {
+                for (JsonElement d : alloy.getAsJsonArray("rainbow_rim")) rainbow.add(parents.get(d.getAsInt()));
+            }
             int[][] fused;
             try {
-                fused = fuse(parents, baseIndex >= 0 && baseIndex < parents.size() ? parents.get(baseIndex) : null, colors, maxShade);
+                fused = fuse(parents, baseIndex >= 0 && baseIndex < parents.size() ? parents.get(baseIndex) : null, colors,
+                        maxShade, details, rainbow);
             } catch (RuntimeException e) {
                 SilentCrossroads.LOGGER.warn("Silent Crossroads: couldn't build the {} texture: {}", id, e.toString());
                 continue;
@@ -108,8 +118,11 @@ public final class AlloyFusionSource implements SpriteSource {
      * @param base     the parent giving the shape and shading, or null for the first ingot-shaped one
      * @param colors   the parents the color flows through, in order
      * @param maxShade the brightest shade used (0..1)
+     * @param details  the parents whose extras are laid on
+     * @param rainbow  parents whose extra becomes an outline running through its colors by hue along the bar
      */
-    static int[][] fuse(List<Parent> parents, Parent base, List<Parent> colors, double maxShade) {
+    static int[][] fuse(List<Parent> parents, Parent base, List<Parent> colors, double maxShade, Set<Parent> details,
+                        Set<Parent> rainbow) {
         if (base == null) base = firstIngot(parents);
         int n = colors.size(), size = base.size;
         int[][] out = new int[size][size];
@@ -156,16 +169,23 @@ public final class AlloyFusionSource implements SpriteSource {
 
         // the other parents' extras
         for (Parent p : parents) {
-            if (p == base || p.detail == null) continue;
-            if ("rim".equals(p.mode)) {
-                int[] rimColors = p.mask.stream().mapToInt(m -> p.px(m % 64, m / 64)).boxed()
-                        .sorted((a, b) -> Double.compare(lum(a), lum(b))).mapToInt(Integer::intValue).toArray();
+            if (p == base || p.detail == null || !details.contains(p)) continue;
+            boolean byHue = rainbow.contains(p);
+            if (byHue || "rim".equals(p.mode)) {
+                int[] rimColors = p.mask.stream().mapToInt(m -> p.px(m % 64, m / 64) & 0xFFFFFF).distinct().boxed()
+                        .sorted((a, b) -> byHue ? Double.compare(hue(a), hue(b)) : Double.compare(lum(a), lum(b)))
+                        .mapToInt(Integer::intValue).toArray();
+                if (!byHue) {      // by brightness every pixel counts, not just each color once
+                    rimColors = p.mask.stream().mapToInt(m -> p.px(m % 64, m / 64)).boxed()
+                            .sorted((a, b) -> Double.compare(lum(a), lum(b))).mapToInt(Integer::intValue).toArray();
+                }
                 if (rimColors.length == 0) continue;
                 for (int[] c : cells) {
                     int x = c[0], y = c[1];
                     if (edge(base, x, y)) {
-                        double q = rank(sorted, lum(base.px(x, y)));
-                        out[y][x] = 0xFF000000 | (rimColors[(int) Math.min(rimColors.length - 1, (0.35 + 0.65 * q) * (rimColors.length - 1))] & 0xFFFFFF);
+                        double q = byHue ? (hi > lo ? ((x - 0.35 * y) - lo) / (hi - lo) : 0)
+                                : 0.35 + 0.65 * rank(sorted, lum(base.px(x, y)));
+                        out[y][x] = 0xFF000000 | (rimColors[(int) Math.min(rimColors.length - 1, q * (rimColors.length - 1))] & 0xFFFFFF);
                     }
                 }
             } else {
@@ -332,6 +352,14 @@ public final class AlloyFusionSource implements SpriteSource {
 
     static double lum(int c) {
         return 0.299 * ((c >> 16) & 255) + 0.587 * ((c >> 8) & 255) + 0.114 * (c & 255);
+    }
+
+    static double hue(int c) {
+        double r = ((c >> 16) & 255) / 255.0, g = ((c >> 8) & 255) / 255.0, b = (c & 255) / 255.0;
+        double max = Math.max(r, Math.max(g, b)), min = Math.min(r, Math.min(g, b)), d = max - min;
+        if (d == 0) return 0;
+        double h = max == r ? ((g - b) / d) % 6 : max == g ? (b - r) / d + 2 : (r - g) / d + 4;
+        return ((h / 6) % 1 + 1) % 1;
     }
 
     static double[] hsv(int c) {

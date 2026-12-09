@@ -334,5 +334,103 @@
     ],
     "output": "silentcrossroads:molten_sovereign_alloy",
     "tint": "B27685"
+  },
+  {
+    "catalyst": "minecraft:flowering_azalea",
+    "id": "bloomsteel",
+    "inputs": [
+      "c:molten_manasteel",
+      "c:molten_prudentium",
+      "c:molten_steeleaf"
+    ],
+    "mods": [
+      "botania",
+      "mysticalagriculture",
+      "twilightforest"
+    ],
+    "output": "silentcrossroads:molten_bloomsteel",
+    "tint": "16A474"
+  },
+  {
+    "catalyst": "minecraft:lapis_lazuli",
+    "id": "aurelian_thaumium",
+    "inputs": [
+      "c:molten_thaumium",
+      "c:molten_mithrillium",
+      "c:molten_deorum"
+    ],
+    "mods": [
+      "thaumaturge",
+      "thaumadditions",
+      "forbidden_arcanus"
+    ],
+    "output": "silentcrossroads:molten_aurelian_thaumium",
+    "tint": "7D7170"
+  },
+  {
+    "catalyst": "minecraft:magma_block",
+    "id": "cinderforged_steel",
+    "inputs": [
+      "c:molten_dark_steel",
+      "c:molten_blazegold",
+      "c:molten_nichrome"
+    ],
+    "mods": [
+      "enderio",
+      "justdirethings",
+      "immersive_mechanical"
+    ],
+    "output": "silentcrossroads:molten_cinderforged_steel",
+    "tint": "8F6468"
+  },
+  {
+    "catalyst": "minecraft:phantom_membrane",
+    "id": "phantom_voidmetal",
+    "inputs": [
+      "c:molten_charged_void_metal",
+      "c:molten_void_metal",
+      "c:molten_ghost"
+    ],
+    "mods": [
+      "voidinspire",
+      "thaumaturge",
+      "iceandfire"
+    ],
+    "output": "silentcrossroads:molten_phantom_voidmetal",
+    "tint": "505C75"
+  },
+  {
+    "catalyst": "minecraft:nether_star",
+    "id": "neutronic_draconium",
+    "inputs": [
+      "c:molten_neutronium",
+      "c:molten_awakened_draconium",
+      "c:molten_red_matter"
+    ],
+    "mods": [
+      "avaritia",
+      "draconicevolution",
+      "projecte"
+    ],
+    "output": "silentcrossroads:molten_neutronic_draconium",
+    "tint": "AD5741"
+  },
+  {
+    "catalyst": "minecraft:heavy_core",
+    "id": "eternium",
+    "inputs": [
+      "c:molten_infinity",
+      "c:molten_unobtainium_vibranium_alloy",
+      "c:molten_awakened_supremium",
+      "c:molten_fading_matter"
+    ],
+    "mods": [
+      "avaritia",
+      "allthemodium",
+      "mysticalagriculture",
+      "projectexpansion"
+    ],
+    "output": "silentcrossroads:molten_eternium",
+    "tint": "C76E9C"
   }
 ]

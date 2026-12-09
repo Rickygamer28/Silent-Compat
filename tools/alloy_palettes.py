@@ -6,6 +6,18 @@ glowing outline, starmetal's stars, ...), which the alloy shows where it sits on
 """
 
 PARENTS = {
+    "prudentium": (["00350D", "004911", "006011", "00A319", "00AD1A", "00D61C"], "00D61C", None),
+    "steeleaf_ingot": (["1E3214", "1E3214", "1F3415", "446932", "52873A", "6DA25E"], "52873A", None),
+    "mithrillium": (["05141B", "05171E", "0F2A34", "0A4B63", "3F8AA7", "70A6BA"], "358EB0", None),
+    "nichrome": (["5B4B51", "69545B", "7E646D", "9F7E89", "FEC5DC", "FFE9FD"], "FEC4DB", None),
+    "blazegold": (["23131B", "311E29", "5E2C3D", "AE5653", "E99053", "F6B06D"], "E99053", None),
+    "ghost_ingot": (["102228", "102228", "4E6C65", "6595AB", "68E1B7", "C0FFC9"], "68E1B7", None),
+    "charged_void_metal": (["000000", "170C24", "200D36", "1F1830", "30174F", "432469"], "432469", None),
+    "neutronium": (["000000", "0A0A0A", "1F2020", "393B3B", "9FA3BC", "ACB0CB"], "AEB2CD", None),
+    "infinity": (["3B0B72", "633452", "8562A2", "EE9EC5", "F3DC8D", "FFFBE9"], "FF00FF", None),
+    "unobtainium_vibranium_alloy": (["2E237B", "432A94", "6C1CE1", "A82CE3", "26DE88", "73FFB9"], "6C1CE1", None),
+    "awakened_supremium": (["704100", "844D00", "995900", "CE7800", "D37B00", "FF9400"], "FF9400", None),
+    "fading_matter": (["3E3E3E", "474747", "4C4C4C", "5A5A5A", "868686", "8A8A8A"], "8A8A8A", None),
     "allthemodium": (["A92405", "CF5A13", "FF8B04", "FFC70C", "FFFF3E", "FFFFBA"], "FF8B04", None),
     "ancient_metal": (["4C1E15", "682E22", "945B31", "B98A3C", "DBB86A", "FFE69A"], "D0A953", None),
     "awakened_draconium": (["960000", "BD1E00", "D84200", "FF6A00", "FFC100", "FFF402"], "FFE000", None),
@@ -95,10 +107,19 @@ TEXTURES = {
     "vibranium": "allthemodium:item/vibranium_ingot", "vibrant_alloy": "enderio:item/vibrant_alloy_ingot",
     "void_metal": "thaumaturge:item/ingot_void", "wrought_iron": "twilightforest:item/wrought_iron_bar",
     "zeiton": "timevortex:item/zeiton_ingot",
+    "prudentium": "mysticalagriculture:item/prudentium_ingot", "steeleaf_ingot": "twilightforest:item/steeleaf_ingot",
+    "mithrillium": "thaumadditions:item/mithrillium_ingot", "nichrome": "immersive_mechanical:item/ingot_nichrome",
+    "blazegold": "justdirethings:item/blazegold_ingot", "ghost_ingot": "iceandfire:item/ghost_ingot",
+    "charged_void_metal": "voidinspire:item/charged_void_metal",
+    "neutronium": "avaritia:item/resource/neutron/neutron_ingot",
+    "infinity": "avaritia:item/resource/infinity/infinity_ingot",
+    "unobtainium_vibranium_alloy": "allthemodium:item/unobtainium_vibranium_alloy_ingot",
+    "awakened_supremium": "mysticalagriculture:item/awakened_supremium_ingot",
+    "fading_matter": "projectexpansion:item/matter/fading",
 }
 
 # Parents whose item isn't an ingot (a crystal, an orb, a block): another parent gives the alloy its ingot shape.
-NON_INGOT = {"fluix", "fluxite", "red_matter", "dark_matter", "gravitite"}
+NON_INGOT = {"fluix", "fluxite", "red_matter", "dark_matter", "gravitite", "steeleaf_ingot", "fading_matter"}
 
 # Each signature extra: how to find its pixels on the metal's own texture (any rule matches: an optional box
 # [x0, y0, x1, y1] in 16-pixel units, and minimum saturation, value and luminance), and what the alloy does with
@@ -116,4 +137,6 @@ FUSION_DETAILS = {
     "fiery_ingot": {"mode": "rim", "rules": [{"min_sat": 0.5, "min_val": 0.6}, {"min_lum": 225}]},
     "red_matter": {"mode": "rim", "rules": [{"min_lum": 140}]},
     "vibrant_alloy": {"mode": "rim", "rules": [{"min_lum": 215}]},
+    "neutronium": {"mode": "rim", "rules": [{"min_lum": 150}]},                  # its pale glowing outline
+    "infinity": {"mode": "copy", "rules": [{"min_sat": 0.35, "min_val": 0.4}]},  # its rainbow
 }

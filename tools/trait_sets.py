@@ -476,6 +476,14 @@ t("dreamstar_zeiton", main=["stellar", "moonwalker", "kitty_vision", "accelerate
 t("resonant_conductium", main=["sc:flux_capacitor", "accelerate", "light", "lustrous", "refractive", "magnetic"],
   setting=["sc:grasp", "magnetic"])
 t("endbound_alloy", main=["sc:set_ender_wings", "sc:recall", "void_ward", "reach", "sturdy", "renew", "accelerate"])
+t("bloomsteel", main=["sc:mana_mend", "sc:replant", "sc:bountiful_harvest", "organic", "fortunate", "flexible"])
+t("aurelian_thaumium", main=["holy", "lustrous", "brilliant", "light", "renew", "gold_digger"])
+t("cinderforged_steel", main=["fiery", "flame_ward", "heat_resistant", "hard", "sturdy", "malleable"])
+t("phantom_voidmetal", main=["void_ward", "moonwalker", "light", "accelerate", "renew", "jagged"])
+t("neutronic_draconium", main=["sc:unbreakable", "sc:set_draconic", "sc:dense", "mighty", "crushing", "magnetic",
+                               "flame_ward"])
+t("eternium", main=["sc:unbreakable", "sc:infinity_edge", "sc:collapsing_star", "sc:overreach", "sc:matter_mastery",
+                    "mighty", "renew", "crushing", "fortunate"])
 t("sovereign_alloy", main=["sc:unbreakable", "sc:set_draconic", "sc:replant", "fortunate", "malleable", "crushing",
                            "renew", "flame_ward"])
 

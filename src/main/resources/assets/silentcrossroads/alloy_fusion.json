@@ -6,6 +6,10 @@
         0,
         1
       ],
+      "details": [
+        0,
+        1
+      ],
       "fusion": true,
       "id": "spirit_steel",
       "max_shade": 1.0,
@@ -20,11 +24,16 @@
           "ingot": true,
           "texture": "enderio:item/dark_steel_ingot"
         }
-      ]
+      ],
+      "rainbow_rim": []
     },
     {
       "base": -1,
       "colors": [
+        0,
+        1
+      ],
+      "details": [
         0,
         1
       ],
@@ -42,11 +51,16 @@
           "ingot": true,
           "texture": "powah:item/steel_energized"
         }
-      ]
+      ],
+      "rainbow_rim": []
     },
     {
       "base": -1,
       "colors": [
+        0,
+        1
+      ],
+      "details": [
         0,
         1
       ],
@@ -71,11 +85,16 @@
           "ingot": false,
           "texture": "ae2:item/fluix_crystal"
         }
-      ]
+      ],
+      "rainbow_rim": []
     },
     {
       "base": -1,
       "colors": [
+        0,
+        1
+      ],
+      "details": [
         0,
         1
       ],
@@ -93,11 +112,16 @@
           "ingot": true,
           "texture": "forbidden_arcanus:item/deorum_ingot"
         }
-      ]
+      ],
+      "rainbow_rim": []
     },
     {
       "base": -1,
       "colors": [
+        0,
+        1
+      ],
+      "details": [
         0,
         1
       ],
@@ -130,11 +154,16 @@
           "ingot": true,
           "texture": "twilightforest:item/knightmetal_ingot"
         }
-      ]
+      ],
+      "rainbow_rim": []
     },
     {
       "base": -1,
       "colors": [
+        0,
+        1
+      ],
+      "details": [
         0,
         1
       ],
@@ -152,11 +181,16 @@
           "ingot": true,
           "texture": "thaumaturge:item/ingot_void"
         }
-      ]
+      ],
+      "rainbow_rim": []
     },
     {
       "base": -1,
       "colors": [
+        0,
+        1
+      ],
+      "details": [
         0,
         1
       ],
@@ -174,11 +208,16 @@
           "ingot": false,
           "texture": "projecte:item/matter/dark"
         }
-      ]
+      ],
+      "rainbow_rim": []
     },
     {
       "base": -1,
       "colors": [
+        0,
+        1
+      ],
+      "details": [
         0,
         1
       ],
@@ -203,11 +242,16 @@
           "ingot": false,
           "texture": "projecte:item/matter/red"
         }
-      ]
+      ],
+      "rainbow_rim": []
     },
     {
       "base": 1,
       "colors": [
+        1
+      ],
+      "details": [
+        0,
         1
       ],
       "fusion": true,
@@ -242,11 +286,16 @@
           "ingot": true,
           "texture": "cataclysm:item/ignitium_ingot"
         }
-      ]
+      ],
+      "rainbow_rim": []
     },
     {
       "base": 1,
       "colors": [
+        0,
+        1
+      ],
+      "details": [
         0,
         1
       ],
@@ -278,11 +327,16 @@
           "ingot": true,
           "texture": "powah:item/steel_energized"
         }
-      ]
+      ],
+      "rainbow_rim": []
     },
     {
       "base": -1,
       "colors": [
+        0,
+        1
+      ],
+      "details": [
         0,
         1
       ],
@@ -307,11 +361,16 @@
           "ingot": true,
           "texture": "astralsorcery:item/starmetal_ingot"
         }
-      ]
+      ],
+      "rainbow_rim": []
     },
     {
       "base": 1,
       "colors": [
+        0,
+        1
+      ],
+      "details": [
         0,
         1
       ],
@@ -329,11 +388,16 @@
           "ingot": true,
           "texture": "cataclysm:item/ancient_metal_ingot"
         }
-      ]
+      ],
+      "rainbow_rim": []
     },
     {
       "base": -1,
       "colors": [
+        0,
+        1
+      ],
+      "details": [
         0,
         1
       ],
@@ -351,11 +415,16 @@
           "ingot": true,
           "texture": "twilightforest:item/knightmetal_ingot"
         }
-      ]
+      ],
+      "rainbow_rim": []
     },
     {
       "base": -1,
       "colors": [
+        0,
+        1
+      ],
+      "details": [
         0,
         1
       ],
@@ -373,11 +442,16 @@
           "ingot": true,
           "texture": "irons_spellbooks:item/mithril_ingot"
         }
-      ]
+      ],
+      "rainbow_rim": []
     },
     {
       "base": -1,
       "colors": [
+        0,
+        1
+      ],
+      "details": [
         0,
         1
       ],
@@ -395,11 +469,16 @@
           "ingot": true,
           "texture": "irons_spellbooks:item/pyrium_ingot"
         }
-      ]
+      ],
+      "rainbow_rim": []
     },
     {
       "base": -1,
       "colors": [
+        0,
+        1
+      ],
+      "details": [
         0,
         1
       ],
@@ -417,11 +496,16 @@
           "ingot": true,
           "texture": "draconicevolution:item/components/draconium_ingot"
         }
-      ]
+      ],
+      "rainbow_rim": []
     },
     {
       "base": -1,
       "colors": [
+        0,
+        1
+      ],
+      "details": [
         0,
         1
       ],
@@ -439,11 +523,17 @@
           "ingot": false,
           "texture": "oritech:item/fluxite"
         }
-      ]
+      ],
+      "rainbow_rim": []
     },
     {
       "base": -1,
       "colors": [
+        0,
+        1,
+        2
+      ],
+      "details": [
         0,
         1,
         2
@@ -467,11 +557,17 @@
           "ingot": true,
           "texture": "refinedstorage:item/quartz_enriched_iron"
         }
-      ]
+      ],
+      "rainbow_rim": []
     },
     {
       "base": 1,
       "colors": [
+        0,
+        1,
+        2
+      ],
+      "details": [
         0,
         1,
         2
@@ -503,11 +599,17 @@
           "ingot": true,
           "texture": "enderio:item/soularium_ingot"
         }
-      ]
+      ],
+      "rainbow_rim": []
     },
     {
       "base": -1,
       "colors": [
+        0,
+        1,
+        2
+      ],
+      "details": [
         0,
         1,
         2
@@ -538,11 +640,18 @@
           "ingot": true,
           "texture": "timevortex:item/zeiton_ingot"
         }
-      ]
+      ],
+      "rainbow_rim": []
     },
     {
       "base": -1,
       "colors": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "details": [
         0,
         1,
         2,
@@ -579,12 +688,18 @@
           "ingot": false,
           "texture": "ae2:item/fluix_crystal"
         }
-      ]
+      ],
+      "rainbow_rim": []
     },
     {
       "base": 2,
       "colors": [
         0,
+        2
+      ],
+      "details": [
+        0,
+        1,
         2
       ],
       "fusion": true,
@@ -614,11 +729,17 @@
           "ingot": true,
           "texture": "cataclysm:item/enderite_ingot"
         }
-      ]
+      ],
+      "rainbow_rim": []
     },
     {
       "base": -1,
       "colors": [
+        0,
+        1,
+        2
+      ],
+      "details": [
         0,
         1,
         2
@@ -642,6 +763,234 @@
           "ingot": true,
           "texture": "draconicevolution:item/components/awakened_draconium_ingot"
         }
+      ],
+      "rainbow_rim": []
+    },
+    {
+      "base": -1,
+      "colors": [
+        0,
+        1,
+        2
+      ],
+      "details": [
+        0,
+        1,
+        2
+      ],
+      "fusion": true,
+      "id": "bloomsteel",
+      "max_shade": 1.0,
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "botania:item/manasteel_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "mysticalagriculture:item/prudentium_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": false,
+          "texture": "twilightforest:item/steeleaf_ingot"
+        }
+      ],
+      "rainbow_rim": []
+    },
+    {
+      "base": -1,
+      "colors": [
+        0,
+        1,
+        2
+      ],
+      "details": [
+        0,
+        1,
+        2
+      ],
+      "fusion": true,
+      "id": "aurelian_thaumium",
+      "max_shade": 1.0,
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "thaumaturge:item/ingot_thaumium"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "thaumadditions:item/mithrillium_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "forbidden_arcanus:item/deorum_ingot"
+        }
+      ],
+      "rainbow_rim": []
+    },
+    {
+      "base": -1,
+      "colors": [
+        0,
+        1,
+        2
+      ],
+      "details": [
+        0,
+        1,
+        2
+      ],
+      "fusion": true,
+      "id": "cinderforged_steel",
+      "max_shade": 1.0,
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "enderio:item/dark_steel_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "justdirethings:item/blazegold_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "immersive_mechanical:item/ingot_nichrome"
+        }
+      ],
+      "rainbow_rim": []
+    },
+    {
+      "base": -1,
+      "colors": [
+        0,
+        1,
+        2
+      ],
+      "details": [
+        0,
+        1,
+        2
+      ],
+      "fusion": true,
+      "id": "phantom_voidmetal",
+      "max_shade": 1.0,
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "voidinspire:item/charged_void_metal"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "thaumaturge:item/ingot_void"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "iceandfire:item/ghost_ingot"
+        }
+      ],
+      "rainbow_rim": []
+    },
+    {
+      "base": -1,
+      "colors": [
+        0,
+        1
+      ],
+      "details": [],
+      "fusion": true,
+      "id": "neutronic_draconium",
+      "max_shade": 1.0,
+      "parents": [
+        {
+          "detail": {
+            "mode": "rim",
+            "rules": [
+              {
+                "min_lum": 150
+              }
+            ]
+          },
+          "ingot": true,
+          "texture": "avaritia:item/resource/neutron/neutron_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "draconicevolution:item/components/awakened_draconium_ingot"
+        },
+        {
+          "detail": {
+            "mode": "rim",
+            "rules": [
+              {
+                "min_lum": 140
+              }
+            ]
+          },
+          "ingot": false,
+          "texture": "projecte:item/matter/red"
+        }
+      ],
+      "rainbow_rim": []
+    },
+    {
+      "base": 1,
+      "colors": [
+        1
+      ],
+      "details": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fusion": true,
+      "id": "eternium",
+      "max_shade": 1.0,
+      "parents": [
+        {
+          "detail": {
+            "mode": "copy",
+            "rules": [
+              {
+                "min_sat": 0.35,
+                "min_val": 0.4
+              }
+            ]
+          },
+          "ingot": true,
+          "texture": "avaritia:item/resource/infinity/infinity_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "allthemodium:item/unobtainium_vibranium_alloy_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "mysticalagriculture:item/awakened_supremium_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": false,
+          "texture": "projectexpansion:item/matter/fading"
+        }
+      ],
+      "rainbow_rim": [
+        0
       ]
     }
   ]

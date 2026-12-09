@@ -9,7 +9,7 @@ import sys
 import alloy_art
 
 sys.path.insert(0, os.path.dirname(__file__))
-from alloy_defs import ALLOYS  # noqa: E402
+from alloy_defs import ALLOYS, ENDGAME  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "src", "main", "resources")
 NS = "silentcrossroads"
@@ -78,7 +78,7 @@ def alloy_material(alloy):
         if key in caps:
             best = min(best, max(max(values), caps[key] * BAND_SLACK))
         cap = num(top.get(key))
-        if cap:
+        if cap and alloy.id not in ENDGAME:
             best = min(best, cap * 0.97)
         main[key] = float(round(best)) if key in ("durability", "armor", "armor_durability", "magic_armor") \
             else round(best * 2) / 2
@@ -169,7 +169,9 @@ def main():
         st = FUSION_STYLE.get(a.id, {})
         return {"base": a.parents.index(st["base"]) if "base" in st else -1,
                 "colors": [a.parents.index(p) for p in st.get("colors", a.parents)],
-                "max_shade": st.get("max_shade", 1.0)}
+                "max_shade": st.get("max_shade", 1.0),
+                "details": [a.parents.index(p) for p in st.get("details", a.parents)],
+                "rainbow_rim": [a.parents.index(p) for p in st.get("rainbow_rim", [])]}
 
     write(f"assets/{NS}/alloy_fusion.json", {"alloys": [
         {"id": a.id, "fusion": a.id not in DRAWN, **style(a), "parents": [{"texture": TEXTURES[p], "ingot": p not in NON_INGOT, "detail": FUSION_DETAILS.get(p)}

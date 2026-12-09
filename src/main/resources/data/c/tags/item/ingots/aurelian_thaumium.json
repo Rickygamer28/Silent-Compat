@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "silentcrossroads:aurelian_thaumium_ingot",
+      "required": false
+    }
+  ]
+}

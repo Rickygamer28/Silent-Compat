@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Twenty-three alloys made from two to four mods' metals. An alloy only exists when all of its mods are installed. It sits at its strongest metal's tier, a step above it (a bigger step from three or four metals), and carries its metals' signature traits."
+      "text": "Twenty-nine alloys made from two to four mods' metals. An alloy only exists when all of its mods are installed. It sits at its strongest metal's tier, a step above it (a bigger step from three or four metals), and carries its metals' signature traits."
     },
     {
       "type": "patchouli:text",
@@ -26,7 +26,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Wraithbound Iesnium$(): Iesnium + Malignant Pewter$(br)$(l)Dreamstar Zeiton$(): Starmetal + Dream Metal$(br)$(l)Resonant Conductium$(): Energized Steel + Vibrant Alloy$(br)$(l)Endbound Alloy$(): Gobber End + End Steel$(br)$(l)Sovereign Alloy$(): Insanium + Vibranium"
+      "text": "$(l)Wraithbound Iesnium$(): Iesnium + Malignant Pewter$(br)$(l)Dreamstar Zeiton$(): Starmetal + Dream Metal$(br)$(l)Resonant Conductium$(): Energized Steel + Vibrant Alloy$(br)$(l)Endbound Alloy$(): Gobber End + End Steel$(br)$(l)Sovereign Alloy$(): Insanium + Vibranium$(br)$(l)Bloomsteel$(): Manasteel + Prudentium"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Aurelian Thaumium$(): Thaumium + Mithrillium$(br)$(l)Cinderforged Steel$(): Dark Steel + Blazegold$(br)$(l)Phantom Voidmetal$(): Charged Void Metal + Void Metal$(br)$(l)Neutronic Draconium$(): Neutronium + Awakened Draconium$(br)$(l)Eternium$(): Infinity + Unobtainium Vibranium Alloy"
     }
   ]
 }

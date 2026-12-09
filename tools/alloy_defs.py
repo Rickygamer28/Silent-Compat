@@ -72,7 +72,30 @@ ALLOYS = [
     Alloy("sovereign_alloy", "Sovereign Alloy", ("insanium", "vibranium", "awakened_draconium"),
           ("mysticalagradditions", "allthemodium", "draconicevolution"), "minecraft:nether_star",
           ("8A2AC8", "3AD86A", "F07A1E")),
+    Alloy("bloomsteel", "Bloomsteel", ("manasteel", "prudentium", "steeleaf_ingot"),
+          ("botania", "mysticalagriculture", "twilightforest"), "minecraft:flowering_azalea",
+          ("4A8CE0", "E0A82A", "6AB83A")),
+    Alloy("aurelian_thaumium", "Aurelian Thaumium", ("thaumium", "mithrillium", "deorum"),
+          ("thaumaturge", "thaumadditions", "forbidden_arcanus"), "minecraft:lapis_lazuli",
+          ("5E4A8C", "A9D0E0", "E8A93C")),
+    Alloy("cinderforged_steel", "Cinderforged Steel", ("dark_steel", "blazegold", "nichrome"),
+          ("enderio", "justdirethings", "immersive_mechanical"), "minecraft:magma_block",
+          ("3A3A40", "F0A030", "B0A8A0")),
+    Alloy("phantom_voidmetal", "Phantom Voidmetal", ("charged_void_metal", "void_metal", "ghost_ingot"),
+          ("voidinspire", "thaumaturge", "iceandfire"), "minecraft:phantom_membrane",
+          ("6A4AC8", "2A1F33", "C8E8F0")),
+    # endgame: past the usual cap (ENDGAME below)
+    Alloy("neutronic_draconium", "Neutronic Draconium", ("neutronium", "awakened_draconium", "red_matter"),
+          ("avaritia", "draconicevolution", "projecte"), "minecraft:nether_star", ("4A4A52", "F07A1E", "C01818")),
+    Alloy("eternium", "Eternium", ("infinity", "unobtainium_vibranium_alloy", "awakened_supremium", "fading_matter"),
+          ("avaritia", "allthemodium", "mysticalagriculture", "projectexpansion"), "minecraft:heavy_core",
+          ("F0F0F0", "3AD8A8", "FF5050", "5D5D5D")),
 ]
+
+# Endgame alloys made from the strongest metals: the same rule as every alloy (the best parent's stats plus 8% from
+# three metals, 10% from four), but not held under the top Allthemodium alloy, so they rival (Neutronic Draconium,
+# just over Neutronium) or top (Eternium, just over Infinity) the endgame. They cost the rarest catalysts.
+ENDGAME = {"neutronic_draconium", "eternium"}
 
 # Alloys whose ingot uses the texture drawn by alloy_art.py instead of the one built in game from their metals'
 # textures (AlloyFusionSource): pick per alloy whichever looks better
@@ -83,7 +106,12 @@ DRAWN = set()
 #         belong to that metal's own ingot sit where they should
 #   colors: the metals the color flows through (default: all of them, in order)
 #   max_shade: the brightest shade used, from 0 to 1 (default 1), to keep pale highlights from going white
+#   details: the metals whose extras are laid on (default: all of them)
+#   rainbow_rim: metals whose extra becomes an outline running through its colors by hue along the bar
 FUSION_STYLE = {
+    "neutronic_draconium": {"colors": ["neutronium", "awakened_draconium"], "details": []},   # neutronium's pale rim
+    "eternium": {"base": "unobtainium_vibranium_alloy", "colors": ["unobtainium_vibranium_alloy"],
+                 "rainbow_rim": ["infinity"]},
     "frostforged_steel": {"max_shade": 0.72},
     "hellforged_steel": {"base": "ignitium", "colors": ["ignitium"]},     # ignitium's flames, Fiery's glow round it
     "stormcharged_steel": {"base": "energized_steel"},

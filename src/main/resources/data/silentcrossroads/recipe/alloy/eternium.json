@@ -1,0 +1,62 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "silentcrossroads:materials/infinity"
+    },
+    {
+      "tag": "silentcrossroads:materials/infinity"
+    },
+    {
+      "tag": "c:ingots/unobtainium_vibranium_alloy"
+    },
+    {
+      "tag": "c:ingots/unobtainium_vibranium_alloy"
+    },
+    {
+      "tag": "c:ingots/awakened_supremium"
+    },
+    {
+      "tag": "c:ingots/awakened_supremium"
+    },
+    {
+      "tag": "silentcrossroads:materials/fading_matter"
+    },
+    {
+      "tag": "silentcrossroads:materials/fading_matter"
+    },
+    {
+      "item": "minecraft:heavy_core"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "avaritia",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "modid": "allthemodium",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "modid": "mysticalagriculture",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "modid": "projectexpansion",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "modid": "productivemetalworks",
+        "type": "neoforge:mod_loaded"
+      }
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "silentcrossroads:eternium_ingot"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

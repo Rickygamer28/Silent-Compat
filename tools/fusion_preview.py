@@ -109,17 +109,27 @@ def fuse(alloy, ims):
         f = f * f * (3 - 2 * f)
         col = mix([ramps[k](q), ramps[k + 1](q)], [1 - f, f]) if n > 1 else ramps[0](q)
         out.putpixel(c, tuple(col) + (255,))
-    for p in ps:
+    for p in st.get("details", ps):
         d = FUSION_DETAILS.get(p)
         if p == base_p or not d:
             continue
+        if p in st.get("as_rim", []) or p in st.get("rainbow_rim", []):
+            d = dict(d, mode="rim")
         im = ims[p]
         if d["mode"] == "rim":
-            cols = sorted((im.getpixel(m)[:3] for m in masks[p]), key=lum)
+            rainbow = p in st.get("rainbow_rim", [])
+            if rainbow:      # its colors by hue, running along the bar: a rainbow outline
+                cols = sorted({im.getpixel(m)[:3] for m in masks[p]}, key=lambda c: colorsys.rgb_to_hsv(*[q / 255 for q in c])[0])
+            else:
+                cols = sorted((im.getpixel(m)[:3] for m in masks[p]), key=lum)
             for x, y in cells:
                 if cols and any(not (0 <= x + dx < 16 and 0 <= y + dy < 16) or base.getpixel((x + dx, y + dy))[3] <= 200
                                 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-                    out.putpixel((x, y), cols[min(len(cols) - 1, int((0.35 + 0.65 * rank((x, y))) * (len(cols) - 1)))] + (255,))
+                    if rainbow:
+                        t = ((x - 0.35 * y) - lo) / (hi - lo)
+                        out.putpixel((x, y), cols[min(len(cols) - 1, int(t * (len(cols) - 1)))] + (255,))
+                    else:
+                        out.putpixel((x, y), cols[min(len(cols) - 1, int((0.35 + 0.65 * rank((x, y))) * (len(cols) - 1)))] + (255,))
         else:
             for m in masks[p]:
                 if base.getpixel(m)[3] > 200 or d.get("protrude"):

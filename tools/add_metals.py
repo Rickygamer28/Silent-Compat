@@ -845,6 +845,11 @@ for _fid, (_mod, _name, _color, _light, _temp, _tag, _item) in {
                "irons_spellbooks:pyrium_ingot"),
     "dawnstone": ("embers", "Dawnstone", 0xFFE8B04A, 10, 1000, "c:ingots/dawnstone", "embers:dawnstone_ingot"),
     "fluxite": ("oritech", "Fluxite", 0xFF3FD8C8, 11, 1200, "c:gems/fluxite", "oritech:fluxite"),
+    "neutronium": ("avaritia", "Neutronium", 0xFF4A4A52, 6, 3000, "c:ingots/neutronium", "avaritia:neutron_ingot"),
+    "infinity": ("avaritia", "Infinity", 0xFFF0F0F0, 15, 3000, "silentcrossroads:materials/infinity",
+                 "avaritia:infinity_ingot"),
+    "fading_matter": ("projectexpansion", "Fading Matter", 0xFF5D5D5D, 8, 3000, "silentcrossroads:materials/fading_matter",
+                      "projectexpansion:fading_matter"),
 }.items():  # more Crossroads alloy parents (elvenguard steel and the rest)
     FLUIDS[_fid] = (_mod, f"Molten {_name}", _color, _light, _temp, {"ingot": "#" + _tag}, {})
     CAST_RESULTS[(_fid, "ingot")] = _item
