@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageDraw  # noqa: E402
 
 from alloy_art import mix  # noqa: E402
-from alloy_defs import ALLOYS, DRAWN  # noqa: E402
+from alloy_defs import ALLOYS, DRAWN, FUSION_STYLE  # noqa: E402
 import alloy_art  # noqa: E402
 from alloy_palettes import FUSION_DETAILS, NON_INGOT, TEXTURES  # noqa: E402
 
@@ -70,13 +70,19 @@ def fuse(alloy, ims):
         return alloy_art.overlay(alloy.id)
     ps = list(alloy.parents)
     masks = {p: mask(ims[p], p) for p in ps}
-    base_p = next((p for p in ps if p not in NON_INGOT), ps[0])
+    st = FUSION_STYLE.get(alloy.id, {})
+    base_p = st.get("base") or next((p for p in ps if p not in NON_INGOT), ps[0])
+    color_ps = st.get("colors", ps)
+    top = st.get("max_shade", 1.0)
     base = ims[base_p]
     cells = [(x, y) for y in range(16) for x in range(16) if base.getpixel((x, y))[3] > 200]
     lums = sorted(lum(base.getpixel(c)) for c in cells)
 
     def rank(c):
         return bisect.bisect_left(lums, lum(base.getpixel(c))) / max(1, len(lums) - 1)
+
+    def shade_rank(c):
+        return rank(c) * top
 
     def ramp(p):
         px = sorted((ims[p].getpixel((x, y))[:3] for y in range(16) for x in range(16)
@@ -87,16 +93,16 @@ def fuse(alloy, ims):
             return tuple(sum(c[k] for c in w) // len(w) for k in range(3))
         return f
 
-    ramps = [ramp(p) for p in ps]
+    ramps = [ramp(p) for p in color_ps]
     along = [c[0] - 0.35 * c[1] for c in cells]
     lo, hi = min(along), max(along)
-    n = len(ps)
+    n = len(color_ps)
     out = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
     for c in cells:
         if c in masks[base_p]:
             out.putpixel(c, base.getpixel(c))
             continue
-        q = rank(c)
+        q = shade_rank(c)
         t = ((c[0] - 0.35 * c[1]) - lo) / (hi - lo) * (n - 1) if n > 1 else 0
         k = min(int(t), n - 2) if n > 1 else 0
         f = t - k

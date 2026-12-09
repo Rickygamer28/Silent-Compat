@@ -74,9 +74,16 @@ public final class AlloyFusionSource implements SpriteSource {
                 parents.add(parent);
             }
             if (!all || parents.isEmpty()) continue;   // the shipped texture stays
+            int baseIndex = alloy.has("base") ? alloy.get("base").getAsInt() : -1;
+            List<Parent> colors = new ArrayList<>();
+            if (alloy.has("colors")) {
+                for (JsonElement c : alloy.getAsJsonArray("colors")) colors.add(parents.get(c.getAsInt()));
+            }
+            if (colors.isEmpty()) colors = parents;
+            double maxShade = alloy.has("max_shade") ? alloy.get("max_shade").getAsDouble() : 1.0;
             int[][] fused;
             try {
-                fused = fuse(parents);
+                fused = fuse(parents, baseIndex >= 0 && baseIndex < parents.size() ? parents.get(baseIndex) : null, colors, maxShade);
             } catch (RuntimeException e) {
                 SilentCrossroads.LOGGER.warn("Silent Crossroads: couldn't build the {} texture: {}", id, e.toString());
                 continue;
@@ -97,9 +104,14 @@ public final class AlloyFusionSource implements SpriteSource {
 
     // ------------------------------------------------------------------------------------------ the fusion
 
-    static int[][] fuse(List<Parent> parents) {
-        Parent base = parents.stream().filter(p -> p.ingot).findFirst().orElse(parents.get(0));
-        int n = parents.size(), size = base.size;
+    /**
+     * @param base     the parent giving the shape and shading, or null for the first ingot-shaped one
+     * @param colors   the parents the color flows through, in order
+     * @param maxShade the brightest shade used (0..1)
+     */
+    static int[][] fuse(List<Parent> parents, Parent base, List<Parent> colors, double maxShade) {
+        if (base == null) base = firstIngot(parents);
+        int n = colors.size(), size = base.size;
         int[][] out = new int[size][size];
 
         // the base's opaque cells, the rank of each one's brightness, and where it lies along the bar
@@ -128,16 +140,16 @@ public final class AlloyFusionSource implements SpriteSource {
                 out[y][x] = basePx;
                 continue;
             }
-            double q = rank(sorted, lum(basePx));
+            double q = rank(sorted, lum(basePx)) * maxShade;
             int color;
             if (n == 1) {
-                color = parents.get(0).shade(q);
+                color = colors.get(0).shade(q);
             } else {
                 double t = (hi > lo ? ((x - 0.35 * y) - lo) / (hi - lo) : 0) * (n - 1);
                 int k = Math.min((int) t, n - 2);
                 double f = t - k;
                 f = f * f * (3 - 2 * f);
-                color = mix(parents.get(k).shade(q), parents.get(k + 1).shade(q), f);
+                color = mix(colors.get(k).shade(q), colors.get(k + 1).shade(q), f);
             }
             out[y][x] = 0xFF000000 | color;
         }
@@ -146,14 +158,14 @@ public final class AlloyFusionSource implements SpriteSource {
         for (Parent p : parents) {
             if (p == base || p.detail == null) continue;
             if ("rim".equals(p.mode)) {
-                int[] colors = p.mask.stream().mapToInt(m -> p.px(m % 64, m / 64)).boxed()
+                int[] rimColors = p.mask.stream().mapToInt(m -> p.px(m % 64, m / 64)).boxed()
                         .sorted((a, b) -> Double.compare(lum(a), lum(b))).mapToInt(Integer::intValue).toArray();
-                if (colors.length == 0) continue;
+                if (rimColors.length == 0) continue;
                 for (int[] c : cells) {
                     int x = c[0], y = c[1];
                     if (edge(base, x, y)) {
                         double q = rank(sorted, lum(base.px(x, y)));
-                        out[y][x] = 0xFF000000 | (colors[(int) Math.min(colors.length - 1, (0.35 + 0.65 * q) * (colors.length - 1))] & 0xFFFFFF);
+                        out[y][x] = 0xFF000000 | (rimColors[(int) Math.min(rimColors.length - 1, (0.35 + 0.65 * q) * (rimColors.length - 1))] & 0xFFFFFF);
                     }
                 }
             } else {
@@ -175,6 +187,11 @@ public final class AlloyFusionSource implements SpriteSource {
             }
         }
         return out;
+    }
+
+    private static Parent firstIngot(List<Parent> parents) {
+        for (Parent p : parents) if (p.ingot) return p;
+        return parents.get(0);
     }
 
     private static boolean edge(Parent base, int x, int y) {

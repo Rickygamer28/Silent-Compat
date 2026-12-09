@@ -107,8 +107,8 @@ NON_INGOT = {"fluix", "fluxite", "red_matter", "dark_matter", "gravitite"}
 FUSION_DETAILS = {
     "dragonsteel_ice": {"mode": "copy", "protrude": True,
                         "rules": [{"box": [7, 0, 15, 11], "min_sat": 0.2, "min_lum": 60}]},
-    "dragonsteel_lightning": {"mode": "copy", "protrude": True,
-                              "rules": [{"min_lum": 175, "min_sat": 0.1}, {"min_lum": 245, "box": [0, 0, 15, 4]}]},
+    "dragonsteel_lightning": {"mode": "copy", "protrude": True,       # the horns (its pink stripes are its color)
+                              "rules": [{"min_lum": 175, "box": [0, 0, 15, 4]}]},
     "enderite": {"mode": "copy", "rules": [{"min_sat": 0.5, "min_val": 0.3}]},
     "malignant_pewter": {"mode": "copy", "rules": [{"min_sat": 0.6, "min_val": 0.35}]},
     "starmetal": {"mode": "copy", "rules": [{"min_lum": 150}]},

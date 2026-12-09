@@ -78,6 +78,20 @@ ALLOYS = [
 # textures (AlloyFusionSource): pick per alloy whichever looks better
 DRAWN = set()
 
+# Per-alloy tuning of the texture built in game (AlloyFusionSource), where the defaults don't look their best:
+#   base: the metal that gives the ingot shape and shading (default: the first ingot-shaped one), so the extras that
+#         belong to that metal's own ingot sit where they should
+#   colors: the metals the color flows through (default: all of them, in order)
+#   max_shade: the brightest shade used, from 0 to 1 (default 1), to keep pale highlights from going white
+FUSION_STYLE = {
+    "frostforged_steel": {"max_shade": 0.72},
+    "hellforged_steel": {"base": "ignitium", "colors": ["ignitium"]},     # ignitium's flames, Fiery's glow round it
+    "stormcharged_steel": {"base": "energized_steel"},
+    "abyssal_bedrockium": {"base": "ancient_metal"},                      # bedrockium's grain is noise recolored
+    "wraithbound_iesnium": {"base": "malignant_pewter"},                  # its glow under its own ingot
+    "endbound_alloy": {"base": "enderite", "colors": ["gobber_end", "enderite"]},   # its veins in dark metal
+}
+
 # Parents that another mod already melts (Productive Metalworks melts allthemodium into Allthemodium's own fluid):
 # ingredient tag -> (mod, fluid, Foundry temperature). The fluid goes into c:molten_<metal> for the Gear Forge.
 EXTERNAL_MOLTEN = {
