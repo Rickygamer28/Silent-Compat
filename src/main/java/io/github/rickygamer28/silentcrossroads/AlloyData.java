@@ -37,6 +37,12 @@ public final class AlloyData {
             new Entry("aurelian_thaumium", List.of("thaumaturge", "thaumadditions", "forbidden_arcanus"), List.of("c:molten_thaumium", "c:molten_mithrillium", "c:molten_deorum"), "silentcrossroads:molten_aurelian_thaumium", 0x7D7170),
             new Entry("cinderforged_steel", List.of("enderio", "justdirethings", "immersive_mechanical"), List.of("c:molten_dark_steel", "c:molten_blazegold", "c:molten_nichrome"), "silentcrossroads:molten_cinderforged_steel", 0x8F6468),
             new Entry("phantom_voidmetal", List.of("voidinspire", "thaumaturge", "iceandfire"), List.of("c:molten_charged_void_metal", "c:molten_void_metal", "c:molten_ghost"), "silentcrossroads:molten_phantom_voidmetal", 0x505C75),
+            new Entry("quartzsteel", List.of("create", "ae2"), List.of("c:molten_andesite_alloy", "c:molten_certus_quartz"), "silentcrossroads:molten_quartzsteel", 0x76A2B4),
+            new Entry("skyborn_manasteel", List.of("botania", "aether"), List.of("c:molten_manasteel", "c:molten_zanite"), "silentcrossroads:molten_skyborn_manasteel", 0x7C82F4),
+            new Entry("elven_fluix", List.of("botania", "ae2"), List.of("c:molten_elementium", "c:molten_fluix"), "silentcrossroads:molten_elven_fluix", 0x9F6B92),
+            new Entry("knightly_mithril", List.of("twilightforest", "irons_spellbooks"), List.of("c:molten_knightmetal", "c:molten_mithril"), "silentcrossroads:molten_knightly_mithril", 0x99C6B7),
+            new Entry("supreme_allthemodium", List.of("allthemodium", "mysticalagriculture"), List.of("c:molten_allthemodium", "c:molten_supremium"), "silentcrossroads:molten_supreme_allthemodium", 0xF97B00),
+            new Entry("draconic_vibranium", List.of("allthemodium", "draconicevolution"), List.of("c:molten_vibranium", "c:molten_awakened_draconium"), "silentcrossroads:molten_draconic_vibranium", 0xC1951B),
             new Entry("neutronic_draconium", List.of("avaritia", "draconicevolution", "projecte"), List.of("c:molten_neutronium", "c:molten_awakened_draconium", "c:molten_red_matter"), "silentcrossroads:molten_neutronic_draconium", 0xAD5741),
             new Entry("eternium", List.of("avaritia", "allthemodium", "mysticalagriculture"), List.of("c:molten_infinity", "c:molten_unobtainium_vibranium_alloy", "c:molten_awakened_supremium"), "silentcrossroads:molten_eternium", 0xE068A9));
 

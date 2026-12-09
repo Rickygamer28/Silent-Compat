@@ -75,6 +75,13 @@ public final class AlloyFusionSource implements SpriteSource {
             }
             if (!all || parents.isEmpty()) continue;   // the shipped texture stays
             int baseIndex = alloy.has("base") ? alloy.get("base").getAsInt() : -1;
+            Parent baseTexture = null;      // a shape and shading that no parent gives, such as the iron ingot's
+            if (alloy.has("base_texture")) {
+                JsonObject bt = new JsonObject();
+                bt.addProperty("texture", alloy.get("base_texture").getAsString());
+                baseTexture = Parent.load(manager, bt);
+                if (baseTexture == null) continue;
+            }
             List<Parent> colors = new ArrayList<>();
             if (alloy.has("colors")) {
                 for (JsonElement c : alloy.getAsJsonArray("colors")) colors.add(parents.get(c.getAsInt()));
@@ -92,8 +99,9 @@ public final class AlloyFusionSource implements SpriteSource {
             }
             int[][] fused;
             try {
-                fused = fuse(parents, baseIndex >= 0 && baseIndex < parents.size() ? parents.get(baseIndex) : null, colors,
-                        maxShade, details, rainbow);
+                Parent base = baseTexture != null ? baseTexture
+                        : baseIndex >= 0 && baseIndex < parents.size() ? parents.get(baseIndex) : null;
+                fused = fuse(parents, base, colors, maxShade, details, rainbow);
             } catch (RuntimeException e) {
                 SilentCrossroads.LOGGER.warn("Silent Crossroads: couldn't build the {} texture: {}", id, e.toString());
                 continue;

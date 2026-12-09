@@ -43,6 +43,19 @@ def textures(folders):
     return found
 
 
+def base_texture(name):
+    """A texture that no mod jar here holds (the vanilla iron ingot): drawn from a luminance dump, if there is one."""
+    lum_path = os.environ.get("IRON_LUM", "/tmp/iron_lum.txt")
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    if os.path.exists(lum_path):
+        for y, line in enumerate(l for l in open(lum_path) if l.strip()):
+            for x, c in enumerate(line.split()):
+                if c != "....":
+                    v = int(c[:2], 16)
+                    im.putpixel((x, y), (v, v, v, int(c[2:], 16)))
+    return im
+
+
 def mask(im, parent):
     d = FUSION_DETAILS.get(parent)
     out = set()
@@ -70,8 +83,13 @@ def fuse(alloy, ims):
         return alloy_art.overlay(alloy.id)
     ps = list(alloy.parents)
     masks = {p: mask(ims[p], p) for p in ps}
+    masks["__base__"] = set()
     st = FUSION_STYLE.get(alloy.id, {})
     base_p = st.get("base") or next((p for p in ps if p not in NON_INGOT), ps[0])
+    if "base_texture" in st:
+        ims = dict(ims)
+        ims["__base__"] = base_texture(st["base_texture"])
+        base_p = "__base__"
     color_ps = st.get("colors", ps)
     top = st.get("max_shade", 1.0)
     base = ims[base_p]

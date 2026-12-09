@@ -84,6 +84,19 @@ ALLOYS = [
     Alloy("phantom_voidmetal", "Phantom Voidmetal", ("charged_void_metal", "void_metal", "ghost_ingot"),
           ("voidinspire", "thaumaturge", "iceandfire"), "minecraft:phantom_membrane",
           ("6A4AC8", "2A1F33", "C8E8F0")),
+    # from the most widely used mods, so most packs can make them: two early, two mid game, two endgame
+    Alloy("quartzsteel", "Quartzsteel", ("andesite_alloy", "certus_quartz"), ("create", "ae2"),
+          "minecraft:quartz", ("A8A89A", "B8D8F0")),
+    Alloy("skyborn_manasteel", "Skyborn Manasteel", ("manasteel", "zanite"), ("botania", "aether"),
+          "minecraft:feather", ("4A8CE0", "8A5AE0")),
+    Alloy("elven_fluix", "Elven Fluix", ("elementium", "fluix"), ("botania", "ae2"), "minecraft:amethyst_shard",
+          ("F08AC8", "8A4FD8")),
+    Alloy("knightly_mithril", "Knightly Mithril", ("knightly_ingot", "mithril"), ("twilightforest", "irons_spellbooks"),
+          "minecraft:diamond", ("C9D6A3", "A9C7E0")),
+    Alloy("supreme_allthemodium", "Supreme Allthemodium", ("allthemodium", "supremium"),
+          ("allthemodium", "mysticalagriculture"), "minecraft:nether_star", ("E8A83A", "E02A2A")),
+    Alloy("draconic_vibranium", "Draconic Vibranium", ("vibranium", "awakened_draconium"),
+          ("allthemodium", "draconicevolution"), "minecraft:dragon_breath", ("3AD86A", "F07A1E")),
     # endgame: past the usual cap (ENDGAME below)
     Alloy("neutronic_draconium", "Neutronic Draconium", ("neutronium", "awakened_draconium", "red_matter"),
           ("avaritia", "draconicevolution", "projecte"), "minecraft:nether_star", ("4A4A52", "F07A1E", "C01818")),
@@ -107,7 +120,10 @@ DRAWN = set()
 #   max_shade: the brightest shade used, from 0 to 1 (default 1), to keep pale highlights from going white
 #   details: the metals whose extras are laid on (default: all of them)
 #   rainbow_rim: metals whose extra becomes an outline running through its colors by hue along the bar
+#   base_texture: a texture (from the game or a mod) that gives the shape and shading instead of a parent, where no
+#         parent is an ingot
 FUSION_STYLE = {
+    "quartzsteel": {"base_texture": "minecraft:item/iron_ingot"},   # andesite alloy is a chunk, certus a crystal
     "neutronic_draconium": {"colors": ["neutronium", "awakened_draconium"], "details": []},   # neutronium's pale rim
     "eternium": {"base": "unobtainium_vibranium_alloy", "colors": ["unobtainium_vibranium_alloy"],
                  "rainbow_rim": ["infinity"]},

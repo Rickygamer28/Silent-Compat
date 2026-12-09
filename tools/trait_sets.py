@@ -483,6 +483,14 @@ t("neutronic_draconium", main=["sc:unbreakable", "sc:set_draconic", "sc:dense", 
                                "flame_ward"])
 t("eternium", main=["sc:unbreakable", "sc:infinity_edge", "sc:collapsing_star", "sc:overreach", "mighty", "renew",
                     "crushing", "fortunate", "lucky"])
+t("quartzsteel", main=["sc:wrench", "refractive", "malleable", "sc:knockback", "imperial"])
+t("skyborn_manasteel", main=["sc:mana_mend", "sc:zanite_edge", "lustrous", "light", "malleable"])
+t("elven_fluix", main=["sc:mana_mend", "sc:pixie_grace", "refractive", "lustrous", "accelerate", "lucky"])
+t("knightly_mithril", main=["sc:set_knight", "sc:swift_casting", "sc:mana_well", "adamant", "sturdy", "light"])
+t("supreme_allthemodium", main=["sc:unbreakable", "sc:replant", "fortunate", "lucky", "malleable", "crushing",
+                                "flame_ward"])
+t("draconic_vibranium", main=["sc:unbreakable", "sc:set_draconic", "malleable", "crushing", "magnetic", "light",
+                              "flame_ward"])
 t("sovereign_alloy", main=["sc:unbreakable", "sc:set_draconic", "sc:replant", "fortunate", "malleable", "crushing",
                            "renew", "flame_ward"])
 

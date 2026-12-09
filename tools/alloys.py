@@ -181,7 +181,8 @@ def main():
                 "colors": [a.parents.index(p) for p in st.get("colors", a.parents)],
                 "max_shade": st.get("max_shade", 1.0),
                 "details": [a.parents.index(p) for p in st.get("details", a.parents)],
-                "rainbow_rim": [a.parents.index(p) for p in st.get("rainbow_rim", [])]}
+                "rainbow_rim": [a.parents.index(p) for p in st.get("rainbow_rim", [])],
+                **({"base_texture": st["base_texture"]} if "base_texture" in st else {})}
 
     write(f"assets/{NS}/alloy_fusion.json", {"alloys": [
         {"id": a.id, "fusion": a.id not in DRAWN, **style(a), "parents": [{"texture": TEXTURES[p], "ingot": p not in NON_INGOT, "detail": FUSION_DETAILS.get(p)}

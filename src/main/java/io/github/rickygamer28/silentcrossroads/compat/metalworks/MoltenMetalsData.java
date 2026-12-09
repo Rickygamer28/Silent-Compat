@@ -97,6 +97,10 @@ final class MoltenMetalsData {
             new Spec("pyrium", 0xFFD84A1A, 12, 1400),
             new Spec("dawnstone", 0xFFE8B04A, 10, 1000),
             new Spec("fluxite", 0xFF3FD8C8, 11, 1200),
+            new Spec("andesite_alloy", 0xFFA8A89A, 4, 800),
+            new Spec("certus_quartz", 0xFFB8D8F0, 6, 900),
+            new Spec("zanite", 0xFF8A5AE0, 6, 900),
+            new Spec("elementium", 0xFFF08AC8, 9, 1100),
             new Spec("neutronium", 0xFF4A4A52, 6, 3000),
             new Spec("infinity", 0xFFF0F0F0, 15, 3000),
             new Spec("spirit_steel", 0xFF4E525E, 10, 1300),
@@ -126,6 +130,12 @@ final class MoltenMetalsData {
             new Spec("aurelian_thaumium", 0xFF5E4A8C, 10, 1500),
             new Spec("cinderforged_steel", 0xFF3A3A40, 10, 1300),
             new Spec("phantom_voidmetal", 0xFF6A4AC8, 10, 1800),
+            new Spec("quartzsteel", 0xFFA8A89A, 10, 900),
+            new Spec("skyborn_manasteel", 0xFF4A8CE0, 10, 900),
+            new Spec("elven_fluix", 0xFFF08AC8, 10, 1200),
+            new Spec("knightly_mithril", 0xFFC9D6A3, 10, 1100),
+            new Spec("supreme_allthemodium", 0xFFE8A83A, 10, 3000),
+            new Spec("draconic_vibranium", 0xFF3AD86A, 10, 3000),
             new Spec("neutronic_draconium", 0xFF4A4A52, 10, 3000),
             new Spec("eternium", 0xFFF0F0F0, 10, 3000)
     );

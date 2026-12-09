@@ -136,10 +136,12 @@ Boss and creature drops include Ice and Fire's Dragon Bone and Witherbone handle
 
 ### Crossroads alloys
 
-Twenty-nine alloy ingots made from two, three or four mods' metals, which only exist when all of their mods are installed.
+Thirty-five alloy ingots made from two, three or four mods' metals, which only exist when all of their mods are installed.
 
 - **Without Productive Metalworks:** crafting table, 2 of each metal and a catalyst make one ingot per metal (2, 3 or 4).
 - **With Productive Metalworks:** the crafting recipe is off and the **Gear Forge** makes them. Melt its metals in the Foundry, pull equal amounts of each into the Gear Forge basin (in any order) and press Mix; the Foundry gets half as much molten alloy as went in, which casts into alloy ingots on an ingot cast (and the ingots melt back). Every input metal melts, including Fluix, Bedrockium, Terrasteel, Manasteel, Gravitite, Mithril, Pyrium, Dawnstone and Fluxite (Allthemodium and Vibranium melt into Allthemodium's own fluids). With JEI installed, a "Gear Forge: Crossroads Alloys" page shows every recipe.
+
+The six alloys listed with a stage (early, mid, endgame) come from the most widely used mods (Create, Applied Energistics 2, Botania, the Aether, Twilight Forest, Iron's Spells, Allthemodium, Mystical Agriculture, Draconic Evolution), so most packs can make them.
 
 Each alloy sits at its strongest metal's tier and stage. Every stat is the best of its metals' plus 5% (two metals), 8% (three) or 10% (four), but never more than 5% past the top of that tier on the ladder, so an alloy doesn't skip a tier; endgame alloys stay under the top Allthemodium alloy. It carries its metals' signature traits.
 
@@ -172,6 +174,12 @@ Each alloy sits at its strongest metal's tier and stage. Every stat is the best 
 | Aurelian Thaumium | Thaumaturge Thaumium + Thaumic Additions Mithrillium + Forbidden Arcanus Deorum | Lapis Lazuli |
 | Cinderforged Steel | Ender IO Dark Steel + Just Dire Things Blazegold + Immersive Mechanical Nichrome | Magma Block |
 | Phantom Voidmetal | Void Inspire Charged Void Metal + Thaumaturge Void Metal + Ice and Fire Ghost Ingot | Phantom Membrane |
+| Quartzsteel (early) | Create Andesite Alloy + AE2 Certus Quartz | Quartz |
+| Skyborn Manasteel (early) | Botania Manasteel + Aether Zanite | Feather |
+| Elven Fluix (mid) | Botania Elementium + AE2 Fluix | Amethyst Shard |
+| Knightly Mithril (mid) | Twilight Forest Knightmetal + Iron's Spells Mithril | Diamond |
+| Supreme Allthemodium (endgame) | Allthemodium + Mystical Agriculture Supremium | Nether Star |
+| Draconic Vibranium (endgame) | Vibranium + Draconic Evolution Awakened Draconium | Dragon's Breath |
 | **Neutronic Draconium** (endgame) | Avaritia Neutronium + Awakened Draconium + Red Matter | Nether Star |
 | **Eternium** (endgame) | Avaritia Infinity + Unobtainium-Vibranium Alloy + Mystical Agriculture Awakened Supremium | Heavy Core |
 
@@ -261,7 +269,7 @@ Molten alloy sits in the Foundry like any other metal, so you can tap it onto a 
 
 The line above your inventory always says what's missing.
 
-With **Silent Gear Metalworks** installed, its crafting-table recipes for parts made from alloy items are turned off, so alloy parts are cast from molten alloy. The twenty-nine Crossroads alloys (and Bedrockium) are castable metals too: their molten forms fill ingot casts and every part cast.
+With **Silent Gear Metalworks** installed, its crafting-table recipes for parts made from alloy items are turned off, so alloy parts are cast from molten alloy. The thirty-five Crossroads alloys (and Bedrockium) are castable metals too: their molten forms fill ingot casts and every part cast.
 
 `/silentcrossroads check_casting` (operators) asks Productive Metalworks' own casting lookup whether each Crossroads alloy casts into an ingot and into part casts, whether molten iron fills every add-on part cast, and whether each of those casts can be made, and lists anything that doesn't work.
 

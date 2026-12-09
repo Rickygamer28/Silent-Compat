@@ -400,6 +400,90 @@
     "tint": "505C75"
   },
   {
+    "catalyst": "minecraft:quartz",
+    "id": "quartzsteel",
+    "inputs": [
+      "c:molten_andesite_alloy",
+      "c:molten_certus_quartz"
+    ],
+    "mods": [
+      "create",
+      "ae2"
+    ],
+    "output": "silentcrossroads:molten_quartzsteel",
+    "tint": "76A2B4"
+  },
+  {
+    "catalyst": "minecraft:feather",
+    "id": "skyborn_manasteel",
+    "inputs": [
+      "c:molten_manasteel",
+      "c:molten_zanite"
+    ],
+    "mods": [
+      "botania",
+      "aether"
+    ],
+    "output": "silentcrossroads:molten_skyborn_manasteel",
+    "tint": "7C82F4"
+  },
+  {
+    "catalyst": "minecraft:amethyst_shard",
+    "id": "elven_fluix",
+    "inputs": [
+      "c:molten_elementium",
+      "c:molten_fluix"
+    ],
+    "mods": [
+      "botania",
+      "ae2"
+    ],
+    "output": "silentcrossroads:molten_elven_fluix",
+    "tint": "9F6B92"
+  },
+  {
+    "catalyst": "minecraft:diamond",
+    "id": "knightly_mithril",
+    "inputs": [
+      "c:molten_knightmetal",
+      "c:molten_mithril"
+    ],
+    "mods": [
+      "twilightforest",
+      "irons_spellbooks"
+    ],
+    "output": "silentcrossroads:molten_knightly_mithril",
+    "tint": "99C6B7"
+  },
+  {
+    "catalyst": "minecraft:nether_star",
+    "id": "supreme_allthemodium",
+    "inputs": [
+      "c:molten_allthemodium",
+      "c:molten_supremium"
+    ],
+    "mods": [
+      "allthemodium",
+      "mysticalagriculture"
+    ],
+    "output": "silentcrossroads:molten_supreme_allthemodium",
+    "tint": "F97B00"
+  },
+  {
+    "catalyst": "minecraft:dragon_breath",
+    "id": "draconic_vibranium",
+    "inputs": [
+      "c:molten_vibranium",
+      "c:molten_awakened_draconium"
+    ],
+    "mods": [
+      "allthemodium",
+      "draconicevolution"
+    ],
+    "output": "silentcrossroads:molten_draconic_vibranium",
+    "tint": "C1951B"
+  },
+  {
     "catalyst": "minecraft:nether_star",
     "id": "neutronic_draconium",
     "inputs": [

@@ -110,6 +110,30 @@
       "required": false
     },
     {
+      "id": "silentcrossroads:quartzsteel_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:skyborn_manasteel_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:elven_fluix_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:knightly_mithril_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:supreme_allthemodium_ingot",
+      "required": false
+    },
+    {
+      "id": "silentcrossroads:draconic_vibranium_ingot",
+      "required": false
+    },
+    {
       "id": "silentcrossroads:neutronic_draconium_ingot",
       "required": false
     },

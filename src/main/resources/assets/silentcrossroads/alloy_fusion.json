@@ -904,6 +904,169 @@
     },
     {
       "base": -1,
+      "base_texture": "minecraft:item/iron_ingot",
+      "colors": [
+        0,
+        1
+      ],
+      "details": [
+        0,
+        1
+      ],
+      "fusion": true,
+      "id": "quartzsteel",
+      "max_shade": 1.0,
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "create:item/andesite_alloy"
+        },
+        {
+          "detail": null,
+          "ingot": false,
+          "texture": "ae2:item/certus_quartz_crystal"
+        }
+      ],
+      "rainbow_rim": []
+    },
+    {
+      "base": -1,
+      "colors": [
+        0,
+        1
+      ],
+      "details": [
+        0,
+        1
+      ],
+      "fusion": true,
+      "id": "skyborn_manasteel",
+      "max_shade": 1.0,
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "botania:item/manasteel_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": false,
+          "texture": "aether:item/materials/zanite_gemstone"
+        }
+      ],
+      "rainbow_rim": []
+    },
+    {
+      "base": -1,
+      "colors": [
+        0,
+        1
+      ],
+      "details": [
+        0,
+        1
+      ],
+      "fusion": true,
+      "id": "elven_fluix",
+      "max_shade": 1.0,
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "botania:item/elementium_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": false,
+          "texture": "ae2:item/fluix_crystal"
+        }
+      ],
+      "rainbow_rim": []
+    },
+    {
+      "base": -1,
+      "colors": [
+        0,
+        1
+      ],
+      "details": [
+        0,
+        1
+      ],
+      "fusion": true,
+      "id": "knightly_mithril",
+      "max_shade": 1.0,
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "twilightforest:item/knightmetal_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "irons_spellbooks:item/mithril_ingot"
+        }
+      ],
+      "rainbow_rim": []
+    },
+    {
+      "base": -1,
+      "colors": [
+        0,
+        1
+      ],
+      "details": [
+        0,
+        1
+      ],
+      "fusion": true,
+      "id": "supreme_allthemodium",
+      "max_shade": 1.0,
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "allthemodium:item/allthemodium_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "mysticalagriculture:item/supremium_ingot"
+        }
+      ],
+      "rainbow_rim": []
+    },
+    {
+      "base": -1,
+      "colors": [
+        0,
+        1
+      ],
+      "details": [
+        0,
+        1
+      ],
+      "fusion": true,
+      "id": "draconic_vibranium",
+      "max_shade": 1.0,
+      "parents": [
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "allthemodium:item/vibranium_ingot"
+        },
+        {
+          "detail": null,
+          "ingot": true,
+          "texture": "draconicevolution:item/components/awakened_draconium_ingot"
+        }
+      ],
+      "rainbow_rim": []
+    },
+    {
+      "base": -1,
       "colors": [
         0,
         1

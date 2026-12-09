@@ -6,6 +6,11 @@ glowing outline, starmetal's stars, ...), which the alloy shows where it sits on
 """
 
 PARENTS = {
+    "andesite_alloy": (["2B3635", "4A5451", "5E6963", "829789", "C9CABA", "CECFC0"], "829789", None),
+    "certus_quartz": (["294057", "3C5F80", "3C5F80", "7DA9D2", "ACE9FF", "F6FFFF"], "8ABBEF", None),
+    "zanite": (["190838", "37136E", "6F34C4", "7A36E0", "C09FF1", "EBE6F2"], "7A36E0", None),
+    "elementium": (["150136", "7A1892", "C543A8", "E084A5", "F5C7C4", "FFFBF9"], "C543A8", None),
+    "supremium": (["700000", "840000", "990000", "CE0000", "D30000", "FF0000"], "FF0000", None),
     "prudentium": (["00350D", "004911", "006011", "00A319", "00AD1A", "00D61C"], "00D61C", None),
     "steeleaf_ingot": (["1E3214", "1E3214", "1F3415", "446932", "52873A", "6DA25E"], "52873A", None),
     "mithrillium": (["05141B", "05171E", "0F2A34", "0A4B63", "3F8AA7", "70A6BA"], "358EB0", None),
@@ -116,10 +121,14 @@ TEXTURES = {
     "unobtainium_vibranium_alloy": "allthemodium:item/unobtainium_vibranium_alloy_ingot",
     "awakened_supremium": "mysticalagriculture:item/awakened_supremium_ingot",
     "fading_matter": "projectexpansion:item/matter/fading",
+    "andesite_alloy": "create:item/andesite_alloy", "certus_quartz": "ae2:item/certus_quartz_crystal",
+    "zanite": "aether:item/materials/zanite_gemstone", "elementium": "botania:item/elementium_ingot",
+    "supremium": "mysticalagriculture:item/supremium_ingot",
 }
 
 # Parents whose item isn't an ingot (a crystal, an orb, a block): another parent gives the alloy its ingot shape.
-NON_INGOT = {"fluix", "fluxite", "red_matter", "dark_matter", "gravitite", "steeleaf_ingot", "fading_matter"}
+NON_INGOT = {"fluix", "fluxite", "red_matter", "dark_matter", "gravitite", "steeleaf_ingot", "fading_matter", "certus_quartz",
+             "zanite"}
 
 # Each signature extra: how to find its pixels on the metal's own texture (any rule matches: an optional box
 # [x0, y0, x1, y1] in 16-pixel units, and minimum saturation, value and luminance), and what the alloy does with

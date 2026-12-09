@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "silentcrossroads:quartzsteel_ingot",
+      "required": false
+    }
+  ]
+}
