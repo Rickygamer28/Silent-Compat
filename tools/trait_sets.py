@@ -21,7 +21,7 @@ coating is an upgrade that carries the material's traits onto other gear.
 STAGE_LEVEL = {"E": 1, "M": 2, "L": 3, "X": 4}
 DRAWBACK_LEVEL = {"E": 2, "M": 1, "L": 1, "X": 1}
 DRAWBACKS = {"brittle", "cursed", "soft", "crude", "heavy", "bending", "dulling", "eroded", "flammable"}
-TIER_STAGE = {"wood": "E", "stone": "E", "iron": "E", "diamond": "M", "gobber": "M", "ironwood": "M",
+TIER_STAGE = {"wood": "E", "stone": "E", "iron": "E", "diamond": "M", "gobber": "L", "ironwood": "M",
               "steeleaf": "M", "knightmetal": "M", "netherite": "L", "fiery": "L", "gobber_nether": "L",
               "gobber_end": "L", "allthemodium": "X", "vibranium": "X", "unobtainium": "X",
               "allthemodium_alloy": "X"}
@@ -473,8 +473,7 @@ t("overcharged_allthemodium", main=["sc:unbreakable", "sc:flux_capacitor", "acce
 t("ironclad_composite", main=["sc:bonded", "sturdy", "malleable", "magnetic", "refractive", "bastion"])
 t("wraithbound_iesnium", main=["sc:soulbound", "sc:weakening", "void_ward", "accelerate", "lustrous", "cursed"])
 t("dreamstar_zeiton", main=["stellar", "moonwalker", "kitty_vision", "accelerate", "lustrous", "refractive"])
-t("resonant_conductium", main=["sc:flux_capacitor", "accelerate", "light", "lustrous", "refractive", "magnetic"],
-  setting=["sc:grasp", "magnetic"])
+t("resonant_conductium", main=["sc:flux_capacitor", "accelerate", "light", "lustrous", "refractive", "magnetic"])
 t("endbound_alloy", main=["sc:set_ender_wings", "sc:recall", "void_ward", "reach", "sturdy", "renew", "accelerate"])
 t("bloomsteel", main=["sc:mana_mend", "sc:replant", "sc:bountiful_harvest", "organic", "fortunate", "flexible"])
 t("aurelian_thaumium", main=["holy", "lustrous", "brilliant", "light", "renew", "gold_digger"])

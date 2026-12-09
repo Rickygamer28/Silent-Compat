@@ -25,9 +25,9 @@
     "silentgear:main": {
       "armor": 22.0,
       "armor/boots": 3.0,
-      "armor/chestplate": 8.0,
+      "armor/chestplate": 9.0,
       "armor/helmet": 4.0,
-      "armor/leggings": 7.0,
+      "armor/leggings": 6.0,
       "armor_durability": 41.0,
       "armor_toughness": 8.5,
       "attack_damage": 4.0,
@@ -85,15 +85,15 @@
     "silentgear:tip": {
       "attack_damage": {
         "operation": "ADD",
-        "value": 0.9
+        "value": 0.8
       },
       "durability": {
         "operation": "ADD",
-        "value": 212.0
+        "value": 234.0
       },
       "harvest_speed": {
         "operation": "ADD",
-        "value": 1.5
+        "value": 1.2
       },
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_diamond_tool",

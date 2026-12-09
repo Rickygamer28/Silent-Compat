@@ -506,15 +506,22 @@ TOP = {  # durability, attack, speed, armor, toughness
     "infinity": (9000, 14.0, 26.0, 32, 18.0),
 }
 STATS = ("dur", "atk", "speed", "armor", "tough")
-PINNED = {}  # material -> (band, place in it), filled in below
+ORIGINAL_BANDS = {}  # harvest tiers whose band the balance review moved, with the band they are ranked in
+# Set by their own gear alone since 0.20, so they take no place in their tier's ranking (Mystical Agriculture's
+# essence metals: native_gear.NATIVE)
+RANKED_APART = {"inferium", "prudentium", "tertium", "imperium"}
 
 
 def rebalance(materials):
     """Puts every authored material on LADDER (or TOP). Changes the specs in place."""
+    # each material keeps its place among the tier it was ranked in before the balance review's tier moves, so a
+    # move changes only the material that moved
+    import native_gear
+    rank_bands = {**BAND_OF_TIER, **{t: b for t, b in ORIGINAL_BANDS.items()}}
     bands = {}
     for mid, s in materials.items():
-        band = BAND_OF_TIER.get(s["tier"])
-        if band and mid not in TOP and mid not in PINNED:
+        band = rank_bands.get(s.get("rank_tier", s["tier"]))
+        if band and mid not in TOP and mid not in RANKED_APART:
             bands.setdefault(band, []).append(mid)
     for band, mids in bands.items():
         ranges = LADDER[band]
@@ -530,12 +537,26 @@ def rebalance(materials):
                 frac = first / (n - 1) if n > 1 else 0.5
                 value = lo + (hi - lo) * frac
                 materials[mid][stat] = round(value) if stat in ("dur", "armor") else round(value * 2) / 2
-    for mid, (band, frac) in PINNED.items():
-        for i, stat in enumerate(STATS):
-            lo, hi = LADDER[band][i]
-            materials[mid][stat] = round(lo + (hi - lo) * frac) if stat in ("dur", "armor") else round((lo + (hi - lo) * frac) * 2) / 2
-    if "true_perfect_buddysteel" in materials:
-        materials["true_perfect_buddysteel"]["dur"] = LADDER["netherite"][0][1]  # Buddycards: 6144 uses, the band's most
+    # materials with gear of their own in their mod: that gear on Silent Gear's scale (native_gear.py), with armor
+    # following their place in the tier like their tools
+    import native_gear
+    for mid, s in materials.items():
+        if mid not in native_gear.NATIVE or mid in native_gear.KEEP or mid in TOP:
+            continue
+        conv = native_gear.to_silent_gear(mid, s["tier"], BAND_OF_TIER, LADDER)
+        if not conv:
+            continue
+        _raw, lim, band = conv
+        for k, v in lim.items():
+            s[k] = round(v) if k == "dur" else round(v * 2) / 2
+        (d_lo, d_hi), _a, _sp, (a_lo, a_hi), (t_lo, t_hi) = LADDER[band]
+        f = min(1.0, max(0.0, (s["dur"] - d_lo) / (d_hi - d_lo)))
+        s["armor"] = round(a_lo + (a_hi - a_lo) * f)
+        s["tough"] = round((t_lo + (t_hi - t_lo) * f) * 2) / 2
+    for mid, parent in native_gear.RECIPE_FLOORS.items():
+        if mid in materials and parent in materials:
+            for stat in STATS:
+                materials[mid][stat] = max(materials[mid][stat], materials[parent][stat])
     for mid, values in TOP.items():
         if mid in materials:
             for stat, value in zip(STATS, values):
@@ -824,10 +845,13 @@ def _armor(atk):
 for _mid, (_dur, _atk, _speed) in ENDGAME.items():
     TOP[_mid] = (_dur, _atk, _speed, *_armor(_atk))
 
-# Mystical Agriculture's tools are strong for their tier (inferium 2000 uses, imperium 6000): each essence metal sits
-# at the top of its band, set after the band is laid out so the other materials keep their places
-PINNED = {"inferium": ("iron", 0.9), "prudentium": ("iron", 1.0), "tertium": ("diamond", 1.0),
-          "imperium": ("netherite", 0.95)}
+# Tier moves from the balance review (native_gear.py): these metals' own gear is strong for a higher tier
+import native_gear  # noqa: E402
+ORIGINAL_BANDS = {t: BAND_OF_TIER[t] for t in native_gear.BAND_MOVES}
+for _mid, _tier in native_gear.TIER_MOVES.items():
+    MATERIALS[_mid]["rank_tier"] = MATERIALS[_mid]["tier"]
+    MATERIALS[_mid]["tier"] = _tier
+BAND_OF_TIER.update(native_gear.BAND_MOVES)
 MATERIALS["imperium"]["tier"] = "netherite"  # Imperium tools mine what netherite does
 
 # Crossroads alloy parents that had no molten form, so the Gear Forge can mix every alloy

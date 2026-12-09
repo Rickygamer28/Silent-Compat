@@ -33,7 +33,7 @@
       },
       "armor_toughness": {
         "operation": "ADD",
-        "value": 4.2
+        "value": 6.0
       },
       "attack_damage": {
         "operation": "MULTIPLY_TOTAL",
@@ -85,30 +85,30 @@
       ]
     },
     "silentgear:main": {
-      "armor": 22.0,
-      "armor/boots": 4.0,
-      "armor/chestplate": 8.0,
+      "armor": 25.0,
+      "armor/boots": 5.0,
+      "armor/chestplate": 9.0,
       "armor/helmet": 4.0,
-      "armor/leggings": 6.0,
-      "armor_durability": 51.0,
-      "armor_toughness": 8.5,
-      "attack_damage": 6.0,
+      "armor/leggings": 7.0,
+      "armor_durability": 75.0,
+      "armor_toughness": 12.0,
+      "attack_damage": 9.0,
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
-      "durability": 2469.0,
+      "durability": 3885.0,
       "enchantment_value": 17.0,
-      "harvest_speed": 13.5,
+      "harvest_speed": 19.0,
       "harvest_tier": {
         "incorrect_blocks_for_tool": "silentcrossroads:incorrect_for_nether_gobber_tools",
         "level_hint": "4",
         "name": "gobber_nether"
       },
-      "magic_armor": 9.0,
-      "magic_damage": 3.6,
+      "magic_armor": 10.0,
+      "magic_damage": 5.4,
       "projectile_accuracy": 1.0,
       "projectile_speed": 1.0,
-      "ranged_damage": 3.3,
+      "ranged_damage": 4.2,
       "rarity": 65.0,
       "traits": [
         {
@@ -147,15 +147,15 @@
     "silentgear:tip": {
       "attack_damage": {
         "operation": "ADD",
-        "value": 1.5
+        "value": 2.2
       },
       "durability": {
         "operation": "ADD",
-        "value": 370.0
+        "value": 583.0
       },
       "harvest_speed": {
         "operation": "ADD",
-        "value": 2.0
+        "value": 2.9
       },
       "harvest_tier": {
         "incorrect_blocks_for_tool": "silentcrossroads:incorrect_for_nether_gobber_tools",

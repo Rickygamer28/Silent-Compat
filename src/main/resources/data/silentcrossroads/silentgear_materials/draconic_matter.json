@@ -82,8 +82,8 @@
     },
     "silentgear:main": {
       "armor": 27.0,
-      "armor/boots": 5.0,
-      "armor/chestplate": 10.0,
+      "armor/boots": 6.0,
+      "armor/chestplate": 9.0,
       "armor/helmet": 5.0,
       "armor/leggings": 7.0,
       "armor_durability": 142.0,
@@ -143,7 +143,7 @@
     "silentgear:tip": {
       "attack_damage": {
         "operation": "ADD",
-        "value": 1.6
+        "value": 1.8
       },
       "durability": {
         "operation": "ADD",
@@ -151,7 +151,7 @@
       },
       "harvest_speed": {
         "operation": "ADD",
-        "value": 2.3
+        "value": 2.5
       },
       "harvest_tier": {
         "incorrect_blocks_for_tool": "minecraft:incorrect_for_netherite_tool",

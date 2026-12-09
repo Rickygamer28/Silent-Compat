@@ -97,19 +97,23 @@ NATIVE = {
 BAND_SLACK = 0.05
 
 
-def band_of(tier_name):
-    import add_metals
-    return add_metals.BAND_OF_TIER.get(tier_name)
+def band_of(tier_name, band_of_tier=None):
+    if band_of_tier is None:
+        import add_metals
+        band_of_tier = add_metals.BAND_OF_TIER
+    return band_of_tier.get(tier_name)
 
 
-def to_silent_gear(mid, tier_name):
+def to_silent_gear(mid, tier_name, band_of_tier=None, ladder=None):
     """Converts material mid's own gear to Silent Gear's scale for its harvest tier.
 
     Returns ({"dur", "speed", "atk"} targets before the band limit, the same after it, band) or None."""
-    import add_metals
+    if ladder is None:
+        import add_metals
+        ladder = add_metals.LADDER
     if mid not in NATIVE:
         return None
-    band = band_of(tier_name)
+    band = band_of(tier_name, band_of_tier)
     if band is None:
         return None
     uses, speed, atk, _ = NATIVE[mid]
@@ -119,9 +123,22 @@ def to_silent_gear(mid, tier_name):
         raw["dur"] = uses * s[0] / v[0]
     raw["speed"] = speed * s[1] / v[1]
     raw["atk"] = atk * s[2] / v[2]
-    lo_hi = dict(zip(("dur", "atk", "speed"), add_metals.LADDER[band][:3]))
+    lo_hi = dict(zip(("dur", "atk", "speed"), ladder[band][:3]))
     limited = {}
     for k, val in raw.items():
         lo, hi = lo_hi[k]
         limited[k] = min(max(val, lo * (1 - BAND_SLACK)), hi * (1 + BAND_SLACK))
     return raw, limited, band
+
+
+# Kept as they are though they have gear of their own (approved in the 2026-12 balance review)
+KEEP = {"void_metal"}       # Thaumaturge's void tools repair themselves, hence their 150 durability
+
+# Moved up a tier in the 2026-12 balance review: their own gear is that strong (material -> harvest tier)
+TIER_MOVES = {"buddysteel": "diamond", "inferium": "diamond", "prudentium": "diamond", "tertium": "netherite",
+              "perfect_buddysteel": "netherite", "ghost_ingot": "netherite"}
+# Gobber's own harvest tier sits in the netherite band from now on (its tools: 3800 uses, +9 attack)
+BAND_MOVES = {"gobber": "netherite"}
+
+# A material crafted from another is no weaker than it, stat by stat (found by the review's recipe check)
+RECIPE_FLOORS = {"duratium": "adamant", "weather_crystal": "ender_crystal"}

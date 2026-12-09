@@ -25,9 +25,9 @@
     "silentgear:main": {
       "armor": 18.0,
       "armor/boots": 3.0,
-      "armor/chestplate": 7.0,
+      "armor/chestplate": 8.0,
       "armor/helmet": 3.0,
-      "armor/leggings": 5.0,
+      "armor/leggings": 4.0,
       "armor_durability": 21.0,
       "armor_toughness": 1.5,
       "attack_damage": 3.0,
@@ -85,11 +85,11 @@
     "silentgear:tip": {
       "attack_damage": {
         "operation": "ADD",
-        "value": 0.8
+        "value": 0.6
       },
       "durability": {
         "operation": "ADD",
-        "value": 91.0
+        "value": 75.0
       },
       "harvest_speed": {
         "operation": "ADD",
