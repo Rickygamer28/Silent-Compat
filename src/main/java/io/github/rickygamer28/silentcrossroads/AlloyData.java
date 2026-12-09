@@ -38,5 +38,5 @@ public final class AlloyData {
             new Entry("cinderforged_steel", List.of("enderio", "justdirethings", "immersive_mechanical"), List.of("c:molten_dark_steel", "c:molten_blazegold", "c:molten_nichrome"), "silentcrossroads:molten_cinderforged_steel", 0x8F6468),
             new Entry("phantom_voidmetal", List.of("voidinspire", "thaumaturge", "iceandfire"), List.of("c:molten_charged_void_metal", "c:molten_void_metal", "c:molten_ghost"), "silentcrossroads:molten_phantom_voidmetal", 0x505C75),
             new Entry("neutronic_draconium", List.of("avaritia", "draconicevolution", "projecte"), List.of("c:molten_neutronium", "c:molten_awakened_draconium", "c:molten_red_matter"), "silentcrossroads:molten_neutronic_draconium", 0xAD5741),
-            new Entry("eternium", List.of("avaritia", "allthemodium", "mysticalagriculture", "projectexpansion"), List.of("c:molten_infinity", "c:molten_unobtainium_vibranium_alloy", "c:molten_awakened_supremium", "c:molten_fading_matter"), "silentcrossroads:molten_eternium", 0xC76E9C));
+            new Entry("eternium", List.of("avaritia", "allthemodium", "mysticalagriculture"), List.of("c:molten_infinity", "c:molten_unobtainium_vibranium_alloy", "c:molten_awakened_supremium"), "silentcrossroads:molten_eternium", 0xE068A9));
 }

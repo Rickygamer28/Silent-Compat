@@ -953,8 +953,7 @@
       "details": [
         0,
         1,
-        2,
-        3
+        2
       ],
       "fusion": true,
       "id": "eternium",
@@ -982,11 +981,6 @@
           "detail": null,
           "ingot": true,
           "texture": "mysticalagriculture:item/awakened_supremium_ingot"
-        },
-        {
-          "detail": null,
-          "ingot": false,
-          "texture": "projectexpansion:item/matter/fading"
         }
       ],
       "rainbow_rim": [

@@ -13,7 +13,7 @@
     "part_substitutes": {}
   },
   "display": {
-    "color": "#FFB4849F",
+    "color": "#FFD191B5",
     "main_texture_type": "HIGH_CONTRAST",
     "name": {
       "translate": "material.silentcrossroads.eternium"
@@ -71,11 +71,6 @@
         {
           "conditions": [],
           "level": 3,
-          "trait": "silentcrossroads:matter_mastery"
-        },
-        {
-          "conditions": [],
-          "level": 3,
           "trait": "silentgear:mighty"
         },
         {
@@ -95,6 +90,11 @@
         },
         {
           "conditions": [],
+          "level": 3,
+          "trait": "silentgear:lucky"
+        },
+        {
+          "conditions": [],
           "level": 2,
           "trait": "silentcrossroads:worldbreaker"
         },
@@ -106,31 +106,31 @@
       ]
     },
     "silentgear:main": {
-      "armor": 61.0,
+      "armor": 59.0,
       "armor/boots": 11.0,
-      "armor/chestplate": 22.0,
+      "armor/chestplate": 21.0,
       "armor/helmet": 11.0,
-      "armor/leggings": 17.0,
-      "armor_durability": 195.0,
-      "armor_toughness": 44.0,
-      "attack_damage": 110.0,
+      "armor/leggings": 16.0,
+      "armor_durability": 191.0,
+      "armor_toughness": 43.0,
+      "attack_damage": 108.0,
       "attack_speed": 0.0,
       "charging_value": 0.8,
       "draw_speed": 0.0,
-      "durability": 10999.0,
+      "durability": 10799.0,
       "enchantment_value": 36.0,
-      "harvest_speed": 110.0,
+      "harvest_speed": 108.0,
       "harvest_tier": {
         "incorrect_blocks_for_tool": "c:incorrect_for_allthemodiumalloy_tool",
         "level_hint": "8",
         "name": "allthemodium_alloy"
       },
       "magic_armor": 24.0,
-      "magic_damage": 66.0,
+      "magic_damage": 65.0,
       "projectile_accuracy": 1.0,
       "projectile_speed": 1.0,
-      "ranged_damage": 34.5,
-      "rarity": 115.0,
+      "ranged_damage": 34.0,
+      "rarity": 110.0,
       "traits": [
         {
           "conditions": [],
@@ -149,11 +149,6 @@
         },
         {
           "conditions": [],
-          "level": 3,
-          "trait": "silentcrossroads:matter_mastery"
-        },
-        {
-          "conditions": [],
           "level": 4,
           "trait": "silentgear:mighty"
         },
@@ -171,6 +166,11 @@
           "conditions": [],
           "level": 3,
           "trait": "silentgear:fortunate"
+        },
+        {
+          "conditions": [],
+          "level": 4,
+          "trait": "silentgear:lucky"
         },
         {
           "conditions": [],

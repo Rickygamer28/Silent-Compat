@@ -99,7 +99,6 @@ final class MoltenMetalsData {
             new Spec("fluxite", 0xFF3FD8C8, 11, 1200),
             new Spec("neutronium", 0xFF4A4A52, 6, 3000),
             new Spec("infinity", 0xFFF0F0F0, 15, 3000),
-            new Spec("fading_matter", 0xFF5D5D5D, 8, 3000),
             new Spec("spirit_steel", 0xFF4E525E, 10, 1300),
             new Spec("arcane_conduit", 0xFF5E4A8C, 10, 1100),
             new Spec("starlit_fluix", 0xFF2B3F8C, 10, 1500),

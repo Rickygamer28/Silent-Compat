@@ -20,12 +20,6 @@
       "tag": "c:ingots/awakened_supremium"
     },
     {
-      "tag": "silentcrossroads:materials/fading_matter"
-    },
-    {
-      "tag": "silentcrossroads:materials/fading_matter"
-    },
-    {
       "item": "minecraft:heavy_core"
     }
   ],
@@ -43,10 +37,6 @@
       "type": "neoforge:mod_loaded"
     },
     {
-      "modid": "projectexpansion",
-      "type": "neoforge:mod_loaded"
-    },
-    {
       "type": "neoforge:not",
       "value": {
         "modid": "productivemetalworks",
@@ -55,7 +45,7 @@
     }
   ],
   "result": {
-    "count": 4,
+    "count": 3,
     "id": "silentcrossroads:eternium_ingot"
   },
   "type": "minecraft:crafting_shapeless"

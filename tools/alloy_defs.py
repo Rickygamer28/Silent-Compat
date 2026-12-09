@@ -87,13 +87,12 @@ ALLOYS = [
     # endgame: past the usual cap (ENDGAME below)
     Alloy("neutronic_draconium", "Neutronic Draconium", ("neutronium", "awakened_draconium", "red_matter"),
           ("avaritia", "draconicevolution", "projecte"), "minecraft:nether_star", ("4A4A52", "F07A1E", "C01818")),
-    Alloy("eternium", "Eternium", ("infinity", "unobtainium_vibranium_alloy", "awakened_supremium", "fading_matter"),
-          ("avaritia", "allthemodium", "mysticalagriculture", "projectexpansion"), "minecraft:heavy_core",
-          ("F0F0F0", "3AD8A8", "FF5050", "5D5D5D")),
+    Alloy("eternium", "Eternium", ("infinity", "unobtainium_vibranium_alloy", "awakened_supremium"),
+          ("avaritia", "allthemodium", "mysticalagriculture"), "minecraft:heavy_core", ("F0F0F0", "3AD8A8", "FF5050")),
 ]
 
 # Endgame alloys made from the strongest metals: the same rule as every alloy (the best parent's stats plus 8% from
-# three metals, 10% from four), but not held under the top Allthemodium alloy, so they rival (Neutronic Draconium,
+# three metals), but not held under the top Allthemodium alloy, so they rival (Neutronic Draconium,
 # just over Neutronium) or top (Eternium, just over Infinity) the endgame. They cost the rarest catalysts.
 ENDGAME = {"neutronic_draconium", "eternium"}
 

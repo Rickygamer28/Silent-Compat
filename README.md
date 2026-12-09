@@ -173,9 +173,9 @@ Each alloy sits at its strongest metal's tier and stage. Every stat is the best 
 | Cinderforged Steel | Ender IO Dark Steel + Just Dire Things Blazegold + Immersive Mechanical Nichrome | Magma Block |
 | Phantom Voidmetal | Void Inspire Charged Void Metal + Thaumaturge Void Metal + Ice and Fire Ghost Ingot | Phantom Membrane |
 | **Neutronic Draconium** (endgame) | Avaritia Neutronium + Awakened Draconium + Red Matter | Nether Star |
-| **Eternium** (endgame) | Avaritia Infinity + Unobtainium-Vibranium Alloy + Awakened Supremium + Fading Matter | Heavy Core |
+| **Eternium** (endgame) | Avaritia Infinity + Unobtainium-Vibranium Alloy + Mystical Agriculture Awakened Supremium | Heavy Core |
 
-The two endgame alloys follow the same rule but aren't held under the top Allthemodium alloy: Neutronic Draconium (10260 durability, 81 attack, 81 mining speed) sits just over Neutronium, and Eternium (10999, 110, 110) tops Infinity as the strongest material in the mod.
+The two endgame alloys follow the same rule but aren't held under the top Allthemodium alloy: Neutronic Draconium (10260 durability, 81 attack, 81 mining speed) sits just over Neutronium, and Eternium (10799, 108, 108) tops Infinity as the strongest material in the mod.
 
 Each ingot is built in game from its metals' own textures, so it matches their style: when the game loads its textures, Silent Crossroads takes the shape and shading of the alloy's first ingot-shaped metal, recolors it so the color flows along the bar through every one of its metals (each shade taken from that metal's own colors), and lays the other metals' signature extras on top as they are on their own ingots: the Ice Dragonsteel crystal on the right end, the glowing outline of Fiery metal, Red Matter or Vibrant Alloy round the whole ingot, Lightning Dragonsteel's horns, Enderite's veins, Malignant Pewter's glow, Starmetal's stars, Ignitium's flames. The other mods' textures are only read on your computer while the game loads; nothing of theirs is copied into this mod. If a resource pack changes a metal, the alloy follows it. If a metal's texture can't be found, the alloy uses the texture the mod ships (drawn by `tools/alloy_art.py`). To see them without starting the game: `python3 -I tools/fusion_preview.py preview.png <mods folder>`.
 

@@ -482,8 +482,8 @@ t("cinderforged_steel", main=["fiery", "flame_ward", "heat_resistant", "hard", "
 t("phantom_voidmetal", main=["void_ward", "moonwalker", "light", "accelerate", "renew", "jagged"])
 t("neutronic_draconium", main=["sc:unbreakable", "sc:set_draconic", "sc:dense", "mighty", "crushing", "magnetic",
                                "flame_ward"])
-t("eternium", main=["sc:unbreakable", "sc:infinity_edge", "sc:collapsing_star", "sc:overreach", "sc:matter_mastery",
-                    "mighty", "renew", "crushing", "fortunate"])
+t("eternium", main=["sc:unbreakable", "sc:infinity_edge", "sc:collapsing_star", "sc:overreach", "mighty", "renew",
+                    "crushing", "fortunate", "lucky"])
 t("sovereign_alloy", main=["sc:unbreakable", "sc:set_draconic", "sc:replant", "fortunate", "malleable", "crushing",
                            "renew", "flame_ward"])
 

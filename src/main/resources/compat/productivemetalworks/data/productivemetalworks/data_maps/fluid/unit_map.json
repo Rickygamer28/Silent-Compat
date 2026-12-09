@@ -1,10 +1,54 @@
 {
   "values": {
+    "silentcrossroads:molten_abyssal_bedrockium": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_adaminite": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
     "silentcrossroads:molten_alloy": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
+          "modid": "productivemetalworks",
+          "type": "neoforge:mod_loaded"
         }
       ],
       "units": [
@@ -22,7 +66,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_fiery": {
+    "silentcrossroads:molten_ancient_metal": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -44,7 +88,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_ironwood": {
+    "silentcrossroads:molten_arcane_conduit": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -66,7 +110,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_knightmetal": {
+    "silentcrossroads:molten_arcane_gold": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -88,7 +132,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_steeleaf": {
+    "silentcrossroads:molten_arcane_silver": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -110,7 +154,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_ignitium": {
+    "silentcrossroads:molten_artronic_gold": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -132,7 +176,469 @@
         }
       ]
     },
-    "silentcrossroads:molten_witherite": {
+    "silentcrossroads:molten_aurelian_thaumium": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_awakened_draconium": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_awakened_red_matter": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_awakened_supremium": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_bedrockium": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_black_steel": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_blazegold": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_bloomsteel": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_charged_void_metal": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_chrome": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_cinderforged_steel": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_conductive_alloy": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_crimson_alloy": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_crimson_metal": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_cursium": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_dark_matter": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_dark_steel": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_dawnstone": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_demon_metal": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_deorum": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_draconic_matter": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_draconium": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -220,7 +726,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_soul_stained_steel": {
+    "silentcrossroads:molten_dream_metal": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -242,7 +748,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_hallowed_gold": {
+    "silentcrossroads:molten_dreamstar_zeiton": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -264,359 +770,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_deorum": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_draconium": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_awakened_draconium": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_gobber": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_gobber_nether": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_gobber_end": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_ferricore": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_blazegold": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_energized_steel": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_conductive_alloy": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_redstone_alloy": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_energetic_alloy": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_vibrant_alloy": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_pulsating_alloy": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_dark_steel": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_end_steel": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_soularium": {
+    "silentcrossroads:molten_dwarf_star_alloy": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -660,7 +814,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_malignant_pewter": {
+    "silentcrossroads:molten_eclipsed_starmetal": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -682,7 +836,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_obsidiansteel": {
+    "silentcrossroads:molten_elvenguard_steel": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -704,7 +858,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_ghost": {
+    "silentcrossroads:molten_enchanted_metal": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -726,7 +880,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_ancient_metal": {
+    "silentcrossroads:molten_end_steel": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -748,29 +902,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_black_steel": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_cursium": {
+    "silentcrossroads:molten_endbound_alloy": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -814,7 +946,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_vibranium_allthemodium_alloy": {
+    "silentcrossroads:molten_energetic_alloy": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -836,7 +968,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_unobtainium_allthemodium_alloy": {
+    "silentcrossroads:molten_energized_steel": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -858,7 +990,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_unobtainium_vibranium_alloy": {
+    "silentcrossroads:molten_eternium": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -880,7 +1012,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_thaumium": {
+    "silentcrossroads:molten_evil_infused_iron": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -902,7 +1034,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_void_metal": {
+    "silentcrossroads:molten_ferricore": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -924,7 +1056,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_mithrillium": {
+    "silentcrossroads:molten_fibric": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -946,7 +1078,513 @@
         }
       ]
     },
-    "silentcrossroads:molten_adaminite": {
+    "silentcrossroads:molten_fiery": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_fluix": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_fluxite": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_frostforged_steel": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_ghost": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_gobber": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_gobber_end": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_gobber_nether": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_gravitite": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_hallowed_gold": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_hellforged_steel": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_ianthium": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_iesnium": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_ignitium": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_imperium": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_inferium": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_infinity": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_insanium": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_ironclad_composite": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_ironwood": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_knightmetal": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_malignant_pewter": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_manaforged_draconium": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_manasteel": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -990,7 +1628,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_arcane_silver": {
+    "silentcrossroads:molten_mithril": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -1012,7 +1650,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_silverleaf": {
+    "silentcrossroads:molten_mithrillium": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -1034,7 +1672,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_crimson_alloy": {
+    "silentcrossroads:molten_neutronic_draconium": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -1056,7 +1694,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_dream_metal": {
+    "silentcrossroads:molten_neutronium": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -1078,7 +1716,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_charged_void_metal": {
+    "silentcrossroads:molten_nichrome": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -1100,7 +1738,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_crimson_metal": {
+    "silentcrossroads:molten_obsidiansteel": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -1122,7 +1760,249 @@
         }
       ]
     },
-    "silentcrossroads:molten_fibric": {
+    "silentcrossroads:molten_overcharged_allthemodium": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_pewter": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_phantom_voidmetal": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_prosperity": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_prudentium": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_pulsating_alloy": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_pyrium": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_quartz_enriched_copper": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_quartz_enriched_iron": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_red_matter": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_redstone_alloy": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_resonant_conductium": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -1188,7 +2068,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_inferium": {
+    "silentcrossroads:molten_sanctified_gold": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -1210,7 +2090,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_prudentium": {
+    "silentcrossroads:molten_silverleaf": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -1232,7 +2112,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_tertium": {
+    "silentcrossroads:molten_skyborne_mithril": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -1254,7 +2134,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_imperium": {
+    "silentcrossroads:molten_soul_stained_steel": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -1276,29 +2156,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_supremium": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_awakened_supremium": {
+    "silentcrossroads:molten_soularium": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -1342,7 +2200,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_prosperity": {
+    "silentcrossroads:molten_sovereign_alloy": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -1364,7 +2222,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_insanium": {
+    "silentcrossroads:molten_spirit_steel": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -1386,117 +2244,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_iesnium": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_pewter": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_arcane_gold": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_ianthium": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_quartz_enriched_iron": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_quartz_enriched_copper": {
+    "silentcrossroads:molten_starlit_fluix": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -1540,7 +2288,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_demon_metal": {
+    "silentcrossroads:molten_steeleaf": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -1562,7 +2310,7 @@
         }
       ]
     },
-    "silentcrossroads:molten_enchanted_metal": {
+    "silentcrossroads:molten_stormcharged_steel": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -1584,7 +2332,293 @@
         }
       ]
     },
-    "silentcrossroads:molten_evil_infused_iron": {
+    "silentcrossroads:molten_sunforged_pyrium": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_supremium": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_terrasteel": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_tertium": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_thaumium": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_unobtainium_allthemodium_alloy": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_unobtainium_vibranium_alloy": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_vibranium_allthemodium_alloy": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_vibrant_alloy": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_void_metal": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_voidcursed_metal": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_witherite": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_wraithbound_iesnium": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "productivemetalworks"
+        }
+      ],
+      "units": [
+        {
+          "amount": 10,
+          "unit": "nugget"
+        },
+        {
+          "amount": 90,
+          "unit": "ingot"
+        },
+        {
+          "amount": 810,
+          "unit": "block"
+        }
+      ]
+    },
+    "silentcrossroads:molten_wrought_iron": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",
@@ -1629,1062 +2663,6 @@
       ]
     },
     "silentcrossroads:molten_zeiton_steel": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_artronic_gold": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_dwarf_star_alloy": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_chrome": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_nichrome": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_wrought_iron": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_dark_matter": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_red_matter": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_bedrockium": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_fluix": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_spirit_steel": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_arcane_conduit": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_starlit_fluix": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_sanctified_gold": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_frostforged_steel": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_voidcursed_metal": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_draconic_matter": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_awakened_red_matter": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_hellforged_steel": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_stormcharged_steel": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_eclipsed_starmetal": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_abyssal_bedrockium": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_terrasteel": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_manasteel": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_gravitite": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_mithril": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_pyrium": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_dawnstone": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_fluxite": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_elvenguard_steel": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_skyborne_mithril": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_sunforged_pyrium": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_manaforged_draconium": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_overcharged_allthemodium": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_ironclad_composite": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_wraithbound_iesnium": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_dreamstar_zeiton": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_resonant_conductium": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_endbound_alloy": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_sovereign_alloy": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_neutronium": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_infinity": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_fading_matter": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_bloomsteel": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_aurelian_thaumium": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_cinderforged_steel": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_phantom_voidmetal": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_neutronic_draconium": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "productivemetalworks"
-        }
-      ],
-      "units": [
-        {
-          "amount": 10,
-          "unit": "nugget"
-        },
-        {
-          "amount": 90,
-          "unit": "ingot"
-        },
-        {
-          "amount": 810,
-          "unit": "block"
-        }
-      ]
-    },
-    "silentcrossroads:molten_eternium": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",

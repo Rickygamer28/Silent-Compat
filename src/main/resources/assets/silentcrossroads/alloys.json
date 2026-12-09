@@ -421,16 +421,14 @@
     "inputs": [
       "c:molten_infinity",
       "c:molten_unobtainium_vibranium_alloy",
-      "c:molten_awakened_supremium",
-      "c:molten_fading_matter"
+      "c:molten_awakened_supremium"
     ],
     "mods": [
       "avaritia",
       "allthemodium",
-      "mysticalagriculture",
-      "projectexpansion"
+      "mysticalagriculture"
     ],
     "output": "silentcrossroads:molten_eternium",
-    "tint": "C76E9C"
+    "tint": "E068A9"
   }
 ]
