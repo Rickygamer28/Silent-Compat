@@ -1,6 +1,7 @@
 {
   "alloys": [
     {
+      "fusion": true,
       "id": "spirit_steel",
       "parents": [
         {
@@ -16,6 +17,7 @@
       ]
     },
     {
+      "fusion": true,
       "id": "arcane_conduit",
       "parents": [
         {
@@ -31,6 +33,7 @@
       ]
     },
     {
+      "fusion": true,
       "id": "starlit_fluix",
       "parents": [
         {
@@ -53,6 +56,7 @@
       ]
     },
     {
+      "fusion": true,
       "id": "sanctified_gold",
       "parents": [
         {
@@ -68,6 +72,7 @@
       ]
     },
     {
+      "fusion": true,
       "id": "frostforged_steel",
       "parents": [
         {
@@ -98,6 +103,7 @@
       ]
     },
     {
+      "fusion": true,
       "id": "voidcursed_metal",
       "parents": [
         {
@@ -113,6 +119,7 @@
       ]
     },
     {
+      "fusion": true,
       "id": "draconic_matter",
       "parents": [
         {
@@ -128,6 +135,7 @@
       ]
     },
     {
+      "fusion": true,
       "id": "awakened_red_matter",
       "parents": [
         {
@@ -150,6 +158,7 @@
       ]
     },
     {
+      "fusion": true,
       "id": "hellforged_steel",
       "parents": [
         {
@@ -183,6 +192,7 @@
       ]
     },
     {
+      "fusion": true,
       "id": "stormcharged_steel",
       "parents": [
         {
@@ -216,6 +226,7 @@
       ]
     },
     {
+      "fusion": true,
       "id": "eclipsed_starmetal",
       "parents": [
         {
@@ -238,6 +249,7 @@
       ]
     },
     {
+      "fusion": true,
       "id": "abyssal_bedrockium",
       "parents": [
         {
@@ -253,6 +265,7 @@
       ]
     },
     {
+      "fusion": true,
       "id": "elvenguard_steel",
       "parents": [
         {
@@ -268,6 +281,7 @@
       ]
     },
     {
+      "fusion": true,
       "id": "skyborne_mithril",
       "parents": [
         {
@@ -283,6 +297,7 @@
       ]
     },
     {
+      "fusion": true,
       "id": "sunforged_pyrium",
       "parents": [
         {
@@ -298,6 +313,7 @@
       ]
     },
     {
+      "fusion": true,
       "id": "manaforged_draconium",
       "parents": [
         {
@@ -313,6 +329,7 @@
       ]
     },
     {
+      "fusion": true,
       "id": "overcharged_allthemodium",
       "parents": [
         {
@@ -328,6 +345,7 @@
       ]
     },
     {
+      "fusion": true,
       "id": "ironclad_composite",
       "parents": [
         {
@@ -348,6 +366,7 @@
       ]
     },
     {
+      "fusion": true,
       "id": "wraithbound_iesnium",
       "parents": [
         {
@@ -376,6 +395,7 @@
       ]
     },
     {
+      "fusion": true,
       "id": "dreamstar_zeiton",
       "parents": [
         {
@@ -403,6 +423,7 @@
       ]
     },
     {
+      "fusion": true,
       "id": "resonant_conductium",
       "parents": [
         {
@@ -435,6 +456,7 @@
       ]
     },
     {
+      "fusion": true,
       "id": "endbound_alloy",
       "parents": [
         {
@@ -463,6 +485,7 @@
       ]
     },
     {
+      "fusion": true,
       "id": "sovereign_alloy",
       "parents": [
         {

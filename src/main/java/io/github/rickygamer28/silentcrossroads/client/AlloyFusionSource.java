@@ -62,6 +62,7 @@ public final class AlloyFusionSource implements SpriteSource {
         for (JsonElement el : alloys) {
             JsonObject alloy = el.getAsJsonObject();
             String id = alloy.get("id").getAsString();
+            if (alloy.has("fusion") && !alloy.get("fusion").getAsBoolean()) continue;   // keeps its drawn texture
             List<Parent> parents = new ArrayList<>();
             boolean all = true;
             for (JsonElement p : alloy.getAsJsonArray("parents")) {

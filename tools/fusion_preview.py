@@ -17,7 +17,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageDraw  # noqa: E402
 
 from alloy_art import mix  # noqa: E402
-from alloy_defs import ALLOYS  # noqa: E402
+from alloy_defs import ALLOYS, DRAWN  # noqa: E402
+import alloy_art  # noqa: E402
 from alloy_palettes import FUSION_DETAILS, NON_INGOT, TEXTURES  # noqa: E402
 
 
@@ -65,6 +66,8 @@ def mask(im, parent):
 
 
 def fuse(alloy, ims):
+    if alloy.id in DRAWN:
+        return alloy_art.overlay(alloy.id)
     ps = list(alloy.parents)
     masks = {p: mask(ims[p], p) for p in ps}
     base_p = next((p for p in ps if p not in NON_INGOT), ps[0])

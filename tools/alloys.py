@@ -163,8 +163,9 @@ def main():
                         "tint": alloy_art.tint(alloy.id)})
     alloy_art.write_all(NS)
     from alloy_palettes import FUSION_DETAILS, NON_INGOT, TEXTURES
+    from alloy_defs import DRAWN
     write(f"assets/{NS}/alloy_fusion.json", {"alloys": [
-        {"id": a.id, "parents": [{"texture": TEXTURES[p], "ingot": p not in NON_INGOT, "detail": FUSION_DETAILS.get(p)}
+        {"id": a.id, "fusion": a.id not in DRAWN, "parents": [{"texture": TEXTURES[p], "ingot": p not in NON_INGOT, "detail": FUSION_DETAILS.get(p)}
                                  for p in a.parents]} for a in ALLOYS]})
     write(f"assets/minecraft/atlases/blocks.json", {"sources": [{"type": f"{NS}:alloy_fusion"}]})
     write(f"assets/{NS}/lang/en_us.json", lang)

@@ -74,6 +74,10 @@ ALLOYS = [
           ("8A2AC8", "3AD86A", "F07A1E")),
 ]
 
+# Alloys whose ingot uses the texture drawn by alloy_art.py instead of the one built in game from their metals'
+# textures (AlloyFusionSource): pick per alloy whichever looks better
+DRAWN = set()
+
 # Parents that another mod already melts (Productive Metalworks melts allthemodium into Allthemodium's own fluid):
 # ingredient tag -> (mod, fluid, Foundry temperature). The fluid goes into c:molten_<metal> for the Gear Forge.
 EXTERNAL_MOLTEN = {
